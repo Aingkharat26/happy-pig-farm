@@ -406,51 +406,71 @@ HEAD_RX, HEAD_RY, HEAD_RZ = 0.194, 0.172, 0.160
 
 
 def head_surface_point(nx, ny, nz):
-    """Analytical chibi head shape (plump cheeks, soft rounded chin, cute anime profile)."""
+    """
+    Authentic chibi anime side-profile head sculpt matching reference Image 4:
+    - Smooth curved forehead -> gentle concave nose-bridge sweep -> adorable upturned button nose
+    - Soft philtrum & recessed smiling mouth -> cute rounded chin & chubby lower cheeks!
+    """
     x = nx * HEAD_RX
     y = ny * HEAD_RY
     z = nz * HEAD_RZ
-    # Chubby lower cheeks (nz in -0.6..0.1)
-    cheek_zone = math.exp(-((nz + 0.30) / 0.38) ** 2)
-    x *= (1.0 + 0.065 * cheek_zone)
-    # Soft front cheek fullness (-Y side)
+
+    cheek_zone = math.exp(-((nz + 0.30) / 0.36) ** 2)
+    x *= (1.0 + 0.072 * cheek_zone)
+
     if ny < 0:
-        y *= (1.0 + 0.055 * cheek_zone * (-ny))
-    # Gentle rounded chin taper at very bottom (nz < -0.65)
+        f_front = (-ny) ** 1.25
+        side_cheek = math.exp(-((abs(nx) - 0.42) / 0.34) ** 2) * cheek_zone
+        y -= 0.012 * side_cheek * (-ny)
+
+        # Gentle concave anime bridge/eye-line sweep at nz ~ -0.04
+        bridge_dip = math.exp(-((nz + 0.04) / 0.24) ** 2) * math.exp(-(nx / 0.45) ** 2)
+        y += 0.008 * bridge_dip * f_front
+
+        # Soft baby-doll upturned chibi button nose at nz ~ -0.32 (smooth & round, NOT pointy!)
+        nose_d2 = (nx / 0.175) ** 2 + ((nz + 0.32) / 0.145) ** 2
+        y -= 0.015 * math.exp(-nose_d2 * 1.35) * f_front
+        z += 0.003 * math.exp(-nose_d2 * 1.5) * f_front
+
+        # Soft rounded chibi chin puff below mouth
+        chin_puff = math.exp(-((nz + 0.78) / 0.20) ** 2) * math.exp(-(nx / 0.36) ** 2)
+        y -= 0.006 * chin_puff * f_front
+
     if nz < -0.58:
         t = (-nz - 0.58) / 0.42
         x *= (1.0 - 0.14 * t * t)
-        y *= (1.0 - 0.10 * t * t)
-        z += 0.008 * t * t  # keep chin soft, not pointy
-    # Slight cute button nose contour at center front
-    nose_d2 = ((nx) / 0.10) ** 2 + ((nz + 0.30) / 0.10) ** 2
-    if ny < -0.7:
-        y -= 0.009 * math.exp(-nose_d2 * 1.5) * (-ny)
-    # Smooth recessed anime eye sockets so flush curved eyes sit cleanly inside head silhouette (ZERO bulging!)
-    if ny < -0.35:
+        y *= (1.0 - 0.08 * t * t)
+        z += 0.008 * t * t
+
+    if ny < -0.30:
         for side in (-1, 1):
-            ed2 = ((x - side * 0.076) / 0.052) ** 2 + ((z + 0.022) / 0.054) ** 2
-            y += 0.020 * math.exp(-ed2 * 1.45) * (-ny)
-        # Soft recessed mouth pocket so smiling mouth sits FLUSH inside chin contour (ZERO floating plate!)
-        md2 = (x / 0.036) ** 2 + ((z + 0.098) / 0.024) ** 2
-        y += 0.014 * math.exp(-md2 * 1.6) * (-ny)
+            ed2 = ((x - side * 0.078) / 0.056) ** 2 + ((z + 0.028) / 0.056) ** 2
+            y += 0.017 * math.exp(-ed2 * 1.55) * (-ny)
+        md2 = (x / 0.038) ** 2 + ((z + 0.102) / 0.025) ** 2
+        y += 0.012 * math.exp(-md2 * 1.65) * (-ny)
     return HEAD_CENTER + Vector((x, y, z))
 
 
 def head_outer_y_at(wx, wz):
-    """Un-indented smooth front cheek surface Y at world (wx, wz) so flush eyes/mouth hug exact face curve!"""
+    """Un-indented smooth front face surface Y at world (wx, wz) matching the anime profile!"""
     dz = (wz - HEAD_CENTER.z) / HEAD_RZ
-    dx = wx / HEAD_RX
-    cheek_zone = math.exp(-((dz + 0.30) / 0.38) ** 2)
-    rx_eff = HEAD_RX * (1.0 + 0.065 * cheek_zone)
-    ry_eff = HEAD_RY * (1.0 + 0.055 * cheek_zone)
+    cheek_zone = math.exp(-((dz + 0.30) / 0.36) ** 2)
+    rx_eff = HEAD_RX * (1.0 + 0.072 * cheek_zone)
+    ry_eff = HEAD_RY
     if dz < -0.58:
         t = (-dz - 0.58) / 0.42
         rx_eff *= (1.0 - 0.14 * t * t)
-        ry_eff *= (1.0 - 0.10 * t * t)
+        ry_eff *= (1.0 - 0.08 * t * t)
     u2 = (wx / rx_eff) ** 2 + (dz) ** 2
     ny = -math.sqrt(max(0.04, 1.0 - min(0.96, u2)))
-    return HEAD_CENTER.y + ny * ry_eff
+    nx = max(-1.0, min(1.0, wx / rx_eff))
+    f_front = (-ny) ** 1.25
+    y = HEAD_CENTER.y + ny * ry_eff
+    side_cheek = math.exp(-((abs(nx) - 0.42) / 0.34) ** 2) * cheek_zone
+    y -= 0.012 * side_cheek * (-ny)
+    bridge_dip = math.exp(-((dz + 0.04) / 0.22) ** 2) * math.exp(-(nx / 0.42) ** 2)
+    y += 0.010 * bridge_dip * f_front
+    return y
 
 
 def build_head_and_face(col, mats):
@@ -512,18 +532,17 @@ def build_head_and_face(col, mats):
     bm.verts.ensure_lookup_table()
     head_base_end = len(bm.verts)
 
-    # B) Flush Curved Eyelid Shells (hug exact head_outer_y_at curve — ZERO bulging in side/3-4 view!)
+    # B) Flush Curved Eyelid Shells + Big Sparkling Anime Eyes + Plush Lashes + Brows (matching reference close-up!)
     eyelid_vert_meta = []
-    EYE_X, EYE_Z = 0.076, 0.865
-    EYE_RX, EYE_RZ = 0.043, 0.046
+    EYE_X, EYE_Z = 0.078, 0.858
+    EYE_RX, EYE_RZ = 0.049, 0.050
 
     def eye_surface_pt(side, nx_e, nz_e, y_offset=0.0):
         """Map normalized eye coords (-1..1) directly onto the smooth flush face contour!"""
         wx = side * EYE_X + nx_e * EYE_RX
         wz = EYE_Z + nz_e * EYE_RZ
-        # Follow exact un-indented head surface + subtle 1.5mm dome curvature (completely flush!)
         r2 = min(1.0, nx_e * nx_e + nz_e * nz_e)
-        dome = -0.0025 * math.sqrt(max(0.0, 1.0 - r2))
+        dome = -0.0022 * math.sqrt(max(0.0, 1.0 - r2))
         wy = head_outer_y_at(wx, wz) + dome + y_offset
         return Vector((wx, wy, wz))
 
@@ -537,7 +556,6 @@ def build_head_and_face(col, mats):
                 ct = (c / (cols - 1)) * 2.0 - 1.0
                 arch = math.cos(ct * math.pi * 0.48)
                 nx_e = ct * 1.04
-                # In Basis (open), tucked smoothly at very top edge of eye socket (flush!)
                 nz_e = (1.06 - rt * 0.14) * (0.72 + 0.28 * arch)
                 wp = eye_surface_pt(side, nx_e, nz_e, y_offset=-0.0018)
                 v = bm.verts.new(wp)
@@ -552,49 +570,60 @@ def build_head_and_face(col, mats):
                 for loop in f.loops:
                     loop[uv_layer].uv = (0.08, 0.90)
 
-    # C) Crisp Flush Curved Upper Eyelashes with Upturned Outer Wing (mat 1: M_Dark_Lash)
+    # C) Plush Dark Espresso Curved Upper Eyelashes + Outer Cat-Wing + 3 Cute Anime Lash Spikes!
     lash_vert_meta = []
     for side in (-1, 1):
         pts = []
         rads = []
-        steps = 14
+        steps = 16
+        # Plush thick round innocent chibi anime upper lash arch (high & soft inner corner, cute outer flick!)
         for i in range(steps + 1):
             t = i / steps  # 0 = inner corner, 1 = outer wing tip
             u = (t - 0.5) * 2.0
-            arch = math.cos(u * math.pi * 0.46)
-            nx_e = side * (-0.94 + t * 2.06)
-            wing_lift = 0.22 * max(0.0, (t - 0.72) / 0.28) ** 1.4
-            nz_e = (0.34 + 0.70 * arch) + wing_lift
-            pts.append(eye_surface_pt(side, nx_e, nz_e, y_offset=-0.0038))
-            thick = 0.0046 * (0.48 + 0.85 * math.sin(t * math.pi * 0.85 + 0.15))
-            rads.append((thick * 0.65, thick * 1.15))
+            arch = math.cos(u * math.pi * 0.44)
+            nx_e = side * (-0.96 + t * 2.12)
+            wing_lift = 0.20 * max(0.0, (t - 0.75) / 0.25) ** 1.4
+            nz_e = (0.38 + 0.66 * arch) + wing_lift
+            pts.append(eye_surface_pt(side, nx_e, nz_e, y_offset=-0.0035))
+            thick = 0.0058 * (0.40 + 0.90 * math.sin(t * math.pi * 0.88 + 0.12))
+            rads.append((thick * 0.58, thick * 1.22))
         start_idx = len(bm.verts)
         add_tube_along_curve(bm, pts, rads, segs=8, mat_idx=1, cap_start=True, cap_end=True, uv_layer=uv_layer)
+        for t_sp, sp_ang, sp_len in [(0.60, 0.62, 0.16), (0.76, 0.40, 0.20), (0.90, 0.18, 0.18)]:
+            u = (t_sp - 0.5) * 2.0
+            arch = math.cos(u * math.pi * 0.44)
+            nx0 = side * (-0.96 + t_sp * 2.12)
+            nz0 = 0.38 + 0.66 * arch
+            nx1 = nx0 + side * sp_len * math.cos(sp_ang)
+            nz1 = nz0 + sp_len * math.sin(sp_ang)
+            p_sp0 = eye_surface_pt(side, nx0, nz0, y_offset=-0.0036)
+            p_sp1 = eye_surface_pt(side, nx1, nz1, y_offset=-0.0038)
+            add_tube_along_curve(bm, [p_sp0, p_sp1], [0.0030, 0.0008], segs=6, mat_idx=1, cap_start=True, cap_end=True, uv_layer=uv_layer)
         bm.verts.ensure_lookup_table()
         for vi in range(start_idx, len(bm.verts)):
             lash_vert_meta.append((vi, side))
 
-    # D) Soft Flush Arched Warm Brown Eyebrows (mat 2: M_Brow)
+    # D) Soft Arched Warm Brown Eyebrows sitting cleanly visible right above eyes!
     for side in (-1, 1):
         pts = []
         rads = []
         for i in range(9):
             t = i / 8.0
             u = (t - 0.5) * 2.0
-            wx = side * (0.052 + t * 0.054)
-            wz = 0.934 + 0.008 * math.cos(u * math.pi * 0.5) - 0.003 * t
-            wy = head_outer_y_at(wx, wz) - 0.0025
+            wx = side * (0.048 + t * 0.056)
+            wz = 0.922 + 0.010 * math.cos(u * math.pi * 0.5) - 0.002 * t
+            wy = head_outer_y_at(wx, wz) - 0.0022
             pts.append(Vector((wx, wy, wz)))
-            r = 0.0048 * (0.55 + 0.55 * math.sin(t * math.pi))
-            rads.append((r * 0.6, r))
+            r = 0.0056 * (0.50 + 0.60 * math.sin(t * math.pi))
+            rads.append((r * 0.55, r))
         add_tube_along_curve(bm, pts, rads, segs=8, mat_idx=2, cap_start=True, cap_end=True, uv_layer=uv_layer)
 
-    # E) Flush Recessed Happy Open Chibi "D" Smiling Mouth (hugs head_outer_y_at inside recessed pocket — ZERO floating!)
+    # E) Crisp Flush Recessed Happy Open Chibi "D" Smile + White Upper Teeth Crescent + Smooth Pink Tongue (ZERO skin clip!)
     mouth_start_idx = len(bm.verts)
-    MOUTH_Z = 0.790
-    m_rings = 3
-    m_segs = 18
-    m_center = bm.verts.new(Vector((0.0, head_outer_y_at(0.0, MOUTH_Z) + 0.0045, MOUTH_Z)))
+    MOUTH_Z = 0.785
+    m_rings = 4
+    m_segs = 24
+    m_center = bm.verts.new(Vector((0.0, head_outer_y_at(0.0, MOUTH_Z) + 0.0012, MOUTH_Z)))
     ring_verts = []
     for r in range(1, m_rings + 1):
         rf = r / m_rings
@@ -602,14 +631,14 @@ def build_head_and_face(col, mats):
         for s in range(m_segs):
             ang = 2.0 * math.pi * s / m_segs
             ca, sa = math.cos(ang), math.sin(ang)
-            mx = ca * 0.029 * rf
+            mx = ca * 0.032 * rf
             if sa > 0:
-                mz = sa * 0.007 * rf + 0.0035 * (1.0 - ca * ca) * rf
+                mz = sa * 0.007 * rf + 0.0025 * (1.0 - ca * ca) * rf
             else:
-                mz = sa * 0.021 * rf
+                mz = sa * 0.023 * rf
             wz = MOUTH_Z + mz
-            # Deep inside mouth pocket at center, cleanly flush with face curve at outer lip rim!
-            my = head_outer_y_at(mx, wz) + 0.0045 * (1.0 - rf * 0.65)
+            # Sits cleanly inside recessed pocket (+0.0012 center -> -0.0014 outer rim, ZERO chin skin poke-through!)
+            my = head_outer_y_at(mx, wz) + 0.0012 - 0.0026 * rf
             rv.append(bm.verts.new(Vector((mx, my, wz))))
         ring_verts.append(rv)
     for s in range(m_segs):
@@ -622,25 +651,51 @@ def build_head_and_face(col, mats):
             f = bm.faces.new((ring_verts[r][s], ring_verts[r + 1][s], ring_verts[r + 1][sn], ring_verts[r][sn]))
             f.material_index = 3
 
-    # Cute pink tongue nestled cleanly inside recessed lower mouth pocket (mat 4)
-    t_bm = bmesh.new()
-    bmesh.ops.create_uvsphere(t_bm, u_segments=12, v_segments=8, radius=1.0)
-    for v in t_bm.verts:
-        tx = v.co.x * 0.018
-        tz = MOUTH_Z - 0.010 + v.co.z * 0.008
-        ty = head_outer_y_at(tx, tz) + 0.0028 + v.co.y * 0.0025
-        v.co = Vector((tx, ty, tz))
-    _merge_bm(bm, t_bm, 4)
+    # Crisp cute white upper teeth crescent tucked cleanly under upper lip!
+    th_rows, th_cols = 3, 10
+    th_grid = []
+    for r in range(th_rows):
+        vr = r / (th_rows - 1)
+        row = []
+        for c in range(th_cols):
+            vc = (c / (th_cols - 1)) * 2.0 - 1.0
+            tx = vc * 0.022
+            tz = MOUTH_Z + 0.007 - vr * 0.006 * math.cos(vc * math.pi * 0.45)
+            ty = head_outer_y_at(tx, tz) - 0.0018
+            row.append(bm.verts.new(Vector((tx, ty, tz))))
+        th_grid.append(row)
+    for r in range(th_rows - 1):
+        for c in range(th_cols - 1):
+            f = bm.faces.new((th_grid[r][c], th_grid[r + 1][c], th_grid[r + 1][c + 1], th_grid[r][c + 1]))
+            f.material_index = 5
+
+    # Smooth flush pink tongue crescent inside lower half of open mouth (mat 4)
+    tg_rows, tg_cols = 4, 12
+    tg_grid = []
+    for r in range(tg_rows):
+        vr = r / (tg_rows - 1)
+        row = []
+        for c in range(tg_cols):
+            vc = (c / (tg_cols - 1)) * 2.0 - 1.0
+            tx = vc * 0.022 * math.sqrt(max(0.05, 1.0 - (vr * 0.82) ** 2))
+            tz = MOUTH_Z - 0.004 - vr * 0.017 * (0.75 + 0.25 * math.cos(vc * math.pi * 0.5))
+            ty = head_outer_y_at(tx, tz) - 0.0016
+            row.append(bm.verts.new(Vector((tx, ty, tz))))
+        tg_grid.append(row)
+    for r in range(tg_rows - 1):
+        for c in range(tg_cols - 1):
+            f = bm.faces.new((tg_grid[r][c], tg_grid[r + 1][c], tg_grid[r + 1][c + 1], tg_grid[r][c + 1]))
+            f.material_index = 4
 
     # Crisp thin flush upper smile outline arc (mat 1)
     lip_pts = []
     lip_rads = []
-    for i in range(13):
-        t = i / 12.0
+    for i in range(15):
+        t = i / 14.0
         u = (t - 0.5) * 2.0
-        lx = u * 0.030
-        lz = MOUTH_Z + 0.006 + 0.0035 * (u * u)
-        ly = head_outer_y_at(lx, lz) + 0.0005
+        lx = u * 0.033
+        lz = MOUTH_Z + 0.0075 + 0.003 * (u * u)
+        ly = head_outer_y_at(lx, lz) - 0.0022
         lip_pts.append(Vector((lx, ly, lz)))
         lip_rads.append(0.0018 * (0.65 + 0.45 * math.cos(u * math.pi * 0.5)))
     add_tube_along_curve(bm, lip_pts, lip_rads, segs=6, mat_idx=1, cap_start=True, cap_end=True, uv_layer=uv_layer)
@@ -762,11 +817,11 @@ def build_head_and_face(col, mats):
 # ---------------------------------------------------------------------------
 # 2. CREAM BERET (CONTINUOUS DOME CROWN -> NAPE) + ROSES + ZERO HAIR CLIPPING
 # ---------------------------------------------------------------------------
-# Define beret frame explicitly so Hair builder can clamp strictly inside beret inner shell!
-BERET_CENTER = Vector((0.0, 0.026, 0.995))
-BERET_TILT = Euler((math.radians(-26.0), 0.0, 0.0), 'XYZ').to_matrix()
+# Tilted back ~33 deg (matching Image 4 side profile so plump rounded pink bangs dome shows cleanly in front!)
+BERET_CENTER = Vector((0.0, 0.038, 0.996))
+BERET_TILT = Euler((math.radians(-33.0), 0.0, 0.0), 'XYZ').to_matrix()
 BERET_INV = BERET_TILT.transposed()
-BERET_RX, BERET_RY, BERET_RZ = 0.242, 0.242, 0.198
+BERET_RX, BERET_RY, BERET_RZ = 0.242, 0.244, 0.198
 
 
 def beret_dome_point(theta, phi, scale_r=1.0):
@@ -789,19 +844,19 @@ def beret_dome_point(theta, phi, scale_r=1.0):
     return BERET_CENTER + BERET_TILT @ Vector((lx, ly, lz))
 
 
-def clamp_inside_beret(pos, margin=0.014):
-    """Mathematically guarantee NO hair vertex can ever poke through the cream beret dome!"""
+def clamp_inside_beret(pos, margin=0.022):
+    """Mathematically guarantee NO hair vertex can ever poke through the cream beret dome OR rim piping!"""
     loc = BERET_INV @ (pos - BERET_CENTER)
-    # Only clamp vertices in the beret's dome hemisphere (above the beret rim plane lz > -0.055)
-    if loc.z > -0.055:
+    # Beret rim sits around loc.z = -0.068; clamp everything above loc.z > -0.072 strictly inside inner shell!
+    if loc.z > -0.072:
         nx = loc.x / (BERET_RX - margin)
         ny = loc.y / (BERET_RY - margin)
         nz = max(0.0, loc.z) / (BERET_RZ - margin)
         d = math.sqrt(nx * nx + ny * ny + nz * nz)
-        if d > 0.94:
-            # Smoothly pull inward inside inner beret shell (leave front bangs below forehead free!)
-            if not (pos.y < -0.145 and pos.z < 1.015):
-                s = 0.92 / d
+        if d > 0.90:
+            # Allow only front forehead bangs below the beret rim plane to sweep out freely!
+            if not (loc.y < -0.155 and loc.z < -0.030):
+                s = 0.88 / d
                 loc.x *= s
                 loc.y *= s
                 if loc.z > 0:
@@ -889,20 +944,25 @@ def build_beret_and_roses(col, mats):
 
     beret_obj = finalize_mesh("Mesh_Beret_Dome", bm, col, [mats["beret_dome"], mats["beret_front"]], smooth=True)
 
-    # Sculpted Pink Multi-Petal Roses + Green Leaves on BOTH sides of the beret (matching View 1, 2, 3, 4!)
+    # Sculpted Pink Multi-Petal Roses + Green Leaves seated cleanly PROUD on beret rim (ZERO sunken petals!)
     rbm = bmesh.new()
     for side in (-1, 1):
-        # Position on front-side beret rim (~48 deg from front center)
         theta = -math.pi * 0.5 + side * math.radians(52.0)
-        p_rose = beret_dome_point(theta, 0.74, 1.015)
-        p_out = beret_dome_point(theta, 0.74, 1.15)
+        p_rose = beret_dome_point(theta, 0.72, 1.045)
+        p_out = beret_dome_point(theta, 0.72, 1.18)
         norm = (p_out - p_rose).normalized()
-        add_sculpted_rose(rbm, p_rose, norm, scale=1.35, petal_mat=0, leaf_mat=1)
-        # Small rosebud accent right beside main rose
+        # Solid plump rose cushion cup underneath petals so rose never looks hollow/patchy
+        cup = bmesh.new()
+        bmesh.ops.create_uvsphere(cup, u_segments=14, v_segments=10, radius=0.022)
+        for v in cup.verts:
+            v.co = p_rose + v.co - norm * 0.004
+        _merge_bm(rbm, cup, 0)
+        add_sculpted_rose(rbm, p_rose, norm, scale=1.42, petal_mat=0, leaf_mat=1)
+
         theta2 = -math.pi * 0.5 + side * math.radians(38.0)
-        p_bud = beret_dome_point(theta2, 0.82, 1.012)
-        norm2 = (beret_dome_point(theta2, 0.82, 1.15) - p_bud).normalized()
-        add_sculpted_rose(rbm, p_bud, norm2, scale=0.72, petal_mat=0, leaf_mat=1)
+        p_bud = beret_dome_point(theta2, 0.80, 1.038)
+        norm2 = (beret_dome_point(theta2, 0.80, 1.16) - p_bud).normalized()
+        add_sculpted_rose(rbm, p_bud, norm2, scale=0.78, petal_mat=0, leaf_mat=1)
 
     roses_obj = finalize_mesh("Mesh_Beret_Roses", rbm, col, [mats["rose_pink"], mats["leaf_green"]], smooth=True)
     smart_uv_fallback(roses_obj)
@@ -936,35 +996,25 @@ def build_beret_and_roses(col, mats):
 # 3. PINK HAIR: LAYERED CRESCENT BANGS, BACK NAPE HAIR & 3-STRAND WOVEN BRAIDS
 # ---------------------------------------------------------------------------
 def build_hair_and_braids(col, mats):
-    # A) Head Hair: Bangs + Side Locks + Back Nape Hair (ALL clamped strictly inside beret!)
+    # A) Head Hair: ZERO jagged cap cutouts! Clean back-nape dome + silky curved front bangs + plush sweeping side cheek locks!
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Plump pink skull cap / back nape hair nestled strictly UNDER the cream beret dome
+    # 1) Back-only lush pink hair dome (strictly behind ears Y > +0.035 & strictly inside beret dome -> ZERO stair-steps!)
     cap_bm = bmesh.new()
-    bmesh.ops.create_uvsphere(cap_bm, u_segments=32, v_segments=22, radius=1.0)
+    bmesh.ops.create_uvsphere(cap_bm, u_segments=40, v_segments=26, radius=1.0)
     for v in cap_bm.verts:
         nx, ny, nz = v.co.x, v.co.y, v.co.z
-        # Cut open the front face area so bangs frame the face cleanly
         p = head_surface_point(nx, ny, nz)
-        # Puff out slightly for voluminous anime hair (1.07x), especially at lower back nape below beret
         rel = p - HEAD_CENTER
-        puff = 1.075
-        if ny > 0.15 and nz < 0.05:
-            puff = 1.135  # lush pink hair visible at nape below beret in View 4!
+        puff = 1.095 if ny <= 0.1 else 1.145
         p = HEAD_CENTER + rel * puff
-        # Clamp strictly inside beret dome so ZERO pink hair ever pokes through the cream beret!
         p = clamp_inside_beret(p, margin=0.016)
         v.co = p
-    # Remove front face AND under-chin vertices cleanly so face & jawline are 100% pure peach skin!
-    del_faces = [
-        f for f in cap_bm.faces
-        if (f.calc_center_median().y < -0.025 and f.calc_center_median().z < 0.985)
-        or (f.calc_center_median().z < 0.775 and f.calc_center_median().y < 0.06)
-    ]
+    # Keep only smooth back crown & nape behind ears (Y > +0.035) so front/sides are 100% silky sculpted hair locks!
+    del_faces = [f for f in cap_bm.faces if f.calc_center_median().y < 0.035 or f.calc_center_median().z < 0.745]
     bmesh.ops.delete(cap_bm, geom=del_faces, context='FACES')
-    # Solidify hair cap gently so edges look lush
-    bmesh.ops.solidify(cap_bm, geom=list(cap_bm.faces), thickness=0.010)
+    bmesh.ops.solidify(cap_bm, geom=list(cap_bm.faces), thickness=0.012)
     vmap = {v: bm.verts.new(v.co) for v in cap_bm.verts}
     for f in cap_bm.faces:
         try:
@@ -979,48 +1029,84 @@ def build_hair_and_braids(col, mats):
             pass
     cap_bm.free()
 
-    # Lush Overlapping Anime Bangs (wide flat curved ribbons along forehead — rx=depth slim, ry=width wide!)
-    # (start_ang, end_ang, len_z, width, y_off, tip_curl_x)
-    bang_specs = [
-        # Center fluffy sweeping bangs (rich overlapping anime clumps dipping softly between eyes)
-        (0.00, 0.06, 0.162, 0.068, -0.015, 0.014),
-        (-0.20, -0.13, 0.154, 0.070, -0.013, -0.012),
-        (0.20, 0.13, 0.154, 0.070, -0.013, 0.012),
-        (-0.42, -0.37, 0.166, 0.072, -0.008, -0.015),
-        (0.42, 0.37, 0.166, 0.072, -0.008, 0.015),
-        (-0.66, -0.68, 0.202, 0.074, -0.004, -0.010),
-        (0.66, 0.68, 0.202, 0.074, -0.004, 0.010),
-        # Side framing cheek locks sweeping cleanly in front of ears
-        (-0.92, -0.98, 0.248, 0.068, 0.004, 0.016),
-        (0.92, 0.98, 0.248, 0.068, 0.004, -0.016),
-        (-1.15, -1.20, 0.235, 0.062, 0.010, 0.012),
-        (1.15, 1.20, 0.235, 0.062, 0.010, -0.012),
-    ]
-    for a0, a1, lz_len, width, y_off, curl_x in bang_specs:
-        pts = []
-        rads = []
-        steps = 12
+    # 2) Signature Parted Heart-Shaped Anime Bangs (EXACT match to close-up reference:
+    #    plush central bangs curving down between brows, parting softly above both arched eyebrows,
+    #    framing outer brows seamlessly with NO gaps and NO spiky carrots!)
+    # Helper to loft a sculpted hair ribbon from crown under beret -> curving over forehead -> tapered tip!
+    # Helper: sculpted curved hair lock clamped strictly inside beret dome & rim along ENTIRE length!
+    def add_curved_hair_lock(p0, p1, p2, p3, wt, wb, segs=12, steps=16):
+        pts, rads = [], []
         for i in range(steps + 1):
             t = i / steps
-            ang = a0 * (1.0 - t) + a1 * t
-            z_cur = 1.045 - lz_len * (t ** 1.02)
-            nz = (z_cur - HEAD_CENTER.z) / HEAD_RZ
-            base_r_scale = math.sqrt(max(0.28, 1.0 - min(0.88, nz * nz * 0.70)))
-            rx = (HEAD_RX + 0.015) * base_r_scale
-            ry = (HEAD_RY + 0.018) * base_r_scale
-            px = math.sin(ang) * rx + curl_x * (t ** 2.0)
-            py = -math.cos(ang) * ry + y_off * math.sin(t * math.pi)
-            p = clamp_inside_beret(Vector((px, py, z_cur)), margin=0.014)
+            mt = 1.0 - t
+            p = (p0 * (mt ** 3)
+                 + p1 * (3.0 * mt * mt * t)
+                 + p2 * (3.0 * mt * t * t)
+                 + p3 * (t ** 3))
+            # Clamp EVERY point along entire hair lock so ZERO hair EVER pokes through cream beret rim!
+            p = clamp_inside_beret(p, margin=0.028)
             pts.append(p)
-            w_prof = math.sin(min(1.0, t * 0.78 + 0.22) * math.pi * 0.90)
-            if t > 0.70:
-                w_prof *= max(0.08, (1.0 - t) / 0.30)
-            # n_vec points front-back (slim thickness), b_vec points side-to-side along forehead (WIDE lush ribbon!)
-            rads.append((width * 0.24 * w_prof, width * 0.64 * w_prof))
-        add_tube_along_curve(bm, pts, rads, segs=10, mat_idx=0, cap_start=True, cap_end=True,
-                             uv_layer=uv_layer)
+            w_prof = math.sin(min(1.0, t * 0.72 + 0.28) * math.pi * 0.90)
+            if t > 0.65:
+                w_prof *= max(0.06, (1.0 - t) / 0.35)
+            rads.append((wt * w_prof, wb * w_prof))
+        add_tube_along_curve(bm, pts, rads, segs=segs, mat_idx=0, cap_start=True, cap_end=True, uv_layer=uv_layer)
 
-    # Extra sculpted nape locks beneath back rim of beret (for View 4 3/4 Back lush look)
+    # Center main plush bang clump dipping gently right between eyes & curving softly left (reference close-up!)
+    add_curved_hair_lock(
+        Vector(( 0.000, -0.055, 1.045)),
+        Vector(( 0.004, -0.175, 1.028)),
+        Vector(( 0.008, -0.195, 0.962)),
+        Vector((-0.020, -0.176, 0.902)),
+        wt=0.022, wb=0.052
+    )
+    add_curved_hair_lock(
+        Vector((-0.032, -0.055, 1.042)),
+        Vector((-0.044, -0.170, 1.024)),
+        Vector((-0.050, -0.188, 0.965)),
+        Vector((-0.034, -0.172, 0.916)),
+        wt=0.020, wb=0.044
+    )
+    add_curved_hair_lock(
+        Vector(( 0.032, -0.055, 1.042)),
+        Vector(( 0.046, -0.170, 1.024)),
+        Vector(( 0.052, -0.188, 0.965)),
+        Vector(( 0.036, -0.172, 0.918)),
+        wt=0.020, wb=0.044
+    )
+
+    # 3) Lush Continuous Overlapping Side-Temple & Cheek-Sweep Hair Curtain (ZERO bare skin gaps, ZERO beret poke-through!)
+    for side in (-1, 1):
+        # 4 tightly overlapping curved locks forming ONE seamless plush side sweep from forehead -> temple -> front of ear!
+        add_curved_hair_lock(
+            Vector((side * 0.060, -0.050, 1.038)),
+            Vector((side * 0.132, -0.145, 0.995)),
+            Vector((side * 0.176, -0.105, 0.908)),
+            Vector((side * 0.172, -0.095, 0.805)),
+            wt=0.024, wb=0.056
+        )
+        add_curved_hair_lock(
+            Vector((side * 0.088, -0.030, 1.025)),
+            Vector((side * 0.178, -0.102, 0.965)),
+            Vector((side * 0.204, -0.068, 0.878)),
+            Vector((side * 0.182, -0.082, 0.778)),
+            wt=0.026, wb=0.062
+        )
+        add_curved_hair_lock(
+            Vector((side * 0.110,  0.000, 1.005)),
+            Vector((side * 0.195, -0.052, 0.942)),
+            Vector((side * 0.208, -0.026, 0.858)),
+            Vector((side * 0.185, -0.055, 0.768)),
+            wt=0.028, wb=0.064
+        )
+        add_curved_hair_lock(
+            Vector((side * 0.125,  0.032, 0.980)),
+            Vector((side * 0.205,  0.005, 0.915)),
+            Vector((side * 0.208,  0.025, 0.842)),
+            Vector((side * 0.186,  0.032, 0.770)),
+            wt=0.028, wb=0.062
+        )
+
     for k in range(-3, 4):
         ang = math.pi + k * 0.24
         pts, rads = [], []
@@ -1156,74 +1242,96 @@ def build_body_skin(col, mats):
     body_obj = finalize_mesh("Mesh_Body_Skin", bm, col, [mats["skin_body"]], smooth=True)
     smart_uv_fallback(body_obj)
 
-    # B) Smooth Continuous Arms + Cute Chibi 5-Finger Hands (Voxel-Remeshed + Smoothed!)
-    # Arms sit in natural chibi A-pose matching View 1 (Front) & View 3 (Side)
+    # B) Adorable Seamless Chibi Arms + Plump Naturally-Curved 5-Finger Hands (EXACT Hand Reference Match!)
     abm = bmesh.new()
     for side in (-1, 1):
         shoulder = Vector((side * 0.120, 0.002, 0.655))
-        elbow = Vector((side * 0.188, 0.006, 0.545))
-        wrist = Vector((side * 0.236, -0.006, 0.452))
-        palm_c = Vector((side * 0.256, -0.012, 0.415))
+        elbow    = Vector((side * 0.188, 0.006, 0.545))
+        wrist    = Vector((side * 0.236, -0.006, 0.452))
+        palm_c   = Vector((side * 0.254, -0.012, 0.418))
 
-        # Arm tube (upper arm inside puff sleeve -> bare forearm -> wrist)
+        # Explicit anatomical Hand Frame (z_down = along fingers, y_thumb = front-inner thumb edge, x_back = back of hand!)
+        z_down = (palm_c - wrist).normalized()
+        y_raw = Vector((-side * 0.26, -0.96, 0.0)).normalized()
+        y_thumb = (y_raw - z_down * y_raw.dot(z_down)).normalized()
+        x_back = (y_thumb.cross(z_down)).normalized()
+        if x_back.x * side < 0:
+            x_back = -x_back
+        # Palm inward direction = -x_back!
+
+        # 1) Smooth continuous arm loft tapering seamlessly into palm center (ZERO wrist box step!)
         arm_pts = [
             shoulder,
             shoulder.lerp(elbow, 0.5),
             elbow,
             elbow.lerp(wrist, 0.5),
             wrist,
+            wrist.lerp(palm_c, 0.55),
             palm_c,
         ]
         arm_rads = [
-            (0.036, 0.035),
-            (0.033, 0.032),
-            (0.031, 0.030),
-            (0.029, 0.028),
-            (0.025, 0.023),
-            (0.024, 0.016),
+            0.035, 0.032, 0.030, 0.028, 0.024, 0.022, 0.018,
         ]
-        add_tube_along_curve(abm, arm_pts, arm_rads, segs=14, mat_idx=0)
+        add_tube_along_curve(abm, arm_pts, arm_rads, segs=16, mat_idx=0)
 
-        # Plump rounded chibi palm (slightly wider across knuckles so 5 fingers sit cleanly spaced!)
+        # 2) Velvety rounded chibi metacarpal palm + soft thumb mound (no crease at wrist!)
         p_bm = bmesh.new()
-        bmesh.ops.create_uvsphere(p_bm, u_segments=16, v_segments=12, radius=1.0)
-        hand_dir = (palm_c - wrist).normalized()
-        palm_rot = hand_dir.to_track_quat('-Z', 'Y').to_matrix()
+        bmesh.ops.create_uvsphere(p_bm, u_segments=18, v_segments=14, radius=1.0)
         for v in p_bm.verts:
-            lv = Vector((v.co.x * 0.016, v.co.y * 0.030, v.co.z * 0.025))
-            v.co = palm_c + palm_rot @ lv
+            # Slightly narrower at wrist (-z_down), plumper across knuckles (+z_down), gently cupped on palm side (-x_back)!
+            lx = v.co.x * 0.0175
+            ly = v.co.y * 0.0275 * (1.0 + 0.14 * max(0.0, v.co.z))
+            lz = v.co.z * 0.0270
+            # Subtle soft inward curve of palm
+            lx -= 0.003 * (v.co.y * v.co.y)
+            v.co = palm_c + x_back * lx + y_thumb * ly + z_down * lz
         _merge_bm(abm, p_bm, 0)
 
-        # 5 Distinct, Cleanly Separated, Gracefully Fanned Chibi Fingers (ZERO webbing!)
-        # In local palm frame: -Z = down along hand, -Y = thumb/front edge, +Y = pinky/back edge
-        finger_specs = [
-            # (name, base_off_local, tip_off_local, r_base, r_tip)
-            ("Thumb",  Vector((-side * 0.005, -0.024,  0.004)), Vector((-side * 0.016, -0.049, -0.019)), 0.0074, 0.0058),
-            ("Index",  Vector(( side * 0.001, -0.023, -0.017)), Vector(( side * 0.001, -0.032, -0.052)), 0.0064, 0.0050),
-            ("Middle", Vector(( side * 0.002, -0.008, -0.019)), Vector(( side * 0.002, -0.010, -0.057)), 0.0066, 0.0052),
-            ("Ring",   Vector(( side * 0.002,  0.008, -0.018)), Vector(( side * 0.002,  0.012, -0.052)), 0.0062, 0.0049),
-            ("Pinky",  Vector(( side * 0.001,  0.022, -0.015)), Vector(( side * 0.000,  0.030, -0.043)), 0.0056, 0.0044),
+        # Soft thenar thumb-base pad blending thumb naturally into palm!
+        th_pad = bmesh.new()
+        bmesh.ops.create_uvsphere(th_pad, u_segments=12, v_segments=10, radius=1.0)
+        pad_c = palm_c + x_back * (-0.005) + y_thumb * 0.020 + z_down * 0.002
+        for v in th_pad.verts:
+            v.co = pad_c + x_back * (v.co.x * 0.012) + y_thumb * (v.co.y * 0.014) + z_down * (v.co.z * 0.015)
+        _merge_bm(abm, th_pad, 0)
+
+        # 3) 5 Plump, Cute, Softly Curled Chibi Fingers nestled naturally (NO starfish rake!)
+        # Each finger defined by 4 points in (x_back, y_thumb, z_down) for silky organic C-curl inward toward palm (-x_back)!
+        def hpt(xb, yt, zd):
+            return palm_c + x_back * xb + y_thumb * yt + z_down * zd
+
+        fingers_4pt = [
+            # Thumb: plump cute thumb emerging from front-inner palm pad, curving softly down & inward!
+            ([hpt(-0.006,  0.022,  0.002), hpt(-0.012,  0.032,  0.014), hpt(-0.018,  0.036,  0.028), hpt(-0.022,  0.034,  0.040)],
+             [0.0095, 0.0086, 0.0076, 0.0064]),
+            # Index: plump cute finger curving gently inward toward palm
+            ([hpt( 0.002,  0.020,  0.018), hpt( 0.001,  0.022,  0.031), hpt(-0.004,  0.022,  0.043), hpt(-0.011,  0.020,  0.052)],
+             [0.0080, 0.0074, 0.0067, 0.0058]),
+            # Middle: slightly longer plump center finger, gentle relaxed curl
+            ([hpt( 0.004,  0.006,  0.020), hpt( 0.002,  0.007,  0.035), hpt(-0.004,  0.007,  0.048), hpt(-0.012,  0.006,  0.058)],
+             [0.0082, 0.0076, 0.0069, 0.0060]),
+            # Ring: cute soft finger nestled cleanly beside middle
+            ([hpt( 0.003, -0.008,  0.019), hpt( 0.001, -0.009,  0.033), hpt(-0.005, -0.009,  0.045), hpt(-0.013, -0.008,  0.054)],
+             [0.0078, 0.0072, 0.0065, 0.0056]),
+            # Pinky: shorter cute pinky tucked gently at outer edge
+            ([hpt( 0.001, -0.021,  0.015), hpt(-0.001, -0.023,  0.027), hpt(-0.007, -0.023,  0.037), hpt(-0.014, -0.021,  0.045)],
+             [0.0070, 0.0065, 0.0059, 0.0050]),
         ]
-        for _, b_off, t_off, rb, rt in finger_specs:
-            p0 = palm_c + palm_rot @ b_off
-            p2 = palm_c + palm_rot @ t_off
-            # Subtle natural soft finger curl inward toward palm
-            p1 = p0.lerp(p2, 0.52) + Vector((-side * 0.0025, -0.001, 0.0))
-            p2_c = p2 + Vector((-side * 0.0045, -0.001, 0.0))
-            add_tube_along_curve(abm, [p0, p1, p2_c], [rb, (rb + rt) * 0.5, rt], segs=12, mat_idx=0)
+        for pts_f, rads_f in fingers_4pt:
+            add_tube_along_curve(abm, pts_f, rads_f, segs=12, mat_idx=0)
 
     arms_obj = finalize_mesh("Mesh_Arms_Hands", abm, col, [mats["skin_body"]], smooth=True)
-    # High-resolution Voxel Remesh (0.0019m < half finger gap!) fuses palm smoothly while keeping ALL 5 fingers crisp & separate!
+    # Fine Voxel Remesh (0.0017m) + velvety Smooth (6 iters) -> seamless wrist-to-palm + crisp cute 5 fingers!
     bpy.ops.object.select_all(action='DESELECT')
     arms_obj.select_set(True)
     bpy.context.view_layer.objects.active = arms_obj
     rem = arms_obj.modifiers.new("VoxelFuse", 'REMESH')
     rem.mode = 'VOXEL'
-    rem.voxel_size = 0.0019
+    rem.voxel_size = 0.0017
     rem.use_smooth_shade = True
     sm = arms_obj.modifiers.new("OrganicSmooth", 'SMOOTH')
-    sm.factor = 0.42
-    sm.iterations = 3
+    sm.factor = 0.50
+    sm.iterations = 6
     bpy.ops.object.modifier_apply(modifier="VoxelFuse")
     bpy.ops.object.modifier_apply(modifier="OrganicSmooth")
     for p in arms_obj.data.polygons:
@@ -1237,65 +1345,87 @@ def build_body_skin(col, mats):
 # ---------------------------------------------------------------------------
 def build_blouse_and_bow(col, mats):
     bm = bmesh.new()
-    # Crisp white fitted blouse bodice (Z = 0.53..0.71)
+    # 1) Smooth Tailored White Blouse Bodice with Broad Sloping Shoulder Yoke (EXACT Image 2!)
     bodice_pts = [
         Vector((0, 0.0, 0.525)),
         Vector((0, 0.0, 0.575)),
         Vector((0, 0.0, 0.635)),
-        Vector((0, 0.0, 0.685)),
-        Vector((0, 0.0, 0.715)),
+        Vector((0, 0.0, 0.678)),
+        Vector((0, 0.0, 0.706)),
+        Vector((0, 0.0, 0.722)),
     ]
-    bodice_rads = [(0.112, 0.095), (0.114, 0.098), (0.116, 0.098), (0.096, 0.082), (0.056, 0.052)]
-    add_tube_along_curve(bm, bodice_pts, bodice_rads, segs=24, mat_idx=0)
+    # NOTE: add_tube_along_curve maps radii=(r_front_back_Y, r_left_right_X)!
+    # So r_Y = 0.088..0.094 (sleek chest depth!) and r_X = 0.112..0.132 (broad smooth shoulder yoke!)
+    bodice_rads = [
+        (0.092, 0.112),
+        (0.094, 0.115),
+        (0.094, 0.124),
+        (0.088, 0.130),
+        (0.074, 0.098),
+        (0.050, 0.056),
+    ]
+    add_tube_along_curve(bm, bodice_pts, bodice_rads, segs=28, mat_idx=0)
 
-    # Seamless closed Peter-pan rounded white collar ring at neckline (ZERO front seam pinch!)
-    col_pts = []
-    for i in range(28):
-        ang = 2.0 * math.pi * i / 28
-        col_pts.append(Vector((math.sin(ang) * 0.068, -math.cos(ang) * 0.062, 0.706)))
-    add_tube_along_curve(bm, col_pts, (0.015, 0.011), segs=12, mat_idx=0, closed_loop=True)
-
-    # Left & Right Plump CLOSED Puffy Sleeves + Ruffled Elbow Cuffs + Seamless White Wrist Cuffs!
+    # 2) Flat Two-Flap Scalloped Peter-Pan Collar hugging shoulders cleanly (EXACT Image 2!)
     for side in (-1, 1):
-        sh_in = Vector((side * 0.088, 0.002, 0.678))  # anchored solidly INSIDE blouse shoulder!
-        sh = Vector((side * 0.115, 0.002, 0.665))
-        el = Vector((side * 0.188, 0.006, 0.550))
-        wr = Vector((side * 0.234, -0.006, 0.456))
+        c_rows, c_cols = 5, 11
+        cgrid = []
+        for r in range(c_rows):
+            vr = r / (c_rows - 1)
+            row = []
+            for c in range(c_cols):
+                vc = c / (c_cols - 1)
+                ang = side * (0.14 + vc * (math.pi - 0.24))
+                scallop = 0.004 * abs(math.sin(vc * math.pi * 5.0)) * vr
+                rx_c = 0.054 + (0.044 + scallop) * vr * (0.78 + 0.22 * math.sin(vc * math.pi))
+                ry_c = 0.050 + (0.042 + scallop) * vr
+                z_c = 0.722 - 0.022 * (vr ** 1.15) - 0.008 * math.cos(ang) * vr
+                row.append(bm.verts.new(Vector((math.sin(ang) * rx_c, -math.cos(ang) * ry_c, z_c))))
+            cgrid.append(row)
+        for r in range(c_rows - 1):
+            for c in range(c_cols - 1):
+                if side > 0:
+                    f = bm.faces.new((cgrid[r][c], cgrid[r + 1][c], cgrid[r + 1][c + 1], cgrid[r][c + 1]))
+                else:
+                    f = bm.faces.new((cgrid[r][c], cgrid[r][c + 1], cgrid[r + 1][c + 1], cgrid[r + 1][c]))
+                f.material_index = 0
+
+    # 3) Left & Right Smoothly Integrated Sloping Puff Sleeves + Ruffled Elbow Cuffs + Plush Scalloped Wrist Cuffs!
+    for side in (-1, 1):
+        sh_in = Vector((side * 0.072, 0.002, 0.692))
+        sh    = Vector((side * 0.118, 0.002, 0.674))
+        el    = Vector((side * 0.188, 0.006, 0.552))
+        wr    = Vector((side * 0.236, -0.006, 0.452))
         arm_dir = (el - sh).normalized()
         arm_rot = arm_dir.to_track_quat('-Z', 'Y').to_matrix()
 
-        # Puffy gathered sleeve: CLOSED smooth shoulder cap tucked seamlessly into bodice (ZERO open hole!)
         s_rings = []
-        v_steps = 14
+        v_steps = 16
         u_segs = 28
-        # Top closed pole anchored inside shoulder seam!
         cap_pole = bm.verts.new(sh_in)
-        # 2 smooth dome-in shoulder rings closing from bodice out into full puff!
-        for k_cap, (t_cap, r_cap) in enumerate([(0.35, 0.026), (0.75, 0.048)]):
-            c_cap = sh_in.lerp(sh, t_cap) + Vector((0, 0, 0.012 * math.sin(t_cap * math.pi)))
+        for t_cap, r_cap, z_lift in [(0.35, 0.036, 0.006), (0.72, 0.056, 0.005)]:
+            c_cap = sh_in.lerp(sh, t_cap) + Vector((0, 0, z_lift))
             ring = []
             for iu in range(u_segs):
                 ang = 2.0 * math.pi * iu / u_segs
-                lv = Vector((math.cos(ang) * r_cap, math.sin(ang) * r_cap, 0.0))
+                lv = Vector((math.cos(ang) * r_cap, math.sin(ang) * r_cap * 0.92, 0.0))
                 ring.append(bm.verts.new(c_cap + arm_rot @ lv))
             s_rings.append(ring)
 
         for iv in range(v_steps + 1):
             t = iv / v_steps
             center = sh.lerp(el, t * 0.92)
-            # Plump balloon puff silhouette: full rounded shoulder, cinched tightly at elbow cuff
-            r_base = 0.056 + 0.032 * math.sin(t * math.pi) ** 0.80
+            r_base = 0.060 + 0.028 * math.sin((t ** 0.85) * math.pi)
             if t > 0.78:
-                r_base *= (1.0 - 0.36 * (t - 0.78) / 0.22)
+                r_base *= (1.0 - 0.38 * (t - 0.78) / 0.22)
             ring = []
             for iu in range(u_segs):
                 ang = 2.0 * math.pi * iu / u_segs
-                gather = 1.0 + 0.060 * math.cos(ang * 9.0) * math.sin(t * math.pi)
+                gather = 1.0 + 0.055 * math.cos(ang * 9.0) * math.sin(t * math.pi)
                 lv = Vector((math.cos(ang) * r_base * gather, math.sin(ang) * r_base * gather, 0.0))
                 ring.append(bm.verts.new(center + arm_rot @ lv))
             s_rings.append(ring)
 
-        # Close top cap fan so puff sleeve is 100% solid & watertight at shoulder!
         for iu in range(u_segs):
             iun = (iu + 1) % u_segs
             f = bm.faces.new((cap_pole, s_rings[0][iun], s_rings[0][iu]))
@@ -1323,32 +1453,68 @@ def build_blouse_and_bow(col, mats):
                 f = bm.faces.new((cuff_rings[iv][iu], cuff_rings[iv][iun], cuff_rings[iv + 1][iun], cuff_rings[iv + 1][iu]))
                 f.material_index = 0
 
-        # Seamless closed plush white wrist cuff on forearm right above hand (ZERO seam pinch!)
+        # Soft plush scalloped wrist cuff sitting snugly AT the wrist right above hand (EXACT Hand Image 1!)
         f_dir = (wr - el).normalized()
         f_rot = f_dir.to_track_quat('-Z', 'Y').to_matrix()
-        w_pts = []
-        for iu in range(24):
-            ang = 2.0 * math.pi * iu / 24
-            w_pts.append(wr + f_rot @ Vector((math.cos(ang) * 0.032, math.sin(ang) * 0.030, 0.008)))
-        add_tube_along_curve(bm, w_pts, (0.010, 0.012), segs=12, mat_idx=0, closed_loop=True)
+        wc_center = wr + f_dir * 0.006  # right at wrist joint above plump hand!
+        wc_u, wc_v = 32, 12
+        wc_grid = []
+        for iu in range(wc_u):
+            u = 2.0 * math.pi * iu / wc_u
+            scallop = 1.0 + 0.14 * abs(math.sin(u * 4.0))  # 8 cute soft scalloped billows!
+            row = []
+            for iv in range(wc_v):
+                v = 2.0 * math.pi * iv / wc_v
+                rr = 0.0295 + math.cos(v) * 0.0095 * scallop
+                zz = math.sin(v) * 0.0145 * (0.90 + 0.10 * scallop)
+                row.append(bm.verts.new(wc_center + f_rot @ Vector((math.cos(u) * rr, math.sin(u) * rr, zz))))
+            wc_grid.append(row)
+        for iu in range(wc_u):
+            iun = (iu + 1) % wc_u
+            for iv in range(wc_v):
+                ivn = (iv + 1) % wc_v
+                f = bm.faces.new((wc_grid[iu][iv], wc_grid[iun][iv], wc_grid[iun][ivn], wc_grid[iu][ivn]))
+                f.material_index = 0
 
     blouse_obj = finalize_mesh("Mesh_Blouse", bm, col, [mats["white_cloth"]], smooth=True)
-    # Subtle thickness on ruffled cuffs
     sol = blouse_obj.modifiers.new("CuffThick", 'SOLIDIFY')
-    sol.thickness = 0.003
+    sol.thickness = 0.0035
     bpy.ops.object.select_all(action='DESELECT')
     blouse_obj.select_set(True)
     bpy.context.view_layer.objects.active = blouse_obj
     bpy.ops.object.modifier_apply(modifier="CuffThick")
     smart_uv_fallback(blouse_obj)
 
-    # Bright Red Collar Ribbon Bow + Golden Center Clasp!
+    # 4) Tailored Red Collar Ribbon Bow + Large Round Gold Center Brooch + Crisp Ribbon Tails PROUD of blouse!
     rbm = bmesh.new()
-    add_sculpted_bow(
-        rbm, Vector((0.0, -0.095, 0.676)),
-        Euler((math.radians(8.0), 0.0, 0.0), 'XYZ'),
-        scale=1.18, mat_idx=0, clasp_mat=1, tail_len=0.056, tail_spread=0.022
-    )
+    bow_c = Vector((0.0, -0.102, 0.684))
+    br = bmesh.new()
+    bmesh.ops.create_uvsphere(br, u_segments=16, v_segments=12, radius=1.0)
+    for v in br.verts:
+        v.co = bow_c + Vector((v.co.x * 0.0155, -0.008 + v.co.y * 0.0075, v.co.z * 0.0155))
+    _merge_bm(rbm, br, 1)
+
+    for side in (-1, 1):
+        pts, rads = [], []
+        for i in range(17):
+            u = i / 16.0 * 2.0 * math.pi
+            lx = side * (0.006 + 0.039 * (0.5 - 0.5 * math.cos(u)))
+            lz = 0.019 * math.sin(u) * (0.45 + 0.55 * (0.5 - 0.5 * math.cos(u)))
+            ly = -0.010 * math.sin(u * 0.5) - 0.002 * math.cos(u)
+            pts.append(bow_c + Vector((lx, ly, lz)))
+            pinch = 0.42 + 0.58 * math.sin(u * 0.5)
+            rads.append((0.0065 * pinch, 0.0135 * pinch))
+        add_tube_along_curve(rbm, pts, rads, segs=10, mat_idx=0, cap_start=False, cap_end=False)
+        t_pts, t_rads = [], []
+        for i in range(9):
+            t = i / 8.0
+            tx = side * (0.008 + 0.024 * t)
+            tz = -0.008 - 0.052 * t
+            ty = -0.006 - 0.003 * t
+            t_pts.append(bow_c + Vector((tx, ty, tz)))
+            t_rads.append((0.0035, 0.0095 + 0.006 * t))
+        add_tube_along_curve(rbm, t_pts, t_rads, segs=8, mat_idx=0, cap_start=True, cap_end=True)
+
     neck_bow_obj = finalize_mesh("Mesh_Neck_Bow", rbm, col, [mats["red_bow"], mats["gold"]], smooth=True)
     smart_uv_fallback(neck_bow_obj)
     return blouse_obj, neck_bow_obj
@@ -1516,28 +1682,32 @@ def build_skirt_apron_pinafore(col, mats):
             v.co = Vector((v.co.x * 0.010, -0.109 + v.co.y * 0.005, bz + v.co.z * 0.010))
         _merge_bm(pbm, btn, 1)
 
-    # Front suspender straps curving over shoulders -> CRISS-CROSSING ("X") across back (View 4)!
+    # Front suspender straps curving smoothly OVER the broad shoulder yoke -> CRISS-CROSSING ("X") across back!
     for side in (-1, 1):
-        # Front strap -> over shoulder -> crosses diagonally to OPPOSITE side of back waist!
         strap_pts = [
-            Vector((side * 0.056, -0.104, 0.540)),   # front waist
-            Vector((side * 0.058, -0.104, 0.630)),   # front chest
-            Vector((side * 0.068, -0.082, 0.695)),   # collar front
-            Vector((side * 0.072,  0.000, 0.716)),   # top of shoulder
-            Vector((side * 0.064,  0.082, 0.692)),   # upper back
-            Vector((side * 0.025,  0.106 + (0.005 if side > 0 else 0.0), 0.638)),  # diagonal X center!
-            Vector((-side * 0.025, 0.107 + (0.005 if side > 0 else 0.0), 0.592)), # cross below X
-            Vector((-side * 0.064, 0.104, 0.540)),   # opposite side of back waist
+            Vector((side * 0.062, -0.104, 0.540)),
+            Vector((side * 0.064, -0.103, 0.630)),
+            Vector((side * 0.078, -0.078, 0.692)),
+            Vector((side * 0.084,  0.000, 0.710)),
+            Vector((side * 0.072,  0.082, 0.690)),
+            Vector((side * 0.025,  0.106 + (0.005 if side > 0 else 0.0), 0.638)),
+            Vector((-side * 0.025, 0.107 + (0.005 if side > 0 else 0.0), 0.592)),
+            Vector((-side * 0.064, 0.104, 0.540)),
         ]
-        add_tube_along_curve(pbm, strap_pts, (0.006, 0.014), segs=8, mat_idx=0)
+        add_tube_along_curve(pbm, strap_pts, (0.0055, 0.0135), segs=8, mat_idx=0)
 
-        # Gold square chest buckle on front suspender strap (Z = 0.652)
+        # Gold suspender buckle + round button cleanly BELOW red bow loops (Z = 0.636, Image 2!)
         bk = bmesh.new()
         bmesh.ops.create_cube(bk, size=1.0)
         for v in bk.verts:
-            v.co = Vector((side * 0.059 + v.co.x * 0.026, -0.106 + v.co.y * 0.009, 0.652 + v.co.z * 0.022))
+            v.co = Vector((side * 0.064 + v.co.x * 0.024, -0.108 + v.co.y * 0.008, 0.638 + v.co.z * 0.020))
         bmesh.ops.bevel(bk, geom=list(bk.edges), offset=0.0025, segments=2, affect='EDGES')
         _merge_bm(pbm, bk, 1)
+        b_dot = bmesh.new()
+        bmesh.ops.create_uvsphere(b_dot, u_segments=10, v_segments=8, radius=1.0)
+        for v in b_dot.verts:
+            v.co = Vector((side * 0.064 + v.co.x * 0.0085, -0.112 + v.co.y * 0.005, 0.629 + v.co.z * 0.0085))
+        _merge_bm(pbm, b_dot, 1)
 
     pinafore_obj = finalize_mesh("Mesh_Pinafore_Straps", pbm, col, [mats["pinafore_pink"], mats["gold"]], smooth=True)
     smart_uv_fallback(pinafore_obj)

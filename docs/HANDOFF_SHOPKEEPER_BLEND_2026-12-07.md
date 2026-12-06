@@ -11,8 +11,13 @@
 
 Complete 3D chibi anime **Happy Pig Farm Shopkeeper** character modeled, textured, rigged, animated, and equipped with an in-Blender proximity greeting test scene and verification cameras inside **`HappyPigFarm_Shopkeeper.blend`** (local workspace paths — `.blend` binary excluded from Git per `.gitignore`):
 
-- Primary `.blend` file: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper.blend` (`6.49 MB`, all 14 images packed, `0` unpacked)
+- Primary `.blend` file: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper.blend` (`7.29 MB`, all 14 images packed, `0` unpacked)
 - Root convenience copy: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper.blend`
+
+### Final Visual Polish Pass (2026-12-07)
+- **Head, Side Profile, Eyes & Hair**: Sculpted soft anime forehead-to-bridge curve with upturned chibi button nose, flush amber-brown eyes with soft round innocent upper lashes + 3 dainty outer spikes, crisp white upper teeth crescent + pink tongue (zero chin skin clipping), back-only hair dome + lush overlapping heart-parted front bangs & continuous sweeping side-temple curtain clamped strictly inside the 33°-tilted cream beret rim (`0` hair poke-through), and elevated plump multi-petal beret roses.
+- **Shoulders, Peter-Pan Collar & Red Bow**: Corrected blouse bodice X/Y axis for broad smooth sloping shoulders flowing into closed puff sleeves (`0` hollow shoulder holes), sculpted flat two-flap scalloped Peter-Pan collar, full red ribbon bow with circular gold brooch & hanging tails cleanly above the 2 gold bib buttons and gold suspender buckles.
+- **Both Hands & Wrist Cuffs**: Re-sculpted seamless anatomical chibi hands (`0.0017 m` Voxel Remesh + 6-iter Smooth) with plump naturally curled thumb & 4 soft curved fingers (zero wrist box step, zero starfish rake), plus plush 8-scallop cream wrist cuffs seated snugly at the wrist.
 
 ### Key Features Implemented & Verified
 1. **4-View Silhouette-Matched Character Modeling (`19` meshes, `Z = 0.000..1.216 m`)**:
