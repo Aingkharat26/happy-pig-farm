@@ -61,10 +61,13 @@
 
 ---
 
-## 4. Loading Screen Logo Fix & UI Bugfixes
-- **Logo Image Fix (`HappyPigFarm_Logo_Fixed.png` → `assets/ui/HappyPigFarm_Logo_Fixed.png`)**:
-  - ลบพื้นหลังสีขาวด้านนอกด้วย color decontamination และ 4px edge bleed (`372×253` transparent PNG; เก็บหูขวา มือขวา และหางม้วนของหมูครบถ้วน)
-  - อัปโหลดเป็น `rbxassetid://96651003478868` (`Approved`) และอัปเดต `LOGO_ART_ID` ใน `ReplicatedFirst.LoadingScreen`
+## 4. Loading Screen Logo Fix, Christmas Update & UI Bugfixes
+- **Christmas Loading Screen Update (`logo_christmas_xmas.png` & `bg_christmas_xmas.png` → `assets/ui/loading/`)**:
+  - **Christmas Logo (`logo_christmas_xmas.png`)**: ลบพื้นหลังตารางหมากรุกออกด้วย border flood-fill ที่ความละเอียดต้นฉบับเต็ม **`1024×682`** (ไม่ลดขนาด) คงหิมะ/ตัวอักษร/ใบฮอลลี่ครบถ้วน อัปโหลดขึ้น Roblox เป็น `rbxassetid://93480074731173` และอัปเดต `LOGO_ART_ID` ใน `ReplicatedFirst.LoadingScreen`
+  - **Christmas Background (`bg_christmas_xmas.png`)**: แปลงเป็น PNG ความละเอียดต้นฉบับเต็ม **`1024×576`** (ไม่ลดขนาด) อัปโหลดขึ้น Roblox เป็น `rbxassetid://109620822878187` และอัปเดต `HERO_ART_ID` ใน `ReplicatedFirst.LoadingScreen`
+  - **Christmas Snow Effect (`ReplicatedFirst.LoadingScreen`)**: ปรับ `LogoHalo` เป็นสีฟ้าน้ำแข็งฤดูหนาว (`210, 240, 255`) พร้อมเพิ่ม `ChristmasSnowLayer` (เกล็ดหิมะ 24 ชิ้นลอยทั่วหน้าจอ) และ `LogoSnowLayer` (เกล็ดหิมะ 8 ชิ้นลอยรอบโลโก้)
+- **Previous Logo Image Fix (`HappyPigFarm_Logo_Fixed.png` → `assets/ui/HappyPigFarm_Logo_Fixed.png`)**:
+  - ลบพื้นหลังสีขาวด้านนอกด้วย color decontamination และ 4px edge bleed (`372×253` transparent PNG; เก็บหูขวา มือขวา และหางม้วนของหมูครบถ้วน) อัปโหลดเป็น `rbxassetid://96651003478868` (`Approved`)
 - **`ReplicatedFirst.LoadingScreen` (Line 431)**:
   - Forward-declare `local closeLoading: () -> ()` ก่อน `logoHit.Activated` เพื่อแก้ error `attempt to call a nil value` เมื่อคลิกโลโก้หลังโหลดเสร็จ
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (Line 3435)**:
