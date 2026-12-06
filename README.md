@@ -92,7 +92,7 @@ happy-pig-farm/
 |---|---|---|---|
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
-| `ui/icons` | `icon_vip_overhead` | `136461147830388` | Transparent PNG (`512×241`), luxury VIP overhead badge with cute crowned pig |
+| `ui/icons` | `icon_vip_overhead` | `118836294020809` | Transparent PNG (`512×266`), remastered gold-ivory hexagonal VIP pig crest |
 
 ---
 
