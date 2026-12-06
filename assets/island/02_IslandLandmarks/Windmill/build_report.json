@@ -1,0 +1,121 @@
+{
+  "asset": "SM_ValleyWindmill",
+  "glb_path": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\Windmill\\export\\SM_ValleyWindmill.glb",
+  "glb_bytes": 1865808,
+  "blend_path": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\Windmill\\SM_ValleyWindmill.blend",
+  "dims_m": [
+    6.7239,
+    5.0306,
+    8.4458
+  ],
+  "dims_studs": [
+    24.01,
+    17.97,
+    30.16
+  ],
+  "uv_pack": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00781,
+    "objects": {
+      "SM_ValleyWindmill": {
+        "uv_maps": [
+          "UVMap"
+        ]
+      }
+    },
+    "warnings": []
+  },
+  "bake": {
+    "ok": true,
+    "device": "OPTIX",
+    "extrusion": 0.2382,
+    "res": 1024,
+    "maps": {
+      "basecolor": "//textures\\T_ValleyWindmill_BC.png",
+      "roughness": "//textures\\T_ValleyWindmill_R.png",
+      "metallic": "//textures\\T_ValleyWindmill_M.png",
+      "normal": "//textures\\T_ValleyWindmill_N.png"
+    }
+  },
+  "qa": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "SM_ValleyWindmill: duplicate verts=1 loose verts=0",
+      "hidden back-to-back faces: SM_ValleyWindmill (48 pairs) - delete to save tris"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "SM_ValleyWindmill",
+        "tri_pairs": 48
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "SM_ValleyWindmill": {
+        "verts": 9089,
+        "faces": 9663,
+        "tris": 15618,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 1,
+        "islands": 640,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 1.1
+      }
+    }
+  },
+  "export": {
+    "ok": true,
+    "preset": "roblox_gltf",
+    "format": "gltf",
+    "files": [
+      {
+        "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\Windmill\\export\\SM_ValleyWindmill.glb",
+        "ok": true,
+        "kb": 1822.1,
+        "objects": [
+          "SM_ValleyWindmill"
+        ],
+        "summary": {
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1,
+          "images": 3,
+          "animations": 0,
+          "skins": 0,
+          "tris": 15618,
+          "extensions": [],
+          "animation_names": []
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\f91045e9-0a9f-4e49-a5e8-796815c6bdd8\\preview_windmill_front_34.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\f91045e9-0a9f-4e49-a5e8-796815c6bdd8\\preview_windmill_back_side.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\Windmill\\preview_colored.png"
+  ]
+}

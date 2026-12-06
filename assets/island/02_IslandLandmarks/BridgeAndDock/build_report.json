@@ -1,0 +1,320 @@
+{
+  "SM_WoodenBridge": {
+    "name": "SM_WoodenBridge",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_WoodenBridge.glb",
+    "dims_m": [
+      3.3523,
+      4.4631,
+      1.8217
+    ],
+    "dims_studs": [
+      11.97,
+      15.94,
+      6.51
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_WoodenBridge": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.11743,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenBridge_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenBridge_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenBridge_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenBridge_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_WoodenBridge": {
+          "verts": 6272,
+          "faces": 7042,
+          "tris": 11708,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 209,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 9.3
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_WoodenBridge.glb",
+          "ok": true,
+          "kb": 2223.7,
+          "objects": [
+            "SM_WoodenBridge"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 11708,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_WoodenDock": {
+    "name": "SM_WoodenDock",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_WoodenDock.glb",
+    "dims_m": [
+      2.3668,
+      3.9083,
+      1.18
+    ],
+    "dims_studs": [
+      8.45,
+      13.96,
+      4.21
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_WoodenDock": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.09438,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenDock_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenDock_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenDock_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_WoodenDock_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_WoodenDock": {
+          "verts": 4577,
+          "faces": 5168,
+          "tris": 8666,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 123,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.13,
+          "uv_coverage_pct": 19.5
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_WoodenDock.glb",
+          "ok": true,
+          "kb": 2044.0,
+          "objects": [
+            "SM_WoodenDock"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 8666,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_RowBoat": {
+    "name": "SM_RowBoat",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_RowBoat.glb",
+    "dims_m": [
+      1.2107,
+      2.5259,
+      0.6777
+    ],
+    "dims_studs": [
+      4.32,
+      9.02,
+      2.42
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_RowBoat": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.05764,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_RowBoat_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_RowBoat_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_RowBoat_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\textures\\T_RowBoat_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_RowBoat": {
+          "verts": 2920,
+          "faces": 3117,
+          "tris": 5664,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 45,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.06,
+          "uv_coverage_pct": 20.2
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\02_IslandLandmarks\\BridgeAndDock\\export\\SM_RowBoat.glb",
+          "ok": true,
+          "kb": 1549.6,
+          "objects": [
+            "SM_RowBoat"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 5664,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

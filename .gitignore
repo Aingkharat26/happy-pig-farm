@@ -1,0 +1,28 @@
+# Heavy 3D model binaries (stored in Roblox Cloud & local workspace)
+*.blend
+*.blend1
+*.blend2
+*.blend@
+*.glb
+*.gltf
+*.fbx
+
+# Temp & preview images
+*.tmp
+preview_colored.png
+preview_*.png
+review_*.png
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

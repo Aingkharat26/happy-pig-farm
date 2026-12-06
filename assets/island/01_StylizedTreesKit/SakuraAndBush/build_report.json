@@ -1,0 +1,222 @@
+{
+  "SM_StylizedSakuraTree": {
+    "name": "SM_StylizedSakuraTree",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\export\\SM_StylizedSakuraTree.glb",
+    "dims_m": [
+      3.78,
+      3.78,
+      4.06
+    ],
+    "dims_studs": [
+      13.5,
+      13.5,
+      14.5
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_StylizedSakuraTree": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.13425,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedSakuraTree_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedSakuraTree_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedSakuraTree_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedSakuraTree_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_StylizedSakuraTree": {
+          "verts": 5090,
+          "faces": 7868,
+          "tris": 9588,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 148,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 23.7
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\export\\SM_StylizedSakuraTree.glb",
+          "ok": true,
+          "kb": 2065.2,
+          "objects": [
+            "SM_StylizedSakuraTree"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 9588,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_StylizedFlowerBush": {
+    "name": "SM_StylizedFlowerBush",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\export\\SM_StylizedFlowerBush.glb",
+    "dims_m": [
+      1.26,
+      1.12,
+      0.78
+    ],
+    "dims_studs": [
+      4.5,
+      4.0,
+      2.79
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_StylizedFlowerBush": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.03715,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedFlowerBush_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedFlowerBush_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedFlowerBush_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\textures\\T_StylizedFlowerBush_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_StylizedFlowerBush": {
+          "verts": 3036,
+          "faces": 4560,
+          "tris": 5640,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 108,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 29.6
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\SakuraAndBush\\export\\SM_StylizedFlowerBush.glb",
+          "ok": true,
+          "kb": 1649.8,
+          "objects": [
+            "SM_StylizedFlowerBush"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 5640,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_lineup_front.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_lineup_back.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_SM_StylizedSakuraTree_front.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_SM_StylizedSakuraTree_back.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_SM_StylizedFlowerBush_front.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e5c2800b-114c-4f5f-9276-04cfabc9a532\\sakura_bush_SM_StylizedFlowerBush_back.png"
+  ]
+}

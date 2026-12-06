@@ -1,0 +1,353 @@
+{
+  "SM_PlazaBench": {
+    "name": "SM_PlazaBench",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaBench.glb",
+    "dims_m": [
+      1.736,
+      0.6735,
+      0.9094
+    ],
+    "dims_studs": [
+      6.2,
+      2.41,
+      3.25
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_PlazaBench": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.04144,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBench_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBench_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBench_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBench_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "hidden back-to-back faces: SM_PlazaBench (4 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "SM_PlazaBench",
+          "tri_pairs": 4
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "SM_PlazaBench": {
+          "verts": 4350,
+          "faces": 4862,
+          "tris": 8392,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 77,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 20.1
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaBench.glb",
+          "ok": true,
+          "kb": 1549.6,
+          "objects": [
+            "SM_PlazaBench"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 8392,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_PlazaBannerLamp": {
+    "name": "SM_PlazaBannerLamp",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaBannerLamp.glb",
+    "dims_m": [
+      0.806,
+      0.59,
+      3.08
+    ],
+    "dims_studs": [
+      2.88,
+      2.11,
+      11.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_PlazaBannerLamp": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.06476,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBannerLamp_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBannerLamp_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBannerLamp_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaBannerLamp_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "hidden back-to-back faces: SM_PlazaBannerLamp (40 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "SM_PlazaBannerLamp",
+          "tri_pairs": 40
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "SM_PlazaBannerLamp": {
+          "verts": 4188,
+          "faces": 4490,
+          "tris": 8084,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 73,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 35.7
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaBannerLamp.glb",
+          "ok": true,
+          "kb": 1616.5,
+          "objects": [
+            "SM_PlazaBannerLamp"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 8084,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_PlazaPlanterArc": {
+    "name": "SM_PlazaPlanterArc",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaPlanterArc.glb",
+    "dims_m": [
+      4.074,
+      1.0887,
+      0.7261
+    ],
+    "dims_studs": [
+      14.55,
+      3.89,
+      2.59
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_PlazaPlanterArc": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.08558,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaPlanterArc_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaPlanterArc_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaPlanterArc_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\textures\\T_PlazaPlanterArc_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "hidden back-to-back faces: SM_PlazaPlanterArc (4 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "SM_PlazaPlanterArc",
+          "tri_pairs": 4
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "SM_PlazaPlanterArc": {
+          "verts": 6662,
+          "faces": 8556,
+          "tris": 12252,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 268,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 14.3
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\PlazaAssets\\03_PlazaDecorKit\\export\\SM_PlazaPlanterArc.glb",
+          "ok": true,
+          "kb": 2466.2,
+          "objects": [
+            "SM_PlazaPlanterArc"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 12252,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    },
+    "planter_spec": {
+      "center_radius_studs": 36.5,
+      "inner_radius_studs": 34.9,
+      "outer_radius_studs": 38.1,
+      "width_studs": 3.2,
+      "arc_angle_deg": 22.0,
+      "chord_studs": 13.93,
+      "wall_height_studs": 1.5,
+      "concave_faces": "-Y (Blender) / -Z (Roblox, toward plaza center)",
+      "origin": "(0, 0, 0) at midpoint of arc base Z=0",
+      "circle_center_offset_from_bbox_center_blender_y_studs": -36.158
+    }
+  }
+}

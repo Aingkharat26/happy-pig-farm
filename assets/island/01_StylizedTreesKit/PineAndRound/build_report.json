@@ -1,0 +1,222 @@
+{
+  "SM_StylizedPineTree": {
+    "name": "SM_StylizedPineTree",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\export\\SM_StylizedPineTree.glb",
+    "glb_bytes": 1625992,
+    "dims_m": [
+      2.8415,
+      2.7091,
+      5.04
+    ],
+    "dims_studs": [
+      10.15,
+      9.68,
+      18.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_StylizedPineTree": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.12777,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedPineTree_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedPineTree_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedPineTree_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedPineTree_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_StylizedPineTree": {
+          "verts": 3104,
+          "faces": 3432,
+          "tris": 6108,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 25,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 27.9
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\export\\SM_StylizedPineTree.glb",
+          "ok": true,
+          "kb": 1587.9,
+          "objects": [
+            "SM_StylizedPineTree"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 6108,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_StylizedAppleTree": {
+    "name": "SM_StylizedAppleTree",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\export\\SM_StylizedAppleTree.glb",
+    "glb_bytes": 2161640,
+    "dims_m": [
+      3.6306,
+      3.5817,
+      4.7543
+    ],
+    "dims_studs": [
+      12.97,
+      12.79,
+      16.98
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_StylizedAppleTree": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.13945,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedAppleTree_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedAppleTree_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedAppleTree_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\textures\\T_StylizedAppleTree_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_StylizedAppleTree": {
+          "verts": 5777,
+          "faces": 6488,
+          "tris": 11170,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 96,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 29.1
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\IslandAssets\\01_StylizedTreesKit\\PineAndRound\\export\\SM_StylizedAppleTree.glb",
+          "ok": true,
+          "kb": 2111.0,
+          "objects": [
+            "SM_StylizedAppleTree"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 11170,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e0b3b041-5610-40f4-aa57-3f21f69fac83\\trees_pine_apple_lineup_front.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e0b3b041-5610-40f4-aa57-3f21f69fac83\\trees_pine_apple_lineup_back.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e0b3b041-5610-40f4-aa57-3f21f69fac83\\trees_pine_apple_SM_StylizedPineTree.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e0b3b041-5610-40f4-aa57-3f21f69fac83\\trees_pine_apple_SM_StylizedAppleTree.png"
+  ]
+}
