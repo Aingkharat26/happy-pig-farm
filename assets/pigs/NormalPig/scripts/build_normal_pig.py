@@ -89,48 +89,92 @@ def cap_even_ring_quads(bm, ring, spine_fn, mat_idx=0, flip=False):
 
 
 def build_body_legs_head(collection):
-    """Build seamless plump torso + 4 chubby legs + oversized pear-cheek head + cute smile crease."""
-    # --- Stage A: Plump Torso + 4 Smoothly Flared Chubby Legs ---
+    """Build seamless plump torso + smooth chest bridge + 4 chubby legs + oversized pear-cheek head + cute smile crease."""
+    # --- Stage A: Plump Torso + Smooth Chest Bridge + 4 Seamlessly Blended Chubby Legs ---
     bm_torso = bmesh.new()
 
-    bmesh.ops.create_uvsphere(bm_torso, u_segments=48, v_segments=32, radius=1.0)
+    bmesh.ops.create_uvsphere(bm_torso, u_segments=56, v_segments=36, radius=1.0)
     for v in bm_torso.verts:
         x, y, z = v.co.x, v.co.y, v.co.z
-        rear_full = 1.0 + 0.065 * y
+        rear_full = 1.0 + 0.055 * y
         z_mod = -((-z) ** 0.87) if z < 0.0 else z
-        back_arch = 0.025 * max(0.0, 1.0 - (y * 1.1) ** 2) * max(0.0, z)
+        back_arch = 0.024 * max(0.0, 1.0 - (y * 1.1) ** 2) * max(0.0, z)
         px = x * 0.330 * rear_full
-        py = 0.135 + y * 0.352
+        py = 0.118 + y * 0.362
         pz = 0.456 + z_mod * 0.312 + back_arch
         v.co = Vector((px, py, pz))
 
-    leg_positions = [
-        (+0.140, -0.125),  # FL
-        (-0.140, -0.125),  # FR
-        (+0.140, +0.295),  # BL
-        (-0.140, +0.295),  # BR
+    # Plump rounded chest/brisket transition volume tucked under the chin/neck so the
+    # front shoulders and upper front legs emerge organically from a round chest (zero flat ledge!).
+    bm_chest = bmesh.new()
+    bmesh.ops.create_uvsphere(bm_chest, u_segments=40, v_segments=28, radius=1.0)
+    for v in bm_chest.verts:
+        x, y, z = v.co.x, v.co.y, v.co.z
+        px = x * 0.258
+        py = -0.052 + y * 0.188
+        pz = 0.415 + z * 0.212
+        v.co = Vector((px, py, pz))
+    bmesh.ops.recalc_face_normals(bm_chest, faces=bm_chest.faces[:])
+    me_chest = bpy.data.meshes.new("_tmp_chest")
+    bm_chest.to_mesh(me_chest)
+    bm_chest.free()
+    bm_torso.from_mesh(me_chest)
+    bpy.data.meshes.remove(me_chest)
+
+    leg_specs = [
+        # (lx, ly, is_front)
+        (+0.140, -0.125, True),   # FL
+        (-0.140, -0.125, True),   # FR
+        (+0.140, +0.295, False),  # BL
+        (-0.140, +0.295, False),  # BR
     ]
-    for lx, ly in leg_positions:
+    for lx, ly, is_front in leg_specs:
         bm_leg = bmesh.new()
-        rings, segs = 16, 24
+        rings, segs = 22, 28
         z_bot = 0.036  # sits safely mid-interior of hoof (0.000..0.085) -> zero coplanar faces!
-        z_top = 0.400
+        z_top = 0.415
         ring_verts = []
         for ri in range(rings + 1):
             t = ri / rings
             z = z_bot + t * (z_top - z_bot)
-            if t < 0.14:
-                r = 0.056 + 0.015 * (t / 0.14)
+            if is_front:
+                # Chubby tapered front leg whose top curves gently INWARD & BACK into the chest/torso
+                # and rounds off inside the torso volume so NO flat cap or shoulder shelf ever protrudes!
+                if t < 0.14:
+                    r = 0.057 + 0.015 * (t / 0.14)
+                elif t < 0.72:
+                    tt = (t - 0.14) / 0.58
+                    # Smooth chubby swell from ankle (0.072) to upper shoulder (0.098)
+                    r = 0.072 + 0.026 * math.sin(0.5 * math.pi * tt)
+                else:
+                    # Smooth rounded dome tucked deep inside chest/torso (t: 0.72 -> 1.0)
+                    td = (t - 0.72) / 0.28
+                    r = 0.098 * math.sqrt(max(0.02, 1.0 - 0.94 * (td ** 2)))
+                u_in = max(0.0, (t - 0.35) / 0.65)
+                x_shift = -math.copysign(0.036 * (u_in ** 1.6), lx)   # curves INWARD into chest!
+                y_shift = +0.068 * (u_in ** 1.5)                      # curves BACK into torso!
+                rx_mul, ry_mul = 0.96, 1.02
             else:
-                tt = (t - 0.14) / 0.86
-                r = 0.071 + 0.052 * (tt ** 1.25)
-            x_shift = math.copysign(0.028 * (t ** 1.6), lx)
+                # Plump rounded back leg tucked smoothly inside the wide rump
+                if t < 0.14:
+                    r = 0.057 + 0.015 * (t / 0.14)
+                elif t < 0.78:
+                    tt = (t - 0.14) / 0.64
+                    r = 0.072 + 0.044 * (tt ** 1.15)
+                else:
+                    td = (t - 0.78) / 0.22
+                    r = 0.116 * math.sqrt(max(0.02, 1.0 - 0.92 * (td ** 2)))
+                u_in = max(0.0, (t - 0.45) / 0.55)
+                x_shift = +math.copysign(0.010 * (t ** 1.4) - 0.022 * (u_in ** 2), lx)
+                y_shift = -0.028 * (u_in ** 1.6)
+                rx_mul, ry_mul = 0.96, 1.04
+
             rv = []
             for si in range(segs):
                 ang = 2.0 * math.pi * si / segs
                 rv.append(bm_leg.verts.new((
-                    lx + x_shift + math.cos(ang) * r * 0.96,
-                    ly + math.sin(ang) * r * 1.04,
+                    lx + x_shift + math.cos(ang) * r * rx_mul,
+                    ly + y_shift + math.sin(ang) * r * ry_mul,
                     z,
                 )))
             ring_verts.append(rv)
@@ -151,12 +195,12 @@ def build_body_legs_head(collection):
         bpy.data.meshes.remove(me_tmp)
 
     ob_torso = make_mesh_object("_TorsoLegs_High", bm_torso, collection)
-    ob_torso.data.remesh_voxel_size = 0.0085
+    ob_torso.data.remesh_voxel_size = 0.0065
     with ctx_override(ob_torso):
         bpy.ops.object.voxel_remesh()
     sm = ob_torso.modifiers.new("Smooth", "SMOOTH")
     sm.factor = 0.5
-    sm.iterations = 18
+    sm.iterations = 28
     apply_all_modifiers(ob_torso)
 
     # --- Stage B: Oversized Chubby Pear-Cheek Head with Cute Smile Crease ---
@@ -194,7 +238,7 @@ def build_body_legs_head(collection):
     bmesh.ops.recalc_face_normals(bm_head, faces=bm_head.faces[:])
     ob_head = make_mesh_object("_Head_High", bm_head, collection)
 
-    # --- Stage C: Union Torso+Legs with Head -> Voxel Remesh -> Gentle Smooth -> Quadriflow ---
+    # --- Stage C: Union Torso+Legs with Head -> Voxel Remesh -> Smile-Safe Shoulder/Neck Smooth -> Quadriflow ---
     bm_comb = bmesh.new()
     bm_comb.from_mesh(ob_torso.data)
     bm_comb.from_mesh(ob_head.data)
@@ -202,13 +246,38 @@ def build_body_legs_head(collection):
     bpy.data.objects.remove(ob_torso, do_unlink=True)
     bpy.data.objects.remove(ob_head, do_unlink=True)
 
-    ob_high.data.remesh_voxel_size = 0.0072
+    ob_high.data.remesh_voxel_size = 0.0062
     with ctx_override(ob_high):
         bpy.ops.object.voxel_remesh()
-    sm2 = ob_high.modifiers.new("Smooth", "SMOOTH")
+    sm2 = ob_high.modifiers.new("SmoothGlobal", "SMOOTH")
     sm2.factor = 0.5
     sm2.iterations = 4
     apply_all_modifiers(ob_high)
+
+    def _add_body_smooth_mask(obj):
+        """Vertex group weighting legs, armpits, chest & neck junction = 1.0 while protecting the smile crease."""
+        vg = obj.vertex_groups.new(name="_SmoothBodyMask")
+        for v in obj.data.vertices:
+            x, y, z = v.co.x, v.co.y, v.co.z
+            # Protect the carved smile & front face (y < -0.34 and z > 0.40)
+            if y < -0.32 and z > 0.39 and abs(x) < 0.16:
+                continue
+            # Full smooth on legs, belly, chest, shoulders, and neck-to-torso collar
+            w_leg_chest = max(0.0, min(1.0, (0.50 - z) / 0.12))
+            # Also gently blend the chin/throat/neck collar behind y > -0.34
+            w_neck = max(0.0, min(1.0, (y + 0.34) / 0.12)) * max(0.0, min(1.0, (0.64 - z) / 0.14))
+            w = max(w_leg_chest, 0.75 * w_neck)
+            if w > 0.01:
+                vg.add([v.index], w, "REPLACE")
+        return vg
+
+    _add_body_smooth_mask(ob_high)
+    sm_neck = ob_high.modifiers.new("SmoothShoulderNeck", "SMOOTH")
+    sm_neck.factor = 0.5
+    sm_neck.iterations = 18
+    sm_neck.vertex_group = "_SmoothBodyMask"
+    apply_all_modifiers(ob_high)
+    ob_high.vertex_groups.clear()
 
     ob_low = ob_high.copy()
     ob_low.data = ob_high.data.copy()
@@ -218,7 +287,7 @@ def build_body_legs_head(collection):
     with ctx_override(ob_low):
         res = bpy.ops.object.quadriflow_remesh(
             mode="FACES",
-            target_faces=1650,
+            target_faces=2800,
             use_mesh_symmetry=True,
             use_preserve_sharp=False,
             use_preserve_boundary=False,
@@ -234,10 +303,21 @@ def build_body_legs_head(collection):
     sw.wrap_mode = "ON_SURFACE"
     apply_all_modifiers(ob_low)
 
+    # Relax Quadriflow poles/creases on legs & shoulders while keeping crisp smile & plump volume!
+    _add_body_smooth_mask(ob_low)
     sm3 = ob_low.modifiers.new("SmoothFinal", "SMOOTH")
-    sm3.factor = 0.22
+    sm3.factor = 0.25
     sm3.iterations = 1
     apply_all_modifiers(ob_low)
+
+    cs = ob_low.modifiers.new("CorrectiveSmoothLegs", "CORRECTIVE_SMOOTH")
+    cs.smooth_type = "LENGTH_WEIGHTED"
+    cs.factor = 0.55
+    cs.iterations = 6
+    cs.use_only_smooth = True
+    cs.vertex_group = "_SmoothBodyMask"
+    apply_all_modifiers(ob_low)
+    ob_low.vertex_groups.clear()
 
     me_hi = ob_high.data
     bpy.data.objects.remove(ob_high, do_unlink=True)

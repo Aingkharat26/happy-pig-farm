@@ -69,6 +69,27 @@ Built the complete game-ready stylized 3D **Normal Pig** character asset in Blen
   - Removed `13` overhanging/floating `SnowDriftMound` instances on steep cliff edges/slopes (including `PerimeterDrift_15` intersecting `CuteSnowman_7` at `(-47.0, 11.1, -134.2)`) from both `SeasonOverlay_Christmas.SnowDrifts` and `ServerStorage.SeasonPresets`.
   - Saved to Roblox Cloud (`version 343`).
 
+## Update 2026-12-07 — Front Leg & Shoulder Smoothness Polish (`v2`)
+
+### Root Causes Fixed
+1. **Protruding Front-Leg Cylinder Cap (`build_normal_pig.py`)**: Previously the front leg cylinder flared outward (`x_shift = +0.028`) to `|x| = 0.286` at `z_top = 0.400`, sticking ~8 cm outside the tapering front chest wall (`|x| ≈ 0.204`) and forming sharp `60°–94.1°` horizontal shoulder ledges and neck creases.
+2. **Coarse Leg Topology**: Upgraded `_BodyHead_Low` Quadriflow target from `1,650` to `2,800` quads, added a rounded chest/brisket transition volume, curved the upper front leg inward/backward into a recessed dome inside the torso, applied a fine voxel remesh (`0.0065` / `0.0062`) + smile-safe localized smooth + length-weighted `CORRECTIVE_SMOOTH` (`6` iterations). Max outer front-shoulder edge dihedral angle dropped from **`94.1°`** down to **`34.3°`** (53 sharp edges >31.5° → 8).
+3. **Shoulder Skinning Pinch (`rig_and_animate_normal_pig.py`)**: Added smooth upper-shoulder/hip weight falloff (transferring `Leg_FL/FR_Upper` weight above `z = 0.245..0.385` into `Chest`/`Spine` and `Leg_BL/BR_Upper` into `Pelvis`) plus a 4-iteration topological Laplacian weight-smoothing pass on the body island before X-symmetry mirroring and 4-influence normalization. Verified wrinkle-free deformation in a macro raking-light Walk mid-stride close-up.
+
+### Updated Asset & Roblox Studio Status
+- **Blender Skills Used**: `blender-core`, `blender-sculpting`, `blender-retopology-uv`, `blender-character-rigging`, `blender-texture-baking`, `blender-asset-qa`, `blender-export-pipelines`. Also added the mandatory Blender Skills rule to `GEMINI.md`.
+- **Geometry & QA (`qa_check.py` `game` & `roblox`)**: `pass: true`, `0` errors, `0` warnings — `6,727` verts, `6,705` quads (`13,410` tris), `0` n-gons/non-manifold/boundary/degenerate/unweighted/>4-influence verts, `0.0%` UV OOB, `55.4%` coverage, `dims = 0.7535 × 1.3064 × 1.0000 m`.
+- **Re-baked 2K PBR & Exports**:
+  - `assets/pigs/NormalPig/textures/T_NormalPig_{Color,Roughness,Normal,AO}.png` (2K OPTIX)
+  - `assets/pigs/NormalPig/exports/NormalPig.glb` (`3,151.5 KB`, re-import verified: `13,410` tris, `24` bones, `3` actions)
+  - `assets/pigs/NormalPig/exports/NormalPig.fbx` (`2,355.5 KB`, re-import verified)
+  - `assets/pigs/NormalPig/exports/NormalPig_RobloxClips.json` (`56,372` bytes)
+  - Updated studio renders (`NormalPig_Hero_34.png`, `NormalPig_Ortho_4View_Render.png`, `NormalPig_Rig_Poses.png`, `NormalPig_QA_ContactSheet.png`)
+- **Roblox Studio (`[BETA TEST] HAPPY PIG FARM`, Place ID `117448148254928`)**:
+  - Uploaded `NormalPig_Stylized_v2` via Open Cloud (**Asset ID: `139692542491965`**, `Approved & Active`; MeshId `rbxassetid://74288157047586`; SurfaceAppearance Color `109229419846194`, Roughness `138282558134904`, Normal `123785971042480`, Metalness `79480685241473`).
+  - Swapped into `ServerStorage.AssetTemplates.Pigs.Common.P001` at exact `scale = 3.05` (`bbox = 2.298 × 3.050 × 3.984` studs, `minY = 0.00004`, `24` bones, `Motor6D`, `AnimSaves`: `01_Idle`, `02_Walk`, `06_HappyJump`, `SourceAssetId = 139692542491965`).
+  - Playtest verified live Adult & Juvenile `P001` spawns on Farm 1 using `rbxassetid://74288157047586` with `0` console errors; saved to Roblox Cloud (**`version 349`**).
+
 ## Pending Next Steps
-- Create new pig breed variants using `NormalPig.blend` (`P001`) as the unified base mesh/rig.
+- Create new pig breed variants using `NormalPig.blend` (`P001` v2) as the unified base mesh/rig.
 - Optional: Add extra `P001` actions (`04_Eat`, `05_Sleep`, `07_BodyShake`) to `AnimSaves`.

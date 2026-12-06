@@ -117,7 +117,7 @@ happy-pig-farm/
 ### Characters, Pigs & UI
 | Category | Asset | Roblox Asset ID | Notes |
 |---|---|---|---|
-| `pigs/NormalPig` | `NormalPig_Stylized` (`P001`) | `123426813723348` | Base normal pig (`11,212` tris, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; `P021` & `P022` removed — only `P001` & `P023` active) |
+| `pigs/NormalPig` | `NormalPig_Stylized_v2` (`P001`) | `139692542491965` | Base normal pig (`13,410` tris, smooth front-leg/shoulder topology & weights, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; `P021` & `P022` removed — only `P001` & `P023` active) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
 

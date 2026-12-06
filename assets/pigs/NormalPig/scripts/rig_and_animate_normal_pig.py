@@ -684,11 +684,79 @@ def skin_pig_meshes(arm_obj, meshes, lm):
                     for lk in ("Leg_FL_Upper", "Leg_FL_Lower", "Hoof_FL", "Leg_BL_Upper", "Leg_BL_Lower", "Hoof_BL"):
                         w.pop(lk, None)
 
+            # Smooth upper-shoulder & upper-hip falloff so Leg_*_Upper never drags the upper chest/neck/jaw
+            # during Walk/HappyHop! Transfers upper shoulder weight smoothly into Chest/Spine (front) or Pelvis (back).
+            if wp.z > 0.245:
+                f_keep = 1.0 - _smoothstep(0.245, 0.385, wp.z)
+                for fk in ("Leg_FL_Upper", "Leg_FR_Upper", "Leg_FL_Lower", "Leg_FR_Lower", "Hoof_FL", "Hoof_FR"):
+                    val = w.get(fk, 0.0)
+                    if val > 0.0:
+                        dropped = val * (1.0 - f_keep)
+                        w[fk] = val * f_keep
+                        if w[fk] < 1e-4:
+                            w.pop(fk, None)
+                        spine_share = _smoothstep(fl_y + 0.02, mid_leg_y, wp.y) * 0.35
+                        w["Chest"] = w.get("Chest", 0.0) + dropped * (1.0 - spine_share)
+                        if spine_share > 0.01:
+                            w["Spine"] = w.get("Spine", 0.0) + dropped * spine_share
+
+                b_keep = 1.0 - _smoothstep(0.245, 0.405, wp.z)
+                for bk in ("Leg_BL_Upper", "Leg_BR_Upper", "Leg_BL_Lower", "Leg_BR_Lower", "Hoof_BL", "Hoof_BR"):
+                    val = w.get(bk, 0.0)
+                    if val > 0.0:
+                        dropped = val * (1.0 - b_keep)
+                        w[bk] = val * b_keep
+                        if w[bk] < 1e-4:
+                            w.pop(bk, None)
+                        w["Pelvis"] = w.get("Pelvis", 0.0) + dropped
+
             if not w or sum(w.values()) < 1e-6:
                 best_b = min(body_allowed_bones, key=lambda bn: _point_to_segment_dist(wp, *bone_segs[bn])[0])
                 w = {best_b: 1.0}
+            else:
+                tot = sum(w.values())
+                w = {k: val / tot for k, val in w.items() if val > 1e-4}
 
             vert_w[vi] = w
+
+        # 6b. Topological Laplacian weight-smoothing pass on the main body+legs island
+        # Eliminates abrupt shoulder/armpit/neck weight transitions for wrinkle-free Roblox skinning!
+        body_vset = parts["body"]["verts"]
+        bm_adj = bmesh.new()
+        bm_adj.from_mesh(me)
+        bm_adj.verts.ensure_lookup_table()
+        neighbors = {}
+        for vi in body_vset:
+            v_bm = bm_adj.verts[vi]
+            neighbors[vi] = [e.other_vert(v_bm).index for e in v_bm.link_edges if e.other_vert(v_bm).index in body_vset]
+        bm_adj.free()
+
+        for _it in range(4):
+            next_w = [dict(wd) for wd in vert_w]
+            for vi in body_vset:
+                nbs = neighbors.get(vi)
+                if not nbs:
+                    continue
+                wp = arm_mw_inv @ (mw @ me.vertices[vi].co)
+                # Keep ankle cuff glued to hoof and rigid front face locked to Head
+                if wp.z < 0.095:
+                    continue
+                head_lock_v = _smoothstep(0.18, 0.34, -wp.y) * _smoothstep(0.36, 0.54, wp.z)
+                if head_lock_v > 0.85:
+                    continue
+                # Slightly stronger smoothing around shoulders, neck & legs (z < 0.52)
+                alpha = 0.45 if wp.z < 0.52 else 0.25
+                avg = {}
+                inv_n = 1.0 / len(nbs)
+                for ni in nbs:
+                    for bk, bv in vert_w[ni].items():
+                        avg[bk] = avg.get(bk, 0.0) + bv * inv_n
+                keys = set(vert_w[vi].keys()) | set(avg.keys())
+                blended = {k: (1.0 - alpha) * vert_w[vi].get(k, 0.0) + alpha * avg.get(k, 0.0) for k in keys}
+                tot = sum(blended.values())
+                if tot > 1e-8:
+                    next_w[vi] = {k: val / tot for k, val in blended.items() if val / tot >= 0.004}
+            vert_w = next_w
 
         # 7. Exact X-symmetry mirroring pass across X=0 (guarantees 0 asymmetric verts in rig_check!)
         kd = KDTree(len(me.vertices))
@@ -705,7 +773,7 @@ def skin_pig_meshes(arm_obj, meshes, lm):
             co = v.co.copy()
             co.x = -co.x
             _, vj, dist = kd.find(co)
-            if vj is not None and dist < 2e-3 and vj != vi:
+            if vj is not None and dist < 1.5e-2 and vj != vi:
                 wa = vert_w[vi]
                 wb = vert_w[vj]
                 wb_mir = {MIRROR_BONE_MAP.get(k, k): val for k, val in wb.items()}
@@ -1212,6 +1280,7 @@ def render_pose_contact_sheet(arm_obj, meshes, out_png):
         ("HappyHop", 20),   # joyful airborne hop apex!
     ]
 
+    out_png = os.path.abspath(out_png)
     tmp_dir = os.path.dirname(out_png)
     os.makedirs(tmp_dir, exist_ok=True)
     panel_paths = []
