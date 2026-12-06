@@ -1,0 +1,655 @@
+{
+  "SM_CliffWall_A": {
+    "name": "SM_CliffWall_A",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_CliffWall_A.glb",
+    "glb_bytes": 1394392,
+    "tris": 986,
+    "dims_m": [
+      7.28,
+      3.36,
+      6.16
+    ],
+    "dims_studs": [
+      26.0,
+      12.0,
+      22.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_CliffWall_A": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.20222,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_A_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_A_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_A_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_A_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_CliffWall_A": {
+          "verts": 515,
+          "faces": 579,
+          "tris": 986,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 11,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 46.3
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_CliffWall_A.glb",
+          "ok": true,
+          "kb": 1361.7,
+          "objects": [
+            "SM_CliffWall_A"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 986,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_CliffWall_B": {
+    "name": "SM_CliffWall_B",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_CliffWall_B.glb",
+    "glb_bytes": 1392928,
+    "tris": 876,
+    "dims_m": [
+      5.6,
+      3.92,
+      8.96
+    ],
+    "dims_studs": [
+      20.0,
+      14.0,
+      32.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_CliffWall_B": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.2254,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_B_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_B_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_B_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_CliffWall_B_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_CliffWall_B": {
+          "verts": 456,
+          "faces": 507,
+          "tris": 876,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 9,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 47.4
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_CliffWall_B.glb",
+          "ok": true,
+          "kb": 1360.3,
+          "objects": [
+            "SM_CliffWall_B"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 876,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_BoulderCluster_A": {
+    "name": "SM_BoulderCluster_A",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_BoulderCluster_A.glb",
+    "glb_bytes": 1127092,
+    "tris": 1164,
+    "dims_m": [
+      2.8,
+      2.24,
+      1.456
+    ],
+    "dims_studs": [
+      10.0,
+      8.0,
+      5.2
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_BoulderCluster_A": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.0774,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_A_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_A_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_A_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_A_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_BoulderCluster_A": {
+          "verts": 588,
+          "faces": 582,
+          "tris": 1164,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 3,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 52.7
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_BoulderCluster_A.glb",
+          "ok": true,
+          "kb": 1100.7,
+          "objects": [
+            "SM_BoulderCluster_A"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 1164,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_BoulderCluster_B": {
+    "name": "SM_BoulderCluster_B",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_BoulderCluster_B.glb",
+    "glb_bytes": 1140456,
+    "tris": 864,
+    "dims_m": [
+      2.1,
+      1.82,
+      2.1
+    ],
+    "dims_studs": [
+      7.5,
+      6.5,
+      7.5
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_BoulderCluster_B": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.06966,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_B_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_B_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_B_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_BoulderCluster_B_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_BoulderCluster_B": {
+          "verts": 436,
+          "faces": 432,
+          "tris": 864,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 2,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 56.1
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_BoulderCluster_B.glb",
+          "ok": true,
+          "kb": 1113.7,
+          "objects": [
+            "SM_BoulderCluster_B"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 864,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_RoadCurb_Straight": {
+    "name": "SM_RoadCurb_Straight",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_RoadCurb_Straight.glb",
+    "glb_bytes": 1744492,
+    "tris": 972,
+    "dims_m": [
+      3.36,
+      0.504,
+      0.28
+    ],
+    "dims_studs": [
+      12.0,
+      1.8,
+      1.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_RoadCurb_Straight": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.06818,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Straight_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Straight_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Straight_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Straight_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_RoadCurb_Straight": {
+          "verts": 500,
+          "faces": 582,
+          "tris": 972,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 7,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 64.2
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_RoadCurb_Straight.glb",
+          "ok": true,
+          "kb": 1703.6,
+          "objects": [
+            "SM_RoadCurb_Straight"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 972,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_RoadCurb_Corner": {
+    "name": "SM_RoadCurb_Corner",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_RoadCurb_Corner.glb",
+    "glb_bytes": 1365464,
+    "tris": 1048,
+    "dims_m": [
+      1.68,
+      1.68,
+      0.28
+    ],
+    "dims_studs": [
+      6.0,
+      6.0,
+      1.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_RoadCurb_Corner": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.04785,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Corner_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Corner_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Corner_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\textures\\T_RoadCurb_Corner_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_RoadCurb_Corner": {
+          "verts": 536,
+          "faces": 614,
+          "tris": 1048,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 6,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 46.9
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\export\\SM_RoadCurb_Corner.glb",
+          "ok": true,
+          "kb": 1333.5,
+          "objects": [
+            "SM_RoadCurb_Corner"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 1048,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\03d1ee68-82e6-4e6f-93ec-669f370a4b20\\base_terrain_kit_lineup.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\01_BaseTerrainKit\\review_lineup.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\03d1ee68-82e6-4e6f-93ec-669f370a4b20\\base_terrain_kit_props_closeup.png"
+  ]
+}

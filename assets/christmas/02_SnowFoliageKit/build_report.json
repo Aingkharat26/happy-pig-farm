@@ -1,0 +1,561 @@
+{
+  "SM_SnowPineTree_Tall": {
+    "name": "SM_SnowPineTree_Tall",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_SnowPineTree_Tall.glb",
+    "glb_bytes": 1446016,
+    "triangles": 5522,
+    "dims_m": [
+      3.0119,
+      2.8715,
+      5.32
+    ],
+    "dims_studs": [
+      10.76,
+      10.26,
+      19.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_SnowPineTree_Tall": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.13508,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Tall_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Tall_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Tall_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Tall_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_SnowPineTree_Tall": {
+          "verts": 2807,
+          "faces": 3143,
+          "tris": 5522,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 23,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 36.6
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_SnowPineTree_Tall.glb",
+          "ok": true,
+          "kb": 1412.1,
+          "objects": [
+            "SM_SnowPineTree_Tall"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 5522,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_SnowPineTree_Round": {
+    "name": "SM_SnowPineTree_Round",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_SnowPineTree_Round.glb",
+    "glb_bytes": 1710184,
+    "triangles": 7528,
+    "dims_m": [
+      3.3093,
+      3.4123,
+      3.92
+    ],
+    "dims_studs": [
+      11.82,
+      12.19,
+      14.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_SnowPineTree_Round": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.12323,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Round_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Round_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Round_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_SnowPineTree_Round_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "hidden back-to-back faces: SM_SnowPineTree_Round (2 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "SM_SnowPineTree_Round",
+          "tri_pairs": 2
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "SM_SnowPineTree_Round": {
+          "verts": 3850,
+          "faces": 3811,
+          "tris": 7528,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 43,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 38.1
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_SnowPineTree_Round.glb",
+          "ok": true,
+          "kb": 1670.1,
+          "objects": [
+            "SM_SnowPineTree_Round"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 7528,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_ChristmasTree_Ornament": {
+    "name": "SM_ChristmasTree_Ornament",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_ChristmasTree_Ornament.glb",
+    "glb_bytes": 1979732,
+    "triangles": 10480,
+    "dims_m": [
+      3.6905,
+      3.5909,
+      4.9
+    ],
+    "dims_studs": [
+      13.18,
+      12.82,
+      17.5
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_ChristmasTree_Ornament": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.14216,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_ChristmasTree_Ornament_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_ChristmasTree_Ornament_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_ChristmasTree_Ornament_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_ChristmasTree_Ornament_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "SM_ChristmasTree_Ornament: duplicate verts=1 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_ChristmasTree_Ornament": {
+          "verts": 5416,
+          "faces": 6129,
+          "tris": 10480,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 1,
+          "islands": 91,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 21.7
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_ChristmasTree_Ornament.glb",
+          "ok": true,
+          "kb": 1933.3,
+          "objects": [
+            "SM_ChristmasTree_Ornament"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 10480,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_WinterBerryBush": {
+    "name": "SM_WinterBerryBush",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_WinterBerryBush.glb",
+    "glb_bytes": 1248748,
+    "triangles": 3722,
+    "dims_m": [
+      1.344,
+      1.232,
+      0.84
+    ],
+    "dims_studs": [
+      4.8,
+      4.4,
+      3.0
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_WinterBerryBush": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.04015,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterBerryBush_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterBerryBush_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterBerryBush_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterBerryBush_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_WinterBerryBush": {
+          "verts": 1961,
+          "faces": 2252,
+          "tris": 3722,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 50,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 42.6
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_WinterBerryBush.glb",
+          "ok": true,
+          "kb": 1219.5,
+          "objects": [
+            "SM_WinterBerryBush"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 3722,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_WinterReeds": {
+    "name": "SM_WinterReeds",
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_WinterReeds.glb",
+    "glb_bytes": 1079512,
+    "triangles": 1940,
+    "dims_m": [
+      1.176,
+      1.064,
+      1.26
+    ],
+    "dims_studs": [
+      4.2,
+      3.8,
+      4.5
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_WinterReeds": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.04051,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterReeds_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterReeds_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterReeds_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\textures\\T_WinterReeds_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_WinterReeds": {
+          "verts": 1038,
+          "faces": 1206,
+          "tris": 1940,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 34,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 23.1
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\export\\SM_WinterReeds.glb",
+          "ok": true,
+          "kb": 1054.2,
+          "objects": [
+            "SM_WinterReeds"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 1940,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\snow_foliage_kit_lineup.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\02_SnowFoliageKit\\review_lineup.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\snow_foliage_kit_lineup_back.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\preview_SM_SnowPineTree_Tall.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\preview_SM_SnowPineTree_Round.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\preview_SM_ChristmasTree_Ornament.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\preview_SM_WinterBerryBush.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\3f9602e8-6911-4f62-a0e3-f947888f5b33\\preview_SM_WinterReeds.png"
+  ]
+}

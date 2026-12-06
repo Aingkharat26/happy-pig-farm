@@ -1,8 +1,18 @@
 ---
-description: Mandatory Hand-off documentation and GitHub sync rule for Happy Pig Farm
+description: Mandatory Blender Skills, Hand-off documentation, and GitHub sync rules for Happy Pig Farm
 ---
 
-# Happy Pig Farm — Hand-off & GitHub Sync Rule
+# Happy Pig Farm — Mandatory Rules
+
+## 1. Blender Skills Rule (ALWAYS Required for Any Blender Task)
+
+Every time you work with Blender (modeling, sculpting, retopology/UV, materials, baking, rigging, animation, rendering, QA, or exporting `.glb`/`.fbx`), you **MUST** read and invoke the relevant skills from `tools/blender-skills/skills/`:
+
+- Always start with `tools/blender-skills/skills/blender-core/SKILL.md` and route to the specialized `blender-*` skills for the task (e.g., `blender-sculpting`, `blender-retopology-uv`, `blender-pbr-materials`, `blender-character-rigging`, `blender-animation`, `blender-texture-baking`, `blender-export-pipelines`, `blender-rendering`).
+- Always run `blender-asset-qa` (`qa_check.py --profile roblox` / `game` + visual verification via `look` or headless renders) before calling any Blender change done.
+- Never clobber or wipe the user's open live Blender session; run batch rebuilds headlessly via `blender -b --factory-startup` or work safely on copies.
+
+## 2. Hand-off & GitHub Sync Rule
 
 Every time you modify, fix, or add assets, scripts, UI, or Roblox Studio configurations in this repository, you **MUST** perform these steps before finishing the task:
 

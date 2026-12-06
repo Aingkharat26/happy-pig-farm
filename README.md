@@ -11,10 +11,13 @@ happy-pig-farm/
 ├── README.md
 ├── .gitignore
 ├── docs/
+│   ├── HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md  # Phase 4: Base Terrain, Christmas Theme, Day/Night & SeasonSwitcher
 │   ├── HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md  # Farmer Ben, Guided Tutorial, Logo & Farm UX handoff
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
 │   ├── HANDOFF_LOG_2026-12-06.md
+│   ├── HANDOFF_NORMAL_PIG_3D_2026-12-06.md      # Cute 3D Normal Pig Blender 5.3 asset, rig, anims & PBR handoff
+│   ├── HANDOFF_NORMAL_PIG_REF_2026-12-06.md     # Cute 3D Normal Pig Blender orthographic reference pack
 │   └── HappyHog_Game_Study.md
 ├── assets/
 │   ├── characters/
@@ -22,12 +25,15 @@ happy-pig-farm/
 │   ├── farm/                                # Phase 1: FarmKit (01_FenceKit .. 09_FoodWaterStation)
 │   ├── plaza/                               # Phase 2: PlazaKit (01_GoldenPigMonument .. 04_AdventurePortalFrame)
 │   ├── island/                              # Phase 3: IslandKit (01_StylizedTreesKit, 02_IslandLandmarks)
+│   ├── christmas/                           # Phase 4: BaseTerrainKit, SnowFoliageKit, ChristmasOverlayKit
 │   ├── pigs/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
+│   │   ├── NormalPig/                       # Stylized cute 3D Normal Pig scripts, 2K PBR textures & Cycles renders
 │   │   └── references/
+│   │       └── NormalPig/                   # Stylized cute 3D Normal Pig Blender ortho refs (Front/Side/Top/Bottom/Back/3-4)
 │   └── ui/                                  # Loading logo, HUD icons, biome/level cards & modal assets
 └── tools/
     └── blender-skills/                      # Headless Blender UV, OPTIX Bake, QA & Export utilities
@@ -41,6 +47,8 @@ happy-pig-farm/
 - **Phase 2 (`CommunityPlaza`)**: Complete — All 4 `PlazaKit` sets (6 models) built, OPTIX-baked, QA-checked (`0` errors), uploaded via Open Cloud, and placed with all 4 NPCs (`VillageDialogue`), `PortalVortex` (`AdventurePortalPrompt`), and `PlazaSpawn` intact.
 - **Phase 3 (`HappyPigValley` Trees, Landmarks & Roads)**: Complete — All 112 valley trees & bushes upgraded with `01_StylizedTreesKit`, `ValleyWindmill` replaced on the North hill, scenic `EastMeadowCove` built with `SM_WoodenBridge`, `SM_WoodenDock`, and `SM_RowBoat`, and `Roads` harmonized with Plaza cobblestone. Saved to Roblox Cloud (`version 324`, `0` playtest errors).
 - **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, transparent `LoadingScreen` logo (`rbxassetid://96651003478868`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
+- **Phase 4 (Reusable Base Terrain + Christmas Wonderland, Building Overlays, Day/Night Cycle & SeasonSwitcher)**: Complete — 2-layer seasonal architecture preserving all 112 original trees, Phase 1–2 farm/plaza meshes & Default presets in `ServerStorage.SeasonPresets.Default`, new 12-peak sculpted alpine valley terrain, rounded village crossroads & 3D road curbs, sunken `EastMeadowCove` basin (water/ice toggleable), 16 new Blender PBR assets (3 snow tree varieties, winter bushes/reeds, snowdrifts, wreaths, candy canes, snowmen, gifts), toggleable Christmas roof snow caps/wreaths/warm fairy lights across all 6 Farms & 4 Plaza Market Stalls, snow farm borders, seasonal Day/Night cycle (`DayNightService`), client snowfall (`SeasonAtmosphereController`), and 1-click `SeasonSwitcher` (`Default ↔ Christmas`). Saved to Roblox Cloud (`version 336`, `0` playtest errors, `0` buried/floating trees, `0` farm overlaps). See [`docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md`](./docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md).
+- **PigShower Water, Feed/Water Pouring & Care Animations**: Complete — Split `SM_PigShower` into 4 animated Blender parts (`Base`/`Head`/`Valve`/`Duck`) across `Farm 1`–`Farm 6` with 60fps curved parabolic water `Beam`s, iridescent soap bubbles, splash crowns, and expanding pool ripples; sculpted stylized `SM_FeedScoopBucket` (`106230268215447`) & `SM_WateringCan` (`89178039874133`) in Blender 5.3; added `CareAnimationController` for post-Animator R15 player actions (`ValveTurn`, `PourFood`, `PourWater`, `PetPig`, `CareMagic`) and pig care VFX (floating hearts on Pet, healing aura on Cure/Medicine, growth burst on GrowthPotion, snout crumbs/droplets on Eat/Drink). Saved to Roblox Cloud (`version 353`, `0` console errors). See [`docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md`](./docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md).
 
 ---
 
@@ -87,11 +95,36 @@ happy-pig-farm/
 | `02_IslandLandmarks` | `SM_WoodenDock` | `124005568784217` | `8.45 × 13.96 × 4.21` | `8,666` |
 | `02_IslandLandmarks` | `SM_RowBoat` | `112469514166871` | `4.32 × 9.02 × 2.42` | `5,664` |
 
-### Characters & UI
+### Phase 4 — `BaseTerrainKit`, `SnowFoliageKit` & `ChristmasOverlayKit` (16 Models)
+| Kit | Model | Roblox Asset ID | Studs | Tris |
+|---|---|---|---|---|
+| `01_BaseTerrainKit` | `SM_CliffWall_A` | `80342061204802` | `26.00 × 12.00 × 22.00` | `986` |
+| `01_BaseTerrainKit` | `SM_CliffWall_B` | `132787289408881` | `20.00 × 14.00 × 32.00` | `876` |
+| `01_BaseTerrainKit` | `SM_BoulderCluster_A` | `93731633564815` | `10.00 × 8.00 × 5.20` | `1,164` |
+| `01_BaseTerrainKit` | `SM_BoulderCluster_B` | `98734217511965` | `7.50 × 6.50 × 7.50` | `864` |
+| `01_BaseTerrainKit` | `SM_RoadCurb_Straight` | `137654249285965` | `12.00 × 1.80 × 1.00` | `972` |
+| `01_BaseTerrainKit` | `SM_RoadCurb_Corner` | `104707026133510` | `6.00 × 6.00 × 1.00` | `1,048` |
+| `02_SnowFoliageKit` | `SM_SnowPineTree_Tall` | `132923988266757` | `10.76 × 10.26 × 19.00` | `5,522` |
+| `02_SnowFoliageKit` | `SM_SnowPineTree_Round` | `93263569175587` | `11.82 × 12.19 × 14.00` | `7,528` |
+| `02_SnowFoliageKit` | `SM_ChristmasTree_Ornament` | `117064500749841` | `13.18 × 12.82 × 17.50` | `10,480` |
+| `02_SnowFoliageKit` | `SM_WinterBerryBush` | `101084060283640` | `4.80 × 4.40 × 3.00` | `3,722` |
+| `02_SnowFoliageKit` | `SM_WinterReeds` | `98268337027284` | `4.20 × 3.80 × 4.50` | `1,940` |
+| `03_ChristmasOverlayKit` | `SM_SnowDriftMound` | `130528791672686` | `16.00 × 9.00 × 3.20` | `836` |
+| `03_ChristmasOverlayKit` | `SM_ChristmasWreath` | `85048894946847` | `2.60 × 0.85 × 2.80` | `2,596` |
+| `03_ChristmasOverlayKit` | `SM_CandyCanePost` | `106966489175980` | `1.94 × 1.81 × 5.20` | `1,588` |
+| `03_ChristmasOverlayKit` | `SM_CuteSnowman` | `87428484189710` | `5.06 × 4.26 × 7.20` | `4,188` |
+| `03_ChristmasOverlayKit` | `SM_GiftBoxCluster` | `131688164987992` | `5.51 × 4.64 × 3.54` | `3,192` |
+
+### Characters, Pigs & UI
 | Category | Asset | Roblox Asset ID | Notes |
 |---|---|---|---|
+| `pigs/NormalPig` | `NormalPig_Stylized_v2` (`P001`) | `139692542491965` | Base normal pig (`13,410` tris, smooth front-leg/shoulder topology & weights, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; `P021` & `P022` removed — only `P001` & `P023` active) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
+| `farm/08_PigShower` | `SM_PigShower_Base` / `Head` / `Valve` / `Duck` | `101824594710087` / `103209629383712` / `117142468236312` / `114250740446450` | Split 4-part animated PigShower (`Farm 1`–`Farm 6`) |
+| `farm/08_PigShower` | `SM_PigShower_Ripple` / `Splash_F1` / `Splash_F2` | `77867812384945` / `136621645499952` / `126901317154975` | Stylized Blender water ripple & splash crown FX (`ReplicatedStorage.PigShowerFX`) |
+| `farm/09_CareProps` | `SM_FeedScoopBucket` / `SM_WateringCan` | `106230268215447` / `89178039874133` | Stylized 3D feeding bucket (`2,210` tris) & watering can (`1,070` tris) |
+| `farm/09_CareProps` | `T_WaterStream_Beam` / `T_WaterBubble_Soft` | `81358746261101` / `91162228217476` | Seamless flowing water Beam texture & iridescent soap bubble texture |
 
 ---
 
