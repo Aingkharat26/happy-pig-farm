@@ -86,10 +86,10 @@
 
 ## 6. VIP Overhead Badge Redesign
 - **Generated Asset (`icon_vip_overhead.png` → `assets/ui/icons/icon_vip_overhead.png`)**:
-  - เจนภาพป้าย VIP แบบใหม่สไตล์หรูหรา (royal velvet-purple + กรอบทอง 3D + มงกุฎทองด้านบน) ลบพื้นหลังสีขาวเป็น PNG โปร่งใสขนาด `512×248`
-  - อัปโหลดขึ้น Roblox เป็น `rbxassetid://131392575679478`
+  - เจนภาพป้าย VIP แบบใหม่สไตล์หรูหราพร้อมน้องหมูสวมมงกุฎน่ารักๆ (royal velvet-purple + กรอบทอง 3D + เหรียญน้องหมูด้านซ้าย) ลบพื้นหลังสีขาวเป็น PNG โปร่งใสขนาด `512×241`
+  - อัปโหลดขึ้น Roblox เป็น `rbxassetid://136461147830388`
 - **`ServerScriptService.Services.PlayerService` (`updateVipOverheadTag`)**:
-  - เปลี่ยนจากกรอบ UI หลายชั้น + `GlowBack` + `VIPTagAura` `ParticleEmitter` ที่ดูรก มาใช้ `ImageLabel` (`ScaleType = Enum.ScaleType.Fit`) แสดง `rbxassetid://131392575679478`
+  - เปลี่ยนจากกรอบ UI หลายชั้น + `GlowBack` + `VIPTagAura` `ParticleEmitter` ที่ดูรก มาใช้ `ImageLabel` (`ScaleType = Enum.ScaleType.Fit`) แสดง `rbxassetid://136461147830388`
   - ใช้ขนาดแบบไฮบริด `UDim2.new(1.5, 36, 0.72, 18)` (`MaxDistance = 75`, `StudsOffsetWorldSpace = Vector3.new(0, 2.35, 0)`) เพื่อให้ไม่ฟิกขนาดตายตัวจนใหญ่เกินเวลาซูมเข้าหรือรกหน้าจอ
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`RunService.RenderStepped`)**:
   - ลดโค้ดแอนิเมชัน `VIPOverheadTag` ให้เหลือเฉพาะการลอยขึ้น-ลงแบบนุ่มนวล (`math.sin(t * 2.4) * 0.04`)
