@@ -1,0 +1,80 @@
+# Hand-off — Happy Pig Farm Shopkeeper (`HappyPigFarm_Shopkeeper.blend`)
+
+- **Date**: 2026-12-07
+- **Author / Branch**: `DarkRecon` / `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
+- **Blender Version**: Blender 5.3.0 (built & verified live via Blender MCP Addon v2.2 + headless CLI re-open test)
+- **Roblox Studio Status**: Standalone Blender 5.3 deliverable (`HappyPigFarm_Shopkeeper.blend`); no Roblox Place modifications in this task.
+
+---
+
+## 1. Deliverable Summary
+
+Complete 3D chibi anime **Happy Pig Farm Shopkeeper** character modeled, textured, rigged, animated, and equipped with an in-Blender proximity greeting test scene and verification cameras inside **`HappyPigFarm_Shopkeeper.blend`** (local workspace paths — `.blend` binary excluded from Git per `.gitignore`):
+
+- Primary `.blend` file: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper.blend` (`6.49 MB`, all 14 images packed, `0` unpacked)
+- Root convenience copy: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper.blend`
+
+### Key Features Implemented & Verified
+1. **4-View Silhouette-Matched Character Modeling (`19` meshes, `Z = 0.000..1.216 m`)**:
+   - Reference Image Empties (`Ref_Front`, `Ref_Side` at identical `1.20 m` height in `00_Reference` collection, plus `Ref_34Front` / `Ref_34Back`).
+   - **Flush Sculpted Chibi Head & Face (`Mesh_Head_Face`, `Mesh_Eyes`)**: Anime custom normals (`DATA_TRANSFER`), recessed smooth eye sockets & mouth pocket so amber-brown eyes and smiling mouth sit 100% flush with cheek contour from 3/4 & side angles, rosy cheek blush, arched brows, curved eyelashes, plus **`Blink`** and **`Smile_Wide`** Shape Keys.
+   - **Continuous Cream Beret (`Mesh_Beret_Dome`, `Mesh_Beret_Roses`, `Mesh_Beret_InnerRuffle`)**: Single continuous fabric dome from crown to nape with stitched rim, front embroidered piggy + golden laurel sprigs, sculpted multi-petal pink roses & leaves on both sides, and analytical clearance clamping guaranteeing **zero hair poke-through** at rest or during head tilts.
+   - **Pink Hair & 3-Strand Woven Braids (`Mesh_Hair_Head`, `Mesh_Hair_Braids`, `Mesh_Hair_Bows`)**: Layered crescent-profile bangs, back nape hair strictly tucked under beret rim, twin 3-strand intertwined helical braids emerging from under the beret rim with upper & lower pink bows + curled tail tips.
+   - **Full 360° Outfit**: White blouse with **closed watertight puff sleeves** tucked into bodice, seamless Peter-pan collar & wrist cuffs, red neck bow + gold clasp, **5 distinct cleanly separated chibi fingers per hand** (`Mesh_Arms_Hands`), pink pinafore straps with gold chest buckles + **back criss-cross (`X`) straps** + **large pink back waist bow with long flowing ribbon tails**, crimson-pink plaid pleated skirt + plush white scalloped petticoat hem, front pink scalloped apron with embroidered piggy + golden laurel wreath, brown leather waist belt + dual SubD-beveled hip satchel pouches, and chunky brown fantasy boots with fluffy cream fur cuffs & buckled ankle straps grounded flat at `Z = 0.000`.
+
+2. **Production Rig (`Shopkeeper_Rig` — `53` bones, `0` unweighted verts, `0` >4-influence verts)**:
+   - Core humanoid hierarchy (`Root -> Hips -> Spine -> Chest -> Neck -> Head`, `Shoulder/UpperArm/Forearm/Hand/Fingers/Thumb.L/R`, `Thigh/Shin/Foot/Toe.L/R`).
+   - **Reverse-Toe Foot IK**: `IK_Foot.L/R -> IK_HeelRoll.L/R -> IK_AnkleTarget.L/R` + `MCH_FootRot.L/R` / `MCH_ToeRot.L/R` + `Pole_Knee.L/R` anchoring feet flat at `Z = 0.000` while allowing clean right heel lift with toes grounded.
+   - **4-Segment Independent Braid Chains**: `Braid_01/02/03/Tip.L/R` with lower braid bow bound 100% to `Braid_03.L/R`; beret, roses, eyes, head, and head hair bound 100% to `Head`.
+   - **Unified Face Control (`CTRL_Face`)**: Custom properties `Blink` & `Smile_Wide` driving `Mesh_Head_Face` Shape Keys so NLA blends body + face seamlessly.
+
+3. **Two Editable 30 FPS Actions (`use_fake_user = True` + NLA Blend Tracks)**:
+   - **`Idle`** (`frames 1..121`, 4.0s seamless loop): `max_seam_pos_err = 0.000000`, gentle 2-cycle breathing, 1 natural blink (`58..66`), subtle weight shift on hips with IK-locked feet, relaxed fingers, progressive-lag braids.
+   - **`Greet`** (`frames 1..73`, 2.4s): Head turns toward player first -> `Smile_Wide` rises -> weight shifts to left leg, right knee bends & right heel lifts (`+1.7 cm` ankle lift, toes grounded at `Z = 0.000`) -> right hand raises beside cheek showing open 5-finger palm clearly from Front -> waves twice (Wave 2 shorter than Wave 1, elbow leading / wrist trailing by 3 frames), left hand opens in welcoming invite gesture -> lowers smoothly clearing cheek/braid/beret -> torso stops at frame 64 while braids settle smoothly through frame 73.
+
+4. **In-Blender Proximity Greeting Controller & Demo Timeline (`frames 1..380` @ 30 FPS)**:
+   - `NPC_Origin` Empty at `(0, 0, 0)` with editable Custom Properties: `GreetDistance = 3.0`, `ResetDistance = 4.0`.
+   - `Player_Proxy` Empty with separate editable Action `Player_Proxy_Demo` (mute/unlink to drag manually on XY plane).
+   - Embedded Blender Text Block **`Proximity_Greeting.py`** (100% idempotent on repeated **Run Script / Alt+P** — removes prior tagged handler before registering).
+   - 7 Timeline Markers (`01_Start_Outside_5.5m` .. `07_Greet2_Done_Idle`).
+
+5. **Cameras & Verification**:
+   - 4 Orthographic cameras (`Cam_Ortho_Front`, `Cam_Ortho_34Front`, `Cam_Ortho_Side`, `Cam_Ortho_34Back`) + 1 Perspective Preview camera (`Cam_Preview_34Front`, active).
+
+---
+
+## 2. QA & Re-Open Test Results
+
+Executed `verify_reopen.py` on freshly reopened `HappyPigFarm_Shopkeeper.blend` via Blender 5.3.0 headless CLI:
+- `Packed Images: 14 | Unpacked: 0`
+- `QA AUDIT: meshes=19 | bad_scale=0 | no_uv=0 | unweighted=0 | over4=0`
+- `IDLE LOOP AUDIT: 116 F-curves | max_seam_pos_err=0.000000 | max_seam_slope_diff=0.000113`
+- `Active Proximity Handlers after 2x Run Script: 1` (idempotent verified)
+- `RE-OPEN PLAYBACK PROOF (frames 1..380)`:
+  - Frame 33 (`2.95 m <= 3.00 m`) -> **Greet #1 triggered** (`Hand.R max Z = 0.847 m`, right ankle lifted to `0.1050 m`)
+  - Frames 106–192 (`2.00 m` close wait) -> **Remains in `Idle`** (`Hand.R max Z = 0.414 m`, no repeat trigger)
+  - Frame 193 (`4.03 m > 4.00 m`) -> **Reset READY**
+  - Frame 251 (`2.97 m <= 3.00 m`) -> **Greet #2 triggered** (`Hand.R max Z = 0.847 m`, right ankle lifted to `0.1050 m`)
+  - Final `GreetCount = 2` — **ALL RE-OPEN & QA CHECKS PASSED 100%!**
+
+---
+
+## 3. Synced Files in Git Repository (`happy-pig-farm`)
+
+- `assets/characters/HappyPigFarm_Shopkeeper/scripts/`
+  - `generate_textures.py`
+  - `build_character.py`
+  - `rig_character.py`
+  - `animate_character.py`
+  - `Proximity_Greeting.py`
+  - `setup_proximity_demo.py`
+  - `verify_reopen.py`
+- `assets/characters/HappyPigFarm_Shopkeeper/textures/` (`T_Shopkeeper_*.png` — 9 stylized hand-painted textures)
+- `assets/characters/HappyPigFarm_Shopkeeper/renders/` (`final_4views_turnaround.png`, `final_greet_verification.png`, `final_preview_standing.png`, `fix_check_*.png`)
+- `docs/HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md`
+
+---
+
+## 4. Next Steps (Optional)
+- Open `HappyPigFarm_Shopkeeper.blend` in Blender 5.2+, open Text Block `Proximity_Greeting.py`, click **Run Script (`Alt+P`)**, and press **Spacebar** from frame 1 to preview both proximity greetings live.
+- If exporting to Roblox Studio later, bake `Idle` / `Greet` to DEF bones and export via `blender-export-pipelines` (`roblox_gltf` / FBX).
