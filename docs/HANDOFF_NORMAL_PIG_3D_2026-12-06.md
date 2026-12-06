@@ -66,7 +66,8 @@ Built the complete game-ready stylized 3D **Normal Pig** character asset in Blen
 - **Additional World Cleanup**:
   - Removed all `1,140` legacy procedural sphere bush/daisy parts (`BushLeaf`, `BushHighlight`, `DaisyPetal`, `DaisyCore`) — `660` parts across `Workspace.World.FarmPlots.Farm 1..6.Decorations.YardBeautification` and `480` parts in `ServerStorage.SeasonPresets.Default.Decorations`.
   - Disabled `Art.FlowerCluster` in `ServerScriptService.World.WorldArt` so world rebuilds never re-spawn the legacy sphere bushes.
-  - Saved to Roblox Cloud (`version 342`).
+  - Removed `13` overhanging/floating `SnowDriftMound` instances on steep cliff edges/slopes (including `PerimeterDrift_15` intersecting `CuteSnowman_7` at `(-47.0, 11.1, -134.2)`) from both `SeasonOverlay_Christmas.SnowDrifts` and `ServerStorage.SeasonPresets`.
+  - Saved to Roblox Cloud (`version 343`).
 
 ## Pending Next Steps
 - Create new pig breed variants using `NormalPig.blend` (`P001`) as the unified base mesh/rig.
