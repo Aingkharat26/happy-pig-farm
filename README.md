@@ -40,7 +40,7 @@ happy-pig-farm/
 - **Phase 1 (`Farm 1`–`Farm 6`)**: Complete — All 6 farm plots upgraded with `FarmKit` (9 sets / 15 models), `FarmId = 1..6`, `FARM 01`–`FARM 06` signs bound via `FarmSignController`, all 36 `PigShower` `ObjectValue` pointers verified, and `FoodAndWaterStation.CradledBase` restored (`0` console errors).
 - **Phase 2 (`CommunityPlaza`)**: Complete — All 4 `PlazaKit` sets (6 models) built, OPTIX-baked, QA-checked (`0` errors), uploaded via Open Cloud, and placed with all 4 NPCs (`VillageDialogue`), `PortalVortex` (`AdventurePortalPrompt`), and `PlazaSpawn` intact.
 - **Phase 3 (`HappyPigValley` Trees, Landmarks & Roads)**: Complete — All 112 valley trees & bushes upgraded with `01_StylizedTreesKit`, `ValleyWindmill` replaced on the North hill, scenic `EastMeadowCove` built with `SM_WoodenBridge`, `SM_WoodenDock`, and `SM_RowBoat`, and `Roads` harmonized with Plaza cobblestone. Saved to Roblox Cloud (`version 324`, `0` playtest errors).
-- **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, Christmas `LoadingScreen` (`LOGO_ART_ID = rbxassetid://93480074731173`, `HERO_ART_ID = rbxassetid://109620822878187`, `ChristmasSnowLayer` + `LogoSnowLayer`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
+- **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, Christmas `LoadingScreen` (`LOGO_ART_ID = rbxassetid://111535163532871`, `HERO_ART_ID = rbxassetid://109620822878187`, `ChristmasSnowLayer` + `LogoSnowLayer`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
 
 ---
 
@@ -92,7 +92,7 @@ happy-pig-farm/
 |---|---|---|---|
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), previous `LoadingScreen` `LOGO_ART_ID` |
-| `ui/loading` | `logo_christmas_xmas` | `93480074731173` | Transparent PNG (`1024×682`), Christmas `LoadingScreen` `LOGO_ART_ID` |
+| `ui/loading` | `logo_christmas_xmas` | `111535163532871` | Transparent PNG (`1024×682`), Christmas `LoadingScreen` `LOGO_ART_ID` |
 | `ui/loading` | `bg_christmas_xmas` | `109620822878187` | Full-res PNG (`1024×576`), Christmas `LoadingScreen` `HERO_ART_ID` |
 | `ui/icons` | `icon_vip_overhead` | `118836294020809` | Transparent PNG (`512×266`), remastered gold-ivory hexagonal VIP pig crest |
 
