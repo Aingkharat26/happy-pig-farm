@@ -100,7 +100,15 @@
 
 ---
 
-## 7. Pending / Recommended Next Steps
+## 7. Purge Retired Pig Breeds (`P021` Ninja Pig & `P022` Mecha Titan Pig) from All Players
+- **Root Cause**: ใน `ServerScriptService.Data.PigDataStore` (`migrate()`), บรรทัด `records[id] = record` อยู่นอกเงื่อนไข `if breed then ... end` ทำให้หมูสายพันธุ์ที่ถอดออกจาก `PigBreedRegistry` (`P021`, `P022`) ยังถูกโหลดเข้าคลัง/หน้าต่าง `MyPigs` ของผู้เล่นเก่าและถูกเซฟกลับเข้า DataStore ต่อเนื่อง
+- **Fix (`ServerScriptService.Data.PigDataStore`)**:
+  - ย้าย `records[id] = record` เข้าไปอยู่เฉพาะเมื่อ `breed` มีอยู่ใน `PigBreedRegistry` เท่านั้น (หมูที่ไม่มีใน `PigBreedRegistry` เช่น `P021`, `P022` จะถูกลบออกจาก `session.Pigs` และ DataStore ของทุกคนอัตโนมัติเมื่อเข้าเกม)
+  - กรอง `session.Discoveries` ใน `Store.Open()` ให้เก็บเฉพาะ `BreedId` ที่ยังอยู่ใน `BreedRegistry.ById` เท่านั้น
+
+---
+
+## 8. Pending / Recommended Next Steps
 - กด **Play** ใน Roblox Studio เพื่อทดสอบ:
   1. กด `E` ที่วาล์วอาบน้ำหมูสีแดง (ตรวจตำแหน่ง Prompt, แอนิเมชันหมุนวาล์ว และหมูอาบน้ำ)
   2. กด `E` ที่โต๊ะคราฟข้างโรงงาน (ตรวจว่า `openCraftingModal()` เปิดขึ้นมาถูกต้อง)
