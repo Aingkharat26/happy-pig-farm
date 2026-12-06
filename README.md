@@ -114,9 +114,10 @@ happy-pig-farm/
 | `03_ChristmasOverlayKit` | `SM_CuteSnowman` | `87428484189710` | `5.06 × 4.26 × 7.20` | `4,188` |
 | `03_ChristmasOverlayKit` | `SM_GiftBoxCluster` | `131688164987992` | `5.51 × 4.64 × 3.54` | `3,192` |
 
-### Characters & UI
+### Characters, Pigs & UI
 | Category | Asset | Roblox Asset ID | Notes |
 |---|---|---|---|
+| `pigs/NormalPig` | `NormalPig_Stylized` (`P001`) | `123426813723348` | Base normal pig (`11,212` tris, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; `P021` & `P022` removed — only `P001` & `P023` active) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
 
