@@ -3,7 +3,7 @@
 - **วันที่อัปเดต**: 2026-12-06 (20:10 +07:00)
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM`
   - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
-  - **Saved Cloud Version**: **`v331`** ✅ *(Saved to Roblox Cloud via `save_place`; ยังไม่ได้ Publish ขึ้น Production)*
+  - **Saved Cloud Version**: **`v332`** ✅ *(Saved to Roblox Cloud via `save_place`; ยังไม่ได้ Publish ขึ้น Production)*
   - **สถานะ Studio ปัจจุบัน**: โหมด `Edit` (เปิดธีม **`Christmas`** อยู่ พร้อมสลับกลับ **`Default`** ได้ทันที)
 - **Git Repository**: `https://github.com/Aingkharat26/happy-pig-farm.git` (Branch `main`)
 
@@ -87,7 +87,8 @@ require(game.ServerStorage.SeasonPresets.SeasonSwitcher).Apply("Christmas")
   - Console Output: **`0` Errors / Warnings** ✅
   - `DayNightService`: `ClockTime` เดินอัตโนมัติลื่นไหล + ทดสอบโหมด Twilight (`18.4`) ไฟโคม/สายไฟระย้า/ดาวต้นคริสต์มาสสว่างอบอุ่น (ปรับลดความจ้า Bloom `0.26` และ `NightBrightness` ไม่ให้หิมะสว่างจ้าเกินไป) ✅
   - `SeasonAtmosphereController`: หิมะตกฝั่ง Client ทำงาน (`enabled=true`, `rate=48`) ✅
-- **Cloud Save**: บันทึกขึ้น Roblox Cloud สำเร็จที่ **`version 331`** ✅
+- **Terrain Seating Audit (135 ต้น)**: ตรวจ Raycast ยกต้นไม้ริมขอบหุบเขา 21 ต้น + SnowDrifts 2 กองที่จมในเนินเขาขึ้นมาวางบนผิวภูเขาพอดีทั้งใน Active `Trees`, `SeasonPresets.Christmas.Trees`, และ `SeasonPresets.Default.Trees` (`stillBuried = 0`, `floating = 0`) ✅
+- **Cloud Save**: บันทึกขึ้น Roblox Cloud สำเร็จที่ **`version 332`** ✅
 
 ## 5. งานถัดไปที่แนะนำ (Optional)
 - ปรับเวลา `DayLengthSeconds` บน `Workspace` Attribute ได้ตามจังหวะเกมที่ต้องการ (ปัจจุบัน `480` วินาที)
