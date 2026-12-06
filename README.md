@@ -11,6 +11,7 @@ happy-pig-farm/
 ├── README.md
 ├── .gitignore
 ├── docs/
+│   ├── HANDOFF_CHIBI_CHARACTERS_2026-12-06.md   # 3-Character Chibi Pack (FarmerBoy, PinkPigGirl, ReindeerGirl)
 │   ├── HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md  # Farmer Ben, Guided Tutorial, Logo & Farm UX handoff
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
@@ -18,7 +19,10 @@ happy-pig-farm/
 │   └── HappyHog_Game_Study.md
 ├── assets/
 │   ├── characters/
-│   │   └── FarmerBen/                       # Stylized Farmer Ben PBR textures & Cycles render
+│   │   ├── FarmerBen/                       # Stylized Farmer Ben PBR textures & Cycles render
+│   │   ├── FarmerBoy/                       # Chibi FarmerBoy scripts, 17 PBR textures & Cycles renders (5-finger rig, 3 clips)
+│   │   ├── PinkPigGirl/                     # Chibi PinkPigGirl script, 10 PBR textures & Cycles renders (5-finger rig, 3 clips)
+│   │   └── ReindeerGirl/                    # Chibi ReindeerGirl script, 13 PBR textures & Cycles renders (5-finger rig, 3 clips)
 │   ├── farm/                                # Phase 1: FarmKit (01_FenceKit .. 09_FoodWaterStation)
 │   ├── plaza/                               # Phase 2: PlazaKit (01_GoldenPigMonument .. 04_AdventurePortalFrame)
 │   ├── island/                              # Phase 3: IslandKit (01_StylizedTreesKit, 02_IslandLandmarks)
@@ -41,6 +45,7 @@ happy-pig-farm/
 - **Phase 2 (`CommunityPlaza`)**: Complete — All 4 `PlazaKit` sets (6 models) built, OPTIX-baked, QA-checked (`0` errors), uploaded via Open Cloud, and placed with all 4 NPCs (`VillageDialogue`), `PortalVortex` (`AdventurePortalPrompt`), and `PlazaSpawn` intact.
 - **Phase 3 (`HappyPigValley` Trees, Landmarks & Roads)**: Complete — All 112 valley trees & bushes upgraded with `01_StylizedTreesKit`, `ValleyWindmill` replaced on the North hill, scenic `EastMeadowCove` built with `SM_WoodenBridge`, `SM_WoodenDock`, and `SM_RowBoat`, and `Roads` harmonized with Plaza cobblestone. Saved to Roblox Cloud (`version 324`, `0` playtest errors).
 - **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, Christmas `LoadingScreen` (`LOGO_ART_ID = rbxassetid://111535163532871`, `HERO_ART_ID = rbxassetid://109620822878187`, `ChristmasSnowLayer` + `LogoSnowLayer`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
+- **Chibi 3-Character Pack (`FarmerBoy`, `PinkPigGirl`, `ReindeerGirl`)**: Complete (Blender 5.3 + `.glb` QA passed, `0` errors) — All 3 chibi characters built with **5 distinct sculpted & rigged fingers per hand** (`20` finger bones each), packed PBR textures, and 3 seamless 30 FPS looping animations (`Idle`, `Wave`, `HappyBounce`, `0` pops/hitches). Ready for optional Roblox Studio import. See [`docs/HANDOFF_CHIBI_CHARACTERS_2026-12-06.md`](./docs/HANDOFF_CHIBI_CHARACTERS_2026-12-06.md).
 
 ---
 
@@ -91,6 +96,9 @@ happy-pig-farm/
 | Category | Asset | Roblox Asset ID | Notes |
 |---|---|---|---|
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
+| `characters/FarmerBoy` | `FarmerBoy` (local `.glb`) | *Pending Roblox import* | 41-bone 5-finger rig (`31,676` tris, `1.31 m`, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
+| `characters/PinkPigGirl` | `PinkPigGirl` (local `.glb`) | *Pending Roblox import* | 52-bone 5-finger rig (`36,836` tris, `1.30 m`, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
+| `characters/ReindeerGirl` | `ReindeerGirl` (local `.glb`) | *Pending Roblox import* | 46-bone 5-finger rig (`30,040` tris, `1.39 m`, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), previous `LoadingScreen` `LOGO_ART_ID` |
 | `ui/loading` | `logo_christmas_xmas` | `111535163532871` | Transparent PNG (`1024×682`), Christmas `LoadingScreen` `LOGO_ART_ID` |
 | `ui/loading` | `bg_christmas_xmas` | `109620822878187` | Full-res PNG (`1024×576`), Christmas `LoadingScreen` `HERO_ART_ID` |
