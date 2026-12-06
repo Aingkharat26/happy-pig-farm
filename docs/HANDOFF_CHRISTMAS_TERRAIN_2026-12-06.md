@@ -3,7 +3,7 @@
 - **วันที่อัปเดต**: 2026-12-06 (20:10 +07:00)
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM`
   - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
-  - **Saved Cloud Version**: **`v334`** ✅ *(Saved to Roblox Cloud via `save_place`; ยังไม่ได้ Publish ขึ้น Production)*
+  - **Saved Cloud Version**: **`v336`** ✅ *(Saved to Roblox Cloud via `save_place`; ยังไม่ได้ Publish ขึ้น Production)*
   - **สถานะ Studio ปัจจุบัน**: โหมด `Edit` (เปิดธีม **`Christmas`** อยู่ พร้อมสลับกลับ **`Default`** ได้ทันที)
 - **Git Repository**: `https://github.com/Aingkharat26/happy-pig-farm.git` (Branch `main`)
 
@@ -19,7 +19,7 @@
    - **`Workspace.World.FarmWorld.HappyPigValley.TerrainAndLandscape.EastMeadowCove`**: แยกพื้นสนามตะวันออกเปิดช่องแอ่งจริง (`BasinStructure`), ปั้นตลิ่งดิน-หินจมลงพื้นจริง (~4 studs), เพิ่มบันไดไม้ลงท่าเรือ (`DockStep_1..3`), ปรับระดับ `ScenicWoodenDock` & `ScenicRowBoat` ให้รับกับผิวน้ำ/น้ำแข็ง, และติดไฟโคมอุ่นบนสะพาน 4 มุม (`BridgeLanternLights`)
 2. **ชั้นสำรองฤดูปกติ & ชั้นธีมคริสต์มาส (`ServerStorage.SeasonPresets`)**:
    - **`ServerStorage.SeasonPresets.Default`**: สำรอง `Trees` เดิมครบ **112 ต้น**, `Decorations` เดิมครบ **480 ชิ้น**, `LightingConfig`, `TerrainConfig`, `PondLayer_Default`, `PondShoreBushes` (6 พุ่ม), และ `RoadsLegacyBackup`
-   - **`ServerStorage.SeasonPresets.Christmas`**: เก็บชุดต้นไม้หิมะหลายแบบ (`Trees` รวม 135 ต้น), `PondLayer_Christmas` (แผ่นน้ำแข็งเทอร์ควอยซ์+แพหิมะ), และ `SeasonOverlay_Christmas` (`FairyStringLights` 8 ช่วงเชื่อม `PlazaBannerLamp_1..8` ครบวง, `ChristmasWreaths` 8 พวงบนเสาไฟ Plaza, `CandyCanePosts` 20 ต้น, `Snowmen` 7 ตัว, `GiftBoxes` 8 กอง, `SnowDrifts` 40 กอง, `CoveWinterFoliage` กอกกหิมะ 10 + พุ่มเบอร์รี่ 9)
+   - **`ServerStorage.SeasonPresets.Christmas`**: เก็บชุดต้นไม้หิมะหลายแบบ (`Trees` รวม 135 ต้น), `PondLayer_Christmas` (แผ่นน้ำแข็งเทอร์ควอยซ์+แพหิมะ), และ `SeasonOverlay_Christmas` (`FairyStringLights` 8 ช่วงเชื่อม `PlazaBannerLamp_1..8` ครบวง, `ChristmasWreaths` 8 พวงบนเสาไฟ Plaza, `CandyCanePosts` 20 ต้น, `Snowmen` 7 ตัว, `GiftBoxes` 8 กอง, `SnowDrifts` 20 กองนอกเขตฟาร์ม, `CoveWinterFoliage` กอกกหิมะ 10 + พุ่มเบอร์รี่ 9, และ **`BuildingChristmasOverlays`** คลุมอาคารทั้ง 6 ฟาร์ม + 4 ร้านค้า Plaza)
    - *หมายเหตุจาก Visual QA*: ถอดก้อนหิน/หน้าผาแยกชิ้น (`BaseAlpineRocks`) ออกจากฉากหลังได้รับฟีดแบ็กว่ากลมกลืนกว่าเมื่อใช้ภูเขาหิมะเรียบสลับต้นสนหิมะ แต่ยังเก็บ Template ครบไว้ใน `ServerStorage.AssetTemplates.BaseTerrainKit`
 
 ---
@@ -91,7 +91,11 @@ require(game.ServerStorage.SeasonPresets.SeasonSwitcher).Apply("Christmas")
 - **Farm Clearance & Dock Texture Fix (`v334`)**:
   - ลบ `SnowDrifts` ที่ยื่นทับขอบ/ใต้บ้านใน `Farm 1–6` ออกครบทั้ง **20 กอง** (เหลือ `0` กองในเขตฟาร์มทั้งใน Active และ `SeasonPresets.Christmas`) ✅
   - แก้ `ScenicWoodenDock` (และ Template `IslandKit.02_IslandLandmarks.SM_WoodenDock`) ที่ขึ้นสีเทาจาก `SurfaceAppearance` fallback โดยกำหนด `TextureID = rbxassetid://121558313279546` ตรงๆ — สีไม้ ถังไม้ ลังแอปเปิล และโคมไฟกลับมาครบสมบูรณ์ ✅
-- **Cloud Save**: บันทึกขึ้น Roblox Cloud สำเร็จที่ **`version 334`** ✅
+- **Christmas Building & Farm Overlay (`v336`)**:
+  - **ฟาร์มทั้ง 6 แปลง (`Farm 1–6`)**: ใส่แผ่นหิมะคลุมหลังคาโรงนาแดง (`BarnSnowRoof`), หลังคาโรงงานแปรรูปชมพู (`FactorySnowRoof`), พวงมาลัยหน้าจั่ว & เสาซุ้มประตู, ไฟสายสีอุ่นตามชายคา/กันสาด/ซุ้มประตู (`NightGlowOrb=true` + `NightLight=true` เปิดสว่างอัตโนมัติตอนกลางคืน), สลับขอบหญ้าด้านในรั้ว `GrassBorder*` ทั้ง 30 ชิ้นเป็นหิมะ + ซ่อน `SM_GrassFlowerBorder_Mesh` และวางพุ่มเบอร์รี่หิมะ `SM_WinterBerryBush` 30 พุ่มแทน (คง `WalkableGround` สีอุ่นให้เห็นตัวหมูชัด) ✅
+  - **4 ร้านค้าใน `CommunityPlaza`**: ใส่แผ่นหิมะคลุมหลังคากันสาด + ปุยหิมะขอบชายคา + ไฟสายอุ่นใต้ชายคาครบทั้ง 4 บูธ ✅
+  - **SeasonSwitcher Round-Trip ผ่าน 100%**: `Default` คืนค่า `Border=Grass, FlowerTrans=0, Overlay=false` ↔ `Christmas` เปิด `Border=Snow, FlowerTrans=1, Overlay=true, BuildingOverlays=true` โดยไม่แก้โมเดล Phase 1–2 เดิมเลย ✅
+- **Cloud Save**: บันทึกขึ้น Roblox Cloud สำเร็จที่ **`version 336`** ✅
 
 ## 5. งานถัดไปที่แนะนำ (Optional)
 - ปรับเวลา `DayLengthSeconds` บน `Workspace` Attribute ได้ตามจังหวะเกมที่ต้องการ (ปัจจุบัน `480` วินาที)
