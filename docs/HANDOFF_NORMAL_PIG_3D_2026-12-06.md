@@ -63,6 +63,11 @@ Built the complete game-ready stylized 3D **Normal Pig** character asset in Blen
   - Both Adult and Juvenile `P001` pigs spawned on Farm 1 using `NormalPig_Mesh`, walked & played with active `Bone.Transform` animation updates, `0` console errors.
   - Visually verified `P001` side-by-side with `P023` in Roblox lighting (matching scale, facing `-Z`, grounded soles, crisp baked PBR).
 
+- **Additional World Cleanup**:
+  - Removed all `1,140` legacy procedural sphere bush/daisy parts (`BushLeaf`, `BushHighlight`, `DaisyPetal`, `DaisyCore`) — `660` parts across `Workspace.World.FarmPlots.Farm 1..6.Decorations.YardBeautification` and `480` parts in `ServerStorage.SeasonPresets.Default.Decorations`.
+  - Disabled `Art.FlowerCluster` in `ServerScriptService.World.WorldArt` so world rebuilds never re-spawn the legacy sphere bushes.
+  - Saved to Roblox Cloud (`version 342`).
+
 ## Pending Next Steps
 - Create new pig breed variants using `NormalPig.blend` (`P001`) as the unified base mesh/rig.
 - Optional: Add extra `P001` actions (`04_Eat`, `05_Sleep`, `07_BodyShake`) to `AnimSaves`.
