@@ -11,17 +11,24 @@ happy-pig-farm/
 ├── README.md
 ├── .gitignore
 ├── docs/
-│   ├── HANDOFF_FARM_REMODEL_2026-12-06.md   # Full 3D remodel plan & handoff notes
+│   ├── HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md  # Farmer Ben, Guided Tutorial, Logo & Farm UX handoff
+│   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
-│   └── HANDOFF_LOG_2026-12-06.md
+│   ├── HANDOFF_LOG_2026-12-06.md
+│   └── HappyHog_Game_Study.md
 ├── assets/
+│   ├── characters/
+│   │   └── FarmerBen/                       # Stylized Farmer Ben PBR textures & Cycles render
 │   ├── farm/                                # Phase 1: FarmKit (01_FenceKit .. 09_FoodWaterStation)
 │   ├── plaza/                               # Phase 2: PlazaKit (01_GoldenPigMonument .. 04_AdventurePortalFrame)
 │   ├── island/                              # Phase 3: IslandKit (01_StylizedTreesKit, 02_IslandLandmarks)
-│   └── pigs/
-│       ├── AngelPig/
-│       ├── GoldenWingedPig/
-│       └── references/
+│   ├── pigs/
+│   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
+│   │   ├── AngelPig/
+│   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
+│   │   ├── NinjaPig/                        # Animation JSON exports
+│   │   └── references/
+│   └── ui/                                  # Loading logo, HUD icons, biome/level cards & modal assets
 └── tools/
     └── blender-skills/                      # Headless Blender UV, OPTIX Bake, QA & Export utilities
 ```
@@ -33,6 +40,7 @@ happy-pig-farm/
 - **Phase 1 (`Farm 1`–`Farm 6`)**: Complete — All 6 farm plots upgraded with `FarmKit` (9 sets / 15 models), `FarmId = 1..6`, `FARM 01`–`FARM 06` signs bound via `FarmSignController`, all 36 `PigShower` `ObjectValue` pointers verified, and `FoodAndWaterStation.CradledBase` restored (`0` console errors).
 - **Phase 2 (`CommunityPlaza`)**: Complete — All 4 `PlazaKit` sets (6 models) built, OPTIX-baked, QA-checked (`0` errors), uploaded via Open Cloud, and placed with all 4 NPCs (`VillageDialogue`), `PortalVortex` (`AdventurePortalPrompt`), and `PlazaSpawn` intact.
 - **Phase 3 (`HappyPigValley` Trees, Landmarks & Roads)**: Complete — All 112 valley trees & bushes upgraded with `01_StylizedTreesKit`, `ValleyWindmill` replaced on the North hill, scenic `EastMeadowCove` built with `SM_WoodenBridge`, `SM_WoodenDock`, and `SM_RowBoat`, and `Roads` harmonized with Plaza cobblestone. Saved to Roblox Cloud (`version 324`, `0` playtest errors).
+- **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, transparent `LoadingScreen` logo (`rbxassetid://96651003478868`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
 
 ---
 
@@ -78,6 +86,12 @@ happy-pig-farm/
 | `02_IslandLandmarks` | `SM_WoodenBridge` | `75483281605632` | `11.97 × 15.94 × 6.51` | `11,708` |
 | `02_IslandLandmarks` | `SM_WoodenDock` | `124005568784217` | `8.45 × 13.96 × 4.21` | `8,666` |
 | `02_IslandLandmarks` | `SM_RowBoat` | `112469514166871` | `4.32 × 9.02 × 2.42` | `5,664` |
+
+### Characters & UI
+| Category | Asset | Roblox Asset ID | Notes |
+|---|---|---|---|
+| `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
+| `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
 
 ---
 
