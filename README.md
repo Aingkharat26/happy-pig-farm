@@ -16,6 +16,7 @@ happy-pig-farm/
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
 │   ├── HANDOFF_LOG_2026-12-06.md
+│   ├── HANDOFF_NORMAL_PIG_3D_2026-12-06.md      # Cute 3D Normal Pig Blender 5.3 asset, rig, anims & PBR handoff
 │   ├── HANDOFF_NORMAL_PIG_REF_2026-12-06.md     # Cute 3D Normal Pig Blender orthographic reference pack
 │   └── HappyHog_Game_Study.md
 ├── assets/
@@ -30,6 +31,7 @@ happy-pig-farm/
 │   │   ├── AngelPig/
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
+│   │   ├── NormalPig/                       # Stylized cute 3D Normal Pig scripts, 2K PBR textures & Cycles renders
 │   │   └── references/
 │   │       └── NormalPig/                   # Stylized cute 3D Normal Pig Blender ortho refs (Front/Side/Top/Bottom/Back/3-4)
 │   └── ui/                                  # Loading logo, HUD icons, biome/level cards & modal assets
