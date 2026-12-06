@@ -1,0 +1,555 @@
+{
+  "SM_SnowDriftMound": {
+    "name": "SM_SnowDriftMound",
+    "tris": 836,
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_SnowDriftMound.glb",
+    "glb_bytes": 719112,
+    "dims_m": [
+      4.48,
+      2.52,
+      0.896
+    ],
+    "dims_studs": [
+      16.0,
+      9.0,
+      3.2
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_SnowDriftMound": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.10435,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_SnowDriftMound_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_SnowDriftMound_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_SnowDriftMound_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_SnowDriftMound_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_SnowDriftMound": {
+          "verts": 420,
+          "faces": 456,
+          "tris": 836,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 64.3
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_SnowDriftMound.glb",
+          "ok": true,
+          "kb": 702.3,
+          "objects": [
+            "SM_SnowDriftMound"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 836,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_ChristmasWreath": {
+    "name": "SM_ChristmasWreath",
+    "tris": 2596,
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_ChristmasWreath.glb",
+    "glb_bytes": 1342516,
+    "dims_m": [
+      0.728,
+      0.2375,
+      0.784
+    ],
+    "dims_studs": [
+      2.6,
+      0.85,
+      2.8
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_ChristmasWreath": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.02192,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_ChristmasWreath_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_ChristmasWreath_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_ChristmasWreath_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_ChristmasWreath_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "SM_ChristmasWreath: duplicate verts=2 loose verts=0",
+        "hidden back-to-back faces: SM_ChristmasWreath (6 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "SM_ChristmasWreath",
+          "tri_pairs": 6
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "SM_ChristmasWreath": {
+          "verts": 1398,
+          "faces": 1612,
+          "tris": 2596,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 2,
+          "islands": 51,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 1.21,
+          "uv_coverage_pct": 30.7
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_ChristmasWreath.glb",
+          "ok": true,
+          "kb": 1311.1,
+          "objects": [
+            "SM_ChristmasWreath"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 2596,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_CandyCanePost": {
+    "name": "SM_CandyCanePost",
+    "tris": 1588,
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_CandyCanePost.glb",
+    "glb_bytes": 1200780,
+    "dims_m": [
+      0.544,
+      0.508,
+      1.4551
+    ],
+    "dims_studs": [
+      1.94,
+      1.81,
+      5.2
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_CandyCanePost": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.03269,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CandyCanePost_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CandyCanePost_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CandyCanePost_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CandyCanePost_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_CandyCanePost": {
+          "verts": 810,
+          "faces": 872,
+          "tris": 1588,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 8,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 44.9
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_CandyCanePost.glb",
+          "ok": true,
+          "kb": 1172.6,
+          "objects": [
+            "SM_CandyCanePost"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 1588,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_CuteSnowman": {
+    "name": "SM_CuteSnowman",
+    "tris": 4188,
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_CuteSnowman.glb",
+    "glb_bytes": 1349900,
+    "dims_m": [
+      1.4171,
+      1.1938,
+      2.016
+    ],
+    "dims_studs": [
+      5.06,
+      4.26,
+      7.2
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_CuteSnowman": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.05476,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CuteSnowman_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CuteSnowman_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CuteSnowman_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_CuteSnowman_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_CuteSnowman": {
+          "verts": 2164,
+          "faces": 2369,
+          "tris": 4188,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 36,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 42.3
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_CuteSnowman.glb",
+          "ok": true,
+          "kb": 1318.3,
+          "objects": [
+            "SM_CuteSnowman"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 4188,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "SM_GiftBoxCluster": {
+    "name": "SM_GiftBoxCluster",
+    "tris": 3192,
+    "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_GiftBoxCluster.glb",
+    "glb_bytes": 1435072,
+    "dims_m": [
+      1.5421,
+      1.2991,
+      0.9903
+    ],
+    "dims_studs": [
+      5.51,
+      4.64,
+      3.54
+    ],
+    "uv": {
+      "ok": true,
+      "method": "smart",
+      "margin_fraction": 0.00781,
+      "objects": {
+        "SM_GiftBoxCluster": {
+          "uv_maps": [
+            "UVMap"
+          ]
+        }
+      },
+      "warnings": []
+    },
+    "bake": {
+      "ok": true,
+      "device": "OPTIX",
+      "extrusion": 0.04493,
+      "res": 1024,
+      "maps": {
+        "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_GiftBoxCluster_BC.png",
+        "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_GiftBoxCluster_R.png",
+        "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_GiftBoxCluster_M.png",
+        "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\textures\\T_GiftBoxCluster_N.png"
+      }
+    },
+    "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "SM_GiftBoxCluster": {
+          "verts": 1674,
+          "faces": 1779,
+          "tris": 3192,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 39,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 0.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.36,
+          "uv_coverage_pct": 43.8
+        }
+      }
+    },
+    "export": {
+      "ok": true,
+      "preset": "roblox_gltf",
+      "format": "gltf",
+      "files": [
+        {
+          "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\export\\SM_GiftBoxCluster.glb",
+          "ok": true,
+          "kb": 1401.4,
+          "objects": [
+            "SM_GiftBoxCluster"
+          ],
+          "summary": {
+            "nodes": 1,
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "animations": 0,
+            "skins": 0,
+            "tris": 3192,
+            "extensions": [],
+            "animation_names": []
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\7b02579d-d57e-4d90-be82-8c43d13d4309\\christmas_overlay_kit_lineup.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\03_ChristmasOverlayKit\\review_lineup.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\7b02579d-d57e-4d90-be82-8c43d13d4309\\christmas_overlay_kit_closeup.png"
+  ]
+}
