@@ -11,13 +11,26 @@
 
 Complete 3D chibi anime **Happy Pig Farm Shopkeeper** character modeled, textured, rigged, animated, and equipped with an in-Blender proximity greeting test scene and verification cameras inside **`HappyPigFarm_Shopkeeper.blend`** (local workspace paths — `.blend` binary excluded from Git per `.gitignore`):
 
-- Primary `.blend` file: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper.blend` (`7.29 MB`, all 14 images packed, `0` unpacked)
+- Primary `.blend` file (Master v2): `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper.blend` (`13.49 MB`, all 14 images packed, `0` unpacked)
 - Root convenience copy: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper.blend`
+- Pre-remodel backup: `D:\ModelPigHappyPigFarm\HappyPigFarm_Shopkeeper\HappyPigFarm_Shopkeeper_v1_backup.blend` (`7.29 MB`)
 
-### Final Visual Polish Pass (2026-12-07)
-- **Head, Side Profile, Eyes & Hair**: Sculpted soft anime forehead-to-bridge curve with upturned chibi button nose, flush amber-brown eyes with soft round innocent upper lashes + 3 dainty outer spikes, crisp white upper teeth crescent + pink tongue (zero chin skin clipping), back-only hair dome + lush overlapping heart-parted front bangs & continuous sweeping side-temple curtain clamped strictly inside the 33°-tilted cream beret rim (`0` hair poke-through), and elevated plump multi-petal beret roses.
-- **Shoulders, Peter-Pan Collar & Red Bow**: Corrected blouse bodice X/Y axis for broad smooth sloping shoulders flowing into closed puff sleeves (`0` hollow shoulder holes), sculpted flat two-flap scalloped Peter-Pan collar, full red ribbon bow with circular gold brooch & hanging tails cleanly above the 2 gold bib buttons and gold suspender buckles.
-- **Both Hands & Wrist Cuffs**: Re-sculpted seamless anatomical chibi hands (`0.0017 m` Voxel Remesh + 6-iter Smooth) with plump naturally curled thumb & 4 soft curved fingers (zero wrist box step, zero starfish rake), plus plush 8-scallop cream wrist cuffs seated snugly at the wrist.
+### Master v2 Art-Direction Remodel (`FACE.md` + `/blender-sculpting` + `/blender-facial-shapekeys` + `/blender-hair-grooming`)
+- **Dimensional Sculpted Head, Attached Ears & Expressive Face**:
+  - Voxel-fused Head + Seamlessly Attached Cupped Ears (`0.0030 m` remesh + 4-iter smooth) with sculpted inner ear concha, plump apple cheeks (readable in Front & 3/4 Front), short rounded chin, cute upturned chibi button nose, and real recessed 3D mouth cavity.
+  - Upgraded soulful amber-brown eyes (`T_Shopkeeper_Eye.png`) with sleek tapered dark-chocolate 3D upper eyelashes, outer cat-wing + 4 dainty lash spikes + delicate lower lash line, wider joyful open "D" smile with forward-corrected normals, white upper teeth crescent & warm coral tongue, plus rosy cheek blush + anime highlight dots.
+  - Added **`FACE.md` Eye Rig** (`Eye.L` / `Eye.R` Damped Track -> world-space `Eye_LookTarget`), **exponential non-linear blink profile** (`0, .45, 1, 1, .55, .25, .10, .03, 0`), and Shape Keys: `Basis`, `Blink`, `eyeBlinkLeft`, `eyeBlinkRight`, `Smile_Wide`, `lips_closed`.
+- **Lower Slouchy Cream Beret, Layered Bangs & Interlocking Woven Plait Braids**:
+  - Lowered & softened cream beret dome (`BERET_RZ = 0.146`, 35° slouch back, crown at `Z = 1.178 m`), zero hair poke-through on dome or rim piping, blush inner pleated lining, high-res 6×7 curled velvety multi-petal roses.
+  - Replaced rope-twist braids with **13 interlocking pillowy heart-plait lobes per braid** tapering smoothly from thick roots down to waist-level pink bows (`Z = 0.558`) with 3 plush curled tail tufts.
+  - Added stylized hair-strand clump flutes on layered bangs & sweeping cheek locks (all roots tucked deep inside beret crown, revealing eyebrows, eyes & attached ears).
+- **Sloped Gathered Puff Sleeves, Exact Bodice, Delicate Lace Apron, Deep Pleats & Voluminous Back Bow**:
+  - Reshaped puff sleeves from smooth balls into downward-sloping teardrop puffs with sculpted radial cloth gather pleats at shoulder & elbow cinch + scalloped white cuffs.
+  - Matched exact reference bodice layout: flat 2-flap scalloped Peter-Pan collar -> red bow + circular gold brooch -> white blouse placket + 1st gold button -> lower pink bib (`Z = 0.54..0.598`) + 2nd gold button -> berry-pink upper straps + gold rectangular buckles -> soft pink lower straps.
+  - Replaced chunky apron border with thin 22-scallop flat white lace edging, softened plaid contrast (`T_Shopkeeper_PlaidSkirt.png`) while deepening 18 3D skirt pleats, refined leather satchel pouches, and sculpted voluminous pinched back waist bow with rippling ribbon tails.
+- **Luminous Warm Cream Studio & Harmonized AO Materials**:
+  - Warm ivory studio backdrop (`#FBF5EC` via Light Path camera ray), warm AO crevice shading on hair, braids, cloth folds, leather sheen & burnished brass highlights.
+- **Preserved Rig (`55` bones, all original names kept), `Idle`/`Greet` Actions & `Proximity_Greeting.py` Demo (`verify_reopen.py` 100% PASS)**.
 
 ### Key Features Implemented & Verified
 1. **4-View Silhouette-Matched Character Modeling (`19` meshes, `Z = 0.000..1.216 m`)**:

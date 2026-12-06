@@ -66,8 +66,13 @@ def build_armature():
     add_bone("Neck",  (0, 0, 0.695), (0, 0, 0.745),   parent="Chest", connect=True, deform=True)
     add_bone("Head",  (0, 0, 0.745), (0, 0, 1.060),   parent="Neck", connect=True,  deform=True)
 
-    # Face control bone (holds Blink & Smile_Wide custom properties for Action/NLA sync)
+    # Face control bone (holds Blink, Smile_Wide, lips_closed custom properties for Action/NLA sync)
     add_bone("CTRL_Face", (0.0, -0.24, 0.87), (0.0, -0.32, 0.87), parent="Head", connect=False, deform=False)
+
+    # FACE.md § Eyes: Eye.L / Eye.R centered on face-curvature pivot so gaze slides tangentially without clipping!
+    for side, sfx in [(1, ".L"), (-1, ".R")]:
+        add_bone(f"Eye{sfx}", (side * 0.072, -0.035, 0.854), (side * 0.082, -0.175, 0.854),
+                 parent="Head", connect=False, deform=True)
 
     # --- TWIN BRAIDS (3+ independent segments per side: root, mid, tie-bow, curled tip!) ---
     for side, sfx in [(1, ".L"), (-1, ".R")]:
@@ -153,10 +158,21 @@ def build_armature():
             c_braid.assign(b)
         elif b.name.startswith("IK_") or b.name.startswith("MCH_") or b.name.startswith("Pole_") or b.name == "Root":
             c_ik.assign(b)
-        elif b.name == "CTRL_Face":
+        elif b.name == "CTRL_Face" or b.name.startswith("Eye."):
             c_face.assign(b)
         else:
             c_def.assign(b)
+
+    # FACE.md § Eyes: Create world-space Eye_LookTarget Empty (~1.7x camera distance in front of eyes!)
+    old_et = bpy.data.objects.get("Eye_LookTarget")
+    if old_et:
+        bpy.data.objects.remove(old_et, do_unlink=True)
+    eye_tgt = bpy.data.objects.new("Eye_LookTarget", None)
+    eye_tgt.empty_display_type = 'CIRCLE'
+    eye_tgt.empty_display_size = 0.14
+    eye_tgt.location = (0.0, -3.20, 0.86)
+    eye_tgt.show_name = True
+    col_rig.objects.link(eye_tgt)
 
     # --- POSE MODE: CONSTRAINTS (FOOT IK + HEEL ROLL + FACE DRIVERS) ---
     bpy.ops.object.mode_set(mode='POSE')
@@ -195,11 +211,21 @@ def build_armature():
         crot.target_space = 'WORLD'
         crot.owner_space = 'WORLD'
 
-    # Setup Face Control custom properties on CTRL_Face
+    # FACE.md § Eyes: Eye.L / Eye.R Damped Track to world-space Eye_LookTarget (subtle VOR + gaze tracking!)
+    for sfx in (".L", ".R"):
+        eb_pose = pb[f"Eye{sfx}"]
+        dt = eb_pose.constraints.new('DAMPED_TRACK')
+        dt.name = "Eye_LookTrack"
+        dt.target = eye_tgt
+        dt.track_axis = 'TRACK_Y'
+        dt.influence = 0.25  # subtle flush anime gaze tracking (keeps curved iris seamlessly inside socket!)
+
+    # Setup Face Control custom properties on CTRL_Face (per /blender-facial-shapekeys & FACE.md)
     cf = pb["CTRL_Face"]
     for prop_name, desc in [
         ("Blink", "0 = open sparkling eyes, 1 = closed blink"),
         ("Smile_Wide", "0 = standard smile, 1 = wider welcoming shopkeeper smile"),
+        ("lips_closed", "0 = happy open smile (Basis), 1 = closed smiling lip line (FACE.md)"),
     ]:
         cf[prop_name] = 0.0
         ui = cf.id_properties_ui(prop_name)
@@ -211,7 +237,7 @@ def build_armature():
     head_obj = bpy.data.objects.get("Mesh_Head_Face")
     if head_obj and head_obj.data.shape_keys:
         sk = head_obj.data.shape_keys
-        for prop_name in ("Blink", "Smile_Wide"):
+        for prop_name in ("Blink", "Smile_Wide", "lips_closed"):
             kb = sk.key_blocks.get(prop_name)
             if kb:
                 kb.driver_remove("value")
@@ -293,10 +319,9 @@ def attach_armature(obj, arm_obj):
 
 
 def skin_all_meshes(arm_obj):
-    # 1) Rigid 100% Head-weighted meshes (BERET, ROSES, HEAD, EYES, HEAD HAIR -> ZERO hair clipping on tilt!)
+    # 1) Rigid 100% Head-weighted meshes (BERET, ROSES, HEAD, HEAD HAIR -> ZERO hair clipping on tilt!)
     for mname in (
         "Mesh_Head_Face",
-        "Mesh_Eyes",
         "Mesh_Beret_Dome",
         "Mesh_Beret_Roses",
         "Mesh_Beret_InnerRuffle",
@@ -305,6 +330,17 @@ def skin_all_meshes(arm_obj):
         obj = bpy.data.objects.get(mname)
         if obj:
             bind_rigid(obj, arm_obj, "Head")
+
+    # 1b) Mesh_Eyes weighted cleanly to Eye.L (+X) & Eye.R (-X) for FACE.md Eye_LookTarget gaze tracking!
+    eyes_obj = bpy.data.objects.get("Mesh_Eyes")
+    if eyes_obj:
+        eyes_obj.vertex_groups.clear()
+        vg_el = eyes_obj.vertex_groups.new(name="Eye.L")
+        vg_er = eyes_obj.vertex_groups.new(name="Eye.R")
+        for v in eyes_obj.data.vertices:
+            wp = eyes_obj.matrix_world @ v.co
+            (vg_el if wp.x >= 0 else vg_er).add([v.index], 1.0, 'REPLACE')
+        attach_armature(eyes_obj, arm_obj)
 
     # 2) Twin Braids: smoothly weighted along Head -> Braid_01 -> Braid_02 -> Braid_03 -> Braid_Tip per side!
     braids_obj = bpy.data.objects.get("Mesh_Hair_Braids")

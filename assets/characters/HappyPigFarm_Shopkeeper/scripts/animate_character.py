@@ -107,13 +107,24 @@ ANIM_BONES = [
 # ---------------------------------------------------------------------------
 # 1. IDLE ACTION (4.0 seconds = frames 1..121 @ 30 FPS, seamless loop!)
 # ---------------------------------------------------------------------------
+# FACE.md § Blinks: asymmetric exponential blink profile (close 2f accel, hold 1f, open 5f exp)
+FACE_MD_BLINK = [0.0, 0.45, 1.0, 1.0, 0.55, 0.25, 0.10, 0.03, 0.0]
+
+
+def sample_face_md_blink(frame, start_frame):
+    idx = int(round(frame - start_frame))
+    if 0 <= idx < len(FACE_MD_BLINK):
+        return FACE_MD_BLINK[idx]
+    return 0.0
+
+
 def build_idle_action(arm):
     act = ensure_action(arm, "Idle")
     pb = arm.pose.bones
     T = 120.0  # 4.0s at 30 FPS -> frame 121 == frame 1 identically!
 
-    # Key every 2 frames for silky harmonic motion + exact blink frames!
-    sample_frames = sorted(set(list(range(1, 122, 2)) + [58, 59, 60, 61, 62, 63, 64, 65, 66, 121]))
+    # Key every 2 frames + every frame of FACE.md exponential blink (frames 58..66)!
+    sample_frames = sorted(set(list(range(1, 122, 2)) + list(range(58, 67)) + [121]))
     for f in sample_frames:
         reset_pose(arm)
         t_norm = ((f - 1) % 120) / T  # exact 0.0 at both f=1 and f=121!
@@ -186,16 +197,8 @@ def build_idle_action(arm):
         pb["BackBow.L"].rotation_euler = (math.radians(-2.2 * breath), math.radians(2.0 * math.sin(ph1 - 0.6)), 0.0)
         pb["BackBow.R"].rotation_euler = (math.radians(-2.2 * breath), math.radians(2.0 * math.sin(ph1 - 0.6)), 0.0)
 
-        # Natural 1 blink during 4s loop (frames 58..66)
-        blink_val = 0.0
-        if 58 < f < 66:
-            if f <= 61:
-                blink_val = smoothstep((f - 58) / 3.0)
-            elif f <= 63:
-                blink_val = 1.0
-            else:
-                blink_val = 1.0 - smoothstep((f - 63) / 3.0)
-        pb["CTRL_Face"]["Blink"] = blink_val
+        # Natural 1 blink during 4s loop using FACE.md exponential curve (0, .45, 1, 1, .55, .25, .10, .03, 0)
+        pb["CTRL_Face"]["Blink"] = sample_face_md_blink(f, 58)
         pb["CTRL_Face"]["Smile_Wide"] = 0.0
 
         key_pose_bones(arm, f, ANIM_BONES, include_loc=("Hips", "IK_Foot.L", "IK_Foot.R"))
@@ -262,16 +265,8 @@ def build_greet_action(arm):
         smile_out = 1.0 - ease_in_out(t, 56.0, 68.0)
         pb["CTRL_Face"]["Smile_Wide"] = smile_in * smile_out
 
-        # Quick happy natural blink while settling back (frames 56..63)
-        blink_v = 0.0
-        if 56.0 < t < 63.0:
-            if t <= 59.0:
-                blink_v = smoothstep((t - 56.0) / 3.0)
-            elif t <= 60.5:
-                blink_v = 1.0
-            else:
-                blink_v = 1.0 - smoothstep((t - 60.5) / 2.5)
-        pb["CTRL_Face"]["Blink"] = blink_v
+        # Natural happy FACE.md exponential blink while settling back (frames 56..64)
+        pb["CTRL_Face"]["Blink"] = sample_face_md_blink(f, 56)
 
         # --- BEAT 2 (10..24) & BEAT 4 (52..64): Weight shift to LEFT leg + RIGHT heel lift! ---
         shift_in  = ease_in_out(t, 9.0, 23.0)

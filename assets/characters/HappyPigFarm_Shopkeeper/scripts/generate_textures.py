@@ -105,97 +105,100 @@ def draw_piggy_emblem(draw: ImageDraw.ImageDraw, cx: float, cy: float, scale: fl
 def make_face_texture():
     S = 1024
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / S
-    # Base warm soft chibi peach skin (#FFE0CC)
-    r = np.full((S, S), 1.00, dtype=np.float32)
-    g = np.full((S, S), 0.875, dtype=np.float32)
-    b = np.full((S, S), 0.795, dtype=np.float32)
+    # Warm velvety chibi peach skin (#FDE0CB) with soft forehead & jawline warmth
+    r = np.full((S, S), 0.992, dtype=np.float32)
+    g = np.full((S, S), 0.865, dtype=np.float32)
+    b = np.full((S, S), 0.780, dtype=np.float32)
 
-    # Subtle top-forehead warm peach shadow & chin softness
-    forehead = np.clip((0.26 - y) / 0.26, 0.0, 1.0) ** 1.6
-    r -= forehead * 0.05
+    forehead = np.clip((0.28 - y) / 0.28, 0.0, 1.0) ** 1.5
+    r -= forehead * 0.04
     g -= forehead * 0.08
     b -= forehead * 0.07
 
-    # Warm rosy chibi cheeks (mapped cleanly around UV x=0.30 & 0.70, PIL y=0.56 -> Blender v=0.44 right below eyes!)
-    for cx in (0.305, 0.695):
-        cy = 0.565
-        d2 = ((x - cx) / 0.115) ** 2 + ((y - cy) / 0.065) ** 2
-        blush = np.exp(-d2 * 1.55) * 0.68
-        r = r * (1.0 - blush) + 1.00 * blush
-        g = g * (1.0 - blush) + 0.48 * blush
-        b = b * (1.0 - blush) + 0.50 * blush
+    # Lush warm coral-pink chibi cheek blush directly below eyes (UV x=0.28 & 0.72, PIL y=0.58)
+    for cx in (0.285, 0.715):
+        cy = 0.585
+        d2 = ((x - cx) / 0.125) ** 2 + ((y - cy) / 0.072) ** 2
+        blush = np.exp(-d2 * 1.45) * 0.64
+        r = r * (1.0 - blush) + 0.99 * blush
+        g = g * (1.0 - blush) + 0.46 * blush
+        b = b * (1.0 - blush) + 0.48 * blush
 
-    # Subtle cute diagonal blush hatch strokes inside cheek glow
     arr = np.stack([r, g, b], axis=-1)
     img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), "RGB")
     draw = ImageDraw.Draw(img, "RGBA")
-    for cx_u in (0.305, 0.695):
-        for off in (-0.032, 0.0, 0.032):
+    # Dainty diagonal anime blush lines + cute tiny cheek specular dot (matches target reference!)
+    for side_idx, cx_u in enumerate((0.285, 0.715)):
+        for off in (-0.036, -0.012, 0.012, 0.036):
             px = int((cx_u + off) * S)
-            py = int(0.565 * S)
-            draw.line([(px - 7, py + 12), (px + 7, py - 12)], fill=(238, 92, 108, 125), width=4)
+            py = int(0.588 * S)
+            draw.line([(px - 5, py + 13), (px + 5, py - 13)], fill=(235, 90, 102, 105), width=3)
+        # Cute little white glossy cheek dot on outer upper blush
+        dot_x = int((cx_u + (-0.065 if side_idx == 0 else 0.065)) * S)
+        dot_y = int(0.575 * S)
+        draw.ellipse([dot_x - 7, dot_y - 5, dot_x + 7, dot_y + 5], fill=(255, 250, 248, 175))
 
-    # Tiny warm nose dot highlight at center
-    nx, ny = int(0.50 * S), int(0.565 * S)
-    draw.ellipse([nx - 8, ny - 5, nx + 8, ny + 5], fill=(240, 178, 152, 110))
-    img = img.filter(ImageFilter.GaussianBlur(radius=1.5))
+    # Subtle warm nose tip shadow dot
+    nx, ny = int(0.50 * S), int(0.555 * S)
+    draw.ellipse([nx - 7, ny - 4, nx + 7, ny + 4], fill=(232, 162, 134, 110))
+    img = img.filter(ImageFilter.GaussianBlur(radius=1.4))
     img.save(os.path.join(OUT_DIR, "T_Shopkeeper_Face.png"))
 
 
 def make_eye_texture():
-    """Sparkling amber-brown anime eye matching reference."""
+    """Soulful warm amber-brown anime eye filling iris generously (soft cute look, NOT startled circles!)."""
     S = 1024
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / S
-    cx, cy = 0.5, 0.5
-    dx = (x - cx) / 0.34
-    dy = (y - cy) / 0.38
+    cx, cy = 0.50, 0.52
+    # Larger soft iris radius (0.39 x 0.43) so white sclera stays subtle and warm like target reference!
+    dx = (x - cx) / 0.39
+    dy = (y - cy) / 0.42
     rad = np.sqrt(dx * dx + dy * dy)
     ang = np.arctan2(dy, dx)
 
-    # Clean warm white sclera with soft upper eyelid shadow
-    r = np.full((S, S), 0.995, dtype=np.float32)
-    g = np.full((S, S), 0.985, dtype=np.float32)
-    b = np.full((S, S), 0.975, dtype=np.float32)
-    top_sh = np.clip((0.36 - y) / 0.25, 0.0, 1.0)
-    r -= top_sh * 0.08
-    g -= top_sh * 0.09
-    b -= top_sh * 0.06
+    # Warm ivory sclera with rich upper-eyelid cast shadow (removes harsh stark-white ring!)
+    r = np.full((S, S), 0.990, dtype=np.float32)
+    g = np.full((S, S), 0.975, dtype=np.float32)
+    b = np.full((S, S), 0.962, dtype=np.float32)
+    top_sh = np.clip((0.44 - y) / 0.30, 0.0, 1.0) ** 1.15
+    r -= top_sh * 0.16
+    g -= top_sh * 0.18
+    b -= top_sh * 0.15
 
-    # Iris gradient: rich espresso brown at top -> warm amber -> glowing honey gold crescent at bottom
-    iris_mask = np.clip((1.0 - rad) * 24.0, 0.0, 1.0)
-    v_iris = np.clip((y - 0.14) / 0.72, 0.0, 1.0)
-    # Fine radial iris fibers
-    fibers = 0.04 * np.sin(ang * 36.0) + 0.025 * np.cos(ang * 64.0)
+    # Rich espresso top -> warm chestnut amber mid -> glowing golden-honey crescent bottom!
+    iris_mask = np.clip((1.0 - rad) * 26.0, 0.0, 1.0)
+    v_iris = np.clip((y - 0.14) / 0.74, 0.0, 1.0)
+    fibers = 0.035 * np.sin(ang * 32.0) + 0.020 * np.cos(ang * 58.0)
 
-    ir = 0.18 + 0.72 * (v_iris ** 1.15) + fibers
-    ig = 0.07 + 0.50 * (v_iris ** 1.45) + fibers * 0.7
-    ib = 0.03 + 0.14 * (v_iris ** 1.75)
+    ir = 0.14 + 0.76 * (v_iris ** 1.25) + fibers
+    ig = 0.05 + 0.50 * (v_iris ** 1.55) + fibers * 0.65
+    ib = 0.02 + 0.11 * (v_iris ** 1.85)
 
-    # Bright golden-amber lower crescent glow
-    cres_d = np.sqrt(((x - 0.50) / 0.22) ** 2 + ((y - 0.67) / 0.14) ** 2)
-    cres = np.clip(1.0 - cres_d, 0.0, 1.0) ** 1.4 * iris_mask
-    ir = np.clip(ir + cres * 0.36, 0.0, 1.0)
-    ig = np.clip(ig + cres * 0.42, 0.0, 1.0)
-    ib = np.clip(ib + cres * 0.16, 0.0, 1.0)
+    # Luminous golden-amber lower crescent glow
+    cres_d = np.sqrt(((x - 0.50) / 0.28) ** 2 + ((y - 0.72) / 0.16) ** 2)
+    cres = np.clip(1.0 - cres_d, 0.0, 1.0) ** 1.3 * iris_mask
+    ir = np.clip(ir + cres * 0.40, 0.0, 1.0)
+    ig = np.clip(ig + cres * 0.44, 0.0, 1.0)
+    ib = np.clip(ib + cres * 0.12, 0.0, 1.0)
 
-    # Dark limbal ring around outer iris edge
-    ring = np.clip((rad - 0.80) / 0.20, 0.0, 1.0) * iris_mask
-    ir *= (1.0 - ring * 0.72)
-    ig *= (1.0 - ring * 0.78)
-    ib *= (1.0 - ring * 0.78)
+    # Deep dark chocolate limbal ring
+    ring = np.clip((rad - 0.81) / 0.19, 0.0, 1.0) * iris_mask
+    ir *= (1.0 - ring * 0.78)
+    ig *= (1.0 - ring * 0.84)
+    ib *= (1.0 - ring * 0.84)
 
-    # Deep dark brown-black pupil
-    p_rad = np.sqrt(((x - 0.50) / 0.15) ** 2 + ((y - 0.49) / 0.18) ** 2)
-    pupil = np.clip((1.0 - p_rad) * 18.0, 0.0, 1.0)
-    ir = ir * (1.0 - pupil) + 0.11 * pupil
-    ig = ig * (1.0 - pupil) + 0.04 * pupil
-    ib = ib * (1.0 - pupil) + 0.02 * pupil
+    # Rich espresso-black centered pupil
+    p_rad = np.sqrt(((x - 0.50) / 0.17) ** 2 + ((y - 0.50) / 0.20) ** 2)
+    pupil = np.clip((1.0 - p_rad) * 20.0, 0.0, 1.0)
+    ir = ir * (1.0 - pupil) + 0.09 * pupil
+    ig = ig * (1.0 - pupil) + 0.03 * pupil
+    ib = ib * (1.0 - pupil) + 0.015 * pupil
 
-    # Upper eyelid cast shadow over top 35% of iris
-    lid_sh = np.clip((0.40 - y) / 0.24, 0.0, 1.0) * iris_mask
-    ir *= (1.0 - lid_sh * 0.55)
-    ig *= (1.0 - lid_sh * 0.62)
-    ib *= (1.0 - lid_sh * 0.62)
+    # Soft upper-lash shadow across top 40% of iris
+    lid_sh = np.clip((0.46 - y) / 0.28, 0.0, 1.0) * iris_mask
+    ir *= (1.0 - lid_sh * 0.62)
+    ig *= (1.0 - lid_sh * 0.68)
+    ib *= (1.0 - lid_sh * 0.68)
 
     r = r * (1.0 - iris_mask) + ir * iris_mask
     g = g * (1.0 - iris_mask) + ig * iris_mask
@@ -205,35 +208,33 @@ def make_eye_texture():
     img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), "RGB")
     draw = ImageDraw.Draw(img, "RGBA")
 
-    # Crisp anime specular catchlights!
-    # Main large upper-left white catchlight
-    draw.ellipse([int(0.32 * S), int(0.26 * S), int(0.49 * S), int(0.43 * S)], fill=(255, 255, 255, 250))
-    # Secondary small lower-right sparkle dot
-    draw.ellipse([int(0.61 * S), int(0.58 * S), int(0.69 * S), int(0.66 * S)], fill=(255, 252, 235, 235))
-    # Tiny upper-right accent dot
-    draw.ellipse([int(0.60 * S), int(0.31 * S), int(0.65 * S), int(0.36 * S)], fill=(255, 255, 255, 210))
+    # Crisp anime catchlights matching reference!
+    draw.ellipse([int(0.28 * S), int(0.24 * S), int(0.49 * S), int(0.44 * S)], fill=(255, 255, 255, 252))
+    draw.ellipse([int(0.61 * S), int(0.61 * S), int(0.71 * S), int(0.70 * S)], fill=(255, 250, 228, 240))
+    draw.ellipse([int(0.60 * S), int(0.29 * S), int(0.66 * S), int(0.35 * S)], fill=(255, 255, 255, 215))
 
     img = img.filter(ImageFilter.GaussianBlur(radius=1.0))
     img.save(os.path.join(OUT_DIR, "T_Shopkeeper_Eye.png"))
 
 
 def make_hair_texture():
-    """Vibrant rose-pink anime hair with vertical strands & angel-ring sheen."""
+    """Vibrant glossy rose-pink anime hair with rich root-to-tip depth & angel-ring sheen."""
     S = 1024
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / S
-    # Rich pink base (#F35B8E) -> deeper berry rose at roots & tips (#D4366E)
     strand = (
-        0.045 * np.sin(x * 2.0 * math.pi * 42.0)
-        + 0.025 * np.sin(x * 2.0 * math.pi * 89.0 + 1.3)
-        + 0.015 * np.cos(x * 2.0 * math.pi * 145.0)
+        0.042 * np.sin(x * 2.0 * math.pi * 34.0)
+        + 0.022 * np.sin(x * 2.0 * math.pi * 73.0 + 1.3)
+        + 0.012 * np.cos(x * 2.0 * math.pi * 121.0)
     )
-    # Soft glossy angel-ring highlight band across mid-upper hair
-    halo = np.exp(-((y - 0.38) / 0.10) ** 2) * (0.20 + 0.14 * np.sin(x * 2.0 * math.pi * 16.0) ** 2)
-    tip_dark = np.clip((y - 0.72) / 0.28, 0.0, 1.0) * 0.14
+    # Deeper berry-rose root & tip darkening for lush 3D volume!
+    root_dark = np.clip((0.18 - y) / 0.18, 0.0, 1.0) * 0.16
+    tip_dark  = np.clip((y - 0.70) / 0.30, 0.0, 1.0) * 0.18
+    # Bright silky pastel-pink angel-ring highlight across upper-mid hair!
+    halo = np.exp(-((y - 0.35) / 0.095) ** 2) * (0.24 + 0.15 * np.sin(x * 2.0 * math.pi * 12.0) ** 2)
 
-    r = np.clip(0.955 + strand * 0.5 + halo * 0.10 - tip_dark * 0.6, 0.0, 1.0)
-    g = np.clip(0.365 + strand * 0.8 + halo * 0.42 - tip_dark * 0.9, 0.0, 1.0)
-    b = np.clip(0.565 + strand * 0.7 + halo * 0.34 - tip_dark * 0.6, 0.0, 1.0)
+    r = np.clip(0.955 + strand * 0.45 + halo * 0.12 - (root_dark + tip_dark) * 0.55, 0.0, 1.0)
+    g = np.clip(0.340 + strand * 0.75 + halo * 0.46 - (root_dark + tip_dark) * 0.85, 0.0, 1.0)
+    b = np.clip(0.545 + strand * 0.65 + halo * 0.38 - (root_dark + tip_dark) * 0.55, 0.0, 1.0)
 
     arr = np.stack([r, g, b], axis=-1)
     Image.fromarray((arr * 255).astype(np.uint8), "RGB").save(os.path.join(OUT_DIR, "T_Shopkeeper_Hair.png"))
@@ -313,56 +314,61 @@ def make_apron_texture():
 
 
 def make_plaid_skirt_texture():
-    """Rich crimson-rose & pink tartan/plaid pattern matching the reference skirt!"""
+    """Refined subtle rose-crimson tartan plaid so 3D sculpted skirt pleats read super clearly!"""
     S = 1024
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / S
-    # Repeat 6x horizontally, 4x vertically
     u = (x * 6.0) % 1.0
-    v = (y * 4.0) % 1.0
+    v = (y * 3.0) % 1.0
 
-    # Base vibrant crimson-rose pink (#DA4368)
-    r = np.full((S, S), 0.855, dtype=np.float32)
-    g = np.full((S, S), 0.265, dtype=np.float32)
-    b = np.full((S, S), 0.410, dtype=np.float32)
+    # Rich warm crimson-rose base (#D63F64)
+    r = np.full((S, S), 0.840, dtype=np.float32)
+    g = np.full((S, S), 0.245, dtype=np.float32)
+    b = np.full((S, S), 0.390, dtype=np.float32)
 
-    # Deeper berry plaid bands
-    band_u = (np.abs(u - 0.5) < 0.16).astype(np.float32)
-    band_v = (np.abs(v - 0.5) < 0.16).astype(np.float32)
-    dark_band = np.clip(band_u * 0.5 + band_v * 0.5, 0.0, 1.0)
-    r -= dark_band * 0.20
-    g -= dark_band * 0.13
-    b -= dark_band * 0.12
+    # Soft deeper berry plaid checks (subtle tonal weave, not overpowering!)
+    band_u = (np.abs(u - 0.5) < 0.18).astype(np.float32)
+    band_v = (np.abs(v - 0.5) < 0.18).astype(np.float32)
+    dark_band = np.clip(band_u * 0.42 + band_v * 0.42, 0.0, 1.0)
+    r -= dark_band * 0.16
+    g -= dark_band * 0.10
+    b -= dark_band * 0.09
 
-    # Soft blush pink secondary stripes
-    pink_u = ((np.abs(u - 0.22) < 0.04) | (np.abs(u - 0.78) < 0.04)).astype(np.float32)
-    pink_v = ((np.abs(v - 0.22) < 0.04) | (np.abs(v - 0.78) < 0.04)).astype(np.float32)
+    # Soft muted blush accent stripes (gentle woven look)
+    pink_u = ((np.abs(u - 0.22) < 0.032) | (np.abs(u - 0.78) < 0.032)).astype(np.float32)
+    pink_v = ((np.abs(v - 0.22) < 0.032) | (np.abs(v - 0.78) < 0.032)).astype(np.float32)
     light_stripe = np.clip(pink_u + pink_v, 0.0, 1.0)
-    r = r * (1.0 - light_stripe * 0.45) + 0.99 * (light_stripe * 0.45)
-    g = g * (1.0 - light_stripe * 0.45) + 0.68 * (light_stripe * 0.45)
-    b = b * (1.0 - light_stripe * 0.45) + 0.76 * (light_stripe * 0.45)
+    r = r * (1.0 - light_stripe * 0.24) + 0.96 * (light_stripe * 0.24)
+    g = g * (1.0 - light_stripe * 0.24) + 0.58 * (light_stripe * 0.24)
+    b = b * (1.0 - light_stripe * 0.24) + 0.68 * (light_stripe * 0.24)
 
-    # Crisp cream accent pinstripes
-    thin_u = ((np.abs(u - 0.50) < 0.014) | (np.abs(u - 0.04) < 0.012)).astype(np.float32)
-    thin_v = ((np.abs(v - 0.50) < 0.014) | (np.abs(v - 0.04) < 0.012)).astype(np.float32)
+    # Delicate muted rose-cream pinstripes (45% softer than harsh white so 3D pleats stand out!)
+    thin_u = ((np.abs(u - 0.50) < 0.009) | (np.abs(u - 0.03) < 0.008)).astype(np.float32)
+    thin_v = ((np.abs(v - 0.50) < 0.009) | (np.abs(v - 0.03) < 0.008)).astype(np.float32)
     cream = np.clip(thin_u + thin_v, 0.0, 1.0)
-    r = r * (1.0 - cream * 0.72) + 0.99 * (cream * 0.72)
-    g = g * (1.0 - cream * 0.72) + 0.92 * (cream * 0.72)
-    b = b * (1.0 - cream * 0.72) + 0.92 * (cream * 0.72)
+    r = r * (1.0 - cream * 0.34) + 0.98 * (cream * 0.34)
+    g = g * (1.0 - cream * 0.34) + 0.78 * (cream * 0.34)
+    b = b * (1.0 - cream * 0.34) + 0.82 * (cream * 0.34)
 
-    arr = np.stack([np.clip(r, 0, 1), np.clip(g, 0, 1), np.clip(b, 0, 1)], axis=-1)
+    # Subtle vertical top-to-bottom hem gradient for cozy figure shading
+    top_sh = np.clip((0.25 - y) / 0.25, 0.0, 1.0) * 0.14
+    r = np.clip(r - top_sh * 0.6, 0, 1)
+    g = np.clip(g - top_sh * 0.7, 0, 1)
+    b = np.clip(b - top_sh * 0.6, 0, 1)
+
+    arr = np.stack([r, g, b], axis=-1)
     Image.fromarray((arr * 255).astype(np.uint8), "RGB").save(os.path.join(OUT_DIR, "T_Shopkeeper_PlaidSkirt.png"))
 
 
 def make_leather_texture():
-    """Warm hand-painted saddle brown leather with subtle pebble grain."""
+    """Warm cognac-brown fantasy leather with rich depth & soft satin grain."""
     S = 512
     rng = np.random.default_rng(42)
-    noise = rng.normal(0.0, 0.022, (S, S)).astype(np.float32)
+    noise = rng.normal(0.0, 0.018, (S, S)).astype(np.float32)
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / S
-    var = 0.03 * np.sin(x * 18.0) * np.cos(y * 14.0) + noise
-    r = np.clip(0.51 + var, 0.0, 1.0)
+    var = 0.035 * np.sin(x * 16.0) * np.cos(y * 12.0) + noise
+    r = np.clip(0.56 + var, 0.0, 1.0)
     g = np.clip(0.28 + var * 0.75, 0.0, 1.0)
-    b = np.clip(0.15 + var * 0.55, 0.0, 1.0)
+    b = np.clip(0.13 + var * 0.50, 0.0, 1.0)
     img = Image.fromarray((np.stack([r, g, b], axis=-1) * 255).astype(np.uint8), "RGB")
     img = img.filter(ImageFilter.GaussianBlur(radius=0.8))
     img.save(os.path.join(OUT_DIR, "T_Shopkeeper_Leather.png"))
