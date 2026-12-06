@@ -84,7 +84,19 @@
 
 ---
 
-## 6. Pending / Recommended Next Steps
+## 6. VIP Overhead Badge Redesign
+- **Generated Asset (`icon_vip_overhead.png` → `assets/ui/icons/icon_vip_overhead.png`)**:
+  - เจนภาพป้าย VIP แบบใหม่สไตล์หรูหรา (royal velvet-purple + กรอบทอง 3D + มงกุฎทองด้านบน) ลบพื้นหลังสีขาวเป็น PNG โปร่งใสขนาด `512×248`
+  - อัปโหลดขึ้น Roblox เป็น `rbxassetid://131392575679478`
+- **`ServerScriptService.Services.PlayerService` (`updateVipOverheadTag`)**:
+  - เปลี่ยนจากกรอบ UI หลายชั้น + `GlowBack` + `VIPTagAura` `ParticleEmitter` ที่ดูรก มาใช้ `ImageLabel` (`ScaleType = Enum.ScaleType.Fit`) แสดง `rbxassetid://131392575679478`
+  - ใช้ขนาดแบบไฮบริด `UDim2.new(1.5, 36, 0.72, 18)` (`MaxDistance = 75`, `StudsOffsetWorldSpace = Vector3.new(0, 2.35, 0)`) เพื่อให้ไม่ฟิกขนาดตายตัวจนใหญ่เกินเวลาซูมเข้าหรือรกหน้าจอ
+- **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`RunService.RenderStepped`)**:
+  - ลดโค้ดแอนิเมชัน `VIPOverheadTag` ให้เหลือเฉพาะการลอยขึ้น-ลงแบบนุ่มนวล (`math.sin(t * 2.4) * 0.04`)
+
+---
+
+## 7. Pending / Recommended Next Steps
 - กด **Play** ใน Roblox Studio เพื่อทดสอบ:
   1. กด `E` ที่วาล์วอาบน้ำหมูสีแดง (ตรวจตำแหน่ง Prompt, แอนิเมชันหมุนวาล์ว และหมูอาบน้ำ)
   2. กด `E` ที่โต๊ะคราฟข้างโรงงาน (ตรวจว่า `openCraftingModal()` เปิดขึ้นมาถูกต้อง)
