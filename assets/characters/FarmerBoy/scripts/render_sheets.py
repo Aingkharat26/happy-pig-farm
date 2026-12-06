@@ -24,7 +24,7 @@ def setup_studio_scene():
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 28
+    scene.cycles.samples = 32
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3
@@ -39,30 +39,30 @@ def setup_studio_scene():
         scene.view_settings.look = "AgX - Punchy"
     except TypeError:
         scene.view_settings.view_transform = "Standard"
-    scene.view_settings.exposure = 0.15
+    scene.view_settings.exposure = 0.16
 
-    # Soft bright sky-blue-cream studio world
+    # Clean bright cheerful sky-cream studio world
     world = bpy.data.worlds.new("StudioWorld")
     scene.world = world
     nt = world.node_tree
     nt.nodes.clear()
     bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Color"].default_value = (0.76, 0.84, 0.94, 1.0)
-    bg.inputs["Strength"].default_value = 0.72
+    bg.inputs["Color"].default_value = (0.90, 0.93, 0.97, 1.0)
+    bg.inputs["Strength"].default_value = 0.78
     out = nt.nodes.new("ShaderNodeOutputWorld")
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Soft neutral floor disc for subtle contact shadow under boots
-    bpy.ops.mesh.primitive_circle_add(vertices=64, radius=4.0, fill_type="NGON", location=(0, 0, -0.001))
+    # Soft light neutral studio floor disc for subtle contact shadow under boots
+    bpy.ops.mesh.primitive_circle_add(vertices=64, radius=4.5, fill_type="NGON", location=(0, 0, -0.001))
     floor = bpy.context.active_object
     floor.name = "_StudioFloor"
     fmat = bpy.data.materials.new("_StudioFloorMat")
     bsdf = next(n for n in fmat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Base Color"].default_value = (0.86, 0.89, 0.93, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Base Color"].default_value = (0.92, 0.94, 0.97, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.88
     floor.data.materials.append(fmat)
 
-    # 3-point warm studio lighting
+    # 3-point + soft face-fill warm studio lighting
     def add_area(name, loc, target, energy, size, color):
         ldata = bpy.data.lights.new(name, type="AREA")
         ldata.energy = energy
@@ -75,10 +75,10 @@ def setup_studio_scene():
         lobj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return lobj
 
-    add_area("_KeyLight",  (-1.8, -2.6, 2.5), (0, 0, 0.68), 160.0, 1.6, (1.00, 0.96, 0.90))
-    add_area("_FillLight", ( 2.2, -2.0, 1.8), (0, 0, 0.68),  95.0, 2.2, (0.88, 0.94, 1.00))
-    add_area("_RimLight",  ( 0.6,  2.6, 2.3), (0, 0, 0.75), 115.0, 1.5, (1.00, 0.98, 0.92))
-    add_area("_LowFill",   ( 0.0, -2.2, 0.45),(0, 0, 0.55),  38.0, 1.8, (0.98, 0.96, 0.94))
+    add_area("_KeyLight",  (-1.8, -2.5, 2.4), (0, 0, 0.66), 165.0, 1.8, (1.00, 0.97, 0.92))
+    add_area("_FillLight", ( 2.2, -2.0, 1.7), (0, 0, 0.66), 105.0, 2.4, (0.92, 0.96, 1.00))
+    add_area("_RimLight",  ( 0.5,  2.5, 2.2), (0, 0, 0.72), 130.0, 1.6, (1.00, 0.98, 0.93))
+    add_area("_LowFill",   ( 0.0, -2.3, 0.55),(0, 0, 0.68),  48.0, 2.0, (1.00, 0.97, 0.94))
 
     # Camera
     cam_data = bpy.data.cameras.new("_StudioCam")
