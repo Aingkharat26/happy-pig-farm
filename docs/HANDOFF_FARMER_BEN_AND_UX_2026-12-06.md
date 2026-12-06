@@ -89,10 +89,11 @@
   - เจนภาพป้าย VIP แบบใหม่สไตล์หรูหราพร้อมน้องหมูสวมมงกุฎน่ารักๆ (remaster ป้ายหกเหลี่ยมกรอบทอง 3 มิติ + มงกุฎประดับอัญมณี + พื้นงาช้าง + น้องหมูชมพู) ลบพื้นหลังสีขาวเป็น PNG โปร่งใสขนาด `512×266`
   - อัปโหลดขึ้น Roblox เป็น `rbxassetid://118836294020809`
 - **`ServerScriptService.Services.PlayerService` (`updateVipOverheadTag`)**:
-  - เปลี่ยนจากกรอบ UI หลายชั้น + `GlowBack` + `VIPTagAura` `ParticleEmitter` ที่ดูรก มาใช้ `ImageLabel` (`ScaleType = Enum.ScaleType.Fit`) แสดง `rbxassetid://118836294020809`
-  - ใช้ขนาดแบบไฮบริด `UDim2.new(1.5, 36, 0.72, 18)` (`MaxDistance = 75`, `StudsOffsetWorldSpace = Vector3.new(0, 2.35, 0)`) เพื่อให้ไม่ฟิกขนาดตายตัวจนใหญ่เกินเวลาซูมเข้าหรือรกหน้าจอ
+  - เปลี่ยนจากกรอบ UI หลายชั้น + `GlowBack` ที่ดูรก มาใช้ `ImageLabel` (`ScaleType = Enum.ScaleType.Fit`) แสดง `rbxassetid://118836294020809`
+  - ใช้ขนาดแบบไฮบริด `UDim2.new(1.5, 36, 0.72, 18)` (`MaxDistance = 75`, `StudsOffsetWorldSpace = Vector3.new(0, 2.35, 0)`) เพื่อไม่ฟิกขนาดตายตัวจนใหญ่เกินเวลาซูมเข้าหรือรกหน้าจอ
+  - เพิ่มเอฟเฟกต์เล็กน้อยแบบพอดี: `PulseScale` (`UIScale`), ดาววิบวับ `Sparkle1`/`Sparkle2` (`✦` สีทอง) และ `VIPTagAura` `ParticleEmitter` แบบบางเบา (`Rate = 2`, `Size = 0.09`)
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`RunService.RenderStepped`)**:
-  - ลดโค้ดแอนิเมชัน `VIPOverheadTag` ให้เหลือเฉพาะการลอยขึ้น-ลงแบบนุ่มนวล (`math.sin(t * 2.4) * 0.04`)
+  - ขับแอนิเมชันลอยขึ้น-ลงนุ่มนวล (`math.sin(t * 2.4) * 0.04`), หายใจขยายเบาๆ (`1 ± 0.018`) และกระพริบหมุนดาว `Sparkle1`/`Sparkle2`
 
 ---
 
