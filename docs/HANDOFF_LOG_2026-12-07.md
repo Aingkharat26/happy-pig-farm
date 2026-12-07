@@ -41,6 +41,10 @@
      - `LV4` (`T_ChristmasFarmhouse_LV4_Card`): `rbxassetid://110689142129525`
      - `LV5` (`T_ChristmasFarmhouse_LV5_Card`): `rbxassetid://75689187749604`
    - Updated `StarterPlayer.StarterPlayerScripts.UI.GameHUD` lines `1614–1621` (`FARM_LEVEL_IMAGES`) via `multi_edit`, verified updated source lines, and saved Place (`Version 384`).
+10. **Cleaned Master Preset `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` (Root-Cause Fix for Reappearing Overlays)**:
+    - **Root Cause**: `ServerStorage.SeasonPresets.SeasonSwitcher` clones `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` into `Workspace.World.FarmWorld.HappyPigValley.SeasonOverlay_Christmas` whenever seasons are toggled (`Default` <-> `Christmas`). The master preset in `ServerStorage` still contained the old overlays.
+    - Removed all 27 legacy overlay items (`BarnSnowRoof`, `FactorySnowRoof`, `GateChristmasDecor` across `Farm 1_Christmas`..`Farm 6_Christmas`, `PlazaStalls_Christmas`, and `ChristmasWreaths`/`LampWreath_1..8`) from **both** `Workspace` and `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` so they will not return on season switches.
+    - Verified `BarrelCrate_BackCenter` remains absent and `CraftingTable` positions remain intact across `Farm 1`–`Farm 6`; saved Place (`Version 387`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
