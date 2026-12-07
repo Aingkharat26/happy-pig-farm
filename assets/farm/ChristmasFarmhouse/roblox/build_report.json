@@ -1,0 +1,223 @@
+{
+ "levels": {
+  "1": {
+   "objects": 39,
+   "tris": 9982,
+   "materials": 17,
+   "bbox_min": [
+    -2.44,
+    -1.979,
+    -0.076
+   ],
+   "bbox_max": [
+    2.46,
+    1.74,
+    4.379
+   ],
+   "size_studs": [
+    17.5,
+    13.28,
+    15.91
+   ],
+   "inside_footprint": true,
+   "door_pos": [
+    0.0,
+    -1.2,
+    0.25
+   ],
+   "floating": [],
+   "lights": 3
+  },
+  "2": {
+   "objects": 61,
+   "tris": 12732,
+   "materials": 21,
+   "bbox_min": [
+    -2.44,
+    -1.979,
+    -0.076
+   ],
+   "bbox_max": [
+    4.16,
+    1.74,
+    4.379
+   ],
+   "size_studs": [
+    23.57,
+    13.28,
+    15.91
+   ],
+   "inside_footprint": true,
+   "door_pos": [
+    0.0,
+    -1.2,
+    0.25
+   ],
+   "floating": [],
+   "lights": 4
+  },
+  "3": {
+   "objects": 92,
+   "tris": 18366,
+   "materials": 21,
+   "bbox_min": [
+    -2.44,
+    -1.979,
+    -0.076
+   ],
+   "bbox_max": [
+    4.16,
+    2.795,
+    4.379
+   ],
+   "size_studs": [
+    23.57,
+    17.05,
+    15.91
+   ],
+   "inside_footprint": true,
+   "door_pos": [
+    0.0,
+    -1.2,
+    0.25
+   ],
+   "floating": [],
+   "lights": 6
+  },
+  "4": {
+   "objects": 111,
+   "tris": 22558,
+   "materials": 23,
+   "bbox_min": [
+    -2.44,
+    -2.127,
+    -0.076
+   ],
+   "bbox_max": [
+    4.189,
+    2.812,
+    5.029
+   ],
+   "size_studs": [
+    23.68,
+    17.64,
+    18.23
+   ],
+   "inside_footprint": true,
+   "door_pos": [
+    0.0,
+    -1.2,
+    0.25
+   ],
+   "floating": [],
+   "lights": 7
+  },
+  "5": {
+   "objects": 193,
+   "tris": 39364,
+   "materials": 28,
+   "bbox_min": [
+    -4.18,
+    -2.38,
+    -0.076
+   ],
+   "bbox_max": [
+    4.195,
+    3.262,
+    6.241
+   ],
+   "size_studs": [
+    29.91,
+    20.15,
+    22.56
+   ],
+   "inside_footprint": true,
+   "door_pos": [
+    0.0,
+    -1.2,
+    0.25
+   ],
+   "floating": [],
+   "lights": 12
+  }
+ },
+ "transitions": {
+  "Farmhouse_Upgrade_LV01_LV02": {
+   "frame0_vs_LV01": {
+    "max_err_m": 0.0,
+    "worst": "U12_Barrel",
+    "unmatched": 0
+   },
+   "frame252_vs_LV02": {
+    "max_err_m": 0.0,
+    "worst": "U12_Fence_R2_Side",
+    "unmatched": 0
+   },
+   "action": "Farmhouse_Upgrade_LV01_LV02",
+   "frames": [
+    0,
+    252
+   ],
+   "bones": 28,
+   "animated_components": 27
+  },
+  "Farmhouse_Upgrade_LV02_LV03": {
+   "frame0_vs_LV02": {
+    "max_err_m": 0.0,
+    "worst": "U23_Fence_R2_Side",
+    "unmatched": 0
+   },
+   "frame288_vs_LV03": {
+    "max_err_m": 0.0,
+    "worst": "U23_Crate_3",
+    "unmatched": 0
+   },
+   "action": "Farmhouse_Upgrade_LV02_LV03",
+   "frames": [
+    0,
+    288
+   ],
+   "bones": 56,
+   "animated_components": 55
+  },
+  "Farmhouse_Upgrade_LV03_LV04": {
+   "frame0_vs_LV03": {
+    "max_err_m": 1e-06,
+    "worst": "U34_Crate_3",
+    "unmatched": 0
+   },
+   "frame312_vs_LV04": {
+    "max_err_m": 0.0,
+    "worst": "U34_Sack_2",
+    "unmatched": 0
+   },
+   "action": "Farmhouse_Upgrade_LV03_LV04",
+   "frames": [
+    0,
+    312
+   ],
+   "bones": 85,
+   "animated_components": 84
+  },
+  "Farmhouse_Upgrade_LV04_LV05": {
+   "frame0_vs_LV04": {
+    "max_err_m": 1e-06,
+    "worst": "U45_Crate_3",
+    "unmatched": 0
+   },
+   "frame360_vs_LV05": {
+    "max_err_m": 1e-06,
+    "worst": "U45_Wind5_Blade_3",
+    "unmatched": 0
+   },
+   "action": "Farmhouse_Upgrade_LV04_LV05",
+   "frames": [
+    0,
+    360
+   ],
+   "bones": 104,
+   "animated_components": 103
+  }
+ },
+ "warnings": []
+}

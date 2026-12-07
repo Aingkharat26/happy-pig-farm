@@ -23,6 +23,6 @@ Every time you modify, fix, or add assets, scripts, UI, or Roblox Studio configu
 2. **Respect `.gitignore`**:
    - Keep `.md`, `.lua`, `.py`, `.json`, `.rbxmx`, and `.png` textures/renders/UI assets organized under `assets/`, `docs/`, and `tools/`. Do **not** force-add heavy binaries excluded by `.gitignore` (`.blend`, `.glb`, `.fbx`).
 
-3. **Commit & Push to `origin/main` (`https://github.com/Aingkharat26/happy-pig-farm`)**:
-   - Stage, commit with a clear message, and push to `origin/main`.
+3. **Commit & Push to `origin/DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)**:
+   - Ensure you are on branch `DrNeet-DEV`, stage, commit with a clear message, and push to `origin/DrNeet-DEV`. Do **not** push directly to `main` unless explicitly requested.
    - If `git push` cannot complete non-interactively due to credential prompt, inform the user to push via **Fork**.
