@@ -30,6 +30,17 @@
 7. **Removed Floating `GateChristmasDecor` (`Farm 1`–`Farm 6`) & `PlazaStalls_Christmas`**:
    - Destroyed `GateChristmasDecor` across `Farm 1_Christmas`..`Farm 6_Christmas` (floating wreath/snowballs/string lights from the pre-remodel gate) and `PlazaStalls_Christmas` (`StallSnow_1..4` floating snow slabs on the Plaza market stalls) inside `SeasonOverlay_Christmas.BuildingChristmasOverlays`.
    - Verified visually in Studio (`assets/plaza/renders/plaza_stall_clean.jpg`) and saved Place (`Version 382`).
+8. **Removed Floating Plaza Corner Wreaths (`LampWreath_1`–`LampWreath_8`)**:
+   - Destroyed all 8 `LampWreath_1`..`LampWreath_8` models inside `Workspace.World.FarmWorld.HappyPigValley.SeasonOverlay_Christmas.ChristmasWreaths` (`Remaining: 0`) that were floating at the corners of `CommunityPlaza`.
+   - Verified visually in Studio (`assets/plaza/renders/plaza_wreaths_removed.jpg`) and saved Place (`Version 383`).
+9. **Updated `FARM_LEVEL_IMAGES` in `GameHUD` (`Lv1.png`–`Lv5.png`)**:
+   - Uploaded all 5 custom Christmas Farmhouse LV1–LV5 UI card images (`assets/ui/farmhouse/Lv1.png`..`Lv5.png`) via Roblox Open Cloud (`Approved`):
+     - `LV1` (`T_ChristmasFarmhouse_LV1_Card`): `rbxassetid://112724363788714`
+     - `LV2` (`T_ChristmasFarmhouse_LV2_Card`): `rbxassetid://72372039557270`
+     - `LV3` (`T_ChristmasFarmhouse_LV3_Card`): `rbxassetid://91440318762229`
+     - `LV4` (`T_ChristmasFarmhouse_LV4_Card`): `rbxassetid://110689142129525`
+     - `LV5` (`T_ChristmasFarmhouse_LV5_Card`): `rbxassetid://75689187749604`
+   - Updated `StarterPlayer.StarterPlayerScripts.UI.GameHUD` lines `1614–1621` (`FARM_LEVEL_IMAGES`) via `multi_edit`, verified updated source lines, and saved Place (`Version 384`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
