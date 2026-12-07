@@ -86,6 +86,14 @@ Built 1:1 on the unified `P001` v2 topology & 24-bone rig (`assets/pigs/NormalPi
   - Gameplay checks: Admin spawn, `GrowAllAdult` (exact `P001` parity: `2.70 × 3.25 × 4.05`, `minY = 3.166`), Baby growth (`Scale = 0.480`), Pigdex discovery (`Found = 2/3`, `P002 = true`), Lily's Shop live `BuyPig("P002", 1)` (`-450` coins), and active `Bone.Transform` animation (`6/7` sampled bones matching `P001`).
   - Saved to Roblox Cloud: **`version 391`**.
 
+### Update 2026-12-07 — Full Pig Template & Animation Restoration (`version 400`)
+- Reverted the rejected white-sclera eye experiment cleanly back to original glossy button eyes for `P001` & `P002` and restored all three pig templates + NPC templates under `ServerStorage.AssetTemplates` & `ServerStorage.MapAssetTemplates`:
+  - `ServerStorage.AssetTemplates.Pigs.Common.P001` (`139692542491965`, `24` bones, `AnimSaves`: `01_Idle`, `02_Walk`, `06_HappyJump` with `3.05×` translation scale, `WalkMovedBones = 23/23`).
+  - `ServerStorage.AssetTemplates.Pigs.Uncommon.P002` (`73684269690110`, `24` bones, `AnimSaves`: `01_Idle`, `02_Walk`, `06_HappyJump` with `3.05×` translation scale, `WalkMovedBones = 23/23`).
+  - `ServerStorage.AssetTemplates.Pigs.Limited.P023_AeroMechaPig` (`74370098994140`, `bbox = 2.906 × 3.000 × 3.625` studs, `minY = 0.00000`, `36` bones, all `15` `AnimSaves` clips `01_Idle`..`15_JetLanding`, verified `WalkMovedBones = 36/36` and `JetTransformMovedBones = 36/36`).
+  - `ServerStorage.MapAssetTemplates.VillageNPCs` (`FarmerBen`, `MayorHogwood`, `Lily`, `MrCelebration`).
+- Playtest verified all 3 `PigPreviews` (`P001`, `P002`, `P023`) and `PigTemplates.Find` resolve to their real 3D MeshPart models (zero procedural fallback pigs) with active `Bone.Transform` playback and saved to Roblox Cloud (**`version 400`**).
+
 ---
 
 ## Pending Next Steps
