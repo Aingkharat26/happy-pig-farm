@@ -6,12 +6,20 @@ from mathutils import Vector
 
 a = sys.argv[sys.argv.index("--") + 1:]
 out, w, h = a[0], int(a[1]), int(a[2])
+# optional 4th arg "cutout": transparent film, no ground, wider margin (for scripts/compose_cards.py)
+CUTOUT = len(a) > 3 and a[3] == "cutout"
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = w, h
 sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
-sc.render.film_transparent = False
+sc.render.film_transparent = CUTOUT
+if CUTOUT:
+    sc.render.image_settings.color_mode = "RGBA"
+    sc.eevee.taa_render_samples = 96
+    # remove (not hide: visibility may be keyframed); the .blend is never saved
+    for ob in [o for o in bpy.data.objects if o.name.startswith("RENDER_Ground") or o.name == "Common_SnowPad"]:
+        bpy.data.objects.remove(ob)
 try:
     sc.eevee.shadow_pool_size = "1024"
 except Exception as e:
@@ -67,6 +75,8 @@ for lv, f in frames.items():
     span_h = (abs(mx.x - mn.x) * 0.92 + abs(mx.y - mn.y) * 0.38) * 0.6
     span_v = (mx.z - mn.z) * 0.66 + 0.3
     dist = max(span_h / math.tan(fov_h / 2), span_v / math.tan(fov_v / 2), radius * 1.05)
+    if CUTOUT:
+        dist *= 1.18
     cam.location = center + d * dist
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     p = os.path.join(out, f"Thumb_LV0{lv}.png")

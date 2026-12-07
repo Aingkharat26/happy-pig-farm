@@ -103,3 +103,10 @@
 - **เปลี่ยนเลเวลเพื่อทดสอบ:** ใน Play (Server) ใช้
   `workspace.World.FarmPlots["Farm 1"].FarmObstacles.ProcessingFactory:SetAttribute("FactoryLevel", n)`
 
+
+## อัปเดต — การ์ดอัปเกรดโรงงานรุ่นใหม่ (2026-12-07)
+- `scripts/render_thumbs.py` รับอาร์กิวเมนต์ตัวที่ 4 เป็น `cutout` เพื่อเรนเดอร์พื้นหลังโปร่งใส โดยลบ `RENDER_GroundSnow` และ `Common_SnowPad` เฉพาะตอนเรนเดอร์
+- ประกอบการ์ดด้วย `scripts/compose_cards.py` (ฉากหิมะเดียวกับการ์ดบ้าน) → `renders/ui_cards/Thumb_LV0N.png`
+- `FACTORY_LEVEL_IMAGES` ใหม่: 74909787372236, 115414113840146, 99037115220084, 71933451618655, 85221431474470
+  - ID เดิม: 130593680812057, 92814055959388, 137244364857391, 86195401019085, 75891036657013
+- เซฟเพลสแล้ว (version 376) ยังไม่ publish

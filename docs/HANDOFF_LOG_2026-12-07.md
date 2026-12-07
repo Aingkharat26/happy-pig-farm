@@ -18,3 +18,8 @@
 - ยังไม่ได้ import เข้า Studio
 - **Christmas Farmhouse เข้า Studio แล้ว:** แทนบ้านเดิมใน Farm 1–6, ซิงก์กับ FarmLevel, อนิเมชันอัปเกรดฝั่ง client, ของเดิม + BarnSnowRoof สำรองใน `ServerStorage.ChristmasFarmhouseBackup`, เซฟ TeamCreate v374 (ยังไม่ publish), assets 70786683937708 / 110804376154660
 - **รูปการ์ดขยายฟาร์ม:** เปลี่ยน FARM_LEVEL_IMAGES ใน GameHUD เป็นรูปบ้านฟาร์มคริสต์มาส LV1–5 (ดู HANDOFF_CHRISTMAS_FARMHOUSE)
+
+## Claude: การ์ดอัปเกรดบ้านและโรงงานรุ่นใหม่ (2026-12-07)
+- เปลี่ยนรูปการ์ดใน GameHUD ทั้ง `FARM_LEVEL_IMAGES` และ `FACTORY_LEVEL_IMAGES` เป็นแบบใหม่ที่มีฉากหิมะ ท้องฟ้า เงา และขอบเรืองแสง ทำด้วย `compose_cards.py`
+- รายละเอียดอยู่ใน HANDOFF_CHRISTMAS_FARMHOUSE (รอบ 4) และ HANDOFF_CHRISTMAS_PORK_FACTORY
+- เซฟเพลสแล้ว (version 376) ยังไม่ publish

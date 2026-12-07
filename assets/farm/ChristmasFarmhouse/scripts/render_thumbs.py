@@ -6,14 +6,21 @@ from mathutils import Vector
 
 a = sys.argv[sys.argv.index("--") + 1:]
 out, w, h = a[0], int(a[1]), int(a[2])
+# optional 4th arg "cutout": transparent film, no ground, wider margin (for scripts/compose_cards.py)
+CUTOUT = len(a) > 3 and a[3] == "cutout"
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene
 vl = bpy.context.view_layer
 sc.render.resolution_x, sc.render.resolution_y = w, h
 sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
-sc.render.film_transparent = False
-sc.eevee.taa_render_samples = 64
+sc.render.film_transparent = CUTOUT
+sc.eevee.taa_render_samples = 96 if CUTOUT else 64
+if CUTOUT:
+    sc.render.image_settings.color_mode = "RGBA"
+    for ob in bpy.data.objects:
+        if ob.name.startswith("RENDER_Ground"):
+            ob.hide_render = True
 
 # sky backdrop seen only by camera rays (lighting unchanged)
 nt = sc.world.node_tree
@@ -78,6 +85,8 @@ for lv in range(1, 6):
     span_h = (abs(mx.x - mn.x) * 0.92 + abs(mx.y - mn.y) * 0.38) * 0.6
     span_v = (mx.z - mn.z) * 0.62 + 0.3
     dist = max(span_h / math.tan(fov_h / 2), span_v / math.tan(fov_v / 2), radius * 1.0)
+    if CUTOUT:
+        dist *= 1.18
     cam.location = center + d * dist
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     p = os.path.join(out, f"FarmThumb_LV0{lv}.png")
