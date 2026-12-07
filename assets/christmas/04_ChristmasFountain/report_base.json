@@ -1,0 +1,120 @@
+{
+  "name": "SM_PlazaFountain_Base",
+  "tris": 8832,
+  "verts": 4530,
+  "polys": 4736,
+  "dims_m": [
+    4.368,
+    4.368,
+    3.43
+  ],
+  "dims_studs": [
+    15.6,
+    15.6,
+    12.25
+  ],
+  "min_z_m": 0.0,
+  "max_z_m": 3.43,
+  "max_z_studs": 12.25,
+  "max_radius_m": 2.184,
+  "max_radius_studs": 7.8,
+  "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\export\\SM_PlazaFountain_Base.glb",
+  "glb_bytes": 1993564,
+  "uv": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00781,
+    "objects": {
+      "SM_PlazaFountain_Base": {
+        "uv_maps": [
+          "UVMap"
+        ]
+      }
+    },
+    "warnings": []
+  },
+  "bake": {
+    "ok": true,
+    "device": "OPTIX",
+    "extrusion": 0.14131,
+    "res": 1024,
+    "maps": {
+      "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_Base_BC.png",
+      "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_Base_R.png",
+      "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_Base_M.png",
+      "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_Base_N.png"
+    }
+  },
+  "qa": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "SM_PlazaFountain_Base": {
+        "verts": 4530,
+        "faces": 4736,
+        "tris": 8832,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 57,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 14.6
+      }
+    }
+  },
+  "export": {
+    "ok": true,
+    "preset": "roblox_gltf",
+    "format": "gltf",
+    "files": [
+      {
+        "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\export\\SM_PlazaFountain_Base.glb",
+        "ok": true,
+        "kb": 1946.8,
+        "objects": [
+          "SM_PlazaFountain_Base"
+        ],
+        "summary": {
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1,
+          "images": 3,
+          "animations": 0,
+          "skins": 0,
+          "tris": 8832,
+          "extensions": [],
+          "animation_names": []
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "blend": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\SM_PlazaFountain_Base.blend",
+  "previews": [
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\review_base.png",
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\e3fb670a-cc05-48cc-b0d2-9e18896eb1eb\\review_base.png"
+  ]
+}

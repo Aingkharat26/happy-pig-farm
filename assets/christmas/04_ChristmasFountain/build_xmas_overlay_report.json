@@ -1,0 +1,389 @@
+{
+  "name": "SM_PlazaFountain_XmasOverlay",
+  "tris": 9940,
+  "max_outer_radius_studs": 7.94,
+  "max_outer_radius_m": 2.2232,
+  "glb": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\export\\SM_PlazaFountain_XmasOverlay.glb",
+  "glb_bytes": 2121952,
+  "dims_m": [
+    4.4463,
+    4.4463,
+    4.34
+  ],
+  "dims_studs": [
+    15.88,
+    15.88,
+    15.5
+  ],
+  "uv": {
+    "ok": true,
+    "method": "smart",
+    "margin_fraction": 0.00781,
+    "objects": {
+      "SM_PlazaFountain_XmasOverlay": {
+        "uv_maps": [
+          "UVMap"
+        ]
+      }
+    },
+    "warnings": []
+  },
+  "bake": {
+    "ok": true,
+    "device": "OPTIX",
+    "extrusion": 0.15281,
+    "res": 1024,
+    "maps": {
+      "basecolor": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_XmasOverlay_BC.png",
+      "roughness": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_XmasOverlay_R.png",
+      "metallic": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_XmasOverlay_M.png",
+      "normal": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\textures\\T_PlazaFountain_XmasOverlay_N.png"
+    }
+  },
+  "qa": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "SM_PlazaFountain_XmasOverlay: duplicate verts=8 loose verts=0"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "SM_PlazaFountain_XmasOverlay": {
+        "verts": 5394,
+        "faces": 6116,
+        "tris": 9940,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 8,
+        "islands": 219,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.36,
+        "uv_coverage_pct": 6.8
+      }
+    }
+  },
+  "export": {
+    "ok": true,
+    "preset": "roblox_gltf",
+    "format": "gltf",
+    "files": [
+      {
+        "file": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\export\\SM_PlazaFountain_XmasOverlay.glb",
+        "ok": true,
+        "kb": 2072.2,
+        "objects": [
+          "SM_PlazaFountain_XmasOverlay"
+        ],
+        "summary": {
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1,
+          "images": 3,
+          "animations": 0,
+          "skins": 0,
+          "tris": 9940,
+          "extensions": [],
+          "animation_names": []
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "anchors": {
+    "star_center_height_studs": 13.98,
+    "star_center_roblox_studs_xyz": [
+      0.0,
+      13.98,
+      0.0
+    ],
+    "star_top_tip_height_studs": 15.55,
+    "garland_fairy_lights_count": 16,
+    "garland_fairy_lights": [
+      {
+        "index": 1,
+        "angle_deg": 9.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          7.655,
+          1.212,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          7.655,
+          1.475,
+          -1.212
+        ]
+      },
+      {
+        "index": 2,
+        "angle_deg": 36.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          6.27,
+          4.555,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          6.27,
+          1.475,
+          -4.555
+        ]
+      },
+      {
+        "index": 3,
+        "angle_deg": 54.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          4.555,
+          6.27,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          4.555,
+          1.475,
+          -6.27
+        ]
+      },
+      {
+        "index": 4,
+        "angle_deg": 81.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          1.212,
+          7.655,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          1.212,
+          1.475,
+          -7.655
+        ]
+      },
+      {
+        "index": 5,
+        "angle_deg": 99.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -1.212,
+          7.655,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -1.212,
+          1.475,
+          -7.655
+        ]
+      },
+      {
+        "index": 6,
+        "angle_deg": 126.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -4.555,
+          6.27,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -4.555,
+          1.475,
+          -6.27
+        ]
+      },
+      {
+        "index": 7,
+        "angle_deg": 144.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -6.27,
+          4.555,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -6.27,
+          1.475,
+          -4.555
+        ]
+      },
+      {
+        "index": 8,
+        "angle_deg": 171.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -7.655,
+          1.212,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -7.655,
+          1.475,
+          -1.212
+        ]
+      },
+      {
+        "index": 9,
+        "angle_deg": 189.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -7.655,
+          -1.212,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -7.655,
+          1.475,
+          1.212
+        ]
+      },
+      {
+        "index": 10,
+        "angle_deg": 216.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -6.27,
+          -4.555,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -6.27,
+          1.475,
+          4.555
+        ]
+      },
+      {
+        "index": 11,
+        "angle_deg": 234.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -4.555,
+          -6.27,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -4.555,
+          1.475,
+          6.27
+        ]
+      },
+      {
+        "index": 12,
+        "angle_deg": 261.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          -1.212,
+          -7.655,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          -1.212,
+          1.475,
+          7.655
+        ]
+      },
+      {
+        "index": 13,
+        "angle_deg": 279.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          1.212,
+          -7.655,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          1.212,
+          1.475,
+          7.655
+        ]
+      },
+      {
+        "index": 14,
+        "angle_deg": 306.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          4.555,
+          -6.27,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          4.555,
+          1.475,
+          6.27
+        ]
+      },
+      {
+        "index": 15,
+        "angle_deg": 324.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          6.27,
+          -4.555,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          6.27,
+          1.475,
+          4.555
+        ]
+      },
+      {
+        "index": 16,
+        "angle_deg": 351.0,
+        "radius_studs": 7.75,
+        "height_studs": 1.475,
+        "blender_studs_xyz": [
+          7.655,
+          -1.212,
+          1.475
+        ],
+        "roblox_studs_xyz": [
+          7.655,
+          1.475,
+          1.212
+        ]
+      }
+    ]
+  },
+  "blend": "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\SM_PlazaFountain_XmasOverlay.blend",
+  "previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\6a86a7a6-b0a5-4d59-bf74-d57f092d1181\\review_xmas_overlay.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\review_xmas_overlay.png"
+  ],
+  "combined_previews": [
+    "C:\\Users\\mketc\\.gemini\\antigravity\\brain\\6a86a7a6-b0a5-4d59-bf74-d57f092d1181\\review_combined.png",
+    "C:\\Users\\mketc\\OneDrive\\Documents\\HappinessPig\\assets\\christmas\\04_ChristmasFountain\\review_combined.png"
+  ]
+}
