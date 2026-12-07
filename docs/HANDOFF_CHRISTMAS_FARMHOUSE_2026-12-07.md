@@ -62,3 +62,42 @@ FBX/.blend ไม่ขึ้น git (.gitignore) ให้เอาจากเ
 - ยังไม่ได้ import เข้า Roblox Studio และยังไม่ได้รัน `Farmhouse_AnimationController.lua` จริง (ยังไม่ได้ทดสอบ)
 - หิมะบนหลังคาฝั่งขวาดูเป็นแผ่นเรียบ ถ้าต้องการให้เหมือนภาพอ้างอิงมากขึ้น ให้เพิ่มลอนหิมะได้
 - ไฟล์ FBX อัปเกรดใหญ่ เพราะ bake ทุกเฟรมตามสเปก ถ้าใหญ่เกินไปให้ใช้ `bake_anim_simplify_factor` ได้
+
+## รอบ 2 — นำเข้า Roblox Studio (2026-12-07)
+นำเข้าเข้าเพลส `[BETA TEST] HAPPY PIG FARM` แล้วเซฟขึ้น Roblox (TeamCreate version 374) ยังไม่ได้ publish
+
+**อัปโหลด (บัญชีผู้ใช้ 1224025393):**
+- โมเดล `HappyPigFarm Christmas Farmhouse AllParts` = asset **70786683937708** (241 ชิ้น + `FarmhouseOrigin`, export จาก `export_roblox.py --union`)
+- สคริปต์ (rbxm ที่สร้างด้วย `scripts/make_rbxm.py`) = asset **110804376154660**
+
+**ในเพลส:**
+- `Farm 1–6 > FarmObstacles > Farmhouse` มี `ChristmasFarmhouse` (MeshPart 241 ชิ้น, ModelStreamingMode = Atomic) และโฟลเดอร์ `Collision` (กล่องชนแยกต่อเลเวล)
+  - `Farmhouse` ติด tag `ChristmasFarmhouse` และมี attribute `FarmhouseLevel`, `SlotOrigin`
+  - ด้านหน้าหันเข้ากลางแปลง: Farm 1–3 หัน +Z, Farm 4–6 หัน −Z
+- `ReplicatedStorage.ChristmasFarmhouse`
+  - `FarmhouseData`: JSON ย่อขนาด ตำแหน่งต่อเลเวลแบบ delta + คีย์คลิป
+  - `FarmhouseUpgradePlayer`: `setLevel` / `upgrade` / `stepIdle`
+- `ServerScriptService.ChristmasFarmhouseLevelSync` อ่าน `FarmLevel` ของเจ้าของฟาร์ม (1–5) แล้วตั้งเลเวลบ้านและเปิด/ปิดกล่องชน
+- `StarterPlayerScripts.ChristmasFarmhouseClient`
+  - เล่นอนิเมชันอัปเกรดเมื่อเลเวลขึ้นทีละ 1
+  - หมุนกังหัน LV5 (1 รอบ / 6 วิ) และแกว่งระฆัง
+- ไฟ PointLight และควัน ParticleEmitter อยู่บน `FarmhouseOrigin` และเปิดตามเลเวล
+- ชิ้น `_Glow` เป็น Neon และชิ้น `_Glass_` เป็น Glass ที่ Transparency 0.55
+- **ของเดิมสำรองไว้ใน `ServerStorage.ChristmasFarmhouseBackup`:**
+  - บ้านเก่า `StylizedRedBarnFarmhouse` และป้าย
+  - `BarnSnowRoof` ทั้ง 6 อันจาก SeasonOverlay_Christmas
+- template อยู่ที่ `ServerStorage.ChristmasFarmhouseTemplate`
+
+**ทดสอบใน Play:**
+- เลเวลซิงก์ถูกต้อง
+- อัปเกรด 2→3 และ 4→5 เล่นจริง (หลังคาส่วนต่อเก่าถูกรื้อ, ไซโลโผล่ระหว่างคลิป)
+- LV5 กังหันหมุน 60°/วิ, ระฆังแกว่ง ±4°, ควันเปิด, ไฟ 12 ดวง
+- ไม่มี error ใน output
+- ไม่ได้เปลี่ยน FarmLevel จริงของผู้เล่น: ทดสอบโดยตั้ง attribute `FarmhouseLevel` ชั่วคราวเท่านั้น
+
+**ข้อควรรู้:**
+- prompt อัปเกรดบ้านใน `FarmUpgradeAndFactoryService` หา `UpgradePad` ใน Farmhouse ซึ่งบ้านเก่าก็ไม่มีอยู่แล้ว พฤติกรรมเลยเหมือนเดิม (อัปเกรดผ่าน UI)
+- ถ้าแก้โมเดลใน Blender ต้องทำซ้ำตามลำดับ:
+  1. `export_roblox.py --union`
+  2. อัปโหลดใหม่
+  3. สร้าง rbxm ใหม่ด้วย `make_rbxm.py` (ใช้ `FarmhouseData.min.json`)

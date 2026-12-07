@@ -16,3 +16,4 @@
 - tris: LV1 9,982 / LV2 12,732 / LV3 18,366 / LV4 22,558 / LV5 39,364 — ทุกเลเวลอยู่ใน footprint 30×26×30 studs
 - สคริปต์, ภาพ, data JSON/Lua, AnimationController: `assets/farm/ChristmasFarmhouse/` — รายละเอียด `docs/HANDOFF_CHRISTMAS_FARMHOUSE_2026-12-07.md`
 - ยังไม่ได้ import เข้า Studio
+- **Christmas Farmhouse เข้า Studio แล้ว:** แทนบ้านเดิมใน Farm 1–6, ซิงก์กับ FarmLevel, อนิเมชันอัปเกรดฝั่ง client, ของเดิม + BarnSnowRoof สำรองใน `ServerStorage.ChristmasFarmhouseBackup`, เซฟ TeamCreate v374 (ยังไม่ publish), assets 70786683937708 / 110804376154660
