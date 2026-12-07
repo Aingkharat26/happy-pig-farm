@@ -67,7 +67,7 @@
 - tris รวม 27,144 (Pig 18,360 / Sleigh 7,632 / FX 1,152)
 - Roblox: อัปโหลด FBX revision ใหม่ของ asset `74851163413493`, ติดตั้ง template + 7 คลิป + controller ใหม่ ทดสอบใน Play แล้ว (`renders/P025_Roblox_PullFly.jpg`, `renders/P025_Roblox_PullTransform.jpg`) เซฟ TeamCreate **v417**
 ## อัปเดต 2026-12-07 (รอบ 3): นำ P025 ลงเกม + เสกจากหน้า admin ได้ (TeamCreate v418)
-- `ReplicatedStorage.Shared.Config.PigBreedRegistry`: เพิ่มแถว `P025 / SleighPig / Christmas Magic Sleigh Pig / หมูรถเลื่อนเวทมนตร์คริสต์มาส / Limited / ★6 / ⚡100 / Limited Event`, ModelReference `P025_SleighPig`, BodyScale `1.8`, AnimationProfile `SleighTransformer`, SpecialMotion `SleighTransform`, IsObtainable = true
+- `ReplicatedStorage.Shared.Config.PigBreedRegistry`: เพิ่มแถว `P025 / SleighPig / Christmas Magic Sleigh Pig / หมูรถเลื่อนเวทมนตร์คริสต์มาส / Limited / ★6 / ⚡100 / Limited Event`, ModelReference `P025_SleighPig`, BodyScale `2.8` (รอบ 4: ผู้ใช้ขอให้ใหญ่กว่าหมูปกติ 1 เท่า = สูงประมาณ 2 เท่าของ Pink Pig โตเต็มวัย 3.05 studs; P025 สูง 2.2 studs ที่สเกล 1, TeamCreate v419), AnimationProfile `SleighTransformer`, SpecialMotion `SleighTransform`, IsObtainable = true
   - หน้า admin (จัดการหมู) ดึงรายการจาก registry อัตโนมัติ จึงมีการ์ด `🛷 [P025]` สีแดงพร้อมปุ่มเสก (`RewardsAndAdminUI` เพิ่มไอคอน/สีการ์ด)
 - `ReplicatedStorage.Shared.Modules.ImportedPigSkin`: รองรับหมูสองร่าง — ถ้า AnimSaves มี `Transform_ToSleigh` + `Sleigh_Fly` จะใช้ `stepSleigh`
   - Idle/กิน/นอน → `Pig_Idle`, เดิน/วิ่ง → `Pig_Run` (ปรับความเร็ว), Happy/Jump/Excited → `Pig_AirRun`

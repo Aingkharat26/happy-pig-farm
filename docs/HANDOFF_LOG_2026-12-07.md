@@ -114,3 +114,4 @@
 - ติดตั้งใน Studio แล้ว: template `ServerStorage.AssetTemplates.Pigs.Limited.P025_SleighPig` + `ReplicatedStorage.Shared.Modules.SleighPigController` + VFX (หิมะ, trail น้ำแข็ง, แสงเวท, โคม) ทดสอบใน Play แล้ว เซฟ TeamCreate v416 (ยังไม่ publish)
 - ยังไม่เพิ่มใน PigBreedRegistry / ImportedPigSkin — รายละเอียด `docs/HANDOFF_P025_SLEIGHPIG_2026-12-07.md`- **รอบ 2:** เปลี่ยนร่างรถเลื่อนให้หมูอยู่ด้านหน้าลากรถด้วยสายจูง (ไม่นั่งในรถแล้ว) อัปเดตโมเดล/คลิป/Studio เซฟ v417
 - **รอบ 3:** P025 อยู่ใน PigBreedRegistry แล้ว เสกได้จากหน้า admin, เล่นแอนิเมชัน/แปลงร่างในฟาร์มผ่าน ImportedPigSkin + PigAI (SleighShow) เซฟ v418
+- **รอบ 4:** P025 BodyScale 2.8 (ใหญ่ประมาณ 2 เท่าของหมูปกติ) เซฟ v419
