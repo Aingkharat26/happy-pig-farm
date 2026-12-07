@@ -3,7 +3,7 @@
 - **วันที่อัปเดต**: 2026-12-07
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM`
   - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
-  - **Saved Cloud Version**: **`v389`** ✅ *(Saved to Roblox Cloud via `save_place`, `location: TeamCreate`, `status: Saved`; ยังไม่ได้ Publish ขึ้น Production)*
+  - **Saved Cloud Version**: **`v390`** ✅ *(Saved to Roblox Cloud via `save_place`, `location: TeamCreate`, `status: Saved`; ยังไม่ได้ Publish ขึ้น Production)*
   - **สถานะ Studio ปัจจุบัน**: โหมด `Edit` (`ActiveSeason = "Christmas"`, `DayNightCycleEnabled = true`, `ClockTime = 15.6`, `TimeOfDayOverride = -1`)
 - **Git Repository**: `https://github.com/Aingkharat26/happy-pig-farm.git` (Branch `main`)
 
@@ -90,7 +90,9 @@
   - `Christmas`: คืนค่าหิมะ พวงมาลัย โบว์ ดาวทอง ไฟแฟรี่ และน้ำสีเทอร์ควอยซ์ `RGB(76, 226, 245)` ครบ 100% ✅
 - **Visual Multi-Time Verification**: ตรวจภาพจับหน้าจอครบ 5 มุม — Christmas Day (`15.6`) Hero + Close-up FarmerBen/Beams/Holly, Twilight (`18.4`), Night (`20.5`), และ Default Season (`15.6`) ✅
 - **Live Playtest (`start_stop_play`)**: `get_console_output` **`0` Errors / `0` Warnings**, ยืนยัน Server runtime ครบทุกคอมโพเนนต์, ปิด Playtest กลับโหมด `Edit` เรียบร้อย ✅
-- **Roblox Cloud Save**: บันทึกสำเร็จที่ **`version 389`** ✅
+- **Roblox Cloud Save**: บันทึกสำเร็จที่ **`version 390`** ✅
+- **Symmetric Road & Curb Alignment (`v390`)**:
+  - จัดแนว **`CandyCanePosts` ทั้ง 20 ต้น** ใหม่ให้สมมาตรตามศูนย์กลางถนนจริง (`MainVillageRoad Z = 13.0 ± 10.0`, `FarmPath2/5 X = -10.4 ± 9.4`, วงเวียน West/East `±12.0` รอบนอกขอบวงเวียน, Cul-de-Sac นอกรัศมี `9.8`, และหัวสะพานฝั่งตะวันออกนอกถนน) + ขยับ `RoadFenceDrift_30/32/34` ฝั่งเหนือไป `Z = -0.5` สมมาตรกับฝั่งใต้ (`Z = 26.5`) — ผลตรวจ Raycast **`Road/Curb Overlaps = 0`** ครบทั้ง Active และ `ServerStorage.SeasonPresets.Christmas` ✅
 - **Full Christmas Prop Grounding Audit & Fix (`v389`)** *(ซิงก์ครบทั้ง Active `HappyPigValley` และ `ServerStorage.SeasonPresets.Christmas` รวม 112 ชิ้น/ชุด)*:
   - **`CandyCanePosts` (`20/20`)**: ยกขึ้นแนบพื้นพอดี (`+2.20..+2.33` studs) และย้าย `CandyCane_17`/`CandyCane_18` จากร่องน้ำข้างสะพานขึ้นมาวางบน `CoveDeck` (`X = 99.6`, `Z = 8.2 / 20.6`) รับหัวสะพานอย่างเรียบร้อย ✅
   - **`Snowmen` (`6/7`, `CuteSnowman_1..6`)**: ยกตุ๊กตาหิมะที่จมถึงช่วงอกขึ้นมาวางแนบพื้นหิมะเต็มตัว (`+2.20..+2.33` studs; `CuteSnowman_7` บนเนินกังหันลมวางตรงอยู่แล้ว) ✅
