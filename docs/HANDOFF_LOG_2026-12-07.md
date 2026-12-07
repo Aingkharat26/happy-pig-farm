@@ -105,3 +105,4 @@
 - 2 meshes (HeadAssembly 5,512 + Body 6,876 tris), 1 material atlas, rig 25 bones, asset QA (roblox) ผ่าน, export FBX + GLB ตรวจด้วยการ import กลับแล้ว
 - ไฟล์ local `D:\ModelPigHappyPigFarm\P024_AuroraFrostPig`, สคริปต์/ภาพ/texture ใน `assets/pigs/AuroraFrostPig/` — รายละเอียด `docs/HANDOFF_P024_AURORAFROSTPIG_2026-12-07.md`
 - ยังไม่ทำแอนิเมชัน ยังไม่ติดตั้งใน Studio (รออนุมัติดีไซน์)
+- **ผู้ใช้ไม่เอาดีไซน์นี้** ทำใหม่เป็น P024 Frost Knight Pig (หมูอัศวินน้ำแข็ง) ปั้นสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`blender_live.py`) — 26,212 tris, rig 23 bones, QA ผ่าน, export FBX + GLB — รายละเอียด `docs/HANDOFF_P024_FROSTKNIGHTPIG_2026-12-07.md`
