@@ -1,0 +1,293 @@
+{
+ "files": [
+  {
+   "file": "Farmhouse_LV01.fbx",
+   "ok": true,
+   "bytes": 299292,
+   "objects": 39,
+   "meshes": 39,
+   "tris": 9982,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV02.fbx",
+   "ok": true,
+   "bytes": 394540,
+   "objects": 61,
+   "meshes": 61,
+   "tris": 12732,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV03.fbx",
+   "ok": true,
+   "bytes": 580252,
+   "objects": 92,
+   "meshes": 92,
+   "tris": 18366,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV04.fbx",
+   "ok": true,
+   "bytes": 680012,
+   "objects": 111,
+   "meshes": 111,
+   "tris": 22558,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV05.fbx",
+   "ok": true,
+   "bytes": 1212876,
+   "objects": 193,
+   "meshes": 193,
+   "tris": 39364,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV01_Collision.fbx",
+   "ok": true,
+   "bytes": 15084,
+   "objects": 1,
+   "meshes": 1,
+   "tris": 12,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV02_Collision.fbx",
+   "ok": true,
+   "bytes": 17420,
+   "objects": 2,
+   "meshes": 2,
+   "tris": 24,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV03_Collision.fbx",
+   "ok": true,
+   "bytes": 22204,
+   "objects": 4,
+   "meshes": 4,
+   "tris": 64,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV04_Collision.fbx",
+   "ok": true,
+   "bytes": 26732,
+   "objects": 6,
+   "meshes": 6,
+   "tris": 72,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_LV05_Collision.fbx",
+   "ok": true,
+   "bytes": 40988,
+   "objects": 12,
+   "meshes": 12,
+   "tris": 176,
+   "frames": null
+  },
+  {
+   "file": "Farmhouse_Upgrade_LV01_LV02.fbx",
+   "ok": true,
+   "bytes": 2700396,
+   "objects": 63,
+   "meshes": 62,
+   "tris": 12924,
+   "frames": [
+    0,
+    252
+   ]
+  },
+  {
+   "file": "Farmhouse_Upgrade_LV02_LV03.fbx",
+   "ok": true,
+   "bytes": 7239708,
+   "objects": 101,
+   "meshes": 100,
+   "tris": 19226,
+   "frames": [
+    0,
+    288
+   ]
+  },
+  {
+   "file": "Farmhouse_Upgrade_LV03_LV04.fbx",
+   "ok": true,
+   "bytes": 14301308,
+   "objects": 142,
+   "meshes": 141,
+   "tris": 27854,
+   "frames": [
+    0,
+    312
+   ]
+  },
+  {
+   "file": "Farmhouse_Upgrade_LV04_LV05.fbx",
+   "ok": true,
+   "bytes": 23992556,
+   "objects": 203,
+   "meshes": 202,
+   "tris": 41154,
+   "frames": [
+    0,
+    360
+   ]
+  },
+  {
+   "file": "Farmhouse_Idle_Windmill.fbx",
+   "ok": true,
+   "bytes": 134780,
+   "objects": 6,
+   "meshes": 5,
+   "tris": 880,
+   "frames": [
+    0,
+    360
+   ]
+  },
+  {
+   "file": "Farmhouse_Idle_ChristmasBells.fbx",
+   "ok": true,
+   "bytes": 94524,
+   "objects": 3,
+   "meshes": 2,
+   "tris": 528,
+   "frames": [
+    0,
+    120
+   ]
+  }
+ ],
+ "atlas": {
+  "file": "textures/T_Farmhouse_Atlas.png",
+  "size": [
+   256,
+   128
+  ],
+  "cell": 32,
+  "cells": {
+   "M_Berry": [
+    0,
+    0
+   ],
+   "M_Brick": [
+    1,
+    0
+   ],
+   "M_BrickDark": [
+    2,
+    0
+   ],
+   "M_DarkSteel": [
+    3,
+    0
+   ],
+   "M_DarkWood": [
+    4,
+    0
+   ],
+   "M_DoorCream": [
+    5,
+    0
+   ],
+   "M_Glass": [
+    6,
+    0
+   ],
+   "M_Gold": [
+    7,
+    0
+   ],
+   "M_GrayStone": [
+    0,
+    1
+   ],
+   "M_GreenRoof": [
+    1,
+    1
+   ],
+   "M_GreenRoofDark": [
+    2,
+    1
+   ],
+   "M_Hay": [
+    3,
+    1
+   ],
+   "M_HayDark": [
+    4,
+    1
+   ],
+   "M_HazardBlack": [
+    5,
+    1
+   ],
+   "M_HazardYellow": [
+    6,
+    1
+   ],
+   "M_Holly": [
+    7,
+    1
+   ],
+   "M_LightStone": [
+    0,
+    2
+   ],
+   "M_NaturalWood": [
+    1,
+    2
+   ],
+   "M_PlantLeaf": [
+    2,
+    2
+   ],
+   "M_RedRibbon": [
+    3,
+    2
+   ],
+   "M_RedWood": [
+    4,
+    2
+   ],
+   "M_RedWoodGroove": [
+    5,
+    2
+   ],
+   "M_Sack": [
+    6,
+    2
+   ],
+   "M_Smoke": [
+    7,
+    2
+   ],
+   "M_Snow": [
+    0,
+    3
+   ],
+   "M_Soil": [
+    1,
+    3
+   ],
+   "M_Steel": [
+    2,
+    3
+   ],
+   "M_WindowGlow": [
+    3,
+    3
+   ],
+   "M_WoodTrim": [
+    4,
+    3
+   ]
+  }
+ },
+ "static_parts": 496
+}
