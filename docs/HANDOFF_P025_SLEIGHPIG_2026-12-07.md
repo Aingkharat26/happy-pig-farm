@@ -66,3 +66,13 @@
 - กระดูก VFX `Snow_Emitter`, `Trail_Left/Right` ย้ายไปเป็นลูกของ `SleighForm` (หิมะและ trail ตามรถเลื่อน) ทั้งใน rig และ installer
 - tris รวม 27,144 (Pig 18,360 / Sleigh 7,632 / FX 1,152)
 - Roblox: อัปโหลด FBX revision ใหม่ของ asset `74851163413493`, ติดตั้ง template + 7 คลิป + controller ใหม่ ทดสอบใน Play แล้ว (`renders/P025_Roblox_PullFly.jpg`, `renders/P025_Roblox_PullTransform.jpg`) เซฟ TeamCreate **v417**
+## อัปเดต 2026-12-07 (รอบ 3): นำ P025 ลงเกม + เสกจากหน้า admin ได้ (TeamCreate v418)
+- `ReplicatedStorage.Shared.Config.PigBreedRegistry`: เพิ่มแถว `P025 / SleighPig / Christmas Magic Sleigh Pig / หมูรถเลื่อนเวทมนตร์คริสต์มาส / Limited / ★6 / ⚡100 / Limited Event`, ModelReference `P025_SleighPig`, BodyScale `1.8`, AnimationProfile `SleighTransformer`, SpecialMotion `SleighTransform`, IsObtainable = true
+  - หน้า admin (จัดการหมู) ดึงรายการจาก registry อัตโนมัติ จึงมีการ์ด `🛷 [P025]` สีแดงพร้อมปุ่มเสก (`RewardsAndAdminUI` เพิ่มไอคอน/สีการ์ด)
+- `ReplicatedStorage.Shared.Modules.ImportedPigSkin`: รองรับหมูสองร่าง — ถ้า AnimSaves มี `Transform_ToSleigh` + `Sleigh_Fly` จะใช้ `stepSleigh`
+  - Idle/กิน/นอน → `Pig_Idle`, เดิน/วิ่ง → `Pig_Run` (ปรับความเร็ว), Happy/Jump/Excited → `Pig_AirRun`
+  - action `SleighShow` (7.2 วิ) → `Transform_ToSleigh` → `Sleigh_Fly` → `Transform_ToPig`; ถ้าโดนขัดจังหวะตอนเป็นรถเลื่อนจะเล่น `Transform_ToPig` ก่อนเสมอ
+  - สลับร่าง/วงแหวน/หิมะ/trail/โคม ตาม KeyframeMarker ของคลิป (กฎเดียวกับ `SleighPigController`)
+- `ReplicatedStorage.Shared.Config.PigAnimationConfig`: เพิ่ม clip/action `SleighShow` (Duration 7.2)
+- `ServerScriptService.Pigs.PigAI`: P025 แปลงร่างเองเป็นระยะเหมือน P023 (ใช้ `AeroJetFirstDelay` / `AeroJetCooldown` เดิม, action `SleighShow`)
+- ทดสอบใน Play: เสกผ่าน `AdminPanelAction GivePig` → รับจาก Mail → หมูเกิดในฟาร์ม, เล่น SleighShow แล้วกลับเป็นหมู ไม่มี error จากสคริปต์
