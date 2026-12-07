@@ -17,3 +17,4 @@
 - สคริปต์, ภาพ, data JSON/Lua, AnimationController: `assets/farm/ChristmasFarmhouse/` — รายละเอียด `docs/HANDOFF_CHRISTMAS_FARMHOUSE_2026-12-07.md`
 - ยังไม่ได้ import เข้า Studio
 - **Christmas Farmhouse เข้า Studio แล้ว:** แทนบ้านเดิมใน Farm 1–6, ซิงก์กับ FarmLevel, อนิเมชันอัปเกรดฝั่ง client, ของเดิม + BarnSnowRoof สำรองใน `ServerStorage.ChristmasFarmhouseBackup`, เซฟ TeamCreate v374 (ยังไม่ publish), assets 70786683937708 / 110804376154660
+- **รูปการ์ดขยายฟาร์ม:** เปลี่ยน FARM_LEVEL_IMAGES ใน GameHUD เป็นรูปบ้านฟาร์มคริสต์มาส LV1–5 (ดู HANDOFF_CHRISTMAS_FARMHOUSE)

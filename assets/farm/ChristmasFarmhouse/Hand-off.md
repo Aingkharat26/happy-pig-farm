@@ -101,3 +101,8 @@ FBX/.blend ไม่ขึ้น git (.gitignore) ให้เอาจากเ
   1. `export_roblox.py --union`
   2. อัปโหลดใหม่
   3. สร้าง rbxm ใหม่ด้วย `make_rbxm.py` (ใช้ `FarmhouseData.min.json`)
+## รอบ 3 — รูปในหน้าต่าง "ขยายฟาร์ม" (2026-12-07)
+- เรนเดอร์การ์ด 852×400 ต่อเลเวลด้วย `scripts/render_thumbs.py` (สไตล์เดียวกับการ์ดโรงงาน) → `renders/ui_thumbs/FarmThumb_LV0N.png`
+- อัปโหลดเป็น Image (ผ่าน moderation ทั้ง 5): LV1 87571459479440, LV2 137805385928451, LV3 80018571881661, LV4 84063868769561, LV5 98235981944051
+- แก้ `FARM_LEVEL_IMAGES` ใน `StarterPlayerScripts.UI.GameHUD` (~บรรทัด 1614) ให้ใช้รูปใหม่ (ID เดิม: 132643925127636, 96190164035607, 98035693115108, 126538342858141, 82466888779593)
+- เซฟเพลสแล้ว ยังไม่ publish
