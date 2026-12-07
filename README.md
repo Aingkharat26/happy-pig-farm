@@ -11,6 +11,8 @@ happy-pig-farm/
 ├── README.md
 ├── .gitignore
 ├── docs/
+│   ├── HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md # PigShower 4-part animations, water VFX & care props
+│   ├── HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md # Permanent Plaza Fountain + Toggleable Christmas Overlay (v386)
 │   ├── HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md  # Phase 4: Base Terrain, Christmas Theme, Day/Night & SeasonSwitcher
 │   ├── HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md  # Farmer Ben, Guided Tutorial, Logo & Farm UX handoff
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
@@ -25,7 +27,7 @@ happy-pig-farm/
 │   ├── farm/                                # Phase 1: FarmKit (01_FenceKit .. 09_FoodWaterStation)
 │   ├── plaza/                               # Phase 2: PlazaKit (01_GoldenPigMonument .. 04_AdventurePortalFrame)
 │   ├── island/                              # Phase 3: IslandKit (01_StylizedTreesKit, 02_IslandLandmarks)
-│   ├── christmas/                           # Phase 4: BaseTerrainKit, SnowFoliageKit, ChristmasOverlayKit
+│   ├── christmas/                           # Phase 4: BaseTerrainKit, SnowFoliageKit, ChristmasOverlayKit, 04_ChristmasFountain
 │   ├── pigs/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
@@ -49,6 +51,7 @@ happy-pig-farm/
 - **Farmer Ben, Guided Tutorial & Farm UX**: Complete — Stylized 28-bone `FarmerBen` (`122045782964219`) placed in `CommunityPlaza`, 5-step Guided Tutorial & bilingual Q&A wired in `NPCConfig`/`TutorialController`, transparent `LoadingScreen` logo (`rbxassetid://96651003478868`) & `GameHUD` bugfixes, Pig Shower valve alignment + hand-turn animation, and `CraftingTable` + `openCraftingModal()` relocated along `StylizedFactoryBuilding`. See [`docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md`](./docs/HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md).
 - **Phase 4 (Reusable Base Terrain + Christmas Wonderland, Building Overlays, Day/Night Cycle & SeasonSwitcher)**: Complete — 2-layer seasonal architecture preserving all 112 original trees, Phase 1–2 farm/plaza meshes & Default presets in `ServerStorage.SeasonPresets.Default`, new 12-peak sculpted alpine valley terrain, rounded village crossroads & 3D road curbs, sunken `EastMeadowCove` basin (water/ice toggleable), 16 new Blender PBR assets (3 snow tree varieties, winter bushes/reeds, snowdrifts, wreaths, candy canes, snowmen, gifts), toggleable Christmas roof snow caps/wreaths/warm fairy lights across all 6 Farms & 4 Plaza Market Stalls, snow farm borders, seasonal Day/Night cycle (`DayNightService`), client snowfall (`SeasonAtmosphereController`), and 1-click `SeasonSwitcher` (`Default ↔ Christmas`). Saved to Roblox Cloud (`version 336`, `0` playtest errors, `0` buried/floating trees, `0` farm overlaps). See [`docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md`](./docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md).
 - **PigShower Water, Feed/Water Pouring & Care Animations**: Complete — Split `SM_PigShower` into 4 animated Blender parts (`Base`/`Head`/`Valve`/`Duck`) across `Farm 1`–`Farm 6` with 60fps curved parabolic water `Beam`s, iridescent soap bubbles, splash crowns, and expanding pool ripples; sculpted stylized `SM_FeedScoopBucket` (`106230268215447`) & `SM_WateringCan` (`89178039874133`) in Blender 5.3; added `CareAnimationController` for post-Animator R15 player actions (`ValveTurn`, `PourFood`, `PourWater`, `PetPig`, `CareMagic`) and pig care VFX (floating hearts on Pet, healing aura on Cure/Medicine, growth burst on GrowthPotion, snout crumbs/droplets on Eat/Drink). Saved to Roblox Cloud (`version 353`, `0` console errors). See [`docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md`](./docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md).
+- **Permanent Plaza Fountain & Toggleable Christmas Overlay (`04_ChristmasFountain`)**: Complete — Archived `GoldenPigMonument` safely to `ServerStorage.SeasonPresets.Default.LegacyGoldenPigMonument`, built a permanent 3-tier stylized stone plaza fountain (`SM_PlazaFountain_Base`, `132091381434123`, `8,832` tris) with 60fps `FountainWaterFX` (3 glowing pools, 12 curved parabolic `Beam`s, 13 splash/mist `ParticleEmitter`s), paired with a snap-fit toggleable Christmas overlay (`SM_PlazaFountain_XmasOverlay`, `79354062706314`, `9,940` tris: snow skirt/rim, holly garland, 4 crimson velvet bows, icicles, 3D golden star) + `ChristmasFountainLights` (17 `NightGlowOrb`, 6 `NightLight`s synced with `DayNightService`), and patched `SeasonSwitcher` to harmonize water tints (`Default ↔ Christmas`). Verified 38/38 automated QA checks, `0.85+` stud FarmerBen clearance, Day/Twilight/Night/Default visual checks, and `0` Playtest errors. Saved to Roblox Cloud (`version 386`). See [`docs/HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md`](./docs/HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md).
 
 ---
 
@@ -95,7 +98,7 @@ happy-pig-farm/
 | `02_IslandLandmarks` | `SM_WoodenDock` | `124005568784217` | `8.45 × 13.96 × 4.21` | `8,666` |
 | `02_IslandLandmarks` | `SM_RowBoat` | `112469514166871` | `4.32 × 9.02 × 2.42` | `5,664` |
 
-### Phase 4 — `BaseTerrainKit`, `SnowFoliageKit` & `ChristmasOverlayKit` (16 Models)
+### Phase 4 — `BaseTerrainKit`, `SnowFoliageKit`, `ChristmasOverlayKit` & `04_ChristmasFountain` (18 Models)
 | Kit | Model | Roblox Asset ID | Studs | Tris |
 |---|---|---|---|---|
 | `01_BaseTerrainKit` | `SM_CliffWall_A` | `80342061204802` | `26.00 × 12.00 × 22.00` | `986` |
@@ -114,6 +117,8 @@ happy-pig-farm/
 | `03_ChristmasOverlayKit` | `SM_CandyCanePost` | `106966489175980` | `1.94 × 1.81 × 5.20` | `1,588` |
 | `03_ChristmasOverlayKit` | `SM_CuteSnowman` | `87428484189710` | `5.06 × 4.26 × 7.20` | `4,188` |
 | `03_ChristmasOverlayKit` | `SM_GiftBoxCluster` | `131688164987992` | `5.51 × 4.64 × 3.54` | `3,192` |
+| `04_ChristmasFountain` | `SM_PlazaFountain_Base` | `132091381434123` | `15.60 × 12.25 × 15.60` | `8,832` |
+| `04_ChristmasFountain` | `SM_PlazaFountain_XmasOverlay` | `79354062706314` | `15.88 × 15.50 × 15.88` | `9,940` |
 
 ### Characters, Pigs & UI
 | Category | Asset | Roblox Asset ID | Notes |
