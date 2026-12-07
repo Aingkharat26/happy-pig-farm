@@ -68,6 +68,17 @@
 13. **P023_AeroMechaPig Model & 15 Animation Clips Re-installed (`docs/HANDOFF_P023_AEROMECHAPIG_2026-12-07.md`)**:
     - Replaced `ServerStorage.AssetTemplates.Pigs.Limited.P023_AeroMechaPig` with the 37-bone rig (`Root` + `BodyCore` + 35 bones) and moved all 15 clips (`01_Idle`–`15_JetLanding`) into `AnimSaves` with proper `Loop` flags (5 one-shot `false`: `07_BodyShake`, `09_HappyJump`, `10_TransformToJet`, `14_TransformToPig`, `15_JetLanding`; 10 looped `true`).
     - Verified `RootPart.Anchored = true`, `CanCollide = false`, `BreedId = "P023"`, `GroundOffsetFromMesh = (0, 0, 0)`, `Rarity = "Limited"`, `Species = "AeroMechaPig"`, and `Workspace.Scene` cleared.
+14. **Processing Factory Gameplay Overhaul (`PigEconomyConfig`, `FarmUpgradeAndFactoryService`, `GameHUD`)**:
+    - Updated `PigEconomyConfig.FactoryUpgrades` Lv.1–5: `BonusPct` `0% -> 3% -> 6% -> 10% -> 15%` (Lv.5 = `+15%`), `ProcessSeconds` `20s -> 16s -> 12s -> 8s -> 5s`, `MaxSlots` `1 -> 2 -> 3 -> 4 -> 6` pigs concurrently.
+    - Added `FactoryRarityMultipliers` (`Common` `1.00`, `Uncommon` `1.35`, `Rare` `1.85`, `Epic` `2.60`, `Legendary` `3.80`, `Special` `4.60`, `Secret` `5.50`, `Limited` `5.00`) and Weight scaling (`weightMult` relative to target weight, up to `2.50×`) in `computeFactoryPayout`.
+    - Implemented multi-slot timed processing queue (`ActiveJobs`), `FactoryJobFinished` RemoteEvent toast, and batch processing UI in `GameHUD`.
+15. **Admin Panel v3 Mockup Redesign + 8 Sticker Assets (`RewardsAndAdminUI`, `RewardsAndAdminService`)**:
+    - Generated & uploaded 8 new 256×256 sticker assets (`assets/ui/admin/v3/*.png`, `Approved`): `T_AdminUI_V3_GrowAdult` (`112533357184263`), `T_AdminUI_V3_FullCare` (`102297887999182`), `T_AdminUI_V3_InstantBirth` (`75782976790463`), `T_AdminUI_V3_RushExp` (`102409213970678`), `T_AdminUI_V3_RushCoop` (`86999360393742`), `T_AdminUI_V3_ResetCD` (`124870997399887`), `T_AdminUI_V3_HeaderShield` (`108062062332555`), `T_AdminUI_V3_FooterPig` (`112504043749230`).
+    - Rebuilt `AdminModal` with royal purple gradient, snow caps, fairy lights, corner lanterns, `HeaderShield` + `FooterPig`, 3×2 glossy white Quick Action cards, `ResetCooldowns` backend action, and ordered Rarity filter pills (`Common`, `Uncommon`, `Rare`, `Epic`, `Legendary`, `Special`, `Secret`, `Limited`).
+16. **Fixed `PigPortrait3D` Blank Viewport + `My Pigs` Gender Symbols (`PigPortrait3D`, `GameHUD`)**:
+    - Fixed `PigPortrait3D.cloneVisualPig` & `Mount` so Blender skinned `MeshPart`s (e.g. `P002` Spotted Mocha Pig) keep `Bone`-hosting `RootPart`s, reparent visible meshes first, reset `Bone.Transform`, and always render inside a `WorldModel`.
+    - Updated `GameHUD.addPigCardTitle` to display `♂` / `♀` instead of `M` / `F` and omit the gender badge & robot icon completely for `gender == "None"` (`P023`).
+    - Verified all UIs in Studio Playtest (`0` Client console errors, `assets/ui/admin/admin_panel_v3_quick.jpg`, `assets/ui/admin/admin_panel_v3_pigs.jpg`, `assets/ui/admin/mypigs_3d_gender_fixed.jpg`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
