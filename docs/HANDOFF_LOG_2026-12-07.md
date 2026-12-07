@@ -1,7 +1,7 @@
 # Hand-off Log — 2026-12-07
 
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 377`)
+- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 378`)
 
 ## Changes
 1. **Relocated `CraftingTable` (`Farm 1`–`Farm 6`)**:
@@ -18,6 +18,9 @@
      - `LV4`: `rbxassetid://112260378045252`
      - `LV5`: `rbxassetid://122325883233756`
    - Updated `StarterPlayer.StarterPlayerScripts.UI.GameHUD` lines `1906–1913` (`FACTORY_LEVEL_IMAGES`) via `multi_edit` and saved Place (`Version 377`).
+4. **Mailbox Gift Delivery Fix (Require Claim Before Granting)**:
+   - Updated `ServerScriptService.Services.RewardsAndAdminService` (`GiveCoins`, `GivePig`, `GiveItem`) and `ServerScriptService.Services.AdminCommandService` (`!givecoins`, `!givepig`, `!giveitem`) to deliver rewards via `MailService.SendAdminGift(...)` (`AutoClaimed = false`) instead of immediately adding coins/pigs/items upfront alongside `MailService.NotifyAdminGrant`.
+   - Verified in Studio Playtest (`Client` + `Server`, `0` console errors): sending 500 coins via `AdminPanelAction` left player `Coins` unchanged (`2,510,161`) and incremented `UnreadMailCount` to `1` (`Claimed = false`), and invoking `MailAction("Claim")` granted `+500` (`2,510,661`) and cleared `UnreadMailCount` to `0`. Saved Place (`Version 378`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
