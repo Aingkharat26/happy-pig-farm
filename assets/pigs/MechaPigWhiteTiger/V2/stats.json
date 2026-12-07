@@ -1,0 +1,91 @@
+{
+ "bones": 304,
+ "drivers": 508,
+ "parts": 160,
+ "tris": 182908,
+ "vfx": {
+  "12_VFX_Energy": 22,
+  "13_VFX_Electricity": 24,
+  "14_VFX_Sparks": 7,
+  "15_VFX_Trails": 5
+ },
+ "actions": {
+  "FULL_TRANSFORMATION_LOOP": [
+   1,
+   481
+  ],
+  "PIG_IDLE": [
+   1,
+   91
+  ],
+  "PIG_JUMP": [
+   1,
+   31
+  ],
+  "PIG_RUN": [
+   1,
+   25
+  ],
+  "PIG_WALK": [
+   1,
+   37
+  ],
+  "TIGER_IDLE": [
+   1,
+   91
+  ],
+  "TIGER_JUMP": [
+   1,
+   37
+  ],
+  "TIGER_ROAR": [
+   1,
+   61
+  ],
+  "TIGER_RUN": [
+   1,
+   25
+  ],
+  "TIGER_SPRINT": [
+   1,
+   19
+  ],
+  "TIGER_WALK": [
+   1,
+   43
+  ],
+  "TRANSFORM_PIG_TO_TIGER": [
+   1,
+   151
+  ],
+  "TRANSFORM_TIGER_TO_PIG": [
+   1,
+   151
+  ]
+ },
+ "materials": [
+  "M_Brushed_Silver",
+  "M_Ceramic_White",
+  "M_Ceramic_White_Tiger_Stripes",
+  "M_Claw_Chrome",
+  "M_Dark_Titanium",
+  "M_Ear_Inner_Titanium",
+  "M_Eye_Ice_Blue",
+  "M_Fang_Ceramic",
+  "M_Graphite_Black",
+  "M_Ice_Blue_Glow",
+  "M_Paw_Pad_Graphite",
+  "M_White_Energy"
+ ],
+ "per_collection": {
+  "02_Shared_Mechanical_Core": 8,
+  "03_Head_Mechanisms": 25,
+  "04_Torso_Armor": 18,
+  "05_Shoulder_Armor": 2,
+  "06_Front_Leg_Mechanisms": 24,
+  "07_Rear_Leg_Mechanisms": 24,
+  "08_Paw_And_Claw_Mechanisms": 44,
+  "09_Tail_Mechanisms": 15
+ },
+ "dims_pig": null
+}

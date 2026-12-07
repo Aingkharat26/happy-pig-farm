@@ -1,0 +1,124 @@
+# Hand-off: Mecha Pig ↔ White Tiger Transformer V2 (Blender)
+
+- **วันที่:** 2026-12-08
+- **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
+- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
+- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (25.1 MB, pack รูปครบ 17/17, เปิดซ้ำตรวจแล้ว)
+- **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
+- **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (43.8 MB) + โฟลเดอร์ `.fbm` texture
+- **ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/` (สคริปต์, ภาพ JPG, ชีต, texture, วิดีโอ, `TRANSFORMATION_MAP.md`, `stats.json`, `qa_game_model.json`)
+  - ไม่ได้ใส่ `.blend` (25 MB) และ `.fbx` (44 MB) ลง git เพราะใหญ่ สร้าง FBX ใหม่ได้จาก `.blend` ด้วย `v2_export.py`
+  - ไฟล์ V1 (P026) ใน `assets/pigs/MechaPigWhiteTiger/` เดิมไม่ได้แก้
+
+---
+
+## 1. ตัวเลขที่ตรวจแล้ว
+
+| รายการ | ค่า |
+|---|---|
+| ชิ้นส่วนกลไก (render master) | 160 ชิ้น, 182,908 tris |
+| Armature `ARM_Mecha_Pig_WhiteTiger` | 304 bones (142 deform) |
+| Drivers | 508 ตัว (0 invalid) |
+| VFX objects | 58 ชิ้น (Energy 22, Electricity 24, Sparks 7, Trails 5) |
+| วัสดุ | 12 แบบ (`M_Ceramic_White`, `M_Ceramic_White_Tiger_Stripes`, `M_Ice_Blue_Glow`, `M_Claw_Chrome` ฯลฯ) |
+| แอนิเมชัน | 13 actions ที่ 30 FPS |
+| ขนาดร่างหมู (TA 0) | 0.62 × 0.94 × 0.67 m |
+| ขนาดร่างเสือ (TA 1) | 0.55 × 2.14 × 1.41 m (รวมหาง) |
+| Objects ในไฟล์ | 248 |
+| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 24,159 tris, 13,039 verts, 1 วัสดุ `M_Game_Atlas`, 142 vertex groups |
+| Atlas | 2048² × 5 แผ่น (BaseColor, Normal, Roughness, Metallic, Emission) |
+| FBX (import กลับตรวจแล้ว) | 1 armature 288 bones, 1 mesh 24,157 tris, 13 actions, 5 images |
+
+## 2. การควบคุม
+
+เลือก `ARM_Mecha_Pig_WhiteTiger` → Pose Mode → `Root_CTRL` → Custom Properties
+
+- **`TransformAmount`** 0 = ร่างหมู, 1 = ร่างเสือขาว ขับกลไกจริงทุกชิ้น (ไม่มีการซ่อน/สลับร่าง)
+- **`EnergyPulse`** เรืองแสงรอยต่อ ตา แกนพลังงาน และสายฟ้า
+- **`RunTrail`** แถบพลังงานตอนวิ่ง
+- **`Shockwave`** คลื่นกระแทกที่พื้น
+- ถ้าจะเลื่อน TransformAmount เองต้องถอด action ที่ใส่อยู่ออกก่อน
+
+ทุกข้อต่อที่ขยับเป็นกระดูกคู่ (ตัวควบคุม + `MCH_TF_*`) ค่า TA ขับ `MCH_TF_*` ผ่าน driver curve ที่มีช่วงเวลาของตัวเอง ชิ้นส่วนแข็งผูกกับกระดูกตรงๆ จึงไม่ยืดหรือบิดเบี้ยว ลูกสูบใช้ Damped Track ข้อพับข้อมือ/ข้อเท้าหลังใช้ IK
+
+## 3. Collections
+
+`00_Reference_Images`, `01_Master_Character` (160 ชิ้นแบ่งเป็น `02_Shared_Mechanical_Core` ถึง `09_Tail_Mechanisms`), `10_Armature`, `11_Transformation_Controls`, `12_VFX_Energy`, `13_VFX_Electricity`, `14_VFX_Sparks`, `15_VFX_Trails`, `16_Optimized_Game_Model`, `17_Studio_Lighting`, `18_Preview_Cameras`, `19_Validation`
+
+`16_Optimized_Game_Model` ซ่อนใน viewport ไว้ เพราะซ้อนทับกับชิ้น render
+
+## 4. แอนิเมชัน (30 FPS)
+
+| Action | เฟรม |
+|---|---|
+| PIG_IDLE | 1–91 |
+| PIG_WALK | 1–37 |
+| PIG_RUN | 1–25 |
+| PIG_JUMP | 1–31 |
+| TRANSFORM_PIG_TO_TIGER | 1–151 |
+| TRANSFORM_TIGER_TO_PIG | 1–151 |
+| TIGER_IDLE | 1–91 |
+| TIGER_WALK | 1–43 |
+| TIGER_RUN | 1–25 |
+| TIGER_SPRINT | 1–19 |
+| TIGER_JUMP | 1–37 |
+| TIGER_ROAR | 1–61 |
+| FULL_TRANSFORMATION_LOOP | 1–481 |
+
+ช่วงของการแปลงร่าง 151 เฟรม: ปลุกพลังงาน 1–15, ปลดล็อกเกราะ 16–35, ขยายลำตัว 36–65, ขาและอุ้งเท้า 66–95, หัวและหาง 96–120, ล็อกเกราะ 121–140, เสือตื่น 141–151 (รายละเอียดทีละชิ้นใน `TRANSFORMATION_MAP.md`)
+
+## 5. VFX (Blender เท่านั้น)
+
+รอยต่อเรืองแสง, วงแหวนข้อต่อ, พลังงานไหลตามสันหลัง, วงแหวนโฮโลแกรม, คลื่นกระแทกที่พื้น, สายฟ้า, ประกายไฟ (Geometry Nodes ที่จุดข้อต่อ), แถบพลังงานตอนวิ่ง, เอฟเฟกต์คำราม ทุกอย่างขับด้วย property ของ `Root_CTRL`
+
+**ใช้ใน Roblox ไม่ได้ตรงๆ:** driver และ Geometry Nodes ไม่ออกไปกับ FBX ถ้าจะลงเกมต้องทำ VFX ใหม่ในเอนจิน (Beam / ParticleEmitter / Highlight)
+
+## 6. ผลงานที่ส่ง
+
+- **ภาพ 20 ภาพ** `V2/renders/`: 01–05 ร่างหมู (หน้า ข้าง หลัง บน 3/4), 06–10 ร่างเสือ, 11–14 ภาพใกล้ (หัว ไหล่ อุ้งเท้า หาง), 15–18 ระหว่างแปลงร่าง 25/50/75/100%, 19 คำราม + VFX, 20 เปรียบเทียบหมู/เสือ
+- **ชีต 4 แผ่น** (3840×2160) `V2/sheets/`: A Main Concept, B Turnaround, C Transformation Sequence, D Component Breakdown
+- **วิดีโอ 5 คลิป** (1280×720 H.264) `V2/videos/`: Pig_Idle_Preview, Pig_To_Tiger_Preview, Tiger_Run_Preview, Tiger_To_Pig_Preview, Full_Transformation_Loop
+- **แผนที่การแปลงร่าง** `TRANSFORMATION_MAP.md` วัดจากไฟล์จริงทั้ง 160 ชิ้น: เกาะกับชิ้นไหน เลื่อนกี่ ซม. หมุนกี่องศา ขยับช่วงเฟรมไหน
+- **เวอร์ชันเกม** + texture 5 แผ่น + FBX
+
+## 7. ลำดับสคริปต์ (สร้างใหม่ได้ทั้งหมด)
+
+รันใน Blender ที่เปิดอยู่ด้วย `python ...\P025_SleighPig\scripts\blender_live.py <script.py>` ยกเว้นที่บอกว่า headless
+
+1. `v2_stageA_setup.py` บันทึกเป็นไฟล์ V2 แยกจากต้นฉบับ, สร้าง collections, รูปอ้างอิง, กล้อง ortho
+2. `v2_build.py` โครงกระดูก + rig + drivers + ชิ้นส่วนทั้งหมด + แสง (ใช้ `v2_lib`, `v2_rig`, `v2_parts_core`, `v2_torso`, `v2_head`, `v2_legs`, `v2_tail`, `v2_lighting`)
+3. `v2_vfx.py` VFX ทั้งหมด
+4. `v2_anim.py` แอนิเมชัน 13 ชุด (ตรวจด้วย `v2_anim_check.py`)
+5. `v2_final.py` ภาพ 01–19 + ภาพเทียบ → `compose_20.py` (Python ระบบ + Pillow) → `sheets.py` ชีต A–D
+6. `v2_videos.py` วิดีโอ (headless: `blender -b V2.blend -P v2_videos.py -- [ชื่อคลิป]`)
+7. `v2_game.py` ตั้ง `STEP` = `mesh` → `bake` → `material` (ตัวเลือก `TARGET`, `RESO`)
+8. `v2_export.py` FBX → ตรวจด้วย `verify_fbx.py` (headless)
+9. `v2_map.py` สร้าง `TRANSFORMATION_MAP.md`
+
+## 8. QA เวอร์ชันเกม
+
+| ตรวจ | ร่างหมู (TA 0) | ร่างเสือ (TA 1) |
+|---|---|---|
+| ระยะจากพื้น | 0.0001 m | 0.0 m |
+| คู่หน้าซ้อนกัน (z-fighting) | 1,653 คู่ | 227 คู่ |
+| ชิ้นลอย (ไม่แตะชิ้นอื่น) | 30 | 25 |
+| หน้าประกบหลังชนหลัง | 701 คู่ | 407 คู่ |
+| จุดซ้ำ | 28 | 28 |
+
+## 9. ข้อจำกัดที่รู้แล้ว (ยังไม่ได้แก้)
+
+- **z-fighting ในร่างหมู** ส่วนใหญ่เป็นชิ้นเสือที่หดซ้อนอยู่ข้างในเกราะหมู (มองไม่เห็นจากข้างนอก) แต่ตัว master เองก็มีหน้าระนาบเดียวกันอยู่ด้านในด้วย
+- **ชิ้นลอย 25–30 ชิ้น** เป็นหมุดและชิ้นเล็กที่วางชิดผิวแต่ไม่ได้ต่อกัน
+- **จมูกหมูในเวอร์ชันเกมดูเหลี่ยม** หลังลด poly
+- **UV** 2,585 islands ความละเอียดประมาณ 391 px/m บน atlas 2048 ถ้าต้องการคมกว่านี้ใช้ `RESO = 4096`
+- **ร่างหมูในตัว master** ชิ้นต่ำสุดจมพื้นประมาณ 7 มม. (เวอร์ชันเกมแก้แล้ว 0.0001 m)
+- **Roblox:** ยังไม่ได้ทดสอบ FBX นี้ใน Studio, driver และ GN ไม่ออกไปกับ FBX (ทุก action ถูก bake เป็น bone keys)
+- **ลิมิต triangle ต่อ mesh ของ Roblox:** โพสต์ใน DevForum (ไม่ใช่เอกสารทางการ) บอกราว 20k tris ต่อ mesh และบางโพสต์ของ skinned mesh บอก 10k ต่อ MeshPart ตอนนี้เวอร์ชันเกมเป็น mesh เดียว 24,159 tris จึงน่าจะต้องแยกเป็น 2–3 mesh (เช่น หัว+หาง / ลำตัว / ขา) ก่อน import ไม่อย่างนั้น importer อาจลด poly ให้เอง
+
+## 10. ถ้าจะนำลง Roblox ต่อ
+
+1. แยกเวอร์ชันเกมเป็น 2–3 mesh ที่ไม่เกินลิมิต triangle ต่อ mesh (ใช้ attribute `part_id` แยกได้) แล้ว export ใหม่ จากนั้น import ด้วย 3D Importer (rig + animations) แล้วตรวจจำนวน bone และ tris ต่อ MeshPart
+2. อัปโหลด texture 5 แผ่นเป็น SurfaceAppearance (Emission ใช้ผ่าน Neon หรือ Highlight แยก)
+3. อัปโหลด 13 แอนิเมชันเป็น Animation asset
+4. ทำ VFX ใหม่ในเอนจินตามชีต A/C
+5. ตัดสินใจว่าจะแทน P026 (V1) หรือเป็นหมูตัวใหม่

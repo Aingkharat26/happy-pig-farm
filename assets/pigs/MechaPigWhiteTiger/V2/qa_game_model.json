@@ -1,0 +1,26 @@
+{
+ "0.0": {
+  "errors": [
+   "z-fighting: SM_MechaPigWhiteTiger_Game (1653 overlapping coplanar tri pairs)"
+  ],
+  "floating": 30,
+  "warnings": [
+   "SM_MechaPigWhiteTiger_Game: duplicate verts=28 loose verts=0",
+   "hidden back-to-back faces: SM_MechaPigWhiteTiger_Game (701 pairs) - delete to save tris",
+   "3 parts fully enclosed, not touching (eyes/internals?): ['SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game']"
+  ],
+  "ground": 0.0001
+ },
+ "1.0": {
+  "errors": [
+   "z-fighting: SM_MechaPigWhiteTiger_Game (227 overlapping coplanar tri pairs)"
+  ],
+  "floating": 25,
+  "warnings": [
+   "SM_MechaPigWhiteTiger_Game: duplicate verts=28 loose verts=0",
+   "hidden back-to-back faces: SM_MechaPigWhiteTiger_Game (407 pairs) - delete to save tris",
+   "8 parts fully enclosed, not touching (eyes/internals?): ['SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game', 'SM_MechaPigWhiteTiger_Game']"
+  ],
+  "ground": 0.0
+ }
+}
