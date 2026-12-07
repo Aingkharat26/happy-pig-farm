@@ -3,7 +3,7 @@
 - **Date**: 2026-12-07
 - **Author / Branch**: `DarkRecon` / `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
 - **Blender Version**: Blender 5.3.0 (built & verified live via Blender MCP Addon v2.2 + headless CLI re-open test)
-- **Roblox Studio Status**: Standalone Blender 5.3 deliverable (`HappyPigFarm_Shopkeeper.blend`); no Roblox Place modifications in this task.
+- **Roblox Studio Status**: **Live & Saved to Roblox Cloud (`TeamCreate Version 363`)** in `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`, `Creator UserId: 1224025393`) — replaced NPC `Lily` (`GENERAL MERCHANT`) in both `Workspace` and `ServerStorage.MapAssetTemplates`.
 
 ---
 
@@ -87,12 +87,53 @@ Executed `verify_reopen.py` on freshly reopened `HappyPigFarm_Shopkeeper.blend` 
   - `Proximity_Greeting.py`
   - `setup_proximity_demo.py`
   - `verify_reopen.py`
+  - `export_roblox_lily.py`
+  - `resample_lily_poses.py`
+  - `compile_roblox_clips.py`
 - `assets/characters/HappyPigFarm_Shopkeeper/textures/` (`T_Shopkeeper_*.png` — 9 stylized hand-painted textures)
-- `assets/characters/HappyPigFarm_Shopkeeper/renders/` (`final_4views_turnaround.png`, `final_greet_verification.png`, `final_preview_standing.png`, `fix_check_*.png`)
+- `assets/characters/HappyPigFarm_Shopkeeper/roblox_pbr/` (`T_Lily_*.png` — 12 Cycles OPTIX-baked `1024×1024` PBR maps for Roblox `SurfaceAppearance`)
+- `assets/characters/HappyPigFarm_Shopkeeper/renders/` (`final_4views_turnaround.png`, `final_greet_verification.png`, `final_preview_standing.png`, `studio_lily_front.jpg`, `studio_lily_back.jpg`, `studio_lily_stall.jpg`, `studio_lily_greeting_wave.jpg`)
 - `docs/HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md`
 
 ---
 
-## 4. Next Steps (Optional)
-- Open `HappyPigFarm_Shopkeeper.blend` in Blender 5.2+, open Text Block `Proximity_Greeting.py`, click **Run Script (`Alt+P`)**, and press **Spacebar** from frame 1 to preview both proximity greetings live.
-- If exporting to Roblox Studio later, bake `Idle` / `Greet` to DEF bones and export via `blender-export-pipelines` (`roblox_gltf` / FBX).
+## 4. Roblox Studio Integration — NPC `Lily` Replacement (`Version 363`)
+
+### Export & Optimization Specs (`Lily_Shopkeeper_Roblox.glb`)
+- Built via `export_roblox_lily.py` from Master v2 `HappyPigFarm_Shopkeeper.blend` without modifying the master `.blend`:
+  - **Total Height**: `5.21 studs` (`4.42×` scale from `1.178 m`), boot soles planted flush on the Plaza stone floor at **`Y = 1.2656`**, facing outward along `LookVector = (-0.7270, 0, +0.6866)` in front of the `MARKET` booth.
+  - **Skeleton**: `42` `Bone`s (`Root` + `41` deform bones, `<= 4` bone weights per vertex, `0` unweighted vertices).
+  - **5 Skinned `MeshPart`s (`66,690` tris total, each `< 20,000` tris)**:
+    - `Lily_Head_Mesh` (`8,444` tris)
+    - `Lily_Hair_Mesh` (`13,190` tris)
+    - `Lily_Beret_Mesh` (`10,538` tris)
+    - `Lily_UpperOutfit_Mesh` (`16,486` tris)
+    - `Lily_LowerOutfit_Mesh` (`18,032` tris)
+
+### Uploaded Roblox Cloud Asset IDs (All `Approved`)
+| Asset / MeshPart | Role | Roblox Asset ID |
+|---|---|---|
+| `Lily_Shopkeeper_Stylized_v2` | Skinned `.glb` Model | `132354068711483` |
+| `Lily_Head_Mesh` | `ColorMap` / `RoughnessMap` | `113328315213315` / `126451358390676` |
+| `Lily_Hair_Mesh` | `ColorMap` / `RoughnessMap` | `128192915345104` / `110500913302992` |
+| `Lily_Beret_Mesh` | `ColorMap` / `RoughnessMap` | `84740190469901` / `136959068846184` |
+| `Lily_UpperOutfit_Mesh` | `ColorMap` / `RoughnessMap` / `MetalnessMap` | `86156371004885` / `103359417409891` / `121356380960698` |
+| `Lily_LowerOutfit_Mesh` | `ColorMap` / `RoughnessMap` / `MetalnessMap` | `113350478140961` / `86167324192007` / `121207184703966` |
+
+### Studio Instance Paths & Animation Wiring
+- **Replaced Live NPC**: `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.VillageNPCs.Lily`
+- **Replaced Template**: `ServerStorage.MapAssetTemplates.VillageNPCs.Lily`
+- **Preserved Interactions & UI**:
+  - Model Attributes: `NPCId = "Lily"`, `ImportedRig = true`, `PoseSeed = 3.56`, `GreetDuration = 2.4`
+  - `RootPart.InteractionAnchor.VillageDialogue` (`ProximityPrompt`: `ActionText = "คุย"`, `ObjectText = "Lily"`)
+  - `RootPart.NPCName` (`BillboardGui`: `Lily` / `GENERAL MERCHANT`, `StudsOffsetWorldSpace = (0, 5.68, 0)`)
+- **Compiled `ImportedClips` (`0.000002` stud rest-chain alignment across all 42 bones)**:
+  - `Idle` (`4.0s` seamless breathing, weight shift & braid lag)
+  - `Greeting` & `Wave` (`2.4s` double wave, right heel lift with grounded toes, left invite hand & braid follow-through)
+  - `Talking` (`2.4s` merchant speaking gestures), `PresentProducts` (`2.8s` counter showcase gesture), `LookAround` (`2.8s` curious plaza scan)
+- **Updated Client Motion Controller**: `StarterPlayer.StarterPlayerScripts.Controllers.ImportedNPCMotion` updated to read per-NPC `GreetDuration` (`2.4s` for Lily, `1.35s` default) and `math.max(greet, Approach)` so proximity approach re-triggers `Greeting` reliably even after prior dialogue.
+
+---
+
+## 5. Pending Next Steps
+- In Roblox Studio, press **Play** to walk up to Lily at the `CommunityPlaza` Market stall and press **Publish to Roblox** (`Alt + P`) when ready to push Place `Version 363` live to players.
