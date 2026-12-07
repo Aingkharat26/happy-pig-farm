@@ -65,6 +65,9 @@
       - `T_AdminUI_Sticker_BalanceStats`: `rbxassetid://111394001602293`
     - Added Pig Gender selection (`Random` / `Male` ♂ / `Female` ♀) to the `Pigs` tab in `RewardsAndAdminUI`, wired through `RewardsAndAdminService.GivePig` -> `MailService` (`PigGender`) -> `PigService.CreateOwnedPig(..., genderOverride)` (skipping genderless breeds like `P023` `FixedGender = "None"`).
     - Verified in Studio Playtest (`Sent Pink Pig (Female) ×1 mail -> DarkReconCH`, visual check `assets/ui/admin/admin_panel_v2_preview.jpg`) and saved Place (`Version 399`).
+13. **P023_AeroMechaPig Model & 15 Animation Clips Re-installed (`docs/HANDOFF_P023_AEROMECHAPIG_2026-12-07.md`)**:
+    - Replaced `ServerStorage.AssetTemplates.Pigs.Limited.P023_AeroMechaPig` with the 37-bone rig (`Root` + `BodyCore` + 35 bones) and moved all 15 clips (`01_Idle`–`15_JetLanding`) into `AnimSaves` with proper `Loop` flags (5 one-shot `false`: `07_BodyShake`, `09_HappyJump`, `10_TransformToJet`, `14_TransformToPig`, `15_JetLanding`; 10 looped `true`).
+    - Verified `RootPart.Anchored = true`, `CanCollide = false`, `BreedId = "P023"`, `GroundOffsetFromMesh = (0, 0, 0)`, `Rarity = "Limited"`, `Species = "AeroMechaPig"`, and `Workspace.Scene` cleared.
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
