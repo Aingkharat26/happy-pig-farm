@@ -1,0 +1,206 @@
+{
+ "Root": {
+  "parent": null,
+  "deform": false
+ },
+ "Motion": {
+  "parent": "Root",
+  "deform": false
+ },
+ "PigForm": {
+  "parent": "Motion",
+  "deform": false
+ },
+ "BodyCore": {
+  "parent": "PigForm",
+  "deform": true
+ },
+ "Head": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Mouth": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Eye_L": {
+  "parent": "Head",
+  "deform": true
+ },
+ "EyeBlink_L": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Eye_R": {
+  "parent": "Head",
+  "deform": true
+ },
+ "EyeBlink_R": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Ear_L": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Ear_R": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Goggles": {
+  "parent": "Head",
+  "deform": true
+ },
+ "Hat": {
+  "parent": "Head",
+  "deform": true
+ },
+ "HatTip": {
+  "parent": "Hat",
+  "deform": true
+ },
+ "Scarf": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "ScarfTail": {
+  "parent": "Scarf",
+  "deform": true
+ },
+ "Backpack": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Presents": {
+  "parent": "Backpack",
+  "deform": true
+ },
+ "Leg_FL": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Hoof_FL": {
+  "parent": "Leg_FL",
+  "deform": true
+ },
+ "Leg_FR": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Hoof_FR": {
+  "parent": "Leg_FR",
+  "deform": true
+ },
+ "Leg_BL": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Hoof_BL": {
+  "parent": "Leg_BL",
+  "deform": true
+ },
+ "Leg_BR": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Hoof_BR": {
+  "parent": "Leg_BR",
+  "deform": true
+ },
+ "Tail1": {
+  "parent": "BodyCore",
+  "deform": true
+ },
+ "Tail2": {
+  "parent": "Tail1",
+  "deform": true
+ },
+ "Snout": {
+  "parent": "Head",
+  "deform": true
+ },
+ "SleighForm": {
+  "parent": "Motion",
+  "deform": false
+ },
+ "SleighBody": {
+  "parent": "SleighForm",
+  "deform": true
+ },
+ "Panel_L": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "Lantern_L": {
+  "parent": "Panel_L",
+  "deform": true
+ },
+ "Lantern_Left": {
+  "parent": "Lantern_L",
+  "deform": false
+ },
+ "Runner_L": {
+  "parent": "SleighForm",
+  "deform": true
+ },
+ "Panel_R": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "Lantern_R": {
+  "parent": "Panel_R",
+  "deform": true
+ },
+ "Lantern_Right": {
+  "parent": "Lantern_R",
+  "deform": false
+ },
+ "Runner_R": {
+  "parent": "SleighForm",
+  "deform": true
+ },
+ "SleighFront": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "SleighBack": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "Seat": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "SleighPresents": {
+  "parent": "SleighBody",
+  "deform": true
+ },
+ "FX": {
+  "parent": "Motion",
+  "deform": false
+ },
+ "Ring_1": {
+  "parent": "FX",
+  "deform": true
+ },
+ "Ring_2": {
+  "parent": "FX",
+  "deform": true
+ },
+ "Transform_Center": {
+  "parent": "FX",
+  "deform": false
+ },
+ "Snow_Emitter": {
+  "parent": "Motion",
+  "deform": false
+ },
+ "Trail_Left": {
+  "parent": "Motion",
+  "deform": false
+ },
+ "Trail_Right": {
+  "parent": "Motion",
+  "deform": false
+ }
+}

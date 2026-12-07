@@ -106,3 +106,10 @@
 - ไฟล์ local `D:\ModelPigHappyPigFarm\P024_AuroraFrostPig`, สคริปต์/ภาพ/texture ใน `assets/pigs/AuroraFrostPig/` — รายละเอียด `docs/HANDOFF_P024_AURORAFROSTPIG_2026-12-07.md`
 - ยังไม่ทำแอนิเมชัน ยังไม่ติดตั้งใน Studio (รออนุมัติดีไซน์)
 - **ผู้ใช้ไม่เอาดีไซน์นี้** ทำใหม่เป็น P024 Frost Knight Pig (หมูอัศวินน้ำแข็ง) ปั้นสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`blender_live.py`) — 26,212 tris, rig 23 bones, QA ผ่าน, export FBX + GLB — รายละเอียด `docs/HANDOFF_P024_FROSTKNIGHTPIG_2026-12-07.md`
+
+## Claude: P025 Christmas Magic Sleigh Pig (หมู Limited แปลงร่างเป็นรถเลื่อน, Blender + Studio)
+- หมูชิบิธีมคริสต์มาส (หมวกซานต้าทับหมวกนักบิน, แว่นทองเลนส์ฟ้า, ผ้าพันคอ, เป้ของขวัญ) แปลงร่างเป็นรถเลื่อนเวทมนตร์สีแดงขอบทอง 2 ฟอร์มใต้ Root เดียวกัน ปั้นสดใน Blender ที่เปิดอยู่
+- 7 คลิป 30 FPS พร้อม markers (TransformStart, SwapToSleigh, FlightStart, TransformBack, SwapToPig, TransformEnd), Full_Transform_Loop 3.2 วิ
+- ประมาณ 26k tris ใน 3 MeshParts, atlas 1024, export FBX ริก + GLB ทุกคลิป + .blend ใน `assets/pigs/SleighPig/`
+- ติดตั้งใน Studio แล้ว: template `ServerStorage.AssetTemplates.Pigs.Limited.P025_SleighPig` + `ReplicatedStorage.Shared.Modules.SleighPigController` + VFX (หิมะ, trail น้ำแข็ง, แสงเวท, โคม) ทดสอบใน Play แล้ว เซฟ TeamCreate v416 (ยังไม่ publish)
+- ยังไม่เพิ่มใน PigBreedRegistry / ImportedPigSkin — รายละเอียด `docs/HANDOFF_P025_SLEIGHPIG_2026-12-07.md`
