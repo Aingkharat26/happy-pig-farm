@@ -55,6 +55,16 @@
       - `T_AdminUI_BalanceStats`: `rbxassetid://107247459286833`
     - Replaced the single-scroll `AdminModal` in `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` with a modern 5-tab dashboard (`Quick`, `Coins & Mail`, `Items`, `Pigs`, `Stats`), clickable horizontal Target Player chips, live search + quantity selectors (`×1`/`×5`/`×10`/`×25`/`×50` for Items, `×1`/`×3`/`×5` + Rarity filter pills for Pigs), custom Coin & Pass inputs, `RushCoop` quick card, and 6-card Telemetry Dashboard.
     - Verified in Studio Playtest (`F2`, `0` Client console errors, `assets/ui/admin/admin_panel_v2_preview.jpg`), fixed `tabLayout.SortOrder = Enum.SortOrder.LayoutOrder`, and saved Place (`Version 398`).
+12. **Admin Panel Sticker-Style Icons + Pig Gender Selector**:
+    - Remade all 6 Admin UI icons (`tools/generate_admin_icons.py` -> `assets/ui/admin/*.png`) in the exact `HappyPigFarm_UI_Assets/icons/` die-cut white-sticker + dark-brown outline + glossy cel-shaded style and uploaded to Roblox Open Cloud (`Approved`):
+      - `T_AdminUI_Sticker_Shield`: `rbxassetid://94797792674101`
+      - `T_AdminUI_Sticker_QuickActions`: `rbxassetid://82882542505786`
+      - `T_AdminUI_Sticker_CoinsMail`: `rbxassetid://83492882621099`
+      - `T_AdminUI_Sticker_ItemsCrate`: `rbxassetid://98818681343710`
+      - `T_AdminUI_Sticker_PigSpawn`: `rbxassetid://120102862246510`
+      - `T_AdminUI_Sticker_BalanceStats`: `rbxassetid://111394001602293`
+    - Added Pig Gender selection (`Random` / `Male` ♂ / `Female` ♀) to the `Pigs` tab in `RewardsAndAdminUI`, wired through `RewardsAndAdminService.GivePig` -> `MailService` (`PigGender`) -> `PigService.CreateOwnedPig(..., genderOverride)` (skipping genderless breeds like `P023` `FixedGender = "None"`).
+    - Verified in Studio Playtest (`Sent Pink Pig (Female) ×1 mail -> DarkReconCH`, visual check `assets/ui/admin/admin_panel_v2_preview.jpg`) and saved Place (`Version 399`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`

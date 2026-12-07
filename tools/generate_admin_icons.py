@@ -1,4 +1,11 @@
-"""Generate crisp 256x256 transparent-background 2D game UI icons for the Happy Pig Farm Admin Panel."""
+"""Generate Happy Pig Farm sticker-style 256x256 PNG icons for the Admin Panel.
+
+Matches the art style of HappyPigFarm_UI_Assets/icons/:
+- Free-form silhouette (no square background)
+- Warm dark-brown cartoon outline (#522214)
+- Thick crisp white die-cut sticker border
+- Soft warm drop shadow + glossy cel-shaded highlights
+"""
 from pathlib import Path
 import math
 from PIL import Image, ImageDraw, ImageFilter
@@ -6,11 +13,44 @@ from PIL import Image, ImageDraw, ImageFilter
 OUT_DIR = Path(r"D:\ModelPigHappyPigFarm\AdminUI_Icons")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-S = 1024  # 4x supersampling -> 256x256
+S = 1024  # 4x supersampled canvas -> 256x256
 
 
 def new_canvas():
     return Image.new("RGBA", (S, S), (0, 0, 0, 0))
+
+
+def dilate_alpha(alpha: Image.Image, radius: int) -> Image.Image:
+    # Fast, perfectly circular dilation via GaussianBlur + threshold
+    blurred = alpha.filter(ImageFilter.GaussianBlur(radius * 0.55))
+    return blurred.point(lambda p: 255 if p > 20 else 0)
+
+
+def stickerize(fg: Image.Image, brown_r=22, white_r=46) -> Image.Image:
+    """Wrap any RGBA illustration in dark-brown outline + white sticker border + soft drop shadow."""
+    alpha = fg.getchannel("A")
+
+    # 1. Dark-brown cartoon outline
+    brown_mask = dilate_alpha(alpha, brown_r)
+    brown_layer = Image.new("RGBA", (S, S), (84, 34, 18, 255))
+    brown_out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    brown_out.paste(brown_layer, (0, 0), brown_mask)
+    brown_out.alpha_composite(fg)
+
+    # 2. Crisp white die-cut sticker border
+    white_mask = dilate_alpha(brown_mask, white_r)
+    white_layer = Image.new("RGBA", (S, S), (255, 255, 255, 255))
+    sticker = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    sticker.paste(white_layer, (0, 0), white_mask)
+    sticker.alpha_composite(brown_out)
+
+    # 3. Soft warm drop shadow underneath
+    sh_alpha = white_mask.filter(ImageFilter.GaussianBlur(14))
+    shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    sh_col = Image.new("RGBA", (S, S), (92, 62, 38, 110))
+    shadow.paste(sh_col, (0, 22), sh_alpha)
+    shadow.alpha_composite(sticker)
+    return shadow
 
 
 def finish(img: Image.Image, name: str):
@@ -20,213 +60,205 @@ def finish(img: Image.Image, name: str):
     print(f"Saved {path}")
 
 
-def add_shadow(img: Image.Image, offset=(0, 18), blur=22, alpha=110) -> Image.Image:
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    a = img.getchannel("A")
-    black = Image.new("RGBA", img.size, (12, 8, 22, alpha))
-    sh.paste(black, offset, a)
-    sh = sh.filter(ImageFilter.GaussianBlur(blur))
-    sh.alpha_composite(img)
-    return sh
-
-
-def draw_badge_bg(draw: ImageDraw.ImageDraw, top_col, bot_col, border_col):
-    pad = 84
-    r = 210
-    # Vertical gradient inside rounded rect via strips
-    mask = Image.new("L", (S, S), 0)
-    md = ImageDraw.Draw(mask)
-    md.rounded_rectangle([pad, pad, S - pad, S - pad], radius=r, fill=255)
-    grad = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    for y in range(pad, S - pad):
-        t = (y - pad) / (S - 2 * pad)
-        col = tuple(int(top_col[i] * (1 - t) + bot_col[i] * t) for i in range(3)) + (255,)
-        gd.line([(pad, y), (S - pad, y)], fill=col)
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    base.paste(grad, (0, 0), mask)
-    bd = ImageDraw.Draw(base)
-    # Glossy top highlight
-    bd.rounded_rectangle([pad + 28, pad + 24, S - pad - 28, pad + 220], radius=140, fill=(255, 255, 255, 42))
-    bd.rounded_rectangle([pad, pad, S - pad, S - pad], radius=r, outline=border_col, width=28)
-    return base
+def draw_gloss_dot(d: ImageDraw.ImageDraw, x: int, y: int, r: int):
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 235))
+    d.ellipse([x + r + 8, y + int(r * 0.4), x + r + 8 + int(r * 0.6), y + int(r * 1.0)], fill=(255, 255, 255, 210))
 
 
 def make_admin_shield():
-    img = draw_badge_bg(None, (92, 62, 168), (52, 34, 102), (255, 206, 72, 255))
     fg = new_canvas()
     d = ImageDraw.Draw(fg)
-    # Shield body
+    # Royal purple & gold shield
     shield = [
-        (512, 220),
-        (760, 290),
-        (736, 560),
-        (512, 790),
-        (288, 560),
-        (264, 290),
+        (512, 168),
+        (800, 252),
+        (766, 594),
+        (512, 856),
+        (258, 594),
+        (224, 252),
     ]
-    d.polygon(shield, fill=(134, 88, 224, 255), outline=(255, 214, 88, 255), width=26)
+    d.polygon(shield, fill=(255, 204, 62, 255))
     inner = [
-        (512, 266),
-        (712, 324),
-        (692, 540),
-        (512, 734),
-        (332, 540),
-        (312, 324),
+        (512, 224),
+        (744, 294),
+        (714, 574),
+        (512, 796),
+        (310, 574),
+        (280, 294),
     ]
-    d.polygon(inner, fill=(104, 64, 186, 255))
+    d.polygon(inner, fill=(134, 88, 226, 255))
+    # Upper glossy sheen on shield
+    sheen = [
+        (512, 234),
+        (728, 298),
+        (714, 420),
+        (294, 420),
+        (280, 298),
+    ]
+    d.polygon(sheen, fill=(164, 122, 246, 255))
+
     # Golden Crown inside shield
     crown = [
-        (356, 560),
-        (340, 390),
-        (440, 468),
-        (512, 348),
-        (584, 468),
-        (684, 390),
-        (668, 560),
+        (352, 574),
+        (332, 396),
+        (438, 476),
+        (512, 344),
+        (586, 476),
+        (692, 396),
+        (672, 574),
     ]
-    d.polygon(crown, fill=(255, 212, 72, 255), outline=(196, 126, 20, 255), width=14)
-    d.rounded_rectangle([356, 564, 668, 618], radius=24, fill=(255, 190, 48, 255), outline=(196, 126, 20, 255), width=14)
-    # Crown gems
-    for cx, cy, col in [(512, 348, (72, 224, 240, 255)), (340, 390, (255, 102, 146, 255)), (684, 390, (255, 102, 146, 255))]:
-        d.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=col, outline=(255, 255, 255, 230), width=8)
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_admin_shield.png")
+    d.polygon(crown, fill=(255, 214, 72, 255), outline=(146, 82, 14, 255), width=14)
+    d.rounded_rectangle([350, 568, 674, 626], radius=24, fill=(255, 178, 38, 255), outline=(146, 82, 14, 255), width=14)
+    for cx, cy, col in [
+        (512, 344, (86, 232, 255, 255)),
+        (332, 396, (255, 114, 152, 255)),
+        (692, 396, (255, 114, 152, 255)),
+    ]:
+        d.ellipse([cx - 28, cy - 28, cx + 28, cy + 28], fill=col, outline=(146, 82, 14, 255), width=10)
+        d.ellipse([cx - 12, cy - 14, cx + 2, cy], fill=(255, 255, 255, 230))
+    draw_gloss_dot(d, 380, 294, 18)
+    finish(stickerize(fg), "icon_admin_shield.png")
 
 
 def make_quick_actions():
-    img = draw_badge_bg(None, (48, 178, 194), (28, 104, 134), (146, 244, 255, 255))
     fg = new_canvas()
     d = ImageDraw.Draw(fg)
+    # Chunky golden lightning bolt with warm orange shading
     bolt = [
-        (560, 200),
-        (340, 520),
-        (492, 520),
-        (430, 824),
-        (690, 468),
-        (534, 468),
+        (586, 150),
+        (282, 540),
+        (476, 540),
+        (410, 874),
+        (742, 464),
+        (542, 464),
     ]
-    d.polygon(bolt, fill=(255, 222, 68, 255), outline=(214, 128, 18, 255), width=22)
-    # Inner highlight
-    bolt_in = [
-        (542, 252),
-        (386, 492),
-        (506, 492),
-        (466, 738),
-        (644, 496),
-        (514, 496),
+    d.polygon(bolt, fill=(255, 188, 38, 255))
+    bolt_top = [
+        (572, 182),
+        (320, 514),
+        (494, 514),
+        (456, 760),
+        (696, 488),
+        (518, 488),
     ]
-    d.polygon(bolt_in, fill=(255, 244, 146, 255))
-    # Sparkles
-    for sx, sy, sr in [(280, 310, 42), (736, 680, 48), (724, 278, 32)]:
-        pts = [(sx, sy - sr), (sx + sr * 0.28, sy - sr * 0.28), (sx + sr, sy), (sx + sr * 0.28, sy + sr * 0.28),
-               (sx, sy + sr), (sx - sr * 0.28, sy + sr * 0.28), (sx - sr, sy), (sx - sr * 0.28, sy - sr * 0.28)]
-        d.polygon(pts, fill=(255, 255, 255, 245))
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_quick_actions.png")
+    d.polygon(bolt_top, fill=(255, 230, 84, 255))
+    # Cute cyan/white sparkle stars around bolt
+    for sx, sy, sr, col in [
+        (260, 286, 62, (112, 234, 255, 255)),
+        (756, 710, 68, (255, 224, 96, 255)),
+    ]:
+        pts = [
+            (sx, sy - sr), (sx + sr * 0.28, sy - sr * 0.28),
+            (sx + sr, sy), (sx + sr * 0.28, sy + sr * 0.28),
+            (sx, sy + sr), (sx - sr * 0.28, sy + sr * 0.28),
+            (sx - sr, sy), (sx - sr * 0.28, sy - sr * 0.28),
+        ]
+        d.polygon(pts, fill=col, outline=(84, 34, 18, 255), width=10)
+    draw_gloss_dot(d, 496, 294, 20)
+    finish(stickerize(fg), "icon_quick_actions.png")
 
 
 def make_coins_mail():
-    img = draw_badge_bg(None, (244, 178, 54), (192, 106, 24), (255, 232, 142, 255))
     fg = new_canvas()
     d = ImageDraw.Draw(fg)
-    # Coin stack (left-back)
-    for idx, cy in enumerate([640, 560, 480]):
-        d.ellipse([210, cy - 60, 530, cy + 80], fill=(246, 186, 36, 255), outline=(168, 96, 12, 255), width=18)
-        d.ellipse([210, cy - 86, 530, cy + 54], fill=(255, 224, 84, 255), outline=(188, 114, 16, 255), width=16)
-    d.ellipse([268, 418, 472, 514], fill=(255, 240, 146, 255))
-    # Gift Envelope (right-front)
-    d.rounded_rectangle([404, 424, 830, 744], radius=42, fill=(255, 246, 232, 255), outline=(196, 68, 68, 255), width=20)
-    # Envelope flap
-    d.polygon([(418, 438), (617, 608), (816, 438)], fill=(255, 224, 212, 255), outline=(218, 78, 78, 255), width=16)
-    # Red wax seal / heart badge
-    d.ellipse([562, 542, 672, 652], fill=(236, 62, 86, 255), outline=(255, 255, 255, 240), width=12)
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_coins_mail.png")
-
-
-def make_items_crate():
-    img = draw_badge_bg(None, (112, 182, 76), (58, 118, 46), (196, 242, 148, 255))
-    fg = new_canvas()
-    d = ImageDraw.Draw(fg)
-    # Potion bottle peeking out (left)
-    d.ellipse([260, 260, 470, 480], fill=(96, 236, 168, 255), outline=(32, 118, 78, 255), width=18)
-    d.rounded_rectangle([326, 200, 404, 286], radius=16, fill=(214, 246, 255, 255), outline=(32, 118, 78, 255), width=14)
-    # Carrot peeking out (right)
-    d.polygon([(630, 216), (764, 330), (590, 460)], fill=(255, 138, 36, 255), outline=(182, 74, 12, 255), width=16)
-    d.ellipse([678, 176, 760, 258], fill=(82, 208, 74, 255), outline=(42, 122, 38, 255), width=12)
-    d.ellipse([724, 218, 804, 298], fill=(82, 208, 74, 255), outline=(42, 122, 38, 255), width=12)
-    # Wooden crate box
-    d.rounded_rectangle([244, 412, 780, 790], radius=36, fill=(198, 132, 72, 255), outline=(112, 64, 26, 255), width=22)
-    # Planks
-    for py in [516, 640]:
-        d.line([(256, py), (768, py)], fill=(124, 72, 30, 255), width=16)
-    # Rim
-    d.rounded_rectangle([222, 390, 802, 472], radius=24, fill=(224, 158, 92, 255), outline=(112, 64, 26, 255), width=20)
-    # Star emblem on crate
-    cx, cy, r_out, r_in = 512, 626, 86, 40
+    # Star Coin (back-left)
+    d.ellipse([156, 194, 556, 594], fill=(246, 174, 28, 255), outline=(146, 78, 14, 255), width=16)
+    d.ellipse([196, 234, 516, 554], fill=(255, 214, 62, 255))
+    # Star on coin
+    cx, cy, r_out, r_in = 356, 394, 114, 52
     star = []
     for k in range(10):
         ang = -math.pi / 2 + k * math.pi / 5
         rr = r_out if k % 2 == 0 else r_in
         star.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
-    d.polygon(star, fill=(255, 224, 84, 255), outline=(146, 86, 18, 255), width=12)
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_items_crate.png")
+    d.polygon(star, fill=(255, 242, 134, 255), outline=(214, 132, 18, 255), width=10)
+    draw_gloss_dot(d, 256, 276, 18)
+
+    # Cozy Cream & Coral Envelope (front-right)
+    d.rounded_rectangle([358, 412, 868, 796], radius=48, fill=(255, 244, 224, 255), outline=(146, 78, 34, 255), width=16)
+    d.polygon([(374, 426), (613, 624), (852, 426)], fill=(255, 212, 198, 255), outline=(146, 78, 34, 255), width=14)
+    # Coral heart/wax seal
+    d.ellipse([546, 556, 680, 690], fill=(244, 86, 112, 255), outline=(146, 36, 48, 255), width=12)
+    draw_gloss_dot(d, 586, 590, 14)
+    finish(stickerize(fg), "icon_coins_mail.png")
+
+
+def make_items_crate():
+    fg = new_canvas()
+    d = ImageDraw.Draw(fg)
+    # Green Potion Bottle peeking out left
+    d.ellipse([232, 248, 474, 490], fill=(82, 218, 152, 255), outline=(42, 116, 76, 255), width=16)
+    d.rounded_rectangle([310, 174, 396, 276], radius=18, fill=(214, 246, 255, 255), outline=(42, 116, 76, 255), width=14)
+    d.rounded_rectangle([322, 148, 384, 194], radius=10, fill=(208, 142, 74, 255), outline=(112, 64, 26, 255), width=10)
+    draw_gloss_dot(d, 294, 326, 16)
+
+    # Carrot peeking out right
+    d.polygon([(622, 196), (784, 320), (574, 470)], fill=(255, 142, 36, 255), outline=(168, 68, 12, 255), width=16)
+    d.ellipse([678, 146, 774, 242], fill=(86, 206, 74, 255), outline=(42, 116, 36, 255), width=12)
+    d.ellipse([732, 196, 824, 288], fill=(86, 206, 74, 255), outline=(42, 116, 36, 255), width=12)
+
+    # Cozy Wooden Crate
+    d.rounded_rectangle([216, 404, 808, 824], radius=44, fill=(218, 148, 76, 255), outline=(112, 60, 22, 255), width=18)
+    for py in [528, 668]:
+        d.line([(230, py), (794, py)], fill=(124, 68, 28, 255), width=14)
+    d.rounded_rectangle([192, 378, 832, 474], radius=28, fill=(242, 174, 96, 255), outline=(112, 60, 22, 255), width=18)
+    # Golden Star Badge on crate
+    cx, cy, r_out, r_in = 512, 646, 94, 44
+    star = []
+    for k in range(10):
+        ang = -math.pi / 2 + k * math.pi / 5
+        rr = r_out if k % 2 == 0 else r_in
+        star.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    d.polygon(star, fill=(255, 224, 78, 255), outline=(146, 82, 16, 255), width=12)
+    finish(stickerize(fg), "icon_items_crate.png")
 
 
 def make_pig_spawn():
-    img = draw_badge_bg(None, (242, 114, 162), (186, 58, 112), (255, 202, 224, 255))
     fg = new_canvas()
     d = ImageDraw.Draw(fg)
-    # Ears
-    d.polygon([(256, 410), (240, 210), (414, 294)], fill=(255, 164, 198, 255), outline=(176, 62, 108, 255), width=20)
-    d.polygon([(768, 410), (784, 210), (610, 294)], fill=(255, 164, 198, 255), outline=(176, 62, 108, 255), width=20)
-    # Head
-    d.ellipse([236, 266, 788, 796], fill=(255, 188, 214, 255), outline=(176, 62, 108, 255), width=22)
+    # Cute floppy/perky pig ears like icon_11_my_pigs
+    d.polygon([(224, 440), (192, 202), (416, 288)], fill=(255, 164, 196, 255), outline=(126, 44, 64, 255), width=16)
+    d.polygon([(800, 440), (832, 202), (608, 288)], fill=(255, 164, 196, 255), outline=(126, 44, 64, 255), width=16)
+    d.polygon([(256, 404), (242, 256), (380, 314)], fill=(255, 122, 162, 255))
+    d.polygon([(768, 404), (782, 256), (644, 314)], fill=(255, 122, 162, 255))
+
+    # Chubby Pink Head
+    d.ellipse([196, 250, 828, 816], fill=(255, 192, 214, 255), outline=(126, 44, 64, 255), width=16)
     # Rosy cheeks
-    d.ellipse([292, 540, 396, 620], fill=(255, 126, 164, 180))
-    d.ellipse([628, 540, 732, 620], fill=(255, 126, 164, 180))
-    # Eyes
-    for ex in [386, 638]:
-        d.ellipse([ex - 36, 420, ex + 36, 506], fill=(42, 24, 38, 255))
-        d.ellipse([ex - 16, 434, ex + 10, 462], fill=(255, 255, 255, 255))
-    # Snout
-    d.ellipse([392, 532, 632, 706], fill=(255, 142, 182, 255), outline=(176, 62, 108, 255), width=16)
-    d.ellipse([446, 578, 494, 654], fill=(142, 38, 78, 255))
-    d.ellipse([530, 578, 578, 654], fill=(142, 38, 78, 255))
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_pig_spawn.png")
+    d.ellipse([258, 540, 386, 636], fill=(255, 146, 178, 190))
+    d.ellipse([638, 540, 766, 636], fill=(255, 146, 178, 190))
+    # Happy curved eyes (like icon_11_my_pigs!)
+    for ex in [374, 650]:
+        d.arc([ex - 48, 434, ex + 48, 534], start=195, end=345, fill=(76, 32, 22, 255), width=26)
+    # Big cute snout
+    d.ellipse([364, 514, 660, 718], fill=(255, 152, 186, 255), outline=(168, 64, 92, 255), width=14)
+    d.ellipse([434, 566, 490, 662], fill=(92, 34, 42, 255))
+    d.ellipse([534, 566, 590, 662], fill=(92, 34, 42, 255))
+    draw_gloss_dot(d, 486, 314, 22)
+    finish(stickerize(fg), "icon_pig_spawn.png")
 
 
 def make_balance_stats():
-    img = draw_badge_bg(None, (86, 134, 232), (48, 74, 166), (176, 206, 255, 255))
     fg = new_canvas()
     d = ImageDraw.Draw(fg)
-    # Card base
-    d.rounded_rectangle([240, 230, 784, 790], radius=48, fill=(244, 248, 255, 255), outline=(44, 62, 128, 255), width=20)
-    # 3 colorful bars
+    # Cozy Cream Clipboard / Card
+    d.rounded_rectangle([206, 214, 818, 830], radius=56, fill=(255, 248, 232, 255), outline=(126, 74, 36, 255), width=18)
+    # Wooden/Gold clip at top
+    d.rounded_rectangle([392, 160, 632, 252], radius=28, fill=(255, 196, 62, 255), outline=(126, 74, 36, 255), width=14)
+    # 3 vibrant rounded bars
     bars = [
-        (316, 520, 412, 706, (255, 122, 136, 255)),
-        (464, 380, 560, 706, (255, 198, 62, 255)),
-        (612, 446, 708, 706, (62, 212, 168, 255)),
+        (292, 536, 404, 738, (255, 118, 134, 255)),
+        (456, 386, 568, 738, (255, 200, 64, 255)),
+        (620, 462, 732, 738, (76, 212, 166, 255)),
     ]
     for x1, y1, x2, y2, col in bars:
-        d.rounded_rectangle([x1, y1, x2, y2], radius=20, fill=col, outline=(44, 62, 128, 255), width=14)
-    # Baseline
-    d.line([(290, 712), (734, 712)], fill=(44, 62, 128, 255), width=18)
+        d.rounded_rectangle([x1, y1, x2, y2], radius=22, fill=col, outline=(104, 58, 30, 255), width=12)
+    d.line([(264, 746), (760, 746)], fill=(104, 58, 30, 255), width=16)
     # Trend line
-    d.line([(364, 466), (512, 326), (660, 388)], fill=(54, 152, 246, 255), width=18)
-    for px, py in [(364, 466), (512, 326), (660, 388)]:
-        d.ellipse([px - 24, py - 24, px + 24, py + 24], fill=(255, 255, 255, 255), outline=(54, 152, 246, 255), width=12)
-    fg = add_shadow(fg)
-    img.alpha_composite(fg)
-    finish(img, "icon_balance_stats.png")
+    d.line([(348, 476), (512, 326), (676, 396)], fill=(72, 168, 246, 255), width=18)
+    for px, py in [(348, 476), (512, 326), (676, 396)]:
+        d.ellipse([px - 24, py - 24, px + 24, py + 24], fill=(255, 255, 255, 255), outline=(72, 168, 246, 255), width=12)
+    finish(stickerize(fg), "icon_balance_stats.png")
 
 
 if __name__ == "__main__":
