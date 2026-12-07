@@ -86,6 +86,15 @@
       - Scaled uniformly to height `3.05` studs (`Size = 2.2981, 3.0500, 3.9845`), attached `RootPart` + `SpottedMochaPig_MeshMotor6D` (`C0 = (0, 1.425, 0)`), copied `BreedId = "P002"`, `Rarity = "Uncommon"`, `Species = "SpottedMochaPig"`, `GroundOffsetFromMesh = (0, 0, 0)`, and moved `Idle`/`Walk`/`HappyHop` from `ServerStorage.RBX_ANIMSAVES.Scene` into `P002.AnimSaves` as `01_Idle` (`Loop = true`), `02_Walk` (`Loop = true`), `06_HappyJump` (`Loop = false`).
       - Cleaned `Workspace.Scene` and `ServerStorage.RBX_ANIMSAVES.Scene`.
     - **Verified**: Studio Playtest (`0` Client console errors, `assets/ui/admin/p002_final_verified_2026-12-07.jpg`) confirmed `P002` renders in 3D with accurate mocha-brown coat, cream spots, and pink snout, and saved Place (`Version 413`).
+18. **Fixed `P025_SleighPig` High-Altitude Sleigh Flight & Mid-Air `Pig_AirRun` Bug (`Version 427`)**:
+    - **Root Causes**:
+      - `ImportedPigSkin.sleighClipFor` mapped normal ground `Happy`/`Jump`/`Excited`/`SpinHop`/`ShowDance`/`Surprised` clips to `Pig_AirRun`, and `PigAnimationController` didn't exempt `P025` from `AnimateLife.Idle` while moving, causing `P025` to randomly float and run in place mid-air.
+      - `SleighShow` (`Sleigh_Fly`) kept `Root.Transform` at `Y = 0` on the ground instead of climbing high into the sky and descending before transforming back to a pig.
+    - **Fixes**:
+      - Removed `Pig_AirRun` from ground `Happy`/`Jump`/`Excited`/`SpinHop`/`ShowDance` clips in `ReplicatedStorage.Shared.Modules.ImportedPigSkin` (`Pig_Run` / `Pig_Idle` used instead) and added `BreedId == "P025"` alongside `"P023"` in `StarterPlayer.StarterPlayerScripts.Controllers.PigAnimationController`.
+      - Extended `PigAnimationConfig.Clips.SleighShow.Duration` to `11.0`s (`SLEIGH_SHOW_TIME = 11.0`, `SLEIGH_FLY_END = 9.6`), added smooth high-altitude flight (`+14` studs peak, `7.5` stud sky loop, pitch/roll banking) transformed into `Root` bone space in `ImportedPigSkin.stepSleigh`, and gated `Transform_ToPig` on `s.flyHeight <= 0.15` so `P025` always lands before transforming back into a pig (even if interrupted).
+      - Updated `ServerScriptService.Pigs.PigAI` (`ForceSleep`, `AeroJetAfterWake`) to handle `SleighShow` cleanly.
+    - **Verified**: Studio Playtest stepped `SleighShow` (`t=4.20s` -> `form=Sleigh`, `flyH=13.02`, `boneY=17.89`; `t=9.80s` -> landed `flyH=0.10` before `Transform_ToPig`; `t=10.30s` -> `form=Pig`, `flyH=0.00`; `Happy` -> `Pig_Run`, `flyH=0.00`) and saved Place (`Version 424`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
