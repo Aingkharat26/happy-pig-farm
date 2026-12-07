@@ -1,7 +1,7 @@
 # Hand-off Log — 2026-12-07
 
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 371`)
+- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 377`)
 
 ## Changes
 1. **Relocated `CraftingTable` (`Farm 1`–`Farm 6`)**:
@@ -10,6 +10,14 @@
 2. **Removed Clipping `BarrelCrate_BackCenter` (`Farm 1`–`Farm 6`)**:
    - Destroyed `Workspace.World.FarmPlots["Farm N"].Decorations.YardBeautification.StylizedProps.BarrelCrate_BackCenter` (`N = 1..6`) that was clipping into the green rear wing of `ChristmasPorkFactory`.
    - Verified clean clearance (`assets/farm/renders/farm1_barrelcrate_removed.jpg`) and saved Place (`Version 371`).
+3. **Updated `FACTORY_LEVEL_IMAGES` in `GameHUD` (`Lv1.png`–`Lv5.png`)**:
+   - Uploaded all 5 custom Christmas Pork Factory LV1–LV5 UI card images (`assets/ui/factory/Lv1.png`..`Lv5.png`) via Roblox Open Cloud (`Approved`):
+     - `LV1`: `rbxassetid://121493899453443`
+     - `LV2`: `rbxassetid://89821349745411`
+     - `LV3`: `rbxassetid://129699296543621`
+     - `LV4`: `rbxassetid://112260378045252`
+     - `LV5`: `rbxassetid://122325883233756`
+   - Updated `StarterPlayer.StarterPlayerScripts.UI.GameHUD` lines `1906–1913` (`FACTORY_LEVEL_IMAGES`) via `multi_edit` and saved Place (`Version 377`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
