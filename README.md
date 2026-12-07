@@ -20,6 +20,7 @@ happy-pig-farm/
 │   ├── HANDOFF_LOG_2026-12-06.md
 │   ├── HANDOFF_NORMAL_PIG_3D_2026-12-06.md      # Cute 3D Normal Pig Blender 5.3 asset, rig, anims & PBR handoff
 │   ├── HANDOFF_NORMAL_PIG_REF_2026-12-06.md     # Cute 3D Normal Pig Blender orthographic reference pack
+│   ├── HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md # P002 Spotted Mocha Pig Blender 5.3 asset, 2K PBR & Roblox Studio integration (v391)
 │   └── HappyHog_Game_Study.md
 ├── assets/
 │   ├── characters/
@@ -34,6 +35,7 @@ happy-pig-farm/
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
 │   │   ├── NormalPig/                       # Stylized cute 3D Normal Pig scripts, 2K PBR textures & Cycles renders
+│   │   ├── SpottedMochaPig/                 # P002 Spotted Mocha Pig (Uncommon) scripts, 2K PBR textures, renders & AnimSaves
 │   │   └── references/
 │   │       └── NormalPig/                   # Stylized cute 3D Normal Pig Blender ortho refs (Front/Side/Top/Bottom/Back/3-4)
 │   └── ui/                                  # Loading logo, HUD icons, biome/level cards & modal assets
@@ -52,6 +54,7 @@ happy-pig-farm/
 - **Phase 4 (Reusable Base Terrain + Christmas Wonderland, Building Overlays, Day/Night Cycle & SeasonSwitcher)**: Complete — 2-layer seasonal architecture preserving all 112 original trees, Phase 1–2 farm/plaza meshes & Default presets in `ServerStorage.SeasonPresets.Default`, new 12-peak sculpted alpine valley terrain, rounded village crossroads & 3D road curbs, sunken `EastMeadowCove` basin (water/ice toggleable), 16 new Blender PBR assets (3 snow tree varieties, winter bushes/reeds, snowdrifts, wreaths, candy canes, snowmen, gifts), toggleable Christmas roof snow caps/wreaths/warm fairy lights across all 6 Farms & 4 Plaza Market Stalls, snow farm borders, seasonal Day/Night cycle (`DayNightService`), client snowfall (`SeasonAtmosphereController`), and 1-click `SeasonSwitcher` (`Default ↔ Christmas`). Saved to Roblox Cloud (`version 336`, `0` playtest errors, `0` buried/floating trees, `0` farm overlaps). See [`docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md`](./docs/HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md).
 - **PigShower Water, Feed/Water Pouring & Care Animations**: Complete — Split `SM_PigShower` into 4 animated Blender parts (`Base`/`Head`/`Valve`/`Duck`) across `Farm 1`–`Farm 6` with 60fps curved parabolic water `Beam`s, iridescent soap bubbles, splash crowns, and expanding pool ripples; sculpted stylized `SM_FeedScoopBucket` (`106230268215447`) & `SM_WateringCan` (`89178039874133`) in Blender 5.3; added `CareAnimationController` for post-Animator R15 player actions (`ValveTurn`, `PourFood`, `PourWater`, `PetPig`, `CareMagic`) and pig care VFX (floating hearts on Pet, healing aura on Cure/Medicine, growth burst on GrowthPotion, snout crumbs/droplets on Eat/Drink). Saved to Roblox Cloud (`version 353`, `0` console errors). See [`docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md`](./docs/HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md).
 - **Permanent Plaza Fountain & Toggleable Christmas Overlay (`04_ChristmasFountain`)**: Complete — Archived `GoldenPigMonument` safely to `ServerStorage.SeasonPresets.Default.LegacyGoldenPigMonument`, built a permanent 3-tier stylized stone plaza fountain (`SM_PlazaFountain_Base`, `132091381434123`, `8,832` tris) with 60fps `FountainWaterFX` (3 glowing pools, 12 curved parabolic `Beam`s, 13 splash/mist `ParticleEmitter`s), paired with a snap-fit toggleable Christmas overlay (`SM_PlazaFountain_XmasOverlay`, `79354062706314`, `9,940` tris: snow skirt/rim, holly garland, 4 crimson velvet bows, icicles, 3D golden star) + `ChristmasFountainLights` (17 `NightGlowOrb`, 6 `NightLight`s synced with `DayNightService`), and patched `SeasonSwitcher` to harmonize water tints (`Default ↔ Christmas`). Verified 38/38 automated QA checks, `0.85+` stud FarmerBen clearance, Day/Twilight/Night/Default visual checks, and `0` Playtest errors. Saved to Roblox Cloud (`version 386`). See [`docs/HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md`](./docs/HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md).
+- **P002 Spotted Mocha Pig (`หมูมอคค่าลายด่าง`, Uncommon)**: Complete — Built 1:1 on the unified `P001` v2 mesh/rig (`13,410` tris, `24` bones, `3` looping actions, 2K OPTIX PBR maps), passed `qa_check.py --profile roblox` & `game`, `rig_check.py`, and `loop_check.py` (`0` errors, `0` warnings), uploaded via Open Cloud (`73684269690110`), installed at `ServerStorage.AssetTemplates.Pigs.Uncommon.P002` with exact `P001` parity (`scale = 3.05`), and wired across `PigBreedRegistry`, `PigEconomyConfig` (`450` coins), `PigBreedingService`, `PigMarketUI`, `AdminCommandService`, and `RewardsAndAdminService`. Verified live Playtest (`0` errors: Shop buy, Adult/Baby scaling, Pigdex discovery, `Bone.Transform` animations) and saved to Roblox Cloud (`version 391`). See [`docs/HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md`](./docs/HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md).
 
 ---
 
@@ -123,7 +126,8 @@ happy-pig-farm/
 ### Characters, Pigs & UI
 | Category | Asset | Roblox Asset ID | Notes |
 |---|---|---|---|
-| `pigs/NormalPig` | `NormalPig_Stylized_v2` (`P001`) | `139692542491965` | Base normal pig (`13,410` tris, smooth front-leg/shoulder topology & weights, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; `P021` & `P022` removed — only `P001` & `P023` active) |
+| `pigs/NormalPig` | `NormalPig_Stylized_v2` (`P001`) | `139692542491965` | Base normal pig (`13,410` tris, smooth front-leg/shoulder topology & weights, 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`; active roster: `P001`, `P002`, `P023`) |
+| `pigs/SpottedMochaPig` | `SpottedMochaPig_P002` (`P002`) | `73684269690110` | Uncommon Spotted Mocha Pig (`หมูมอคค่าลายด่าง`, 2★, `450` coins, `BasePower = 28`, 1:1 `P001` v2 `13,410` tris / 24-bone rig, 2K baked PBR, `Idle`/`Walk`/`HappyJump`) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `ui` | `HappyPigFarm_Logo_Fixed` | `96651003478868` | Transparent PNG (`372×253`), `LoadingScreen` `LOGO_ART_ID` |
 | `farm/08_PigShower` | `SM_PigShower_Base` / `Head` / `Valve` / `Duck` | `101824594710087` / `103209629383712` / `117142468236312` / `114250740446450` | Split 4-part animated PigShower (`Farm 1`–`Farm 6`) |
