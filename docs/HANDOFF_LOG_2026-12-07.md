@@ -10,3 +10,9 @@
 2. **Removed Clipping `BarrelCrate_BackCenter` (`Farm 1`–`Farm 6`)**:
    - Destroyed `Workspace.World.FarmPlots["Farm N"].Decorations.YardBeautification.StylizedProps.BarrelCrate_BackCenter` (`N = 1..6`) that was clipping into the green rear wing of `ChristmasPorkFactory`.
    - Verified clean clearance (`assets/farm/renders/farm1_barrelcrate_removed.jpg`) and saved Place (`Version 371`).
+
+## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
+- สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
+- tris: LV1 9,982 / LV2 12,732 / LV3 18,366 / LV4 22,558 / LV5 39,364 — ทุกเลเวลอยู่ใน footprint 30×26×30 studs
+- สคริปต์, ภาพ, data JSON/Lua, AnimationController: `assets/farm/ChristmasFarmhouse/` — รายละเอียด `docs/HANDOFF_CHRISTMAS_FARMHOUSE_2026-12-07.md`
+- ยังไม่ได้ import เข้า Studio

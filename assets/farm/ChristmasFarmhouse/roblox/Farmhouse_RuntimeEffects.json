@@ -1,0 +1,922 @@
+{
+ "units": "studs, Roblox axes, positions relative to the farmhouse origin",
+ "neonParts": {
+  "1": [
+   "LV01_Main_GableWindow_Glow",
+   "LV01_Main_Lantern_L_Glow",
+   "LV01_Main_Lantern_R_Glow",
+   "LV01_Main_Window_L_Glow",
+   "LV01_Main_Window_R_Glow"
+  ],
+  "2": [
+   "LV02_Ext2_Lantern_Hanging_Glow",
+   "LV02_Main_GableWindow_Glow",
+   "LV02_Main_Lantern_L_Glow",
+   "LV02_Main_Lantern_R_Glow",
+   "LV02_Main_Window_L_Glow",
+   "LV02_Main_Window_R_Glow"
+  ],
+  "3": [
+   "LV03_Ext2_Lantern_Hanging_Glow",
+   "LV03_Ext3_Dormer_Glow",
+   "LV03_Ext3_GableWindow_Glow",
+   "LV03_Ext3_Lantern_Hanging_2_Glow",
+   "LV03_Ext3_PostLantern_Glow",
+   "LV03_Main_GableWindow_Glow",
+   "LV03_Main_Lantern_L_Glow",
+   "LV03_Main_Lantern_R_Glow",
+   "LV03_Main_Window_L_Glow",
+   "LV03_Main_Window_R_Glow"
+  ],
+  "4": [
+   "LV04_Ext2_Lantern_Hanging_Glow",
+   "LV04_Ext3_Dormer_Glow",
+   "LV04_Ext3_PostLantern_Glow",
+   "LV04_Main_GableWindow_Glow",
+   "LV04_Main_Lantern_L_Glow",
+   "LV04_Main_Lantern_R_Glow",
+   "LV04_Main_Window_L_Glow",
+   "LV04_Main_Window_R_Glow",
+   "LV04_Wing4_Dormer_1_Glow",
+   "LV04_Wing4_Dormer_2_Glow",
+   "LV04_Wing4_Lantern_Glow",
+   "LV04_Wing4_Window_Lower_Glow",
+   "LV04_Wing4_Window_Upper_Glow"
+  ],
+  "5": [
+   "LV05_Ext2_Lantern_Hanging_Glow",
+   "LV05_Ext3_Dormer_Glow",
+   "LV05_Ext3_PostLantern_Glow",
+   "LV05_GH5_Lamp_1_Glow",
+   "LV05_GH5_Lamp_2_Glow",
+   "LV05_GH5_Lamp_3_Glow",
+   "LV05_GH5_Lantern_Glow",
+   "LV05_Main_GableWindow_Glow",
+   "LV05_Main_Lantern_L_Glow",
+   "LV05_Main_Lantern_R_Glow",
+   "LV05_Main_Window_L_Glow",
+   "LV05_Main_Window_R_Glow",
+   "LV05_Rear5_Window_Glow",
+   "LV05_Wind5_Tower_3_Glow",
+   "LV05_Wing4_Dormer_1_Glow",
+   "LV05_Wing4_Dormer_2_Glow",
+   "LV05_Wing4_Lantern_Glow",
+   "LV05_Wing4_Window_Lower_Glow",
+   "LV05_Wing4_Window_Upper_Glow"
+  ]
+ },
+ "glassParts": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [
+   "LV05_GH5_Glass_Front_1",
+   "LV05_GH5_Glass_Front_2",
+   "LV05_GH5_Glass_Front_3",
+   "LV05_GH5_Glass_Gable",
+   "LV05_GH5_Glass_Left_1",
+   "LV05_GH5_Glass_Left_2",
+   "LV05_GH5_Glass_Roof_B1",
+   "LV05_GH5_Glass_Roof_B2",
+   "LV05_GH5_Glass_Roof_B3",
+   "LV05_GH5_Glass_Roof_F1",
+   "LV05_GH5_Glass_Roof_F2",
+   "LV05_GH5_Glass_Roof_F3"
+  ]
+ },
+ "glassTransparency": 0.55,
+ "pointLights": {
+  "1": [
+   {
+    "comp": "Main_Lantern_L",
+    "part": "LV01_Main_Lantern_L_Glow",
+    "pos": [
+     -3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Lantern_R",
+    "part": "LV01_Main_Lantern_R_Glow",
+    "pos": [
+     3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Interior",
+    "part": null,
+    "pos": [
+     0.0,
+     5.3571,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   }
+  ],
+  "2": [
+   {
+    "comp": "Main_Lantern_L",
+    "part": "LV02_Main_Lantern_L_Glow",
+    "pos": [
+     -3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Lantern_R",
+    "part": "LV02_Main_Lantern_R_Glow",
+    "pos": [
+     3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext2_Lantern_Hanging",
+    "part": "LV02_Ext2_Lantern_Hanging_Glow",
+    "pos": [
+     8.2143,
+     5.1901,
+     3.9286
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Interior",
+    "part": null,
+    "pos": [
+     0.0,
+     5.3571,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   }
+  ],
+  "3": [
+   {
+    "comp": "Main_Lantern_L",
+    "part": "LV03_Main_Lantern_L_Glow",
+    "pos": [
+     -3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Lantern_R",
+    "part": "LV03_Main_Lantern_R_Glow",
+    "pos": [
+     3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext2_Lantern_Hanging",
+    "part": "LV03_Ext2_Lantern_Hanging_Glow",
+    "pos": [
+     6.9643,
+     5.6071,
+     3.9286
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext3_PostLantern",
+    "part": "LV03_Ext3_PostLantern_Glow",
+    "pos": [
+     -6.6071,
+     4.5,
+     5.1786
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext3_Lantern_Hanging_2",
+    "part": "LV03_Ext3_Lantern_Hanging_2_Glow",
+    "pos": [
+     9.2857,
+     5.6071,
+     3.9286
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Interior",
+    "part": null,
+    "pos": [
+     0.0,
+     5.3571,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   }
+  ],
+  "4": [
+   {
+    "comp": "Main_Lantern_L",
+    "part": "LV04_Main_Lantern_L_Glow",
+    "pos": [
+     -3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Lantern_R",
+    "part": "LV04_Main_Lantern_R_Glow",
+    "pos": [
+     3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext2_Lantern_Hanging",
+    "part": "LV04_Ext2_Lantern_Hanging_Glow",
+    "pos": [
+     12.7857,
+     4.7143,
+     4.0
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext3_PostLantern",
+    "part": "LV04_Ext3_PostLantern_Glow",
+    "pos": [
+     -6.6071,
+     4.5,
+     5.1786
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Wing4_Lantern",
+    "part": "LV04_Wing4_Lantern_Glow",
+    "pos": [
+     10.0714,
+     4.8214,
+     4.3214
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Interior",
+    "part": null,
+    "pos": [
+     0.0,
+     5.3571,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   },
+   {
+    "comp": "Wing_Interior",
+    "part": null,
+    "pos": [
+     8.0357,
+     10.0,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   }
+  ],
+  "5": [
+   {
+    "comp": "Main_Lantern_L",
+    "part": "LV05_Main_Lantern_L_Glow",
+    "pos": [
+     -3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Lantern_R",
+    "part": "LV05_Main_Lantern_R_Glow",
+    "pos": [
+     3.1429,
+     5.1786,
+     4.8929
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext2_Lantern_Hanging",
+    "part": "LV05_Ext2_Lantern_Hanging_Glow",
+    "pos": [
+     12.8929,
+     5.0357,
+     5.7143
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Ext3_PostLantern",
+    "part": "LV05_Ext3_PostLantern_Glow",
+    "pos": [
+     -5.7857,
+     4.5,
+     7.0714
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Wing4_Lantern",
+    "part": "LV05_Wing4_Lantern_Glow",
+    "pos": [
+     10.0714,
+     4.8214,
+     4.3214
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "GH5_Lamp_1",
+    "part": "LV05_GH5_Lamp_1_Glow",
+    "pos": [
+     -12.8571,
+     6.9643,
+     0.5357
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "GH5_Lamp_2",
+    "part": "LV05_GH5_Lamp_2_Glow",
+    "pos": [
+     -9.9286,
+     6.9643,
+     0.5357
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "GH5_Lamp_3",
+    "part": "LV05_GH5_Lamp_3_Glow",
+    "pos": [
+     -7.0714,
+     6.9643,
+     0.5357
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "GH5_Lantern",
+    "part": "LV05_GH5_Lantern_Glow",
+    "pos": [
+     -14.4643,
+     4.5,
+     6.4286
+    ],
+    "brightness": 1.6,
+    "range": 9,
+    "color": [
+     255,
+     190,
+     120
+    ]
+   },
+   {
+    "comp": "Main_Interior",
+    "part": null,
+    "pos": [
+     0.0,
+     5.3571,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   },
+   {
+    "comp": "Wing_Interior",
+    "part": null,
+    "pos": [
+     8.0357,
+     10.0,
+     -0.3571
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   },
+   {
+    "comp": "GH_Interior",
+    "part": null,
+    "pos": [
+     -10.0,
+     4.6429,
+     0.5357
+    ],
+    "brightness": 1.2,
+    "range": 14,
+    "color": [
+     255,
+     180,
+     110
+    ]
+   }
+  ]
+ },
+ "smoke": {
+  "levels": [
+   4,
+   5
+  ],
+  "pos": [
+   4.1786,
+   17.6786,
+   -3.2143
+  ],
+  "attachTo": "Chim4_Cap",
+  "particleEmitter": {
+   "Texture": "rbxasset://textures/particles/smoke_main.dds",
+   "Color": [
+    [
+     0,
+     [
+      245,
+      245,
+      248
+     ]
+    ],
+    [
+     1,
+     [
+      220,
+      220,
+      228
+     ]
+    ]
+   ],
+   "LightEmission": 0.0,
+   "LightInfluence": 1.0,
+   "Size": [
+    [
+     0,
+     1.2
+    ],
+    [
+     0.5,
+     2.6
+    ],
+    [
+     1,
+     3.6
+    ]
+   ],
+   "Transparency": [
+    [
+     0,
+     0.25
+    ],
+    [
+     0.7,
+     0.55
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "Lifetime": [
+    3.2,
+    4.4
+   ],
+   "Rate": 4,
+   "Speed": [
+    2.2,
+    3.2
+   ],
+   "SpreadAngle": [
+    10,
+    10
+   ],
+   "Acceleration": [
+    0.6,
+    0.4,
+    0.2
+   ],
+   "RotSpeed": [
+    -25,
+    25
+   ],
+   "Rotation": [
+    0,
+    360
+   ],
+   "Drag": 0.6,
+   "EmissionDirection": "Top"
+  }
+ },
+ "windmill": {
+  "levels": [
+   5
+  ],
+  "parts": [
+   "Wind5_Blade_1",
+   "Wind5_Blade_2",
+   "Wind5_Blade_3",
+   "Wind5_Blade_4",
+   "Wind5_Hub"
+  ],
+  "pivot": [
+   2.8571,
+   17.8571,
+   -7.0357
+  ],
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "periodSeconds": 6.0,
+  "interpolation": "linear",
+  "direction": "clockwise seen from the front"
+ },
+ "bells": {
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "parts": [
+   "Main_Bell_L",
+   "Main_Bell_R"
+  ],
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "amplitudeDeg": 4.0,
+  "periodSeconds": 2.0,
+  "phaseSeconds": {
+   "Main_Bell_L": 0.0,
+   "Main_Bell_R": 0.2
+  },
+  "pivots": {
+   "Main_Bell_L": [
+    -0.4286,
+    12.0,
+    4.6429
+   ],
+   "Main_Bell_R": [
+    0.4286,
+    12.0,
+    4.6429
+   ]
+  }
+ },
+ "clipEvents": {
+  "Farmhouse_Upgrade_LV01_LV02": [
+   {
+    "t": 3.85,
+    "event": "light_on",
+    "target": "Ext2_Lantern_Hanging"
+   },
+   {
+    "t": 4.2,
+    "event": "swap_to_static",
+    "target": "Farmhouse_LV02"
+   }
+  ],
+  "Farmhouse_Upgrade_LV02_LV03": [
+   {
+    "t": 4.3,
+    "event": "light_on",
+    "target": "Ext3_PostLantern"
+   },
+   {
+    "t": 4.35,
+    "event": "light_on",
+    "target": "Ext2_Lantern_Hanging"
+   },
+   {
+    "t": 4.35,
+    "event": "light_on",
+    "target": "Ext3_Lantern_Hanging_2"
+   },
+   {
+    "t": 4.8,
+    "event": "swap_to_static",
+    "target": "Farmhouse_LV03"
+   }
+  ],
+  "Farmhouse_Upgrade_LV03_LV04": [
+   {
+    "t": 4.4,
+    "event": "windows_glow",
+    "target": "Wing4"
+   },
+   {
+    "t": 4.45,
+    "event": "light_on",
+    "target": "Wing4_Lantern"
+   },
+   {
+    "t": 4.8,
+    "event": "smoke_start",
+    "target": "Chim4_Cap"
+   },
+   {
+    "t": 4.8,
+    "event": "light_on",
+    "target": "Ext2_Lantern_Hanging"
+   },
+   {
+    "t": 5.2,
+    "event": "swap_to_static",
+    "target": "Farmhouse_LV04"
+   }
+  ],
+  "Farmhouse_Upgrade_LV04_LV05": [
+   {
+    "t": 5.0,
+    "event": "windmill_start",
+    "target": "Wind5_Blade"
+   },
+   {
+    "t": 5.3,
+    "event": "light_on",
+    "target": "GH5_Lantern"
+   },
+   {
+    "t": 5.4,
+    "event": "windows_glow",
+    "target": "GH5"
+   },
+   {
+    "t": 5.4,
+    "event": "light_on",
+    "target": "Ext3_PostLantern"
+   },
+   {
+    "t": 5.4,
+    "event": "light_on",
+    "target": "GH5_Lamp_1"
+   },
+   {
+    "t": 5.48,
+    "event": "light_on",
+    "target": "GH5_Lamp_2"
+   },
+   {
+    "t": 5.5,
+    "event": "smoke_start",
+    "target": "Chim4_Cap"
+   },
+   {
+    "t": 5.5,
+    "event": "light_on",
+    "target": "Main_Lantern_L"
+   },
+   {
+    "t": 5.56,
+    "event": "light_on",
+    "target": "GH5_Lamp_3"
+   },
+   {
+    "t": 5.6,
+    "event": "light_on",
+    "target": "Ext2_Lantern_Hanging"
+   },
+   {
+    "t": 6.0,
+    "event": "swap_to_static",
+    "target": "Farmhouse_LV05"
+   }
+  ]
+ },
+ "collision": {
+  "1": [
+   "COL_LV01_Main"
+  ],
+  "2": [
+   "COL_LV02_Main",
+   "COL_LV02_Ext2"
+  ],
+  "3": [
+   "COL_LV03_Main",
+   "COL_LV03_Ext2",
+   "COL_LV03_Ext3",
+   "COL_LV03_Silo3"
+  ],
+  "4": [
+   "COL_LV04_Main",
+   "COL_LV04_Ext2",
+   "COL_LV04_Ext3",
+   "COL_LV04_Wing4",
+   "COL_LV04_Chim4",
+   "COL_LV04_Sto4"
+  ],
+  "5": [
+   "COL_LV05_Main",
+   "COL_LV05_Ext2",
+   "COL_LV05_Ext3",
+   "COL_LV05_Wing4",
+   "COL_LV05_Chim4",
+   "COL_LV05_Sto4",
+   "COL_LV05_GH5",
+   "COL_LV05_Rear5",
+   "COL_LV05_Wind5",
+   "COL_LV05_Silo5",
+   "COL_LV05_Hopper5",
+   "COL_LV05_Sto5"
+  ]
+ }
+}
