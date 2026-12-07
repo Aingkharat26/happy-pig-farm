@@ -19,6 +19,7 @@ happy-pig-farm/
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
 │   ├── HANDOFF_LOG_2026-12-06.md
+│   ├── HANDOFF_MECHA_PIG_WHITE_TIGER_2026-12-07.md # Transforming Robotic Pig <-> White Tiger native Blender 5.3 rig, VFX & 10 Actions
 │   ├── HANDOFF_NORMAL_PIG_3D_2026-12-06.md      # Cute 3D Normal Pig Blender 5.3 asset, rig, anims & PBR handoff
 │   ├── HANDOFF_NORMAL_PIG_REF_2026-12-06.md     # Cute 3D Normal Pig Blender orthographic reference pack
 │   ├── HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md # P002 Spotted Mocha Pig Blender 5.3 asset, 2K PBR & Roblox Studio integration (v391)
@@ -38,6 +39,7 @@ happy-pig-farm/
 │   ├── pigs/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
+│   │   ├── MechaPigWhiteTiger/              # Transforming Robotic Pig <-> White Tiger Blender 5.3 scripts & 1280x720 renders
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
 │   │   ├── NormalPig/                       # Stylized cute 3D Normal Pig scripts, 2K PBR textures & Cycles renders
@@ -63,6 +65,7 @@ happy-pig-farm/
 - **P002 Spotted Mocha Pig (`หมูมอคค่าลายด่าง`, Uncommon)**: Complete — Built 1:1 on the unified `P001` v2 mesh/rig (`13,410` tris, `24` bones, `3` looping actions, 2K OPTIX PBR maps), passed `qa_check.py --profile roblox` & `game`, `rig_check.py`, and `loop_check.py` (`0` errors, `0` warnings), uploaded via Open Cloud (`73684269690110`), installed at `ServerStorage.AssetTemplates.Pigs.Uncommon.P002` with exact `P001` parity (`scale = 3.05`), and wired across `PigBreedRegistry`, `PigEconomyConfig` (`450` coins), `PigBreedingService`, `PigMarketUI`, `AdminCommandService`, and `RewardsAndAdminService`. Verified live Playtest (`0` errors: Shop buy, Adult/Baby scaling, Pigdex discovery, `Bone.Transform` animations) and saved to Roblox Cloud (`version 391`). See [`docs/HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md`](./docs/HANDOFF_P002_SPOTTED_MOCHA_PIG_2026-12-07.md).
 - **Chibi 3-Character Pack v2 (`FarmerBoy`, `PinkPigGirl`, `ReindeerGirl`)**: Complete (v2 reference-fidelity polish, Blender 5.3 + `.glb` QA passed, `0` errors) — All 3 chibi characters upgraded to closely match the 3-row turnaround reference sheet while preserving **5 distinct sculpted & rigged fingers per hand** (`20` finger bones each), packed PBR textures, and 3 seamless 30 FPS looping animations (`Idle`, `Wave`, `HappyBounce`, `0` pops/hitches). Ready for optional Roblox Studio import. See [`docs/HANDOFF_CHIBI_CHARACTERS_2026-12-06.md`](./docs/HANDOFF_CHIBI_CHARACTERS_2026-12-06.md).
 - **Happy Pig Farm Shopkeeper (`HappyPigFarm_Shopkeeper.blend` -> NPC `Lily` in Roblox Studio)**: Complete — Blender 5.3 packed Master v2 `.blend`, exported as 42-bone skinned `Lily_Shopkeeper_Stylized_v2` (`132354068711483`, `66,690` tris across 5 `MeshPart`s, `5.21` studs) with 12 OPTIX-baked `SurfaceAppearance` PBR maps and 6 `ImportedClips` (`Idle`, `Greeting`, `Wave`, `Talking`, `PresentProducts`, `LookAround`), replacing NPC `Lily` in `CommunityPlaza.VillageNPCs` and `ServerStorage.MapAssetTemplates.VillageNPCs` (`Saved Version 363`). See [`docs/HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md`](./docs/HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md).
+- **Transforming Robotic Pig ↔ Robotic White Tiger (Blender 5.3 Native)**: Complete — Single unified mechanical transformer (`Mecha_Pig_White_Tiger_Transformer.blend`, `96` hard-surface meshes, `94,124` tris, `159` bones, `571` valid drivers, interactive `TransformAmount`, `10` Collections, native Geometry Nodes VFX, and `10` named 30 FPS Actions with `0` loop pops and `0` QA errors at both Pig & Tiger forms). Scripts & showcase renders mirrored in `assets/pigs/MechaPigWhiteTiger/`. See [`docs/HANDOFF_MECHA_PIG_WHITE_TIGER_2026-12-07.md`](./docs/HANDOFF_MECHA_PIG_WHITE_TIGER_2026-12-07.md).
 
 ---
 
