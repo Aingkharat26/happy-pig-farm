@@ -67,9 +67,9 @@ end
 -- (Blender head positions mapped to RootPart space: (x, y, z) -> (-x, z, y))
 local VFX_BONES = {
 	{"Transform_Center", "FX", Vector3.new(0, -0.05, 0.85)},
-	{"Snow_Emitter", "Motion", Vector3.new(0, 1.0, 0.05)},
-	{"Trail_Left", "Motion", Vector3.new(-0.50, 1.80, 0.10)},
-	{"Trail_Right", "Motion", Vector3.new(0.50, 1.80, 0.10)},
+	{"Snow_Emitter", "SleighForm", Vector3.new(0, 1.0, 0.05)},
+	{"Trail_Left", "SleighForm", Vector3.new(-0.50, 1.80, 0.10)},
+	{"Trail_Right", "SleighForm", Vector3.new(0.50, 1.80, 0.10)},
 	{"Lantern_Left", "Lantern_L", Vector3.new(-0.80, -0.92, 0.88)},
 	{"Lantern_Right", "Lantern_R", Vector3.new(0.80, -0.92, 0.88)},
 }

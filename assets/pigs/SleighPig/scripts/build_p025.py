@@ -12,6 +12,7 @@ import math
 import json
 import importlib
 import bpy
+import bmesh
 from mathutils import Vector, Matrix, Euler
 
 PROJ = r"D:\ModelPigHappyPigFarm\P025_SleighPig"
@@ -23,6 +24,7 @@ from p025_lib import (SuperEllipsoid, ellipsoid, box, loft, ring_xy, ring_xz, tu
 
 NAME = "P025_SleighPig"
 D = math.radians
+PULL_BACK, PULL_FWD, PULL_UP = 1.00, 1.35, 0.12   # sleigh-form layout: sleigh back, pig forward/up (see animate_p025.py)
 BONES = {}      # name -> (head, tail, parent, deform)
 
 
@@ -307,6 +309,41 @@ def run():
     present("P025_SleighGift0", (-0.24, 1.10, 0.70), 0.34, 8, "RED", "GOLD", "SleighPresents", F)
     present("P025_SleighGift1", (0.23, 1.17, 0.68), 0.31, -12, "GREEN", "GOLD", "SleighPresents", F)
     present("P025_SleighGift2", (0.0, 1.16, 1.01), 0.26, 20, "FUR", "RED", "SleighPresents", F)
+
+    # ---- harness + reins: in sleigh form the pig flies in FRONT of the sleigh and pulls it.
+    # Flight offsets (must match animate_p025.py): sleigh +PULL_BACK on Y, pig -PULL_FWD on Y and +PULL_UP on Z.
+    # Belt + rings ride the pig (BodyCore); rein ends ride SleighFront (t=0) and BodyCore (t=1) with a linear
+    # weight blend, so the rein stretches from its rest layout into the flight layout.
+    yb = -0.02
+    belt = []
+    for k in range(28):
+        a = 2 * math.pi * k / 28
+        d = Vector((math.cos(a), 0, math.sin(a)))
+        loc, nrm = hit(bb, Vector((0, yb, 0.60)) + d * 3, -d)
+        belt.append(loc + nrm * 0.02)
+    finalize(tube("P025_HarnessBelt", belt, 0.03, 6, closed=True), "GOLD", "BodyCore", F)
+    pull_dir = Vector((0, -PULL_BACK - PULL_FWD, PULL_UP))      # pig minus sleigh in flight
+    for side, s in (("L", -1), ("R", 1)):
+        bl, bn = hit(bb, Vector((s * 3, yb, 0.66)), Vector((-s, 0, 0)))
+        B = bl + bn * 0.06
+        finalize(torus(f"P025_HarnessRing_{side}", B, 0.055, 0.016, (0, 1, 0), 14, 5), "GOLD", "BodyCore", F)
+        A = Vector((s * 0.40, -1.10, 0.56))
+        finalize(torus(f"P025_FrontRing_{side}", A, 0.05, 0.015, (1, 0, 0), 14, 5), "GOLD", "SleighFront", F)
+        # rest layout A -> B (backwards); flight layout A' -> B' (forwards) with a little sag
+        Af = A + Vector((0, PULL_BACK, 0))
+        Bf = B + Vector((0, -PULL_FWD, PULL_UP))
+        span = (Bf - Af).length
+        pts = [A + (B - A) * (i / 11) + Vector((0, 0, -0.10 * span / 1.3 * math.sin(math.pi * i / 11))) for i in range(12)]
+        ab = B - A
+        rein = finalize(tube(f"P025_Rein_{side}", pts, 0.02, 6), "RED", None, F, band="top",
+                        weights=lambda co, A=A, ab=ab: (lambda t: {"SleighFront": 1 - t, "BodyCore": t})(
+                            min(1.0, max(0.0, (co - A).dot(ab) / ab.length_squared))))
+        # the rest->flight blend mirrors the rein along its length: pre-flip so it is outward in flight
+        bmr = bmesh.new()
+        bmr.from_mesh(rein.data)
+        bmesh.ops.reverse_faces(bmr, faces=bmr.faces[:])
+        bmr.to_mesh(rein.data)
+        bmr.free()
     bone("SleighBody", (0, 0.25, 0.30), (0, -0.35, 0.30), "SleighForm")
     bone("SleighFront", (0, -1.05, 0.30), (0, -1.05, 0.62), "SleighBody")
     bone("SleighBack", (0, 1.53, 0.30), (0, 1.53, 0.70), "SleighBody")
@@ -332,9 +369,9 @@ def run():
     bone("SleighForm", (0, 0.30, 0.20), (0, -0.30, 0.20), "Motion", False)
     bone("FX", (0, 0, 0.75), (0, -0.3, 0.75), "Motion", False)
     bone("Transform_Center", (0, -0.05, 0.85), (0, -0.05, 1.05), "FX", False)
-    bone("Snow_Emitter", (0, 1.0, 0.05), (0, 1.0, 0.25), "Motion", False)
-    bone("Trail_Left", (-0.50, 1.80, 0.10), (-0.50, 1.80, 0.30), "Motion", False)
-    bone("Trail_Right", (0.50, 1.80, 0.10), (0.50, 1.80, 0.30), "Motion", False)
+    bone("Snow_Emitter", (0, 1.0, 0.05), (0, 1.0, 0.25), "SleighForm", False)
+    bone("Trail_Left", (-0.50, 1.80, 0.10), (-0.50, 1.80, 0.30), "SleighForm", False)
+    bone("Trail_Right", (0.50, 1.80, 0.10), (0.50, 1.80, 0.30), "SleighForm", False)
 
     # =========================================================== armature
     win = bpy.context.window_manager.windows[0]

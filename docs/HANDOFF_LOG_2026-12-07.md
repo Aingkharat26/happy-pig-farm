@@ -112,4 +112,4 @@
 - 7 คลิป 30 FPS พร้อม markers (TransformStart, SwapToSleigh, FlightStart, TransformBack, SwapToPig, TransformEnd), Full_Transform_Loop 3.2 วิ
 - ประมาณ 26k tris ใน 3 MeshParts, atlas 1024, export FBX ริก + GLB ทุกคลิป + .blend ใน `assets/pigs/SleighPig/`
 - ติดตั้งใน Studio แล้ว: template `ServerStorage.AssetTemplates.Pigs.Limited.P025_SleighPig` + `ReplicatedStorage.Shared.Modules.SleighPigController` + VFX (หิมะ, trail น้ำแข็ง, แสงเวท, โคม) ทดสอบใน Play แล้ว เซฟ TeamCreate v416 (ยังไม่ publish)
-- ยังไม่เพิ่มใน PigBreedRegistry / ImportedPigSkin — รายละเอียด `docs/HANDOFF_P025_SLEIGHPIG_2026-12-07.md`
+- ยังไม่เพิ่มใน PigBreedRegistry / ImportedPigSkin — รายละเอียด `docs/HANDOFF_P025_SLEIGHPIG_2026-12-07.md`- **รอบ 2:** เปลี่ยนร่างรถเลื่อนให้หมูอยู่ด้านหน้าลากรถด้วยสายจูง (ไม่นั่งในรถแล้ว) อัปเดตโมเดล/คลิป/Studio เซฟ v417

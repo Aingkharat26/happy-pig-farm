@@ -192,15 +192,15 @@
   "deform": false
  },
  "Snow_Emitter": {
-  "parent": "Motion",
+  "parent": "SleighForm",
   "deform": false
  },
  "Trail_Left": {
-  "parent": "Motion",
+  "parent": "SleighForm",
   "deform": false
  },
  "Trail_Right": {
-  "parent": "Motion",
+  "parent": "SleighForm",
   "deform": false
  }
 }

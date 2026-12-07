@@ -17,6 +17,8 @@ from mathutils import Vector, Quaternion, Matrix
 PROJ = r"D:\ModelPigHappyPigFarm\P025_SleighPig"
 FPS = 30
 LIFT = 0.50          # flight height (studs) of the Motion bone in sleigh form
+PULL_BACK, PULL_FWD, PULL_UP = 1.00, 1.35, 0.12   # sleigh form: sleigh slides back, pig flies in front pulling it (match build_p025.py)
+FLY_T = 1.2          # Sleigh_Fly loop length (s); the pulling gallop uses the same period so the loop is seamless
 TAU = 2 * math.pi
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
@@ -109,8 +111,8 @@ def ov_run(P, t, w):
     P.add("Mouth", Q(X, 9), None, w)
 
 
-def ov_air(P, t, w):
-    a = TAU * t / 1.0
+def ov_air(P, t, w, period=1.0):
+    a = TAU * t / period
     b = 2 * a                       # two strides per second
     for leg, ph in (("FL", 0.0), ("FR", 0.45), ("BL", math.pi), ("BR", math.pi + 0.45)):
         s = math.sin(b + ph)
@@ -131,21 +133,23 @@ def ov_air(P, t, w):
 
 def ov_fly(P, t, w):
     a = TAU * t / 1.2
-    P.add("Motion", Q(X, -3 + 3 * math.sin(a + 0.9)) @ Q(Y, 4 * math.sin(a)) @ Q(Z, 2 * math.sin(a + 0.3)),
+    """sleigh-side flight motion (the pig in front runs ov_air with period FLY_T)."""
+    P.add("Motion", Q(X, -2 + 2 * math.sin(a + 0.9)) @ Q(Y, 2.5 * math.sin(a)) @ Q(Z, 1.5 * math.sin(a + 0.3)),
           (0, 0, 0.08 * math.sin(a)), w)
-    P.add("Head", Q(Z, 10 * math.sin(a)) @ Q(X, -4 + 3 * math.sin(2 * a)), None, w)
-    for e, s in EARS:
-        P.add(e, Q(Y, s * (28 + 10 * math.sin(2 * a + 1.0))) @ Q(Z, -s * 20), None, w)
-    P.add("Tail1", Q(Z, 22 * math.sin(2 * a)), None, w)
-    P.add("HatTip", Q(X, 26 + 9 * math.sin(2 * a)) @ Q(Z, 6 * math.sin(a)), None, w)
-    P.add("ScarfTail", Q(X, 72 + 14 * math.sin(2 * a)) @ Q(Z, 10 * math.sin(3 * a)), None, w)
-    P.add("Mouth", Q(X, 11), None, w)
+    P.add("SleighForm", Q(X, 2.5 * math.sin(a - 0.6)) @ Q(Y, 2 * math.sin(a - 0.5)), (0, 0, 0.03 * math.sin(a - 0.8)), w)
     for s in ("L", "R"):
         P.add(f"Lantern_{s}", Q(X, 10 + 7 * math.sin(a + 0.7)) @ Q(Y, 4 * math.sin(a)), None, w)
     P.add("Presents", Q(Y, 4 * math.sin(2 * a)), (0, 0, 0.045 * max(0.0, math.sin(2 * a))), w)
     P.add("SleighPresents", Q(Y, 3 * math.sin(2 * a + 1.0)), (0, 0, 0.03 * max(0.0, math.sin(2 * a + 1.0))), w)
     P.add("Seat", None, (0, 0, 0.01 * math.sin(2 * a)), w)
-    P.add("Backpack", None, (0, 0, 0.015 * math.sin(2 * a - 0.6)), w)
+
+
+def st_pull(P, k, hop=0.0):
+    """k: 0 pig and sleigh share the centre .. 1 flight layout (sleigh slid back, pig in front pulling the reins)."""
+    if k <= 0 and hop <= 0:
+        return
+    P.add("SleighForm", None, (0, PULL_BACK * k, 0))
+    P.add("PigForm", None, (0, -PULL_FWD * k, PULL_UP * k + 0.35 * hop))
 
 
 # ------------------------------------------------------------------ structure
@@ -241,11 +245,11 @@ def clip_to_sleigh(f, n=36, t_idle=0.0):
     for e, s in EARS:
         P.add(e, Q(Y, s * 22 * seg(f, 2, 12)))
     hop = math.sin(math.pi * lin(f, 12, 26)) if f > 12 else 0.0
-    st_seat(P, seg(f, 12, 26), 0.6 * hop)
-    st_presents(P, seg(f, 14, 30))
+    st_pull(P, seg(f, 12, 28), 0.6 * hop)     # pig leaps to the front, the sleigh assembles behind it
     st_sleigh(P, lin(f, 12, 30))
     lift = LIFT * seg(f, 16, 36)
     P.add("Motion", None, (0, 0, lift))
+    ov_air(P, (f - 36) / FPS, seg(f, 16, 30), FLY_T)
     ov_fly(P, (f - 36) / FPS, seg(f, 24, 36))
     # magic rings: rise/fall and cross at the swap, spin hard, slow down
     r = 0.5 * lin(f, 0, 12) + 0.5 * lin(f, 12, 36)
@@ -257,9 +261,9 @@ def clip_to_sleigh(f, n=36, t_idle=0.0):
 def clip_fly(f, n=36):
     P = Pose()
     t = f / FPS
-    st_seat(P, 1.0)
-    st_presents(P, 1.0)
+    st_pull(P, 1.0)
     P.add("Motion", None, (0, 0, LIFT))
+    ov_air(P, t, 1.0, FLY_T)
     ov_fly(P, t, 1.0)
     st_rings(P, 1.0, 1.6)
     return P
@@ -271,14 +275,10 @@ def clip_to_pig(f, n=18):
     t = f / FPS
     ov_fly(P, t, 1.0 - seg(f, 0, 8))
     st_sleigh(P, 1.0 - seg(f, 0, 6))
-    seat = 1.0 - seg(f, 2, 12)
-    st_seat(P, seat)
-    pm = 1.0 - seg(f, 0, 10)
-    st_presents(P, pm)
+    st_pull(P, 1.0 - seg(f, 0, 10))            # pig and sleigh slide back to the centre while the sleigh folds
     lift = LIFT * (1.0 - seg(f, 4, 18))
     P.add("Motion", None, (0, 0, lift))
-    aw = seg(f, 8, 12) * (1.0 - seg(f, 14, 18))
-    ov_air(P, (f - 8) / FPS, aw)
+    ov_air(P, t, 1.0 - seg(f, 14, 18), FLY_T)  # keeps galloping, lands into Pig_Idle
     ov_idle(P, (f - n) / FPS, seg(f, 14, 18))
     land = math.sin(math.pi * lin(f, 15, 18)) if f > 15 else 0.0
     P.add("BodyCore", None, (0, 0, -0.04 * land))

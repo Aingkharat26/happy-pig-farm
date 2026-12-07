@@ -57,3 +57,12 @@
 - FBX importer ของ Roblox ทิ้งกระดูกที่ไม่มี weight (กระดูก VFX) → installer สร้าง Bone ใหม่เอง
 - SurfaceAppearance จาก importer ผิด (โมเดลเป็นสีเทา) → installer ตั้ง texture ID เอง
 - Edit mode ของ Studio บางครั้ง yield ไม่ทำงาน ("Target is not reachable") → กด Play แล้วหยุด 1 รอบ
+
+## อัปเดต 2026-12-07 (รอบ 2): หมูลากรถเลื่อนอยู่ด้านหน้า
+ตามที่ผู้ใช้ขอ ตอนแปลงร่างหมูจะ**ไม่นั่งในรถเลื่อนแล้ว** แต่กระโดดไปอยู่หน้ารถเลื่อนและวิ่งกลางอากาศลากรถ (แบบกวางเรนเดียร์)
+- โมเดล: เพิ่มสายรัดตัวสีทอง + ห่วงทองที่ตัวหมู, ห่วงทองที่หน้ารถเลื่อน และสายจูงสีแดง 2 เส้น (อยู่ใน mesh `P025_SleighForm` จึงเห็นเฉพาะร่างรถเลื่อน) สายจูงผูก weight ไล่จาก `SleighFront` ไป `BodyCore` จึงยืดตามระยะหมูกับรถเลื่อน
+- เลย์เอาต์ร่างรถเลื่อน: รถเลื่อนเลื่อนไปข้างหลัง +1.00, หมูไปข้างหน้า 1.35 และสูงขึ้น 0.12 (`PULL_BACK/PULL_FWD/PULL_UP` ใน `build_p025.py` และ `animate_p025.py` ต้องตรงกัน)
+- แอนิเมชัน: `Transform_ToSleigh` หมูกระโดดไปข้างหน้าหลัง SwapToSleigh แล้วรถเลื่อนประกอบตัวด้านหลัง; `Sleigh_Fly` หมูวิ่งกลางอากาศ (รอบ 1.2 วิ) ลากรถ; `Transform_ToPig` ทั้งคู่เลื่อนกลับมาตรงกลางขณะรถเลื่อนพับ markers เวลาเดิมทั้งหมด
+- กระดูก VFX `Snow_Emitter`, `Trail_Left/Right` ย้ายไปเป็นลูกของ `SleighForm` (หิมะและ trail ตามรถเลื่อน) ทั้งใน rig และ installer
+- tris รวม 27,144 (Pig 18,360 / Sleigh 7,632 / FX 1,152)
+- Roblox: อัปโหลด FBX revision ใหม่ของ asset `74851163413493`, ติดตั้ง template + 7 คลิป + controller ใหม่ ทดสอบใน Play แล้ว (`renders/P025_Roblox_PullFly.jpg`, `renders/P025_Roblox_PullTransform.jpg`) เซฟ TeamCreate **v417**
