@@ -3,7 +3,7 @@
 - **วันที่อัปเดต**: 2026-12-07
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM`
   - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
-  - **Saved Cloud Version**: **`v388`** ✅ *(Saved to Roblox Cloud via `save_place`, `location: TeamCreate`, `status: Saved`; ยังไม่ได้ Publish ขึ้น Production)*
+  - **Saved Cloud Version**: **`v389`** ✅ *(Saved to Roblox Cloud via `save_place`, `location: TeamCreate`, `status: Saved`; ยังไม่ได้ Publish ขึ้น Production)*
   - **สถานะ Studio ปัจจุบัน**: โหมด `Edit` (`ActiveSeason = "Christmas"`, `DayNightCycleEnabled = true`, `ClockTime = 15.6`, `TimeOfDayOverride = -1`)
 - **Git Repository**: `https://github.com/Aingkharat26/happy-pig-farm.git` (Branch `main`)
 
@@ -90,7 +90,13 @@
   - `Christmas`: คืนค่าหิมะ พวงมาลัย โบว์ ดาวทอง ไฟแฟรี่ และน้ำสีเทอร์ควอยซ์ `RGB(76, 226, 245)` ครบ 100% ✅
 - **Visual Multi-Time Verification**: ตรวจภาพจับหน้าจอครบ 5 มุม — Christmas Day (`15.6`) Hero + Close-up FarmerBen/Beams/Holly, Twilight (`18.4`), Night (`20.5`), และ Default Season (`15.6`) ✅
 - **Live Playtest (`start_stop_play`)**: `get_console_output` **`0` Errors / `0` Warnings**, ยืนยัน Server runtime ครบทุกคอมโพเนนต์, ปิด Playtest กลับโหมด `Edit` เรียบร้อย ✅
-- **Roblox Cloud Save**: บันทึกสำเร็จที่ **`version 388`** ✅
+- **Roblox Cloud Save**: บันทึกสำเร็จที่ **`version 389`** ✅
+- **Full Christmas Prop Grounding Audit & Fix (`v389`)** *(ซิงก์ครบทั้ง Active `HappyPigValley` และ `ServerStorage.SeasonPresets.Christmas` รวม 112 ชิ้น/ชุด)*:
+  - **`CandyCanePosts` (`20/20`)**: ยกขึ้นแนบพื้นพอดี (`+2.20..+2.33` studs) และย้าย `CandyCane_17`/`CandyCane_18` จากร่องน้ำข้างสะพานขึ้นมาวางบน `CoveDeck` (`X = 99.6`, `Z = 8.2 / 20.6`) รับหัวสะพานอย่างเรียบร้อย ✅
+  - **`Snowmen` (`6/7`, `CuteSnowman_1..6`)**: ยกตุ๊กตาหิมะที่จมถึงช่วงอกขึ้นมาวางแนบพื้นหิมะเต็มตัว (`+2.20..+2.33` studs; `CuteSnowman_7` บนเนินกังหันลมวางตรงอยู่แล้ว) ✅
+  - **`SnowDrifts` (`7/7`)**: ยกกองหิมะริมถนนและรอบนอก (`PerimeterDrift_17`, `RoadFenceDrift_30..35`) ขึ้นมาจากที่จมอยู่ `2.30` studs ให้เนียนรับพื้น (`minY = groundY - 0.14`) ✅
+  - **`CoveWinterFoliage` (`19/23`)**: ยกพุ่มเบอร์รี่ริมบ่อ (`CoveBerryBush_1..9`) และกอกกหิมะ (`WinterReeds_1..10`) ขึ้นมาแนบตลิ่ง `EastMeadowCove` เต็มพุ่ม (คง `IslandBridge*` ที่วางบนเกาะสะพานไว้เดิม) ✅
+  - **`FarmBerryBushes` (`30/30`) & Valley `SM_WinterBerryBush` (`30/30`)**: ยกพุ่มเบอร์รี่หิมะในฟาร์มทั้ง 6 แปลง (`BuildingChristmasOverlays`) และรอบหุบเขา (`Trees`) ขึ้นแนบพื้น (`+2.16..+2.20` studs) ✅
 - **Plaza Benches & GiftBoxes Polish (`v388`)**:
   - หมุนม้านั่งรอบน้ำพุทั้ง 4 ตัว (`CommunityPlaza.Decorations.StylizedBenches.PlazaBench_1..4`) หันหน้าออกข้างนอก 180° (`pivotDot = +1.00`, `seatDot = +1.00`, `minY = 3.481`) ทั้งตัวโมเดลและ `BenchSeat` ✅
   - ยกกล่องของขวัญคริสต์มาสที่จมดินครบทั้ง 8 กอง (`GiftCluster_1..8`) ขึ้นมาวางแนบพื้นพอดี (`CircularStonePlaza = 3.456`, `VillageGreen_Main = 3.330`, ยกขึ้น `+2.20` studs) พร้อมขยับ `GiftCluster_1` `(5.40, 3.456, 35.00)` และ `GiftCluster_3` `(4.20, 3.456, -7.20)` ออกมาข้างบูธ `FestivalBooth`/`VillageMarket` ให้ไม่ซ้อนทับแผงร้านหรือ NPC — ซิงก์ครบทั้งใน Active `SeasonOverlay_Christmas` และ `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` ✅
