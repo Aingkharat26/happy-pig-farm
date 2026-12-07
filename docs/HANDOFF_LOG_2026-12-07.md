@@ -79,6 +79,13 @@
     - Fixed `PigPortrait3D.cloneVisualPig` & `Mount` so Blender skinned `MeshPart`s (e.g. `P002` Spotted Mocha Pig) keep `Bone`-hosting `RootPart`s, reparent visible meshes first, reset `Bone.Transform`, and always render inside a `WorldModel`.
     - Updated `GameHUD.addPigCardTitle` to display `♂` / `♀` instead of `M` / `F` and omit the gender badge & robot icon completely for `gender == "None"` (`P023`).
     - Verified all UIs in Studio Playtest (`0` Client console errors, `assets/ui/admin/admin_panel_v3_quick.jpg`, `assets/ui/admin/admin_panel_v3_pigs.jpg`, `assets/ui/admin/mypigs_3d_gender_fixed.jpg`).
+17. **Re-installed `P002` (`Spotted Mocha Pig`) Model & Textures (`Version 413`)**:
+    - **Root Cause**: The previous `P002` mesh (`rbxassetid://118415882771981`) carried Blender `PartBase`/`PartMask` vertex color attributes, causing `ViewportFrame` to either drop `SurfaceAppearance` or tint `TextureID` with RGB mask colors.
+    - **Fix**:
+      - Installed the newly imported `Workspace.Scene` (`SpottedMochaPig_Mesh`, `MeshId = rbxassetid://75077927077868`, `SurfaceAppearance.ColorMap = rbxassetid://111286713685997`) into `ServerStorage.AssetTemplates.Pigs.Uncommon.P002`.
+      - Scaled uniformly to height `3.05` studs (`Size = 2.2981, 3.0500, 3.9845`), attached `RootPart` + `SpottedMochaPig_MeshMotor6D` (`C0 = (0, 1.425, 0)`), copied `BreedId = "P002"`, `Rarity = "Uncommon"`, `Species = "SpottedMochaPig"`, `GroundOffsetFromMesh = (0, 0, 0)`, and moved `Idle`/`Walk`/`HappyHop` from `ServerStorage.RBX_ANIMSAVES.Scene` into `P002.AnimSaves` as `01_Idle` (`Loop = true`), `02_Walk` (`Loop = true`), `06_HappyJump` (`Loop = false`).
+      - Cleaned `Workspace.Scene` and `ServerStorage.RBX_ANIMSAVES.Scene`.
+    - **Verified**: Studio Playtest (`0` Client console errors, `assets/ui/admin/p002_final_verified_2026-12-07.jpg`) confirmed `P002` renders in 3D with accurate mocha-brown coat, cream spots, and pink snout, and saved Place (`Version 413`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
