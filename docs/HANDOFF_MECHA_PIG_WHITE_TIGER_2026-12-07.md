@@ -2,7 +2,7 @@
 
 - **Date**: 2026-12-07
 - **Tooling**: Blender `5.3.0` Native ONLY (`bpy`, `bmesh`, Armatures, Constraints, Drivers, Modifiers, Shader Nodes, Geometry Nodes, Slotted Actions — zero external tools or paid add-ons)
-- **Roblox Studio Status**: Blender-only deliverable (not imported to Roblox Studio; Place `[BETA TEST] HAPPY PIG FARM` unchanged at `Version 429`)
+- **Roblox Studio Status**: **Installed & Playtest-Verified (`TeamCreate Version 433`)** in `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`) as **`P026` (`Mecha White Tiger Pig` / `หมูหุ่นรบเสือขาว`, Limited)**!
 - **Primary Editable Deliverable (Local)**: `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend` (`1,047,576` bytes, compressed, Frame 1 / `Full_Transformation_Loop` active)
 - **Mirrored Repo Assets (Non-Binary)**:
   - Scripts: `assets/pigs/MechaPigWhiteTiger/scripts/` (`step01_scene_materials.py` .. `step05_animations.py`)
@@ -80,5 +80,47 @@ Select `ARM_MechaPigTiger` → enter **Pose Mode** → select `Root_CTRL` → op
 
 ---
 
-## 5. Pending / Optional Next Steps
-- Optional: Bake/export game-engine subset (FBX/GLB) if future Roblox Studio integration is requested (current deliverable is strictly the full native Blender `.blend` showcase & animation master).
+## 5. Roblox Studio Integration (`P026_MechaTigerPig` — TeamCreate Version 433)
+
+### Roblox Open Cloud Asset IDs (Creator User `1224025393`)
+- **Rigged Model GLB Upload (`P026_MechaTigerPig`)**: `rbxassetid://77797332551599` (`Approved`, 5 skinned `MeshPart`s, `97` bones, `67,466` tris total — every MeshPart `< 18,000` tris)
+  - Auto-imported 2K PBR `SurfaceAppearance` Image IDs:
+    - `ColorMap`: `rbxassetid://75740861777940`
+    - `NormalMap`: `rbxassetid://136792566605854`
+    - `MetalnessMap`: `rbxassetid://85182396443404`
+    - `RoughnessMap`: `rbxassetid://102522367250588`
+- **9-Clip Binary `AnimSaves` Upload (`P026_MechaTigerPig_AnimSaves`)**: `rbxassetid://74388571897578` (`Approved`, built cleanly via pure-Python binary `.rbxm` serializer `step08_build_animsaves_rbxm.py`)
+- **Total Open Cloud Uploads**: `2` approved Model assets (zero redundant image uploads; all 4 PBR maps traveled automatically inside the GLB).
+- **Package Caveat**: `PackageLink` was removed from the installed Studio template copy (`ServerStorage.AssetTemplates.Pigs.Limited.P026_MechaTigerPig`) so all orientation (`180°` Y-flip to `-Z` forward), `Neon` EnergyCore, `Transparency = 1` Tiger overlay defaults, and bone-local `Pose.CFrame` basis repairs persist locally without package overwrite.
+
+### Installed Template (`ServerStorage.AssetTemplates.Pigs.Limited.P026_MechaTigerPig`)
+- **PrimaryPart**: `RootPart` (`Anchored = true`, `CanCollide = false`, `Transparency = 1`, hosts `97` rigid deform `Bone`s)
+- **5 Skinned `MeshPart`s** (`Motor6D` to `RootPart`, zero vertex-color attributes):
+  1. `P026_MechaTorsoHead_Mesh` (`17,600` tris, Pig base armor + internals + head, 2K PBR `SurfaceAppearance`)
+  2. `P026_MechaLimbsTail_Mesh` (`17,600` tris, Pig legs + pistons + split hooves + 10-seg tail, 2K PBR `SurfaceAppearance`)
+  3. `P026_TigerArmor_Mesh` (`17,600` tris, Bold black-and-white tiger stripe armor overlays + physical ribs, starts `Transparency = 1`, fades to `0` during `TigerShow`)
+  4. `P026_TigerPawsFangs_Mesh` (`12,032` tris, Tiger muzzle, chrome fangs, expanding tiger paws & claws frozen at full Tiger scale, starts `Transparency = 1`, fades to `0` during `TigerShow`)
+  5. `P026_EnergyCore_Mesh` (`2,634` tris, `Enum.Material.Neon`, icy-blue `(45, 220, 255)` glowing eyes, chest core, spine rails & rotary hubs)
+- **Base Scale & Orientation**: `2.59 × 3.14 × 5.09` studs (`minY = 0.0043` flush on ground, Head facing `-Z`, Tail `+Z`); in-game `BodyScale = 1.65` (`~5.18` studs tall Adult Pig / `~6.7` studs tall × `~15` studs long Robotic White Tiger).
+- **`AnimSaves` (9 Publish-Safe Local `KeyframeSequence`s driven by `PigKeyframeTrack` at 60 FPS)**:
+  - `Pig_Idle` (`3.00s`, `31kf`, Loop), `Pig_Walk` (`1.20s`, `19kf`, Loop), `Pig_Run` (`0.80s`, `13kf`, Loop)
+  - `Transform_Pig_To_Tiger` (`5.00s`, `51kf`, One-shot), `Tiger_Roar` (`2.00s`, `31kf`, One-shot)
+  - `Tiger_Idle` (`3.00s`, `31kf`, Loop), `Tiger_Walk` (`1.40s`, `22kf`, Loop), `Tiger_Run` (`0.80s`, `13kf`, Loop)
+  - `Transform_Tiger_To_Pig` (`5.00s`, `51kf`, One-shot)
+
+### Wired Game Scripts (8 Modified Scripts)
+1. `ReplicatedStorage.Shared.Config.PigBreedRegistry` — Added `P026` (`MechaTigerPig`, `Mecha White Tiger Pig` / `หมูหุ่นรบเสือขาว`, `Limited`, ★6, ⚡100, `BodyScale = 1.65`, `FixedGender = "None"`, `BreedingEnabled = false`, `SpecialMotion = "MechaTigerTransform"`).
+2. `ReplicatedStorage.Shared.Config.PigAnimationConfig` — Added `Clips.TigerShow = {Duration = 16.5, Loop = false, Priority = 2}` and `Actions.TigerShow = "TigerShow"`.
+3. `ReplicatedStorage.Shared.Modules.ImportedPigSkin` — Added `bindMechaTiger` + `stepMechaTiger` + `Skin.Reset` cleanup: smooth `TigerArmor` & `TigerPawsFangs` transparency transitions, glowing `Neon` core overdrive pulse, `PointLight`, `MechaTigerSparks`, `MechaTigerSteam`, `MechaTigerShockwave` ground ring burst on Lock/Roar, twin icy-blue `TigerRunTrail` `Beam`s during `Tiger_Run`, and safe reverse-transform on interruption.
+4. `ServerScriptService.Pigs.PigAI` — Added `P026 -> "TigerShow"` autonomous showcase timer, Pet wake/queue, and `ForceSleep` protection.
+5. `ServerScriptService.Pigs.PigCareService` — Petting `P026` immediately triggers `TigerShow` (`TigerShowStarted` / `TigerShowQueued`).
+6. `ReplicatedStorage.Shared.Config.PigInformationText` — Added bilingual Thai/English notifications `TigerShowStarted` & `TigerShowQueued`.
+7. `StarterPlayer.StarterPlayerScripts.Controllers.PigAnimationController` — Added `BreedId == "P026"` locomotion exemption alongside `P023` & `P025`.
+8. `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` — Added icy-cyan mecha card styling & `🐯 ` badge for `[P026]` in the Admin Panel `Pigs` tab.
+
+### Live Playtest Verification (`0` Script Errors)
+- Spawned Adult `P026` (`Scale = 1.65`) in `Farm 1` (`WalkableGroundY = 3.366`, feet resting flush on sand).
+- Verified autonomous & Pet-triggered `TigerShow`: `Pig Form` (`renders/p026_playtest_pig_2026-12-08.jpg`) → full `Robotic White Tiger Roar` with bold black stripes, open fanged jaw, glowing cyan shockwave & sparks (`renders/p026_playtest_tiger_roar_2026-12-08.jpg`) → `Tiger_Run` with blue beams → clean reverse return to `Pig Form` (`TigerArmor.Transparency = 1.00`, `TigerPaws.Transparency = 1.00`).
+- Verified `PigPortrait3D.CloneVisualPig` (`visParts = 3`, `bones = 97`, clean Mecha-Pig preview for `My Pigs` & `Pigdex`).
+- Saved Place to Roblox Cloud (`TeamCreate Version 433`).
+
