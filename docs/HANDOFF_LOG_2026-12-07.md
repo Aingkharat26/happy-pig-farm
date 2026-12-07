@@ -45,6 +45,16 @@
     - **Root Cause**: `ServerStorage.SeasonPresets.SeasonSwitcher` clones `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` into `Workspace.World.FarmWorld.HappyPigValley.SeasonOverlay_Christmas` whenever seasons are toggled (`Default` <-> `Christmas`). The master preset in `ServerStorage` still contained the old overlays.
     - Removed all 27 legacy overlay items (`BarnSnowRoof`, `FactorySnowRoof`, `GateChristmasDecor` across `Farm 1_Christmas`..`Farm 6_Christmas`, `PlazaStalls_Christmas`, and `ChristmasWreaths`/`LampWreath_1..8`) from **both** `Workspace` and `ServerStorage.SeasonPresets.Christmas.SeasonOverlay_Christmas` so they will not return on season switches.
     - Verified `BarrelCrate_BackCenter` remains absent and `CraftingTable` positions remain intact across `Farm 1`–`Farm 6`; saved Place (`Version 387`).
+11. **Redesigned Admin Panel UI (`RewardsAndAdminUI`) + Generated Custom Icon Set**:
+    - Generated 6 cohesive 256×256 transparent-background 2D UI icons via `tools/generate_admin_icons.py` (`assets/ui/admin/`) and uploaded to Roblox Open Cloud (`Approved`):
+      - `T_AdminUI_Shield`: `rbxassetid://133563960158214`
+      - `T_AdminUI_QuickActions`: `rbxassetid://72798572171720`
+      - `T_AdminUI_CoinsMail`: `rbxassetid://130368075618831`
+      - `T_AdminUI_ItemsCrate`: `rbxassetid://93603290885992`
+      - `T_AdminUI_PigSpawn`: `rbxassetid://132212478078940`
+      - `T_AdminUI_BalanceStats`: `rbxassetid://107247459286833`
+    - Replaced the single-scroll `AdminModal` in `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` with a modern 5-tab dashboard (`Quick`, `Coins & Mail`, `Items`, `Pigs`, `Stats`), clickable horizontal Target Player chips, live search + quantity selectors (`×1`/`×5`/`×10`/`×25`/`×50` for Items, `×1`/`×3`/`×5` + Rarity filter pills for Pigs), custom Coin & Pass inputs, `RushCoop` quick card, and 6-card Telemetry Dashboard.
+    - Verified in Studio Playtest (`F2`, `0` Client console errors, `assets/ui/admin/admin_panel_v2_preview.jpg`), fixed `tabLayout.SortOrder = Enum.SortOrder.LayoutOrder`, and saved Place (`Version 398`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
