@@ -81,3 +81,9 @@
 - เปลี่ยนรูปการ์ดใน GameHUD ทั้ง `FARM_LEVEL_IMAGES` และ `FACTORY_LEVEL_IMAGES` เป็นแบบใหม่ที่มีฉากหิมะ ท้องฟ้า เงา และขอบเรืองแสง ทำด้วย `compose_cards.py`
 - รายละเอียดอยู่ใน HANDOFF_CHRISTMAS_FARMHOUSE (รอบ 4) และ HANDOFF_CHRISTMAS_PORK_FACTORY
 - เซฟเพลสแล้ว (version 376) ยังไม่ publish
+
+## Claude: P024 Aurora Frost Pig (หมู Limited ตัวใหม่, Blender)
+- ออกแบบและปั้นหมูน้ำแข็งออโรร่าธีมคริสต์มาส: มงกุฎน้ำแข็ง, รัศมีเกล็ดหิมะลอย, คริสตัลออโรร่าเรืองแสงบนหลังและหาง, ผ้าพันคอลายแดงขาว + กระดิ่งทอง
+- 2 meshes (HeadAssembly 5,512 + Body 6,876 tris), 1 material atlas, rig 25 bones, asset QA (roblox) ผ่าน, export FBX + GLB ตรวจด้วยการ import กลับแล้ว
+- ไฟล์ local `D:\ModelPigHappyPigFarm\P024_AuroraFrostPig`, สคริปต์/ภาพ/texture ใน `assets/pigs/AuroraFrostPig/` — รายละเอียด `docs/HANDOFF_P024_AURORAFROSTPIG_2026-12-07.md`
+- ยังไม่ทำแอนิเมชัน ยังไม่ติดตั้งใน Studio (รออนุมัติดีไซน์)
