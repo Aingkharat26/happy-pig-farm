@@ -1,7 +1,7 @@
 # Hand-off Log — 2026-12-07
 
 - **Roblox Place**: `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 380`)
+- **Studio Status**: Saved to Roblox Cloud (`TeamCreate Version 381`)
 
 ## Changes
 1. **Relocated `CraftingTable` (`Farm 1`–`Farm 6`)**:
@@ -24,6 +24,9 @@
 5. **Removed Old `BarnSnowRoof` Overlays (`Farm 1`–`Farm 6`)**:
    - Destroyed `Workspace.World.FarmWorld.HappyPigValley.SeasonOverlay_Christmas.BuildingChristmasOverlays["Farm N_Christmas"].BarnSnowRoof` (`N = 1..6`) that was floating over the new Christmas Farmhouse roofs.
    - Verified visually in Studio (`assets/farm/renders/farm1_barnsnowroof_removed.jpg`) and saved Place (`Version 380`).
+6. **Removed Old `FactorySnowRoof` Overlays (`Farm 1`–`Farm 6`)**:
+   - Destroyed `Workspace.World.FarmWorld.HappyPigValley.SeasonOverlay_Christmas.BuildingChristmasOverlays["Farm N_Christmas"].FactorySnowRoof` (`N = 1..6`) that was floating over `ChristmasPorkFactory`.
+   - Verified visually in Studio (`assets/farm/renders/farm1_factorysnowroof_removed.jpg`) and saved Place (`Version 381`).
 
 ## Christmas Farmhouse LV.1–LV.5 (Claude, Blender)
 - สร้างบ้านฟาร์มคริสต์มาสครบ 5 เลเวล + อนิเมชันอัปเกรด 4 คลิป (60 FPS) + idle (กังหัน/ระฆัง/ควัน) ในโปรเจกต์แยก `ChristmasFarmhouse/HappyPigFarm_ChristmasFarmhouse.blend`
