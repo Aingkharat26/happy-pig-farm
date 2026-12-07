@@ -1,4 +1,4 @@
-# Hand-off: Christmas Pork Factory (LV1–LV5) → Happy Pig Farm Roblox
+﻿# Hand-off: Christmas Pork Factory (LV1–LV5) → Happy Pig Farm Roblox
 
 อัปเดต 7 ธ.ค. 2026 · Place 117448148254928 (universe 10780225925)
 **สถานะ: ทำเสร็จใน Studio และ Save Place (`Version 369`) เรียบร้อยแล้ว**
@@ -61,7 +61,7 @@
 ---
 
 ## 3. สิ่งที่ยังค้าง / ต้องตัดสินใจ
-1. **Save / Publish place:** ยังไม่ได้ทำ ต้องให้เจ้าของกดเอง หรือสั่งให้ Claude ทำ
+1. **Publish place:** ยังไม่ได้ทำ (Save ขึ้น Cloud แล้ว) ต้องให้เจ้าของกดเอง หรือสั่งให้ Claude ทำ
 2. **ลบ backup:** เมื่อพอใจแล้วลบ `OldProcessingFactoryBackup` ได้
 3. **ยังไม่ได้ดูด้วยตาตอนเล่นจริง:** ช่วงแอนิเมชันกับหน้าต่างอัปเกรดในเกม เพราะตอนทดสอบมีหน้าโหลดบังจอ แนะนำให้ลองกดอัปเกรดจริงหนึ่งครั้ง
 4. **ข้อจำกัดเล็กๆ ที่รู้อยู่:**
@@ -102,3 +102,4 @@
 - **แก้ GameHUD:** ไฟล์ยาวเกิน 200,000 ตัวอักษร ตั้ง `.Source` ตรงๆ ไม่ได้ ต้องใช้เครื่องมือ multi_edit
 - **เปลี่ยนเลเวลเพื่อทดสอบ:** ใน Play (Server) ใช้
   `workspace.World.FarmPlots["Farm 1"].FarmObstacles.ProcessingFactory:SetAttribute("FactoryLevel", n)`
+
