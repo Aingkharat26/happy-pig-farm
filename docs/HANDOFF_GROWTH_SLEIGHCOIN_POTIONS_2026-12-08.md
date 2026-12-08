@@ -4,7 +4,7 @@
 - **Place Name**: `[BETA TEST] HAPPY PIG FARM`
 - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
 - **Creator User ID**: `1224025393`
-- **Saved Studio Version**: TeamCreate **Version 448** (`Saved to Roblox`)
+- **Saved Studio Version**: TeamCreate **Version 449** (`Saved to Roblox`)
 
 ---
 
@@ -33,7 +33,7 @@
 - Rebuilt into a cozy wooden-farm frame (`FARM SHOP` / `ร้านค้าฟาร์ม`) with top-left coin pill, red `×` close button, and **`PIGS` (`น้องหมู`)** / **`ITEMS` (`ไอเทม`)** tabs.
 - **`PIGS` tab 2-column layout**:
   - **Left (~38%)**: Featured **Common Pig** card (`COMMON` pill, `🕒 8 นาที` / `🕒 8m`, golden `200 Coin` button with Coin icon after price).
-  - **Right (~62%)**: **`BREED TO UNLOCK!`** (`ผสมพันธุ์เพื่อปลดล็อก!`) card with custom 2-pigs + heart → mystery `?` pig diagram (`rbxassetid://111785760364986`) and 3x2 colored rarity pills (`UNCOMMON`, `RARE`, `EPIC`, `LEGEND`, `SPECIAL`, `SECRET`).
+  - **Right (~62%)**: **`BREED TO UNLOCK!`** (`ผสมพันธุ์เพื่อปลดล็อก!`) card with custom 2-pigs + heart → mystery `?` pig diagram (`rbxassetid://103736501608348`) and 3x2 colored rarity pills (`UNCOMMON`, `RARE`, `EPIC`, `LEGEND`, `SPECIAL`, `SECRET`).
 - **`ITEMS` tab**: Removed Robux-only Lv.4 potions (`I009`, `I014`, `I015`) from NPC Shop so NPC Shop sells only Coin items (`I001`, `I002`, `I004`, `I007`, `I008`, `I010`, `I011`, `I012`).
 
 ---
@@ -43,7 +43,7 @@
 - [`assets/ui/shop/T_Potion_Lv4_Single.png`](../assets/ui/shop/T_Potion_Lv4_Single.png) (`rbxassetid://85051331527795`)
 - [`assets/ui/shop/T_Potion_Lv4_Pack3.png`](../assets/ui/shop/T_Potion_Lv4_Pack3.png) (`rbxassetid://81351868588986`)
 - [`assets/ui/shop/T_Potion_Lv4_Pack5.png`](../assets/ui/shop/T_Potion_Lv4_Pack5.png) (`rbxassetid://132935852543104`)
-- [`assets/ui/shop/T_BreedToUnlock_Diagram.png`](../assets/ui/shop/T_BreedToUnlock_Diagram.png) (`rbxassetid://111785760364986`)
+- [`assets/ui/shop/T_BreedToUnlock_Diagram.png`](../assets/ui/shop/T_BreedToUnlock_Diagram.png) (`rbxassetid://103736501608348`)
 - QA Captures:
   - [`assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg`](../assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg)
   - [`assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg`](../assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg)
