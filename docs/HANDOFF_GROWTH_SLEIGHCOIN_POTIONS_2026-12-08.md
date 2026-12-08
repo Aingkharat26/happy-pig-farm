@@ -4,7 +4,7 @@
 - **Place Name**: `[BETA TEST] HAPPY PIG FARM`
 - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
 - **Creator User ID**: `1224025393`
-- **Saved Studio Version**: TeamCreate **Version 449** (`Saved to Roblox`)
+- **Saved Studio Version**: TeamCreate **Version 453** (`Saved to Roblox`)
 
 ---
 
@@ -23,14 +23,15 @@
   - Removed `ProximityPrompt` (`[E]`) and `ClickDetector` — players collect coins automatically by walking over them (`PICKUP_RADIUS = 5.75` studs).
 
 ### C. Robux Shop Redesign (`GameHUD.lua`)
-- Rebuilt into a cozy wooden-farm frame (`ROBUX SHOP` / `ร้านค้า ROBUX`) with cream inner panel, red `×` close button, and two tabs (**`GAME PASSES` / `เกมพาส`** and **`POTIONS` / `โพชั่น`**).
+- Uses the user's 3 illustrated wooden-frame artworks (`GAME PASSES`: `rbxassetid://124554311960186`, `POTIONS` pixel-locked: `rbxassetid://72038428171062`, `COINS` pixel-locked: `rbxassetid://95401526924241`) with `PreloadAsync` + stacked `ImageLabel` layers for **0px ribbon shift** and **0ms flicker** when switching tabs.
+- Upgraded action buttons to glossy green 3D pill art (`T_UI_Btn_Green`, `rbxassetid://95634047578990`) and adjusted Potions card title/button spacing so badges, icons, titles, and buttons have clean breathing room.
 - Shows only currently active products:
   - **Game Pass**: `VIP Farm Pass` golden highlight card (`VIP` pill) using the user-supplied VIP ticket icon (`rbxassetid://119966086694245`).
-  - **Potions**: 3-column grid featuring `I009` Lv.4 1x (`99 R$`, `rbxassetid://85051331527795`), `I014` Lv.4 3-Pack (`249 R$` vs `297 R$`, `🔥 ขายดี`, `rbxassetid://81351868588986`), `I015` Lv.4 5-Pack (`389 R$` vs `495 R$`, `⭐ คุ้มสุด! (เหมือนซื้อ 4 แถม 1)`, `rbxassetid://132935852543104`), and `I003` (`5 R$`).
+  - **Potions**: 3×2 grid featuring `I009` Lv.4 1x (`99 R$`, `rbxassetid://85051331527795`), `I014` Lv.4 3-Pack (`249 R$`, `🔥 ขายดี`, `rbxassetid://81351868588986`), `I015` Lv.4 5-Pack (`389 R$`, `⭐ คุ้มสุด! (เหมือนซื้อ 4 แถม 1)`, `rbxassetid://132935852543104`), and `I003` (`5 R$`).
   - Wrapped Robux Shop modal construction inside a scoped `do ... end` block and attached to `screen` so `GameHUD` stays cleanly within Luau's 200-local limit.
 
-### D. NPC Farm Shop Redesign (`PigMarketUI.lua`)
-- Rebuilt into a cozy wooden-farm frame (`FARM SHOP` / `ร้านค้าฟาร์ม`) with top-left coin pill, red `×` close button, and **`PIGS` (`น้องหมู`)** / **`ITEMS` (`ไอเทม`)** tabs.
+### D. NPC Farm Shop Redesign (`PigMarketUI.lua` — Lily's Shop)
+- Uses the user's 2 illustrated wooden-frame artworks (`PIGS`: `rbxassetid://108022147425205`, `ITEMS` pixel-locked: `rbxassetid://110661123832186`) with `PreloadAsync` + stacked `ImageLabel` layers, plus glossy gold (`T_UI_Btn_Gold`, `rbxassetid://77103845084821`) and green (`T_UI_Btn_Green`, `rbxassetid://95634047578990`) pill buttons.
 - **`PIGS` tab 2-column layout**:
   - **Left (~38%)**: Featured **Common Pig** card (`COMMON` pill, `🕒 8 นาที` / `🕒 8m`, golden `200 Coin` button with Coin icon after price).
   - **Right (~62%)**: **`BREED TO UNLOCK!`** (`ผสมพันธุ์เพื่อปลดล็อก!`) card with custom 2-pigs + heart → mystery `?` pig diagram (`rbxassetid://103736501608348`) and 3x2 colored rarity pills (`UNCOMMON`, `RARE`, `EPIC`, `LEGEND`, `SPECIAL`, `SECRET`).
@@ -44,8 +45,16 @@
 - [`assets/ui/shop/T_Potion_Lv4_Pack3.png`](../assets/ui/shop/T_Potion_Lv4_Pack3.png) (`rbxassetid://81351868588986`)
 - [`assets/ui/shop/T_Potion_Lv4_Pack5.png`](../assets/ui/shop/T_Potion_Lv4_Pack5.png) (`rbxassetid://132935852543104`)
 - [`assets/ui/shop/T_BreedToUnlock_Diagram.png`](../assets/ui/shop/T_BreedToUnlock_Diagram.png) (`rbxassetid://103736501608348`)
+- [`assets/ui/shop/T_UI_FarmShop_Pigs.png`](../assets/ui/shop/T_UI_FarmShop_Pigs.png) (`rbxassetid://108022147425205`)
+- [`assets/ui/shop/T_UI_FarmShop_Items.png`](../assets/ui/shop/T_UI_FarmShop_Items.png) (`rbxassetid://110661123832186`)
+- [`assets/ui/shop/T_UI_RobuxShop_Passes.png`](../assets/ui/shop/T_UI_RobuxShop_Passes.png) (`rbxassetid://124554311960186`)
+- [`assets/ui/shop/T_UI_RobuxShop_Potions.png`](../assets/ui/shop/T_UI_RobuxShop_Potions.png) (`rbxassetid://72038428171062`)
+- [`assets/ui/shop/T_UI_RobuxShop_Coins.png`](../assets/ui/shop/T_UI_RobuxShop_Coins.png) (`rbxassetid://95401526924241`)
+- [`assets/ui/shop/T_UI_Btn_Green.png`](../assets/ui/shop/T_UI_Btn_Green.png) (`rbxassetid://95634047578990`)
+- [`assets/ui/shop/T_UI_Btn_Gold.png`](../assets/ui/shop/T_UI_Btn_Gold.png) (`rbxassetid://77103845084821`)
 - QA Captures:
   - [`assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg`](../assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg)
+  - [`assets/ui/shop/qa_farm_shop_items_2026-12-08.jpg`](../assets/ui/shop/qa_farm_shop_items_2026-12-08.jpg)
   - [`assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg`](../assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg)
   - [`assets/ui/shop/qa_robux_shop_potions_2026-12-08.jpg`](../assets/ui/shop/qa_robux_shop_potions_2026-12-08.jpg)
 
