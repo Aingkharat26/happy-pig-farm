@@ -42,3 +42,14 @@
 - **Fix** (`game.StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`):
   - Converted the `Genetics` tab to the same clean **5-row × 2-column** card layout (`5 * 46 + 4 * 5 = 250px <= 256px`) used by the `General` tab, highlighting `Potential` (`ศักยภาพ`) and `Eligible` (`ผสมพันธุ์ได้`) in gold and folding pregnancy percentage inline into `Eligible` when pregnant.
 - **QA**: Visually verified in Play mode (`Genetics` tab) — all 10 fields fit cleanly with zero clipping and 0 Luau errors.
+
+---
+
+## Follow-up: Breeding Dialog (`BreedDialog`) Readability Redesign
+- **Edited Script**: `game.StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`
+- **Changes**:
+  1. Expanded `BreedDialog` `UISizeConstraint` max size from `440 × 330` to `660 × 520` so 3–4 partner cards are clearly visible at once without cramping.
+  2. Added a golden-amber header banner with `ผสมพันธุ์` on the left and a crisp cream pill for fee/duration/free-slots on the right, plus a color-coded status/prediction banner below (soft rose for blockers, warm cream when ready, soft green with offspring prediction when a partner is chosen).
+  3. Restyled `GenePanel` from harsh dark navy to Cozy Valley soft lavender/cream cards matching the rest of the UI.
+  4. Redesigned partner rows (`68px` height, auto-sorted with eligible partners first): bare blue `♂` / pink `♀` gender symbol, 2-line left-aligned hierarchy (`Name • Breed (Stars)` + `Power • ★ • Gen • Health`), rarity-colored border/background for eligible mates, clean right-hand status pill (`พร้อมผสม` / `✓ เลือกแล้ว` / reason), and high-contrast green selection styling.
+- **QA**: Visually verified in Play mode (`BreedDialog`) — zero Luau errors, crisp hierarchy and Cozy Valley theme consistency.
