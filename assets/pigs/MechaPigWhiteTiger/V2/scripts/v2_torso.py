@@ -94,7 +94,7 @@ def bones(S):
     # tiger-only top plates stowed inside the pig body
     A('Armor_Withers', 'Chest_CTRL', P=pf((0, 0.02, 0.40), (0, -0.05, 1), (0, -1, 0)),
       T=pf((0, -0.36, 0.885), (0, 0.05, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
-      shape_scale=0.12)
+      shape_scale=0.12, pscale=(0.5, 0.5, 0.5))   # the wide hump plate folds small inside the pig
     A('Armor_Rump_Top', 'Pelvis_CTRL', P=pf((0, 0.19, 0.41), (0, 0.1, 1), (0, -1, 0)),
       T=pf((0, 0.49, 0.835), (0, 0.15, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
       shape_scale=0.12)
@@ -215,11 +215,22 @@ def geometry(cx):
         g, Sf = PC.arc_band(y0, y1, rx, rz, -2.70, 2.70, thick=0.011, nu=14, nv=52, flare=0.035, zc=zc, lip=0.02)
         PC.apply_stripes(g, band_stripes(y0, y1, rx, rz, zc, seed=k))
         cx.part('Armor_Waist_Band_%d' % (k + 1), bn, g, 'torso', ['stripe'], space='T')
+    # withers: domed shoulder hump (Ref03 side view: the shoulders are the highest point), wraps down over the
+    # scapulae and fades flush into the body front and back
+    ol = PC.ol_superellipse(0.58, 0.42, 2.6, n=96)
+    g, surf = PC.shield(ol, Rx=0.20, Ry=0.42, thick=0.013, nr=18)
+    wc = []
+    for j, fy in enumerate((-0.12, -0.02, 0.08)):
+        for sx in (1, -1):
+            pts = [((0.03 + 0.032 * i) * sx, fy - 0.02 * i) for i in range(9)]
+            wc.append((pts, PC.taper(9, 0.034 - 0.003 * j, start=0.4, tip=0.3)))
+    PC.apply_stripes(g, lift_curves(wc, surf, 0.002))
+    g.transform(PC.plate_frame((0, -0.37, 0.945), (0, 0.12, 1), (0, -1, 0)))
+    cx.part('Armor_Withers_Plate', 'Armor_Withers', g, 'torso', ['stripe'], space='T')
     # ---- withers + rump top (tiger only, striped)
-    for nm, bn, y0, y1, rx, rz in (('Armor_Withers_Plate', 'Armor_Withers', -0.48, -0.235, 0.262, 0.215),
-                                   ('Armor_Rump_Top_Plate', 'Armor_Rump_Top', 0.345, 0.63, 0.258, 0.206)):
+    for nm, bn, y0, y1, rx, rz in (('Armor_Rump_Top_Plate', 'Armor_Rump_Top', 0.345, 0.63, 0.258, 0.206),):
         zc = tiger_axis((y0 + y1) / 2) - 0.0 + (0.0 if 'Withers' in nm else -0.005)
-        top = 0.885 if 'Withers' in nm else 0.835
+        top = 0.835
         zc = top - rz
         g, Sf = PC.arc_band(y0, y1, rx, rz, -1.05, 1.05, thick=0.012, nu=14, nv=28, flare=0.05, zc=zc)
         curves = []

@@ -74,12 +74,12 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 | Head_Tiger_Brow_R | Head_Brow_R | Head_CTRL | 7.2 | 30 | 0.80-0.94 | 104-129 | หัวและหาง → ล็อกเกราะ | 51.6 |
 | Head_Tiger_Cheek_Blades_L | Head_Cheek_Blade_L | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 50.6 |
 | Head_Tiger_Cheek_Blades_R | Head_Cheek_Blade_R | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 50.6 |
-| Head_Tiger_Fang_Lower_L | Jaw_Fang_L | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.8 |
-| Head_Tiger_Fang_Lower_R | Jaw_Fang_R | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.8 |
+| Head_Tiger_Fang_Lower_L | Jaw_Fang_L | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 41.2 |
+| Head_Tiger_Fang_Lower_R | Jaw_Fang_R | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 41.2 |
 | Head_Tiger_Fang_Upper_L | Head_Fang_Upper_L | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.7 |
 | Head_Tiger_Fang_Upper_R | Head_Fang_Upper_R | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.7 |
 | Head_Tiger_Forehead_Plate | Head_Forehead_Tiger | Head_CTRL | 3.7 | 0 | 0.66-0.90 | 83-120 | ขาและอุ้งเท้า → หัวและหาง | 50.1 |
-| Head_Tiger_Lower_Jaw | Jaw_CTRL | Head_CTRL | 8.0 | 9 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 45.1 |
+| Head_Tiger_Lower_Jaw | Jaw_CTRL | Head_CTRL | 8.6 | 20 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 42.9 |
 | Head_Tiger_Muzzle_Bridge | Head_Muzzle_Bridge | Head_CTRL | 10.1 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 53.6 |
 | Head_Tiger_Upper_Teeth | Head_Upper_Teeth | Head_CTRL | 8.9 | 0 | 0.72-0.88 | 89-116 | ขาและอุ้งเท้า → หัวและหาง | 46.7 |
 | Head_Tiger_Whisker_Pad_L | Head_Whisker_Pad_L | Head_CTRL | 10.4 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 51.0 |
@@ -106,7 +106,7 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 | Armor_Waist_Band_2 | Spine_04 | Spine_03 | 10.3 | 2 | 0.36-0.74 | 48-93 | ขยายลำตัว → ขาและอุ้งเท้า | 31.8 |
 | Armor_Waist_Band_3 | Spine_03 | Spine_02 | 10.4 | 1 | 0.34-0.72 | 46-90 | ขยายลำตัว → ขาและอุ้งเท้า | 31.4 |
 | Armor_Waist_Band_4 | Spine_02 | Spine_01 | 10.5 | 6 | 0.32-0.70 | 44-88 | ขยายลำตัว → ขาและอุ้งเท้า | 33.7 |
-| Armor_Withers_Plate | Armor_Withers | Chest_CTRL | 17.9 | 10 | 0.40-0.86 | 52-113 | ขยายลำตัว → หัวและหาง | 58.8 |
+| Armor_Withers_Plate | Armor_Withers | Chest_CTRL | 16.6 | 10 | 0.40-0.86 | 52-113 | ขยายลำตัว → หัวและหาง | 57.6 |
 | FX_Pig_Back_Light_Strip | Spine_03 | Spine_02 | 13.5 | 1 | 0.15-0.72 | 22-91 | ปลดล็อกเกราะ → ขาและอุ้งเท้า | 22.0 |
 
 ## เกราะไหล่ (Shoulder armor)
@@ -120,30 +120,30 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 
 | ชิ้นส่วน | กระดูก | เกาะกับ | เลื่อน (ซม.) | หมุน (°) | ช่วง TA | เฟรม | ช่วงการแปลงร่าง | เลื่อนในโลก (ซม.) |
 |---|---|---|---:|---:|---|---|---|---:|
-| Armor_FL_Lower_Sleeve | Leg_FL_Lower | Leg_FL_Upper_Stage2 | 10.0 | 90 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 32.3 |
-| Armor_FL_Lower_Stage2 | Leg_FL_Lower_Stage2 | Leg_FL_Lower | 9.9 | 0 | 0.43-0.76 | 55-98 | ขยายลำตัว → หัวและหาง | 34.6 |
-| Armor_FL_Lower_Stage3 | Leg_FL_Lower_Stage3 | Leg_FL_Lower_Stage2 | 9.9 | 0 | 0.46-0.76 | 58-98 | ขยายลำตัว → หัวและหาง | 39.7 |
-| Armor_FL_Upper_Sleeve | Leg_FL_Upper | Leg_FL_Shoulder | 15.9 | 48 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 39.5 |
-| Armor_FL_Upper_Stage2 | Leg_FL_Upper_Stage2 | Leg_FL_Upper | 10.6 | 0 | 0.41-0.74 | 53-93 | ขยายลำตัว → ขาและอุ้งเท้า | 30.7 |
-| Armor_FL_Wrist_Sleeve | Leg_FL_Wrist | Leg_FL_Lower_Stage3 | 0.6 | 14 | 0.57-0.82 | 75-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 47.2 |
-| Armor_FL_Wrist_Stage2 | Leg_FL_Wrist_Stage2 | Leg_FL_Wrist | 3.9 | 0 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 48.6 |
-| Armor_FR_Lower_Sleeve | Leg_FR_Lower | Leg_FR_Upper_Stage2 | 10.0 | 90 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 32.3 |
-| Armor_FR_Lower_Stage2 | Leg_FR_Lower_Stage2 | Leg_FR_Lower | 9.9 | 0 | 0.43-0.76 | 55-98 | ขยายลำตัว → หัวและหาง | 34.6 |
-| Armor_FR_Lower_Stage3 | Leg_FR_Lower_Stage3 | Leg_FR_Lower_Stage2 | 9.9 | 0 | 0.46-0.76 | 58-98 | ขยายลำตัว → หัวและหาง | 39.7 |
-| Armor_FR_Upper_Sleeve | Leg_FR_Upper | Leg_FR_Shoulder | 15.9 | 48 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 39.5 |
-| Armor_FR_Upper_Stage2 | Leg_FR_Upper_Stage2 | Leg_FR_Upper | 10.6 | 0 | 0.41-0.74 | 53-93 | ขยายลำตัว → ขาและอุ้งเท้า | 30.7 |
-| Armor_FR_Wrist_Sleeve | Leg_FR_Wrist | Leg_FR_Lower_Stage3 | 0.6 | 14 | 0.57-0.82 | 75-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 47.2 |
-| Armor_FR_Wrist_Stage2 | Leg_FR_Wrist_Stage2 | Leg_FR_Wrist | 3.9 | 0 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 48.6 |
-| Mech_FL_Elbow_Drum | Leg_FL_Lower | Leg_FL_Upper_Stage2 | 0.0 | 90 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 26.5 |
-| Mech_FL_Piston_Cyl | Piston_FL_Cyl | Leg_FL_Upper | 2.5 | 22 | 0.40-0.72 | 52-91 | ขยายลำตัว → ขาและอุ้งเท้า (ลูกสูบเล็งตามขา: Damped Track) | 46.0 |
-| Mech_FL_Piston_Rod | Piston_FL_Rod | Leg_FL_Lower | 7.8 | 62 | 0.00-0.78 | 1-101 | ปลุกพลังงาน → หัวและหาง (ลูกสูบเล็งตามขา: Damped Track) | 18.4 |
-| Mech_FL_Shoulder_Drum | Leg_FL_Upper | Leg_FL_Shoulder | 15.8 | 48 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 44.2 |
-| Mech_FL_Wrist_Drum | Leg_FL_Wrist | Leg_FL_Lower_Stage3 | 0.0 | 14 | 0.57-0.82 | 75-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 45.8 |
-| Mech_FR_Elbow_Drum | Leg_FR_Lower | Leg_FR_Upper_Stage2 | 0.0 | 90 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 26.5 |
-| Mech_FR_Piston_Cyl | Piston_FR_Cyl | Leg_FR_Upper | 2.5 | 22 | 0.40-0.72 | 52-91 | ขยายลำตัว → ขาและอุ้งเท้า (ลูกสูบเล็งตามขา: Damped Track) | 46.0 |
-| Mech_FR_Piston_Rod | Piston_FR_Rod | Leg_FR_Lower | 7.8 | 62 | 0.00-0.78 | 1-101 | ปลุกพลังงาน → หัวและหาง (ลูกสูบเล็งตามขา: Damped Track) | 18.4 |
-| Mech_FR_Shoulder_Drum | Leg_FR_Upper | Leg_FR_Shoulder | 15.8 | 48 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 44.2 |
-| Mech_FR_Wrist_Drum | Leg_FR_Wrist | Leg_FR_Lower_Stage3 | 0.0 | 14 | 0.57-0.82 | 75-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 45.8 |
+| Armor_FL_Lower_Sleeve | Leg_FL_Lower | Leg_FL_Upper_Stage2 | 9.8 | 88 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 36.4 |
+| Armor_FL_Lower_Stage2 | Leg_FL_Lower_Stage2 | Leg_FL_Lower | 13.0 | 0 | 0.43-0.76 | 55-98 | ขยายลำตัว → หัวและหาง | 41.4 |
+| Armor_FL_Lower_Stage3 | Leg_FL_Lower_Stage3 | Leg_FL_Lower_Stage2 | 13.0 | 0 | 0.46-0.76 | 58-98 | ขยายลำตัว → หัวและหาง | 49.8 |
+| Armor_FL_Upper_Sleeve | Leg_FL_Upper | Leg_FL_Shoulder | 16.0 | 42 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 40.1 |
+| Armor_FL_Upper_Stage2 | Leg_FL_Upper_Stage2 | Leg_FL_Upper | 8.1 | 0 | 0.41-0.74 | 53-93 | ขยายลำตัว → ขาและอุ้งเท้า | 33.9 |
+| Armor_FL_Wrist_Sleeve | Leg_FL_Wrist | Leg_FL_Lower_Stage3 | 0.8 | 19 | 0.55-0.82 | 72-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 57.8 |
+| Armor_FL_Wrist_Stage2 | Leg_FL_Wrist_Stage2 | Leg_FL_Wrist | 3.9 | 0 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 59.4 |
+| Armor_FR_Lower_Sleeve | Leg_FR_Lower | Leg_FR_Upper_Stage2 | 9.8 | 88 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 36.4 |
+| Armor_FR_Lower_Stage2 | Leg_FR_Lower_Stage2 | Leg_FR_Lower | 13.0 | 0 | 0.43-0.76 | 55-98 | ขยายลำตัว → หัวและหาง | 41.4 |
+| Armor_FR_Lower_Stage3 | Leg_FR_Lower_Stage3 | Leg_FR_Lower_Stage2 | 13.0 | 0 | 0.46-0.76 | 58-98 | ขยายลำตัว → หัวและหาง | 49.8 |
+| Armor_FR_Upper_Sleeve | Leg_FR_Upper | Leg_FR_Shoulder | 16.0 | 42 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 40.1 |
+| Armor_FR_Upper_Stage2 | Leg_FR_Upper_Stage2 | Leg_FR_Upper | 8.1 | 0 | 0.41-0.74 | 53-93 | ขยายลำตัว → ขาและอุ้งเท้า | 33.9 |
+| Armor_FR_Wrist_Sleeve | Leg_FR_Wrist | Leg_FR_Lower_Stage3 | 0.8 | 19 | 0.55-0.82 | 72-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 57.8 |
+| Armor_FR_Wrist_Stage2 | Leg_FR_Wrist_Stage2 | Leg_FR_Wrist | 3.9 | 0 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 59.4 |
+| Mech_FL_Elbow_Drum | Leg_FL_Lower | Leg_FL_Upper_Stage2 | 0.0 | 88 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 30.0 |
+| Mech_FL_Piston_Cyl | Piston_FL_Cyl | Leg_FL_Upper | 2.6 | 23 | 0.40-0.72 | 52-91 | ขยายลำตัว → ขาและอุ้งเท้า (ลูกสูบเล็งตามขา: Damped Track) | 45.7 |
+| Mech_FL_Piston_Rod | Piston_FL_Rod | Leg_FL_Lower | 7.6 | 60 | 0.00-0.82 | 1-108 | ปลุกพลังงาน → หัวและหาง (ลูกสูบเล็งตามขา: Damped Track) | 23.0 |
+| Mech_FL_Shoulder_Drum | Leg_FL_Upper | Leg_FL_Shoulder | 15.8 | 42 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 44.2 |
+| Mech_FL_Wrist_Drum | Leg_FL_Wrist | Leg_FL_Lower_Stage3 | 0.0 | 19 | 0.55-0.82 | 72-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 56.5 |
+| Mech_FR_Elbow_Drum | Leg_FR_Lower | Leg_FR_Upper_Stage2 | 0.0 | 88 | 0.40-0.74 | 52-93 | ขยายลำตัว → ขาและอุ้งเท้า | 30.0 |
+| Mech_FR_Piston_Cyl | Piston_FR_Cyl | Leg_FR_Upper | 2.6 | 23 | 0.40-0.72 | 52-91 | ขยายลำตัว → ขาและอุ้งเท้า (ลูกสูบเล็งตามขา: Damped Track) | 45.7 |
+| Mech_FR_Piston_Rod | Piston_FR_Rod | Leg_FR_Lower | 7.6 | 60 | 0.00-0.82 | 1-108 | ปลุกพลังงาน → หัวและหาง (ลูกสูบเล็งตามขา: Damped Track) | 23.0 |
+| Mech_FR_Shoulder_Drum | Leg_FR_Upper | Leg_FR_Shoulder | 15.8 | 42 | 0.38-0.72 | 50-90 | ขยายลำตัว → ขาและอุ้งเท้า | 44.2 |
+| Mech_FR_Wrist_Drum | Leg_FR_Wrist | Leg_FR_Lower_Stage3 | 0.0 | 19 | 0.55-0.82 | 72-108 | ขาและอุ้งเท้า → หัวและหาง (ข้อพับตาม IK) | 56.5 |
 
 ## ขาหลัง (Rear legs)
 
@@ -178,32 +178,32 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 
 | ชิ้นส่วน | กระดูก | เกาะกับ | เลื่อน (ซม.) | หมุน (°) | ช่วง TA | เฟรม | ช่วงการแปลงร่าง | เลื่อนในโลก (ซม.) |
 |---|---|---|---:|---:|---|---|---|---:|
-| Armor_FL_Hoof_Inner | Hoof_FL_Inner | Leg_FL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 43.6 |
-| Armor_FL_Hoof_Outer | Hoof_FL_Outer | Leg_FL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 44.5 |
-| Armor_FR_Hoof_Inner | Hoof_FR_Inner | Leg_FR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 43.6 |
-| Armor_FR_Hoof_Outer | Hoof_FR_Outer | Leg_FR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 44.5 |
+| Armor_FL_Hoof_Inner | Hoof_FL_Inner | Leg_FL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 54.0 |
+| Armor_FL_Hoof_Outer | Hoof_FL_Outer | Leg_FL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 54.7 |
+| Armor_FR_Hoof_Inner | Hoof_FR_Inner | Leg_FR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 54.0 |
+| Armor_FR_Hoof_Outer | Hoof_FR_Outer | Leg_FR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 54.7 |
 | Armor_RL_Hoof_Inner | Hoof_RL_Inner | Leg_RL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 36.2 |
 | Armor_RL_Hoof_Outer | Hoof_RL_Outer | Leg_RL_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 36.9 |
 | Armor_RR_Hoof_Inner | Hoof_RR_Inner | Leg_RR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 36.2 |
 | Armor_RR_Hoof_Outer | Hoof_RR_Outer | Leg_RR_Paw | 11.4 | 119 | 0.58-0.86 | 75-113 | ขาและอุ้งเท้า → หัวและหาง | 36.9 |
-| Mech_FL_Claw_1 | Leg_FL_Claw_1 | Leg_FL_Toe_1 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 62.7 |
-| Mech_FL_Claw_2 | Leg_FL_Claw_2 | Leg_FL_Toe_2 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 63.1 |
-| Mech_FL_Claw_3 | Leg_FL_Claw_3 | Leg_FL_Toe_3 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 63.3 |
-| Mech_FL_Claw_4 | Leg_FL_Claw_4 | Leg_FL_Toe_4 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 63.4 |
-| Mech_FL_Paw_Palm | Leg_FL_Paw | Leg_FL_Wrist_Stage2 | 1.1 | 45 | 0.62-0.88 | 79-116 | ขาและอุ้งเท้า → หัวและหาง | 50.1 |
-| Mech_FL_Toe_1 | Leg_FL_Toe_1 | Leg_FL_Paw | 11.2 | 106 | 0.66-0.88 | 83-116 | ขาและอุ้งเท้า → หัวและหาง | 56.4 |
-| Mech_FL_Toe_2 | Leg_FL_Toe_2 | Leg_FL_Paw | 10.3 | 105 | 0.68-0.89 | 84-118 | ขาและอุ้งเท้า → หัวและหาง | 56.7 |
-| Mech_FL_Toe_3 | Leg_FL_Toe_3 | Leg_FL_Paw | 10.3 | 105 | 0.69-0.90 | 86-120 | ขาและอุ้งเท้า → หัวและหาง | 57.1 |
-| Mech_FL_Toe_4 | Leg_FL_Toe_4 | Leg_FL_Paw | 11.2 | 106 | 0.70-0.91 | 88-123 | ขาและอุ้งเท้า → ล็อกเกราะ | 57.7 |
-| Mech_FR_Claw_1 | Leg_FR_Claw_1 | Leg_FR_Toe_1 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 64.2 |
-| Mech_FR_Claw_2 | Leg_FR_Claw_2 | Leg_FR_Toe_2 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 63.5 |
-| Mech_FR_Claw_3 | Leg_FR_Claw_3 | Leg_FR_Toe_3 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 62.9 |
-| Mech_FR_Claw_4 | Leg_FR_Claw_4 | Leg_FR_Toe_4 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 62.5 |
-| Mech_FR_Paw_Palm | Leg_FR_Paw | Leg_FR_Wrist_Stage2 | 1.1 | 45 | 0.62-0.88 | 79-116 | ขาและอุ้งเท้า → หัวและหาง | 50.1 |
-| Mech_FR_Toe_1 | Leg_FR_Toe_1 | Leg_FR_Paw | 11.6 | 106 | 0.66-0.88 | 83-116 | ขาและอุ้งเท้า → หัวและหาง | 57.9 |
-| Mech_FR_Toe_2 | Leg_FR_Toe_2 | Leg_FR_Paw | 10.4 | 105 | 0.68-0.89 | 84-118 | ขาและอุ้งเท้า → หัวและหาง | 57.2 |
-| Mech_FR_Toe_3 | Leg_FR_Toe_3 | Leg_FR_Paw | 10.4 | 105 | 0.69-0.90 | 86-120 | ขาและอุ้งเท้า → หัวและหาง | 56.7 |
-| Mech_FR_Toe_4 | Leg_FR_Toe_4 | Leg_FR_Paw | 11.6 | 106 | 0.70-0.91 | 88-123 | ขาและอุ้งเท้า → ล็อกเกราะ | 56.4 |
+| Mech_FL_Claw_1 | Leg_FL_Claw_1 | Leg_FL_Toe_1 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 73.6 |
+| Mech_FL_Claw_2 | Leg_FL_Claw_2 | Leg_FL_Toe_2 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 74.0 |
+| Mech_FL_Claw_3 | Leg_FL_Claw_3 | Leg_FL_Toe_3 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 74.2 |
+| Mech_FL_Claw_4 | Leg_FL_Claw_4 | Leg_FL_Toe_4 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 74.2 |
+| Mech_FL_Paw_Palm | Leg_FL_Paw | Leg_FL_Wrist_Stage2 | 1.1 | 45 | 0.62-0.88 | 79-116 | ขาและอุ้งเท้า → หัวและหาง | 60.9 |
+| Mech_FL_Toe_1 | Leg_FL_Toe_1 | Leg_FL_Paw | 11.2 | 106 | 0.66-0.88 | 83-116 | ขาและอุ้งเท้า → หัวและหาง | 67.4 |
+| Mech_FL_Toe_2 | Leg_FL_Toe_2 | Leg_FL_Paw | 10.3 | 105 | 0.68-0.89 | 84-118 | ขาและอุ้งเท้า → หัวและหาง | 67.7 |
+| Mech_FL_Toe_3 | Leg_FL_Toe_3 | Leg_FL_Paw | 10.3 | 105 | 0.69-0.90 | 86-120 | ขาและอุ้งเท้า → หัวและหาง | 68.0 |
+| Mech_FL_Toe_4 | Leg_FL_Toe_4 | Leg_FL_Paw | 11.2 | 106 | 0.70-0.91 | 88-123 | ขาและอุ้งเท้า → ล็อกเกราะ | 68.5 |
+| Mech_FR_Claw_1 | Leg_FR_Claw_1 | Leg_FR_Toe_1 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 75.0 |
+| Mech_FR_Claw_2 | Leg_FR_Claw_2 | Leg_FR_Toe_2 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 74.4 |
+| Mech_FR_Claw_3 | Leg_FR_Claw_3 | Leg_FR_Toe_3 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 73.9 |
+| Mech_FR_Claw_4 | Leg_FR_Claw_4 | Leg_FR_Toe_4 | 5.0 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 73.5 |
+| Mech_FR_Paw_Palm | Leg_FR_Paw | Leg_FR_Wrist_Stage2 | 1.1 | 45 | 0.62-0.88 | 79-116 | ขาและอุ้งเท้า → หัวและหาง | 60.9 |
+| Mech_FR_Toe_1 | Leg_FR_Toe_1 | Leg_FR_Paw | 11.6 | 106 | 0.66-0.88 | 83-116 | ขาและอุ้งเท้า → หัวและหาง | 68.6 |
+| Mech_FR_Toe_2 | Leg_FR_Toe_2 | Leg_FR_Paw | 10.4 | 105 | 0.68-0.89 | 84-118 | ขาและอุ้งเท้า → หัวและหาง | 68.0 |
+| Mech_FR_Toe_3 | Leg_FR_Toe_3 | Leg_FR_Paw | 10.4 | 105 | 0.69-0.90 | 86-120 | ขาและอุ้งเท้า → หัวและหาง | 67.6 |
+| Mech_FR_Toe_4 | Leg_FR_Toe_4 | Leg_FR_Paw | 11.6 | 106 | 0.70-0.91 | 88-123 | ขาและอุ้งเท้า → ล็อกเกราะ | 67.4 |
 | Mech_RL_Claw_1 | Leg_RL_Claw_1 | Leg_RL_Toe_1 | 4.5 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 13.1 |
 | Mech_RL_Claw_2 | Leg_RL_Claw_2 | Leg_RL_Toe_2 | 4.5 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 13.3 |
 | Mech_RL_Claw_3 | Leg_RL_Claw_3 | Leg_RL_Toe_3 | 4.5 | 0 | 0.84-0.97 | 109-134 | หัวและหาง → ล็อกเกราะ | 13.9 |

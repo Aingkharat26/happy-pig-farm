@@ -3,14 +3,14 @@
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
 - **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
-- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 249 objects, 306 bones, 13 actions, game mesh 19,867 tris)
+- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 249 objects, 306 bones, 13 actions, game mesh 19,856 tris)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
 - **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (41.8 MB) + โฟลเดอร์ `.fbm` texture
 - **ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/` (สคริปต์, ภาพ JPG, ชีต, texture, วิดีโอ, `TRANSFORMATION_MAP.md`, `stats.json`, `qa_game_model.json`)
   - ไม่ได้ใส่ `.blend` (25 MB) และ `.fbx` (44 MB) ลง git เพราะใหญ่ สร้าง FBX ใหม่ได้จาก `.blend` ด้วย `v2_export.py`
   - ไฟล์ V1 (P026) ใน `assets/pigs/MechaPigWhiteTiger/` เดิมไม่ได้แก้
   - ภาพเทียบกับภาพอ้างอิงของรอบ 2 อยู่ใน `V2/review_round2/`  `cmp_r22_pig` / `cmp_r22_tiger` (มุม hero, ข้าง, หน้า + ภาพอ้างอิง), `cmp_r22_cu` (ภาพใกล้หัวทั้งสองร่าง), `sheet_tf_r22` (เฟรมการแปลงร่าง วิ่ง กระโดด), `game_r22` (เวอร์ชันเกม)
-  - ภาพเทียบรอบ 3 อยู่ใน `V2/review_round3/`  `turn_t1` ถึง `turn_t7` (แถว: ภาพอ้างอิงหมู, โมเดลหมู, ภาพอ้างอิงเสือ, โมเดลเสือ  คอลัมน์: หน้า ข้าง หลัง บน 3/4), `Ref03_Turnaround_Sheet` และ `r3bsteps_sheet` (การแปลงร่างทุก 0.1)
+  - ภาพเทียบรอบ 3 อยู่ใน `V2/review_round3/`  `turn_t1` ถึง `turn_t11` (แถว: ภาพอ้างอิงหมู, โมเดลหมู, ภาพอ้างอิงเสือ, โมเดลเสือ  คอลัมน์: หน้า ข้าง หลัง บน 3/4), `Ref03_Turnaround_Sheet` `side_cmp_t11` (มุมข้างเสือเทียบภาพ) และ `r3csteps_sheet` (การแปลงร่างทุก 0.1)
 - **สำรองรอบ 1:** `V2\backup_round1_Mecha_Pig_White_Tiger_Transformer_V2.blend`
 
 ---
@@ -34,7 +34,7 @@
 - เช็กการแปลงร่างทุก 0.05 (`v2_steps.py`): ไม่มีชิ้นกระโดดหรือหลุด เท้าติดพื้นทั้งสองร่าง
 
 **ที่ยังต่างจากภาพอ้างอิง (รู้แล้ว)**
-- เสือ: แนวหลังยังตรง ไม่มีโหนกไหล่ชัดแบบภาพ หางยังสูงกว่าภาพเล็กน้อย
+- เสือ: ลายลำตัวยังเป็นแถบตั้ง ไม่เฉียงกว้างแบบภาพ อกยังตื้นกว่าภาพ หางยังสูงกว่าภาพเล็กน้อย
 - หมู: หัวยังกว้างแบนกว่าภาพ มุมบนยังเห็นแผ่นขาวเป็นสี่เหลี่ยมใหญ่ ไม่ได้แบ่งเป็นแผ่นย่อยเหมือนภาพ
 - QA เวอร์ชันเกมยังเจอชิ้นซ้อนกัน (z-fighting) ตอนร่างหมู เพราะชิ้นของเสือเก็บซ้อนอยู่ในตัว เหมือนรอบ 2
 ## 0b. รอบ 2: แก้ตามภาพอ้างอิงทุกมุม
@@ -74,9 +74,9 @@
 | ขนาดร่างหมู (TA 0) | 0.56 × 1.06 × 0.89 m (รวมหู) |
 | ขนาดร่างเสือ (TA 1) | 0.71 × 2.10 × 1.49 m (รวมหาง) |
 | Objects ในไฟล์ | 249 |
-| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,867 tris (ต่ำกว่า 20k ต่อ mesh), 10,882 verts, 1 วัสดุ `M_Game_Atlas`, 143 vertex groups |
+| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,856 tris (ต่ำกว่า 20k ต่อ mesh), 10,876 verts, 1 วัสดุ `M_Game_Atlas`, 143 vertex groups |
 | Atlas | 2048² × 5 แผ่น (BaseColor, Normal, Roughness, Metallic, Emission) |
-| FBX (import กลับตรวจแล้ว) | 1 armature 290 bones, 1 mesh 19,865 tris, 13 actions, 5 images |
+| FBX (import กลับตรวจแล้ว) | 1 armature 290 bones, 1 mesh 19,854 tris, 13 actions, 5 images |
 
 ## 2. การควบคุม
 
@@ -150,10 +150,10 @@
 | ตรวจ | ร่างหมู (TA 0) | ร่างเสือ (TA 1) |
 |---|---|---|
 | ระยะจากพื้น | -0.0003 m | 0.0 m |
-| คู่หน้าซ้อนกัน (z-fighting) | 1,332 คู่ | 146 คู่ |
+| คู่หน้าซ้อนกัน (z-fighting) | 1,262 คู่ | 194 คู่ |
 | ชิ้นลอย (ไม่แตะชิ้นอื่น) | 20 | 27 |
-| หน้าประกบหลังชนหลัง | 489 คู่ | 273 คู่ |
-| จุดซ้ำ | 33 | 33 |
+| หน้าประกบหลังชนหลัง | 471 คู่ | 254 คู่ |
+| จุดซ้ำ | 28 | 28 |
 
 ## 9. ข้อจำกัดที่รู้แล้ว (ยังไม่ได้แก้)
 

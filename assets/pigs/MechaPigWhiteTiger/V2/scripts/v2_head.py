@@ -78,7 +78,7 @@ def bones(S):
     for sd, sx in (('L', 1), ('R', -1)):
         A('Head_Fang_Upper_' + sd, 'Head_Upper_Teeth', Prel=T_(0.034 * sx, 0.035, 0.05), Trel=T_(0.034 * sx, 0.035, 0.0),
           win=(0.86, 0.96), coll='Face', shape='diamond', shape_scale=0.03)
-    A('Jaw_CTRL', hb, Prel=T_(0, 0.03, -0.095) @ T_(0, -0.07, 0.03), Trel=T_(0, 0.03, -0.095) @ RX(-9),
+    A('Jaw_CTRL', hb, Prel=T_(0, 0.03, -0.095) @ T_(0, -0.07, 0.03), Trel=T_(0, 0.03, -0.095) @ RX(-20),   # roaring open jaw like Ref03
       win=(0.70, 0.88), coll='Head', shape='circle', shape_scale=0.9)
     for sd, sx in (('L', 1), ('R', -1)):
         A('Jaw_Fang_' + sd, 'Jaw_CTRL', Prel=T_(0.031 * sx, 0.235, -0.07), Trel=T_(0.031 * sx, 0.235, -0.025),
