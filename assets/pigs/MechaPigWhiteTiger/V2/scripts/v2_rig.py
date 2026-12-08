@@ -17,8 +17,9 @@ PROP = 'TransformAmount'
 class Bone:
     def __init__(self, name, parent, P=None, T=None, Prel=None, Trel=None, length=0.05, coll='Body',
                  mch=True, win=(0.3, 0.7), keys=None, zP=None, zT=None, deform=False, shape='circle',
-                 shape_scale=1.0, tscale=None):
+                 shape_scale=1.0, tscale=None, pscale=None):
         self.tscale = tscale      # optional local scale reached in the tiger form (retracting panels)
+        self.pscale = pscale      # optional local scale held in the pig form (1 at the tiger end unless tscale)
         self.name, self.parent = name, parent
         self.P_def, self.T_def, self.Prel, self.Trel = P, T, Prel, Trel
         self.length, self.coll, self.mch, self.win = length, coll, mch, win
@@ -98,26 +99,26 @@ def build_skeleton():
         prev = n
     A('Chest_CTRL', prev, P=((0, -0.08, 0.33), (0, -0.15, 0.335)), T=((0, -0.36, 0.66), (0, -0.48, 0.66)),
       win=(0.30, 0.72), coll='Body', shape='circle', shape_scale=1.7)
-    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.36), (0, -0.225, 0.355)), T=((0, -0.48, 0.665), (0, -0.62, 0.61)),
+    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.36), (0, -0.225, 0.355)), T=((0, -0.48, 0.645), (0, -0.62, 0.52)),
       win=(0.45, 0.82), coll='Head', shape='circle', shape_scale=1.2)
-    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.355), (0, -0.345, 0.355)), T=((0, -0.62, 0.61), (0, -0.74, 0.59)),
+    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.355), (0, -0.345, 0.355)), T=((0, -0.62, 0.52), (0, -0.74, 0.485)), pscale=(1.22, 1.22, 1.22), tscale=(1.18, 1.18, 1.18),
       win=(0.55, 0.88), coll='Head', shape='circle', shape_scale=1.6)
 
     # ---------------- legs (left defined, right mirrored)
     legs = {
         'FL': dict(parent='Chest_CTRL', chain=[
-            ('Shoulder', ((0.135, -0.03, 0.40), (0.16, -0.05, 0.30)), ((0.19, -0.31, 0.845), (0.215, -0.40, 0.62))),
-            ('Upper', ((0.16, -0.05, 0.30), (0.16, -0.09, 0.175)), ((0.215, -0.40, 0.62), (0.215, -0.30, 0.36))),
-            ('Lower', ((0.16, -0.09, 0.175), (0.16, -0.09, 0.075)), ((0.215, -0.30, 0.36), (0.215, -0.47, 0.125))),
-            ('Wrist', ((0.16, -0.09, 0.075), (0.16, -0.09, 0.035)), ((0.215, -0.47, 0.125), (0.215, -0.52, 0.058))),
-            ('Paw', ((0.16, -0.09, 0.035), (0.16, -0.14, 0.03)), ((0.215, -0.52, 0.058), (0.215, -0.61, 0.036))),
+            ('Shoulder', ((0.135, -0.03, 0.40), (0.16, -0.05, 0.30)), ((0.20, -0.31, 0.845), (0.235, -0.40, 0.60))),
+            ('Upper', ((0.16, -0.05, 0.30), (0.16, -0.09, 0.12)), ((0.235, -0.40, 0.60), (0.235, -0.27, 0.34))),
+            ('Lower', ((0.16, -0.09, 0.12), (0.16, -0.09, -0.02)), ((0.235, -0.27, 0.34), (0.235, -0.53, 0.125))),
+            ('Wrist', ((0.16, -0.09, -0.02), (0.16, -0.09, -0.065)), ((0.235, -0.53, 0.125), (0.235, -0.58, 0.058))),
+            ('Paw', ((0.16, -0.09, -0.065), (0.16, -0.14, -0.07)), ((0.235, -0.58, 0.058), (0.235, -0.67, 0.036))),
         ], stages={'Upper': (1, 0.15), 'Lower': (2, 0.085), 'Wrist': (1, 0.04)}),
         'RL': dict(parent='Pelvis_CTRL', chain=[
             ('Hip', ((0.08, 0.22, 0.32), (0.16, 0.25, 0.30)), ((0.10, 0.50, 0.63), (0.205, 0.53, 0.60))),
-            ('Upper', ((0.16, 0.25, 0.30), (0.16, 0.30, 0.18)), ((0.205, 0.53, 0.60), (0.205, 0.38, 0.37))),
-            ('Lower', ((0.16, 0.30, 0.18), (0.16, 0.33, 0.09)), ((0.205, 0.38, 0.37), (0.205, 0.61, 0.17))),
-            ('Hock', ((0.16, 0.33, 0.09), (0.16, 0.33, 0.035)), ((0.205, 0.61, 0.17), (0.205, 0.575, 0.058))),
-            ('Paw', ((0.16, 0.33, 0.035), (0.16, 0.28, 0.03)), ((0.205, 0.575, 0.058), (0.205, 0.485, 0.036))),
+            ('Upper', ((0.16, 0.25, 0.30), (0.16, 0.30, 0.125)), ((0.205, 0.53, 0.60), (0.205, 0.38, 0.37))),
+            ('Lower', ((0.16, 0.30, 0.125), (0.16, 0.33, -0.015)), ((0.205, 0.38, 0.37), (0.205, 0.61, 0.17))),
+            ('Hock', ((0.16, 0.33, -0.015), (0.16, 0.33, -0.065)), ((0.205, 0.61, 0.17), (0.205, 0.575, 0.058))),
+            ('Paw', ((0.16, 0.33, -0.065), (0.16, 0.28, -0.07)), ((0.205, 0.575, 0.058), (0.205, 0.485, 0.036))),
         ], stages={'Upper': (1, 0.15), 'Lower': (2, 0.095), 'Hock': (1, 0.06)}),
     }
     wins = {'Shoulder': (0.36, 0.70), 'Hip': (0.36, 0.70), 'Upper': (0.38, 0.72), 'Lower': (0.40, 0.74),
@@ -365,7 +366,8 @@ def wire_transform_drivers(arm, S):
             keys = [(t, L.lerp_mat(Matrix(), BT, f)) for t, f in ease_keys(b.win)]
             fr = list(ease_keys(b.win))
         scales = None
-        if b.tscale:
-            scales = [(t, Vector([1.0 + (s - 1.0) * f for s in b.tscale])) for t, f in fr]
+        if b.tscale or b.pscale:
+            s0, s1 = b.pscale or (1.0, 1.0, 1.0), b.tscale or (1.0, 1.0, 1.0)
+            scales = [(t, Vector([a + (c - a) * f for a, c in zip(s0, s1)])) for t, f in fr]
         total += driven_channels(arm, S, n, keys, scales)
     return total

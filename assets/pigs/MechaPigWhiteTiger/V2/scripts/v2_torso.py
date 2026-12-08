@@ -12,7 +12,7 @@ def SP(u, v, dr=0.0):
     """Pig barrel surface (pig world). u 0 front .. 1 rump, v 0 top, +pi/2 left (+X)."""
     y = -0.17 + 0.575 * u
     e = max(1e-4, (1 - abs(2 * u - 1) ** 3.0)) ** 0.45
-    a, b = 0.280 * e + dr, 0.228 * e + dr
+    a, b = 0.240 * e + dr, 0.228 * e + dr          # narrower than tall (Ref03 front/top views)
     s, c = math.sin(v), math.cos(v)
     return Vector((a * math.copysign(abs(s) ** (2 / 2.3), s), y, PIG_AXIS_Z + b * math.copysign(abs(c) ** (2 / 2.3), c)))
 
@@ -99,8 +99,12 @@ def bones(S):
       T=pf((0, 0.49, 0.835), (0, 0.15, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
       shape_scale=0.12)
     A('Armor_Rump_Cap', 'Pelvis_CTRL', P=pf((0, 0.41, 0.335), (0, 1, -0.05), (0, 0, 1)),
-      T=pf((0, 0.695, 0.585), (0, 1, -0.25), (0, 0.2, 1)), win=(0.30, 0.75), coll='Armor', shape='diamond',
-      shape_scale=0.12)
+      T=pf((0, 0.67, 0.585), (0, 1, -0.25), (0, 0.2, 1)), win=(0.30, 0.75), coll='Armor', shape='diamond',
+      shape_scale=0.12, tscale=(0.10, 0.10, 0.10))   # tiger: the black cap shrinks away (Ref03 rump is striped)
+    # tiger rump rear plate: stowed small inside the pig barrel, covers the hip frame from behind in the tiger
+    A('Armor_Rump_Rear', 'Pelvis_CTRL', P=pf((0, 0.22, 0.42), (0, 1, 0.0), (0, 0, 1)),
+      T=pf((0, 0.645, 0.615), (0, 1, 0.12), (0, 0, 1)), win=(0.42, 0.86), coll='Armor', shape='diamond',
+      shape_scale=0.12, pscale=(0.3, 0.3, 0.3))
     A('Armor_Chest_Front', 'Chest_CTRL', P=pf((0, -0.205, 0.20), (0, -1, -0.45), (0, -0.3, 1)),
       T=pf((0, -0.535, 0.505), (0, -1, -0.65), (0, -0.4, 1)), win=(0.30, 0.78), coll='Armor', shape='diamond',
       shape_scale=0.12)
@@ -142,7 +146,7 @@ def lift_curves(curves2d, surf, zoff=0.0):
 def band_stripes(y0, y1, rx, rz, zc, seed=0):
     """Two stripes per waist band, from near the spine down each side (tiger world coords)."""
     curves = []
-    for k, (fy, vend, hw) in enumerate([(0.06, 2.3, 0.046), (0.48, 2.0, 0.040)]):
+    for k, (fy, vend, hw) in enumerate([(0.06, 2.3, 0.058), (0.48, 2.0, 0.050)]):
         for sx in (1, -1):
             pts = []
             n = 10
@@ -275,7 +279,7 @@ def geometry(cx):
             c = sum((g.v[k] for k in fc), Vector()) / len(fc)
             u = (c.y + 0.17) / 0.575
             vv_ = abs(math.atan2(c.x, c.z - PIG_AXIS_Z))
-            if 0.14 < u < 0.47 and 0.22 < vv_ < 1.25:
+            if 0.12 < u < 0.62 and 0.05 < vv_ < 0.62:          # white plate row along the spine (Ref03 top view)
                 g.mi[i] = 1
         cx.part('Armor_Pig_Saddle_' + sd, 'Armor_Saddle_' + sd, g, 'torso', ['black', 'white'], space='P')
         # pig side panel (black rounded shield with bolts and an ice-blue light slit)
@@ -304,6 +308,16 @@ def geometry(cx):
     v, f = L.tube((0, 0, surf(0, 0) + 0.004), (0, 0, surf(0, 0) + 0.009), 0.022, n=28)
     g.add(v, f, 2)
     cx.part('Armor_Rump_Cap_Plate', 'Armor_Rump_Cap', g, 'torso', ['black', 'silver', 'glow'])
+    # tiger rump rear plate (white, bold stripes curving down each buttock like Ref03 back view)
+    ol = PC.ol_superellipse(0.40, 0.34, 2.4, n=96)
+    g, surf = PC.shield(ol, Rx=0.26, Ry=0.24, thick=0.014, nr=18)
+    rc = []
+    for sx in (1, -1):
+        for j, (x0, hw) in enumerate(((0.045, 0.026), (0.100, 0.028), (0.152, 0.022))):
+            pts = [((x0 + 0.01 * i) * sx, 0.15 - 0.075 * i) for i in range(5)]
+            rc.append((pts, PC.taper(5, hw, start=0.3, tip=0.1)))
+    PC.apply_stripes(g, lift_curves(rc, surf, 0.002))
+    cx.part('Armor_Rump_Rear_Plate', 'Armor_Rump_Rear', g, 'torso', ['stripe'])
     # chest front plate (white) and belly (graphite)
     ol = PC.ol_superellipse(0.24, 0.17, 2.6)
     g, surf = PC.shield(ol, Rx=0.20, Ry=0.30, thick=0.014, nr=8)

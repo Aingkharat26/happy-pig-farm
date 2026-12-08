@@ -78,7 +78,7 @@ def U(x, y, zup):
     return Vector((x, y, -zup))
 
 
-def leg_stripes(y0, y1, r, count, hw=0.030, around=(FRONT - 1.5, FRONT + 1.7)):
+def leg_stripes(y0, y1, r, count, hw=0.040, around=(FRONT - 1.5, FRONT + 1.7)):
     curves = []
     for k in range(count):
         yy = y0 + (y1 - y0) * (k + 0.6) / (count + 0.2)
@@ -135,7 +135,7 @@ def geometry(cx):
             lpU, ltU = seg_len(S, up)
             ru = 0.088 if front else 0.104
             drum(cx, 'Mech_%s_Shoulder_Drum' % lg if front else 'Mech_%s_Hip_Drum' % lg, up, ru * 0.82, 0.11, coll, mir)
-            armour_segment(cx, 'Armor_%s_Upper_Sleeve' % lg, up, 0.0, lpU, ru, ru * 0.9, coll, stripes=0, mirror=mir,
+            armour_segment(cx, 'Armor_%s_Upper_Sleeve' % lg, up, 0.0, lpU, ru, ru * 0.9, coll, stripes=2, mirror=mir,
                            bulge=0.012 if not front else 0.008)
             armour_segment(cx, 'Armor_%s_Upper_Stage2' % lg, up + '_Stage2', -0.02, lpU, ru * 0.84, ru * 0.76, coll,
                            stripes=2, mirror=mir, bulge=0.004)
@@ -143,7 +143,7 @@ def geometry(cx):
             lpL, ltL = seg_len(S, lo)
             rl = 0.084 if front else 0.080
             drum(cx, 'Mech_%s_%s_Drum' % (lg, 'Elbow' if front else 'Knee'), lo, rl * 0.86, 0.10, coll, mir)
-            armour_segment(cx, 'Armor_%s_Lower_Sleeve' % lg, lo, 0.0, lpL, rl, rl * 0.96, coll, stripes=0, mirror=mir,
+            armour_segment(cx, 'Armor_%s_Lower_Sleeve' % lg, lo, 0.0, lpL, rl, rl * 0.96, coll, stripes=2, mirror=mir,
                            bulge=0.008)
             armour_segment(cx, 'Armor_%s_Lower_Stage2' % lg, lo + '_Stage2', -0.008, lpL, rl * 0.9, rl * 0.86, coll,
                            stripes=1, mirror=mir, bulge=0.004)
@@ -154,7 +154,7 @@ def geometry(cx):
             rw = 0.064 if front else 0.062
             drum(cx, 'Mech_%s_%s_Drum' % (lg, 'Wrist' if front else 'Hock'), mid, rw * 0.9, 0.09, coll, mir)
             armour_segment(cx, 'Armor_%s_%s_Sleeve' % (lg, 'Wrist' if front else 'Hock'), mid, 0.0, lpW, rw, rw * 0.95,
-                           coll, stripes=0, mirror=mir, bulge=0.003, cuff=False)
+                           coll, stripes=1, mirror=mir, bulge=0.003, cuff=False)
             armour_segment(cx, 'Armor_%s_%s_Stage2' % (lg, 'Wrist' if front else 'Hock'), mid + '_Stage2', -0.006,
                            lpW, rw * 0.86, rw * 0.82, coll, stripes=1, mirror=mir, bulge=0.002)
             # --- piston across elbow/knee (cylinder + rod, damped track)

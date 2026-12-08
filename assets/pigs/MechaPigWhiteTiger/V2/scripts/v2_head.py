@@ -60,8 +60,9 @@ def bones(S):
         A('Head_Ear_' + sd, hb, Prel=T_(0.128 * sx, 0.0, 0.152) @ RZ(24 * sx) @ RY(-22 * sx) @ RX(6),
           Trel=T_(0.122 * sx, -0.012, 0.150) @ RZ(14 * sx) @ RY(-26 * sx) @ RX(-12), win=(0.62, 0.86), coll='Face',
           shape='circle', shape_scale=0.06)
+        # pig ear tip held 1.25x (Ref03: big upright ears), back to 1x as it retracts into the tiger ear
         A('Head_Ear_Tip_' + sd, 'Head_Ear_' + sd, Prel=T_(0, 0.0, 0.0), Trel=T_(0, -0.002, -0.100),
-          win=(0.62, 0.84), coll='Face', shape='diamond', shape_scale=0.04)
+          win=(0.62, 0.84), coll='Face', shape='diamond', shape_scale=0.04, pscale=(1.25, 1.25, 1.25))
     # snout: housing hinges down under the chin, ring 2 and face disc telescope back into it
     A('Head_Snout_Housing', hb, Prel=T_(0, 0.165, -0.125),
       Trel=T_(0, 0.035, -0.125), win=(0.64, 0.80), coll='Face', shape='circle', shape_scale=0.1,
@@ -138,7 +139,21 @@ def geometry(cx):
         v, f = L.tube((0.118 * sx, 0.155, -0.045), (0.128 * sx, 0.12, -0.05), 0.012, n=12, cap0='round', cap1='round')
         g.add(v, f, 1)   # blue cheek indicators (visible in the pig mask)
     # white face (stripes appear in the tiger form) with a black mask band across the eyes (pig look)
+    # tiger side-of-head stripes (revealed only in the tiger form): bands sweeping down-back over the temples,
+    # snapped to the nearest skull vertices so they sit on the surface
+    nsk = len(L.superellipsoid(0.160, 0.155, 0.142, 2.7, 2.5, 72, 36)[0])
+    sk = g.v[:nsk]
+
+    def snap(p):
+        return min(sk, key=lambda q: (q - p).length_squared) + (p - Vector((0, 0.07, 0))).normalized() * 0.003
+    side = []
+    for sx in (1, -1):
+        for dy, hw in ((0.0, 0.015), (-0.05, 0.016), (-0.10, 0.013)):
+            pts = [snap(Vector((0.13 * sx, 0.13 + dy, 0.11))), snap(Vector((0.165 * sx, 0.08 + dy, 0.02))),
+                   snap(Vector((0.15 * sx, 0.04 + dy, -0.07))), snap(Vector((0.11 * sx, 0.02 + dy, -0.12)))]
+            side.append((pts, [hw * 0.4, hw, hw * 0.9, 0.0]))
     g.vattr['StripeField'] = [-1.0] * len(g.v)
+    PC.apply_stripes(g, side)
     for i, fc in enumerate(g.f):
         if g.mi[i] != 0:
             continue
@@ -227,7 +242,7 @@ def geometry(cx):
             g, surf = PC.shield(ol, Rx=0.06, Ry=0.25, thick=0.011, nr=6)
             g.vattr['StripeField'] = [-1.0] * len(g.v)
             o = len(g.v)
-            inner = [(x * 0.72, y * 0.78 - 0.004) for x, y in ol]
+            inner = [(x * 0.80, y * 0.84 - 0.002) for x, y in ol]
             gi, si = PC.shield(inner, Rx=0.06, Ry=0.25, thick=0.004, nr=5)
             gi.transform(Matrix.Translation((0, 0, 0.0035)))
             g.add(gi.v, gi.f, 1)

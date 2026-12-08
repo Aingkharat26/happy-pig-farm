@@ -93,7 +93,24 @@ def mat_striped(name, field_attr='StripeField'):
     mul.operation = 'MULTIPLY'
     nt.links.new(mr.outputs['Result'], mul.inputs[0])
     nt.links.new(mxn.outputs[0], mul.inputs[1])
-    stripe_out = mul.outputs[0]
+    # shared plates with the object property pig_dark = 1 read graphite in the pig form (Ref03: dark pig body)
+    # and turn white as the stripes are revealed
+    pd = nt.nodes.new('ShaderNodeAttribute')
+    pd.attribute_type = 'OBJECT'
+    pd.attribute_name = 'pig_dark'
+    inv = nt.nodes.new('ShaderNodeMath')
+    inv.operation = 'SUBTRACT'
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(rev.outputs[0], inv.inputs[1])
+    dk = nt.nodes.new('ShaderNodeMath')
+    dk.operation = 'MULTIPLY'
+    nt.links.new(pd.outputs['Fac'], dk.inputs[0])
+    nt.links.new(inv.outputs[0], dk.inputs[1])
+    mx2 = nt.nodes.new('ShaderNodeMath')
+    mx2.operation = 'MAXIMUM'
+    nt.links.new(mul.outputs[0], mx2.inputs[0])
+    nt.links.new(dk.outputs[0], mx2.inputs[1])
+    stripe_out = mx2.outputs[0]
     mix = nt.nodes.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
     mix.inputs['A'].default_value = hexcol(PALETTE['Ceramic_White'])
@@ -138,7 +155,7 @@ def build_materials():
     M['energy'] = mat_emission('M_White_Energy', P['White_Energy'], 7.0)
     M['eye'] = mat_emission('M_Eye_Ice_Blue', hexcol('#65D9FF'), 3.2)
     M['rubber'] = mat_pbr('M_Paw_Pad_Graphite', hexcol('#1C2026'), 0.0, 0.7)
-    M['inner'] = mat_pbr('M_Ear_Inner_Titanium', hexcol('#4A525C'), 0.6, 0.5)
+    M['inner'] = mat_pbr('M_Ear_Inner_Titanium', hexcol('#23282F'), 0.3, 0.45)   # dark ear inner (Ref03)
     M['tooth'] = mat_pbr('M_Fang_Ceramic', hexcol('#E9EEF2'), 0.0, 0.2, coat=0.6)
     return M
 

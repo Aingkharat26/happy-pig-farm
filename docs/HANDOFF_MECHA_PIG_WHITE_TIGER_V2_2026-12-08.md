@@ -2,10 +2,10 @@
 
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
-- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว และแก้รอบ 2 ตามภาพอ้างอิงทุกมุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
-- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (23.2 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 248 objects, 304 bones, 13 actions)
+- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
+- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 249 objects, 306 bones, 13 actions, game mesh 19,867 tris)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
-- **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (43.5 MB) + โฟลเดอร์ `.fbm` texture
+- **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (41.8 MB) + โฟลเดอร์ `.fbm` texture
 - **ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/` (สคริปต์, ภาพ JPG, ชีต, texture, วิดีโอ, `TRANSFORMATION_MAP.md`, `stats.json`, `qa_game_model.json`)
   - ไม่ได้ใส่ `.blend` (25 MB) และ `.fbx` (44 MB) ลง git เพราะใหญ่ สร้าง FBX ใหม่ได้จาก `.blend` ด้วย `v2_export.py`
   - ไฟล์ V1 (P026) ใน `assets/pigs/MechaPigWhiteTiger/` เดิมไม่ได้แก้
@@ -14,7 +14,29 @@
 
 ---
 
-## 0. รอบ 2: แก้ตามภาพอ้างอิงทุกมุม
+## 0. รอบ 3: เทียบกับภาพ turnaround (Ref03) ทุกมุม
+
+ผู้ใช้ส่งภาพ turnaround (`V2/reference/Ref03_Turnaround_Sheet.png`: หมูและเสือ มุมหน้า ข้าง หลัง บน 3/4) และให้ดูทุกมุม รอบนี้ทุกครั้งที่แก้จะเรนเดอร์ครบ 5 มุมทั้งสองร่างแล้ววางเทียบกับภาพอ้างอิงในแผ่นเดียว
+- `v2_turnaround.py` (ใน Blender, ตั้ง `TAG`) เรนเดอร์ `renders/checks/ta_<TAG>_<pig|tiger>_<view>.png` พื้นหลังโปร่งใส กล้อง ortho พอดีกรอบ
+- `turnaround_cmp.py TAG` (Python ระบบ + Pillow) รวมเป็น `renders/checks/turn_<TAG>.png`
+
+**ร่างหมู**
+- ขายาวขึ้น (เท้าต่ำลง 0.10 m) หัวใหญ่ขึ้น 1.22 เท่า (`pscale` ใหม่ของ `Head_CTRL`) ลำตัวแคบลง
+- สีตามภาพ: ลำตัวเข้ม ไหล่ขาว แถวแผ่นขาวตามแนวสันหลัง หน้าผากกับสะโพกเป็นสีกราไฟต์ (object attribute `pig_dark` ใน `M_Ceramic_White_Tiger_Stripes` จางหายตอนแปลงเป็นเสือ)
+- หูใหญ่ขึ้น 1.25 เท่า (`pscale` ของ `Head_Ear_Tip_*`) ด้านในหูสีเข้ม (`M_Ear_Inner_Titanium` #23282F)
+
+**ร่างเสือ**
+- ขาหน้าย่อหมอบและกว้างขึ้น หัวต่ำลง ใหญ่ขึ้น 1.18 เท่า ลายลำตัวหนาขึ้น
+- ลายบนขาทุกท่อน (ปลอกขาชั้นนอกมีลายแล้ว) ลายข้างหัว 3 เส้นต่อข้าง (`Head_Skull_Core`)
+- ด้านหลัง: เพิ่ม `Armor_Rump_Rear_Plate` (กระดูก `Armor_Rump_Rear`) แผ่นขาวมีลายปิดโครงสะโพก ร่างหมูเก็บอยู่ในตัว (ย่อ 0.3) ฝาก้นดำของหมูย่อหายไป (`tscale` 0.10)
+- หางออกจากสะโพกต่ำกว่าเดิม แล้วโค้ง S ปลายงอมาข้างหน้า
+- เช็กการแปลงร่างทุก 0.05 (`v2_steps.py`): ไม่มีชิ้นกระโดดหรือหลุด เท้าติดพื้นทั้งสองร่าง
+
+**ที่ยังต่างจากภาพอ้างอิง (รู้แล้ว)**
+- เสือ: แนวหลังยังตรง ไม่มีโหนกไหล่ชัดแบบภาพ หางยังสูงกว่าภาพเล็กน้อย
+- หมู: หัวยังกว้างแบนกว่าภาพ มุมบนยังเห็นแผ่นขาวเป็นสี่เหลี่ยมใหญ่ ไม่ได้แบ่งเป็นแผ่นย่อยเหมือนภาพ
+- QA เวอร์ชันเกมยังเจอชิ้นซ้อนกัน (z-fighting) ตอนร่างหมู เพราะชิ้นของเสือเก็บซ้อนอยู่ในตัว เหมือนรอบ 2
+## 0b. รอบ 2: แก้ตามภาพอ้างอิงทุกมุม
 
 ผู้ใช้ทักว่ารอบแรกไม่ได้เทียบภาพอ้างอิงทุกมุม รอบนี้เทียบ hero / ข้าง / หน้า / หลัง / บน / ภาพใกล้หัว ทุกครั้งที่แก้ (`check_all.ps1 -Tag rN`)
 
@@ -42,18 +64,18 @@
 
 | รายการ | ค่า |
 |---|---|
-| ชิ้นส่วนกลไก (render master) | 160 ชิ้น, 190,188 tris |
-| Armature `ARM_Mecha_Pig_WhiteTiger` | 304 bones (142 deform) |
-| Drivers | 515 ตัว (armature + วัสดุ + VFX) |
+| ชิ้นส่วนกลไก (render master) | 161 ชิ้น, 197,100 tris |
+| Armature `ARM_Mecha_Pig_WhiteTiger` | 306 bones (143 deform) |
+| Drivers | 533 ตัว (armature + วัสดุ + VFX) |
 | VFX objects | 58 ชิ้น (Energy 22, Electricity 24, Sparks 7, Trails 5) |
 | วัสดุ | 12 แบบ (`M_Ceramic_White`, `M_Ceramic_White_Tiger_Stripes`, `M_Ice_Blue_Glow`, `M_Claw_Chrome` ฯลฯ) |
 | แอนิเมชัน | 13 actions ที่ 30 FPS |
-| ขนาดร่างหมู (TA 0) | 0.64 × 0.99 × 0.67 m |
-| ขนาดร่างเสือ (TA 1) | 0.67 × 2.23 × 1.22 m (รวมหาง) |
-| Objects ในไฟล์ | 248 |
-| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,827 tris (ต่ำกว่า 20k ต่อ mesh), 10,860 verts, 1 วัสดุ `M_Game_Atlas`, 142 vertex groups |
+| ขนาดร่างหมู (TA 0) | 0.56 × 1.06 × 0.89 m (รวมหู) |
+| ขนาดร่างเสือ (TA 1) | 0.71 × 2.09 × 1.49 m (รวมหาง) |
+| Objects ในไฟล์ | 249 |
+| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,867 tris (ต่ำกว่า 20k ต่อ mesh), 10,882 verts, 1 วัสดุ `M_Game_Atlas`, 143 vertex groups |
 | Atlas | 2048² × 5 แผ่น (BaseColor, Normal, Roughness, Metallic, Emission) |
-| FBX (import กลับตรวจแล้ว) | 1 armature 288 bones, 1 mesh 19,825 tris, 13 actions, 5 images |
+| FBX (import กลับตรวจแล้ว) | 1 armature 290 bones, 1 mesh 19,865 tris, 13 actions, 5 images |
 
 ## 2. การควบคุม
 
@@ -127,10 +149,10 @@
 | ตรวจ | ร่างหมู (TA 0) | ร่างเสือ (TA 1) |
 |---|---|---|
 | ระยะจากพื้น | -0.0003 m | 0.0 m |
-| คู่หน้าซ้อนกัน (z-fighting) | 1,243 คู่ | 142 คู่ |
-| ชิ้นลอย (ไม่แตะชิ้นอื่น) | 23 | 27 |
-| หน้าประกบหลังชนหลัง | 498 คู่ | 269 คู่ |
-| จุดซ้ำ | 34 | 34 |
+| คู่หน้าซ้อนกัน (z-fighting) | 1,332 คู่ | 146 คู่ |
+| ชิ้นลอย (ไม่แตะชิ้นอื่น) | 20 | 26 |
+| หน้าประกบหลังชนหลัง | 489 คู่ | 273 คู่ |
+| จุดซ้ำ | 33 | 33 |
 
 ## 9. ข้อจำกัดที่รู้แล้ว (ยังไม่ได้แก้)
 

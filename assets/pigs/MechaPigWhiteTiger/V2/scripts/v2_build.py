@@ -102,6 +102,8 @@ TL.geometry(cx)
 # tiger stripes appear with the transformation (the pig is plain black/white); pig crest markings stay
 for o in cx.parts:
     o['stripe_always'] = 1.0 if ('_Pig_' in o.name and 'Cheek' not in o.name) else 0.0
+    # Ref03 pig: graphite haunches and forehead (they turn white / striped in the tiger)
+    o['pig_dark'] = 1.0 if any(k in o.name for k in ('Armor_Haunch_', 'Head_Pig_Forehead_Dome')) else 0.0
 sm = bpy.data.materials['M_Ceramic_White_Tiger_Stripes']
 sm.node_tree.animation_data_clear()
 fc = sm.node_tree.nodes['StripeReveal'].outputs[0].driver_add('default_value')

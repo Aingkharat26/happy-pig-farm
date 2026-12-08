@@ -1,8 +1,8 @@
 {
- "bones": 304,
- "drivers": 515,
- "parts": 160,
- "tris": 190188,
+ "bones": 306,
+ "drivers": 533,
+ "parts": 161,
+ "tris": 197100,
  "vfx": {
   "12_VFX_Energy": 22,
   "13_VFX_Electricity": 24,
@@ -80,7 +80,7 @@
  "per_collection": {
   "02_Shared_Mechanical_Core": 8,
   "03_Head_Mechanisms": 25,
-  "04_Torso_Armor": 18,
+  "04_Torso_Armor": 19,
   "05_Shoulder_Armor": 2,
   "06_Front_Leg_Mechanisms": 24,
   "07_Rear_Leg_Mechanisms": 24,

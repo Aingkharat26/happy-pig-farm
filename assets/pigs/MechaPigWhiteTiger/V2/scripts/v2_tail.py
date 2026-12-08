@@ -18,8 +18,8 @@ def seg_rad(k):
 
 def tiger_path():
     pts = [Vector((0, 0.655, 0.715))]
-    # leaves the rump level and slightly low, then sweeps up in a long S with the tip hooking forward (ref)
-    elev = [-14, -10, -4, 4, 14, 26, 40, 55, 70, 86, 103, 122, 142, 160]
+    # rises from the rump at ~35 deg, then sweeps up in a tall S with the tip hooking forward (Ref03 side view)
+    elev = [20, 26, 34, 44, 54, 64, 74, 82, 90, 100, 114, 132, 152, 172]
     for k in range(N):
         a = math.radians(elev[k])
         d = Vector((0, math.cos(a), math.sin(a)))
