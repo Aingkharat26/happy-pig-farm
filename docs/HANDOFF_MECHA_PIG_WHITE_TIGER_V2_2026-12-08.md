@@ -3,7 +3,7 @@
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
 - **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
-- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 249 objects, 306 bones, 13 actions, game mesh 19,856 tris)
+- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 259 objects, 306 bones, 13 actions, game mesh 19,856 tris)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
 - **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (41.8 MB) + โฟลเดอร์ `.fbm` texture
 - **ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/` (สคริปต์, ภาพ JPG, ชีต, texture, วิดีโอ, `TRANSFORMATION_MAP.md`, `stats.json`, `qa_game_model.json`)
@@ -76,7 +76,7 @@
 | แอนิเมชัน | 13 actions ที่ 30 FPS |
 | ขนาดร่างหมู (TA 0) | 0.56 × 1.06 × 0.89 m (รวมหู) |
 | ขนาดร่างเสือ (TA 1) | 0.71 × 2.10 × 1.49 m (รวมหาง) |
-| Objects ในไฟล์ | 249 |
+| Objects ในไฟล์ | 259 |
 | เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,856 tris (ต่ำกว่า 20k ต่อ mesh), 10,876 verts, 1 วัสดุ `M_Game_Atlas`, 143 vertex groups |
 | Atlas | 2048² × 5 แผ่น (BaseColor, Normal, Roughness, Metallic, Emission) |
 | FBX (import กลับตรวจแล้ว) | 1 armature 290 bones, 1 mesh 19,854 tris, 13 actions, 5 images |
