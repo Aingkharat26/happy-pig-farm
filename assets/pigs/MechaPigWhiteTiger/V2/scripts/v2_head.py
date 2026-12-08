@@ -125,7 +125,7 @@ def geometry(cx):
 
     # ---- skull core (graphite face mask), eyes, inner jaw cavity
     g = L.Geo()
-    v, f = L.superellipsoid(0.160, 0.155, 0.142, 2.7, 2.5, 36, 18)
+    v, f = L.superellipsoid(0.160, 0.155, 0.142, 2.7, 2.5, 72, 36)
     g.add(v, f, 0)
     g.transform(Matrix.Translation((0, 0.07, 0.0)))
     for sx in (1, -1):
@@ -137,15 +137,23 @@ def geometry(cx):
         o = len(g.v)
         v, f = L.tube((0.118 * sx, 0.155, -0.045), (0.128 * sx, 0.12, -0.05), 0.012, n=12, cap0='round', cap1='round')
         g.add(v, f, 1)   # blue cheek indicators (visible in the pig mask)
+    # white face (stripes appear in the tiger form) with a black mask band across the eyes (pig look)
+    g.vattr['StripeField'] = [-1.0] * len(g.v)
+    for i, fc in enumerate(g.f):
+        if g.mi[i] != 0:
+            continue
+        c = sum((g.v[k] for k in fc), Vector()) / len(fc)
+        if -0.035 < c.z < 0.085 and c.y > 0.0:
+            g.mi[i] = 2
     g.transform(FLIP)
-    cx.part('Head_Skull_Core', hb, g, 'head', ['black', 'eye'])
+    cx.part('Head_Skull_Core', hb, g, 'head', ['stripe', 'eye', 'black'])
 
     # ---- pig forehead dome (white) with black crest
     # dome as theta-phi cap: build with a custom direction grid (front -0.62 .. back 1.45 rad)
     def dome_S(a, b):
         d = Matrix.Rotation(b, 3, 'X') @ Matrix.Rotation(a, 3, 'Y') @ Vector((0, 0, 1))
         return PIG_C + Vector((PIG_R.x * d.x, PIG_R.y * d.y, PIG_R.z * d.z))
-    verts, faces, prm = L.patch(dome_S, -1.22, 1.22, -1.02, 1.32, 26, 26)
+    verts, faces, prm = L.patch(dome_S, -0.98, 0.98, -0.80, 1.32, 26, 26)
     g = thick_patch(verts, faces, 26, 26, 0.013)
     crest = [([dome_S(0, b) + Vector((0, 0, 0.004)) for b in (-0.55, -0.25, 0.1, 0.5)], [0.010, 0.020, 0.024, 0.018])]
     for sx in (1, -1):
@@ -160,7 +168,17 @@ def geometry(cx):
         (verts, faces, prm), Sf = ell_patch(PIG_C + Vector((0, 0.004, 0)), PIG_R + Vector((0.003, 0.003, 0.0)),
                                             1.42, 2.40, ph0, ph1, 18, 14)
         g = thick_patch(verts, faces, 18, 14, 0.013)
-        g.vattr['StripeField'] = [-1.0] * len(g.v)
+        # bold tiger cheek stripes sweeping back-down (hidden in the pig form by StripeReveal)
+        cst = []
+        for f0, f1, t0, t1, hw in ((0.40, 0.62, 1.50, 2.25, 0.017), (0.66, 0.90, 1.58, 2.30, 0.014)):
+            a, b = (f0, f1) if sx > 0 else (1 - f0, 1 - f1)
+            pts = []
+            for k in range(4):
+                s = k / 3
+                q = Sf(ph0 + (ph1 - ph0) * (a + (b - a) * s), t0 + (t1 - t0) * s)
+                pts.append(q + (q - PIG_C).normalized() * 0.008)
+            cst.append((pts, [hw * 0.7, hw, hw * 0.75, 0.002]))
+        PC.apply_stripes(g, cst)
         # silver bolts + blue indicator slot
         c = Sf((ph0 + ph1) / 2, 1.85)
         nrm = (c - PIG_C).normalized()
@@ -179,33 +197,33 @@ def geometry(cx):
         return L.sweep(path, [(rx, rz), (rx, rz)], n=n, p=2.3, up=Vector((0, 0, 1)), cap0='flat', cap1=cap)
     zc = -0.06
     g = L.Geo()
-    v, f = oval_tube(0.14, 0.215, 0.088, 0.072, zc)
+    v, f = oval_tube(0.14, 0.25, 0.088, 0.072, zc)
     g.add(v, f, 0)
-    v, f = oval_tube(0.205, 0.222, 0.092, 0.076, zc)
+    v, f = oval_tube(0.24, 0.257, 0.092, 0.076, zc)
     g.add(v, f, 1)
     place(g, rel('Head_Snout_Housing'))
     cx.part('Head_Pig_Snout_Housing', 'Head_Snout_Housing', g, 'head', ['white', 'silver'])
     g = L.Geo()
-    v, f = oval_tube(0.17, 0.245, 0.080, 0.065, zc)
+    v, f = oval_tube(0.17, 0.28, 0.080, 0.065, zc)
     g.add(v, f, 0)
     place(g, rel('Head_Snout_Ring2'))
     cx.part('Head_Pig_Snout_Ring2', 'Head_Snout_Ring2', g, 'head', ['white'])
     g = L.Geo()
-    v, f = oval_tube(0.20, 0.258, 0.072, 0.058, zc, cap='flat')
+    v, f = oval_tube(0.20, 0.293, 0.072, 0.058, zc, cap='flat')
     g.add(v, f, 0)
-    v, f = oval_tube(0.236, 0.256, 0.075, 0.061, zc, cap='flat')
+    v, f = oval_tube(0.271, 0.291, 0.075, 0.061, zc, cap='flat')
     g.add(v, f, 2)
     for sx in (1, -1):
         v, f = L.superellipsoid(0.016, 0.012, 0.024, 2.2, 2.2, 16, 8)
         o = g.add(v, f, 1)
-        g.transform(Matrix.Translation((0.028 * sx, 0.262, zc + 0.002)), start=o)
+        g.transform(Matrix.Translation((0.028 * sx, 0.297, zc + 0.002)), start=o)
     place(g, rel('Head_Snout_Face'))
     cx.part('Head_Pig_Snout_Face', 'Head_Snout_Face', g, 'head', ['white', 'black', 'silver'])
 
     # ---- ears: base (small tiger ear) + tip extension (makes the tall pig ear)
     for sd, sx in (('L', 1), ('R', -1)):
         for part, ol, yoff in (('Base', PC.ol_poly([(-0.056, -0.03), (0.056, -0.03), (0.034, 0.045), (0.004, 0.082), (-0.004, 0.082), (-0.034, 0.045)], 3), 0.0),
-                               ('Tip', PC.ol_poly([(-0.046, -0.035), (0.046, -0.035), (0.058, 0.045), (0.016, 0.118), (-0.016, 0.118), (-0.058, 0.045)], 3), 0.0)):
+                               ('Tip', PC.ol_poly([(-0.048, -0.035), (0.048, -0.035), (0.070, 0.035), (0.050, 0.092), (0.010, 0.130), (-0.010, 0.130), (-0.050, 0.092), (-0.070, 0.035)], 3), 0.0)):
             g, surf = PC.shield(ol, Rx=0.06, Ry=0.25, thick=0.011, nr=6)
             g.vattr['StripeField'] = [-1.0] * len(g.v)
             o = len(g.v)
@@ -242,7 +260,7 @@ def geometry(cx):
                       [0.003, 0.012, 0.010, 0.0]))
         marks.append(([(0.06 * sx, 0.10), (0.10 * sx, 0.07), (0.128 * sx, 0.035)], [0.003, 0.010, 0.0]))
         marks.append(([(0.03 * sx, -0.01), (0.062 * sx, -0.035), (0.08 * sx, -0.06)], [0.002, 0.009, 0.0]))
-    PC.apply_stripes(g, [([Vector((x, y, surf(x, y) + 0.002)) for x, y in pts], hw) for pts, hw in marks])
+    PC.apply_stripes(g, [([Vector((x, y, surf(x, y) + 0.002)) for x, y in pts], [h * 1.6 for h in hw]) for pts, hw in marks])
     # plate frame in z-up head coords: centre on the dome front, facing up-forward, plate +Y toward the back
     g.transform(PC.plate_frame((0, 0.0, 0.0), (0, 0.632, 0.775), (0, -0.775, 0.632)))
     g.transform(FLIP)        # now in bone space relative to the Forehead_Tiger bone origin
@@ -253,7 +271,7 @@ def geometry(cx):
         ol = PC.ol_poly([(-0.058, -0.018), (0.062, -0.002), (0.058, 0.03), (-0.052, 0.026)], 3)
         g, surf = PC.shield(ol, Rx=0.09, Ry=0.2, thick=0.022, nr=5)
         PC.apply_stripes(g, [([Vector((x, 0.022, surf(x, 0.022) + 0.002)) for x in (-0.05, 0.0, 0.055)],
-                              [0.003, 0.009, 0.002])])
+                              [0.004, 0.014, 0.003])])
         g.transform(PC.plate_frame((0, 0.058, -0.032), (0, 0.85, 0.52), (0, -0.52, 0.85)))
         g.transform(Matrix.Rotation(math.radians(-12), 4, 'Y'))
         if sx < 0:
@@ -353,7 +371,7 @@ def geometry(cx):
             ol = PC.ol_poly([(-0.04, 0.0), (0.04, 0.0), (0.018, ln), (-0.012, ln)], 3)
             gg, surf = PC.shield(ol, Rx=0.08, Ry=0.3, thick=0.009, nr=5)
             PC.apply_stripes(gg, [([Vector((0.0, ln * 0.45, surf(0, ln * 0.45) + 0.002)), Vector((0.0, ln * 0.62, surf(0, ln * 0.62) + 0.002))],
-                                   [0.011, 0.0])])
+                                   [0.017, 0.0])])
             # blade lies on the cheek side: plate normal +X, blade grows backward-down
             M = PC.plate_frame((0, 0, 0), (1, 0.15, -0.1), (0, -math.cos(math.radians(ang)), -math.sin(math.radians(ang))))
             gg.transform(Matrix.Translation((0.005 * k, 0.02 - 0.012 * k, 0.03 - 0.03 * k)) @ M)

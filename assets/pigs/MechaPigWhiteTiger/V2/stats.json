@@ -1,8 +1,8 @@
 {
  "bones": 304,
- "drivers": 508,
+ "drivers": 515,
  "parts": 160,
- "tris": 182908,
+ "tris": 190188,
  "vfx": {
   "12_VFX_Energy": 22,
   "13_VFX_Electricity": 24,

@@ -1,10 +1,13 @@
-TAG = 'cu_r5'
-SHOTS = [
-    (1.0, 'tiger_head_34', (0, -0.80, 0.58), (0.55, -0.8, 0.2), 1.25, 60),
-    (1.0, 'tiger_head_side', (0, -0.78, 0.58), (1, 0, 0.0), 1.25, 60),
-    (1.0, 'tiger_head_front', (0, -0.80, 0.58), (0, -1, 0.08), 1.25, 60),
-    (0.0, 'pig_head_34', (0, -0.22, 0.34), (0.55, -0.8, 0.25), 1.2, 55),
-    (0.0, 'pig_top_side', (0, 0.05, 0.36), (1, -0.1, 0.35), 1.6, 50),
-    (0.0, 'pig_back', (0, 0.1, 0.32), (0.4, 1, 0.3), 1.6, 50),
-]
-exec(open(r"D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\scripts\v2_closeup.py", encoding='utf-8').read())
+import bpy
+for im in list(bpy.data.images):
+    if im.name.startswith('T_MechaPigWhiteTiger_'):
+        bpy.data.images.remove(im)
+lc = bpy.context.view_layer.layer_collection.children['16_Optimized_Game_Model']
+lc.exclude = False
+lc.hide_viewport = False
+for st in ('mesh', 'bake', 'material'):
+    STEP = st
+    TARGET = 19500
+    exec(open(r'D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\scripts\v2_game.py', encoding='utf-8').read())
+lc.hide_viewport = True
+print('imgs', [(i.name, i.packed_file is not None, tuple(i.size)) for i in bpy.data.images if i.name.startswith('T_Mecha')])

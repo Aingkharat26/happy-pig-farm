@@ -13,12 +13,13 @@ def seg_len(k):
 
 
 def seg_rad(k):
-    return 0.043 - 0.0011 * k
+    return (0.043 - 0.0011 * k) * (0.72 if k >= 10 else 1.0)
 
 
 def tiger_path():
     pts = [Vector((0, 0.655, 0.715))]
-    elev = [10, 14, 20, 28, 38, 49, 61, 73, 85, 97, 111, 127, 145, 162]
+    # leaves the rump level and slightly low, then sweeps up in a long S with the tip hooking forward (ref)
+    elev = [-14, -10, -4, 4, 14, 26, 40, 55, 70, 86, 103, 122, 142, 160]
     for k in range(N):
         a = math.radians(elev[k])
         d = Vector((0, math.cos(a), math.sin(a)))
@@ -31,17 +32,17 @@ NEST = 10          # segments 1..10 telescope inside the rump; 11..14 form the p
 
 def pig_path():
     pts = []
-    base = Vector((0, 0.300, 0.395))
+    base = Vector((0, 0.335, 0.47))
     d0 = Vector((0, 0.94, 0.34)).normalized()
     for k in range(NEST):                   # nested inside the rump housing
         pts.append(base + d0 * 0.004 * k)
     p = base + d0 * 0.085                   # tip of the nested stack, at the barrel surface
     pts.append(p)
-    ang = 0.0
+    ang = math.radians(10)
     for k in range(NEST, N):
-        ang += math.radians(80)
+        ang += math.radians(72)
         d = Vector((0, math.cos(ang), math.sin(ang)))
-        p = p + d * seg_len(k) * 0.80
+        p = p + d * seg_len(k) * 1.05
         pts.append(p)
     return pts
 

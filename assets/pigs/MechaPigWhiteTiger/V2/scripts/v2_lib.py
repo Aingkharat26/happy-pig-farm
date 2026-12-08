@@ -77,17 +77,34 @@ def mat_striped(name, field_attr='StripeField'):
     mr.inputs['From Max'].default_value = 0.0025
     mr.location = (-480, 0)
     nt.links.new(attr.outputs['Fac'], mr.inputs['Value'])
+    # stripes are revealed by TransformAmount (driver on StripeReveal); objects with the custom property
+    # stripe_always = 1 keep their markings in the pig form
+    rev = nt.nodes.new('ShaderNodeValue')
+    rev.name = rev.label = 'StripeReveal'
+    rev.outputs[0].default_value = 1.0
+    oa = nt.nodes.new('ShaderNodeAttribute')
+    oa.attribute_type = 'OBJECT'
+    oa.attribute_name = 'stripe_always'
+    mxn = nt.nodes.new('ShaderNodeMath')
+    mxn.operation = 'MAXIMUM'
+    nt.links.new(rev.outputs[0], mxn.inputs[0])
+    nt.links.new(oa.outputs['Fac'], mxn.inputs[1])
+    mul = nt.nodes.new('ShaderNodeMath')
+    mul.operation = 'MULTIPLY'
+    nt.links.new(mr.outputs['Result'], mul.inputs[0])
+    nt.links.new(mxn.outputs[0], mul.inputs[1])
+    stripe_out = mul.outputs[0]
     mix = nt.nodes.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
     mix.inputs['A'].default_value = hexcol(PALETTE['Ceramic_White'])
     mix.inputs['B'].default_value = hexcol(PALETTE['Graphite_Black'])
     mix.location = (-250, 100)
-    nt.links.new(mr.outputs['Result'], mix.inputs['Factor'])
+    nt.links.new(stripe_out, mix.inputs['Factor'])
     rmix = nt.nodes.new('ShaderNodeMapRange')
     rmix.inputs['To Min'].default_value = 0.26
     rmix.inputs['To Max'].default_value = 0.34
     rmix.location = (-250, -150)
-    nt.links.new(mr.outputs['Result'], rmix.inputs['Value'])
+    nt.links.new(stripe_out, rmix.inputs['Value'])
     b = nt.nodes.new('ShaderNodeBsdfPrincipled')
     b.location = (100, 0)
     b.inputs['Coat Weight'].default_value = 0.35

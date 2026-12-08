@@ -1,4 +1,4 @@
-﻿"""Skeleton + transformation rig for the V2 Mecha Pig <-> White Tiger.
+"""Skeleton + transformation rig for the V2 Mecha Pig <-> White Tiger.
 
 Every moving joint is a pair of bones:
     MCH_TF_<name>  driven only (drivers read Root_CTRL["TransformAmount"], never keyframed)
@@ -17,7 +17,8 @@ PROP = 'TransformAmount'
 class Bone:
     def __init__(self, name, parent, P=None, T=None, Prel=None, Trel=None, length=0.05, coll='Body',
                  mch=True, win=(0.3, 0.7), keys=None, zP=None, zT=None, deform=False, shape='circle',
-                 shape_scale=1.0):
+                 shape_scale=1.0, tscale=None):
+        self.tscale = tscale      # optional local scale reached in the tiger form (retracting panels)
         self.name, self.parent = name, parent
         self.P_def, self.T_def, self.Prel, self.Trel = P, T, Prel, Trel
         self.length, self.coll, self.mch, self.win = length, coll, mch, win
@@ -97,26 +98,26 @@ def build_skeleton():
         prev = n
     A('Chest_CTRL', prev, P=((0, -0.08, 0.33), (0, -0.15, 0.335)), T=((0, -0.36, 0.66), (0, -0.48, 0.66)),
       win=(0.30, 0.72), coll='Body', shape='circle', shape_scale=1.7)
-    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.335), (0, -0.225, 0.33)), T=((0, -0.48, 0.665), (0, -0.62, 0.61)),
+    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.36), (0, -0.225, 0.355)), T=((0, -0.48, 0.665), (0, -0.62, 0.61)),
       win=(0.45, 0.82), coll='Head', shape='circle', shape_scale=1.2)
-    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.33), (0, -0.345, 0.33)), T=((0, -0.62, 0.61), (0, -0.74, 0.59)),
+    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.355), (0, -0.345, 0.355)), T=((0, -0.62, 0.61), (0, -0.74, 0.59)),
       win=(0.55, 0.88), coll='Head', shape='circle', shape_scale=1.6)
 
     # ---------------- legs (left defined, right mirrored)
     legs = {
         'FL': dict(parent='Chest_CTRL', chain=[
-            ('Shoulder', ((0.12, -0.03, 0.40), (0.14, -0.05, 0.30)), ((0.14, -0.31, 0.845), (0.16, -0.40, 0.62))),
-            ('Upper', ((0.14, -0.05, 0.30), (0.14, -0.09, 0.175)), ((0.16, -0.40, 0.62), (0.16, -0.30, 0.36))),
-            ('Lower', ((0.14, -0.09, 0.175), (0.14, -0.09, 0.075)), ((0.16, -0.30, 0.36), (0.16, -0.47, 0.125))),
-            ('Wrist', ((0.14, -0.09, 0.075), (0.14, -0.09, 0.035)), ((0.16, -0.47, 0.125), (0.16, -0.52, 0.058))),
-            ('Paw', ((0.14, -0.09, 0.035), (0.14, -0.14, 0.03)), ((0.16, -0.52, 0.058), (0.16, -0.61, 0.036))),
+            ('Shoulder', ((0.135, -0.03, 0.40), (0.16, -0.05, 0.30)), ((0.19, -0.31, 0.845), (0.215, -0.40, 0.62))),
+            ('Upper', ((0.16, -0.05, 0.30), (0.16, -0.09, 0.175)), ((0.215, -0.40, 0.62), (0.215, -0.30, 0.36))),
+            ('Lower', ((0.16, -0.09, 0.175), (0.16, -0.09, 0.075)), ((0.215, -0.30, 0.36), (0.215, -0.47, 0.125))),
+            ('Wrist', ((0.16, -0.09, 0.075), (0.16, -0.09, 0.035)), ((0.215, -0.47, 0.125), (0.215, -0.52, 0.058))),
+            ('Paw', ((0.16, -0.09, 0.035), (0.16, -0.14, 0.03)), ((0.215, -0.52, 0.058), (0.215, -0.61, 0.036))),
         ], stages={'Upper': (1, 0.15), 'Lower': (2, 0.085), 'Wrist': (1, 0.04)}),
         'RL': dict(parent='Pelvis_CTRL', chain=[
-            ('Hip', ((0.07, 0.22, 0.32), (0.14, 0.25, 0.30)), ((0.07, 0.50, 0.63), (0.15, 0.53, 0.60))),
-            ('Upper', ((0.14, 0.25, 0.30), (0.14, 0.30, 0.18)), ((0.15, 0.53, 0.60), (0.15, 0.38, 0.37))),
-            ('Lower', ((0.14, 0.30, 0.18), (0.14, 0.33, 0.09)), ((0.15, 0.38, 0.37), (0.15, 0.61, 0.17))),
-            ('Hock', ((0.14, 0.33, 0.09), (0.14, 0.33, 0.035)), ((0.15, 0.61, 0.17), (0.15, 0.575, 0.058))),
-            ('Paw', ((0.14, 0.33, 0.035), (0.14, 0.28, 0.03)), ((0.15, 0.575, 0.058), (0.15, 0.485, 0.036))),
+            ('Hip', ((0.08, 0.22, 0.32), (0.16, 0.25, 0.30)), ((0.10, 0.50, 0.63), (0.205, 0.53, 0.60))),
+            ('Upper', ((0.16, 0.25, 0.30), (0.16, 0.30, 0.18)), ((0.205, 0.53, 0.60), (0.205, 0.38, 0.37))),
+            ('Lower', ((0.16, 0.30, 0.18), (0.16, 0.33, 0.09)), ((0.205, 0.38, 0.37), (0.205, 0.61, 0.17))),
+            ('Hock', ((0.16, 0.33, 0.09), (0.16, 0.33, 0.035)), ((0.205, 0.61, 0.17), (0.205, 0.575, 0.058))),
+            ('Paw', ((0.16, 0.33, 0.035), (0.16, 0.28, 0.03)), ((0.205, 0.575, 0.058), (0.205, 0.485, 0.036))),
         ], stages={'Upper': (1, 0.15), 'Lower': (2, 0.095), 'Hock': (1, 0.06)}),
     }
     wins = {'Shoulder': (0.36, 0.70), 'Hip': (0.36, 0.70), 'Upper': (0.38, 0.72), 'Lower': (0.40, 0.74),
@@ -299,7 +300,7 @@ def ease_keys(win, n=7):
     return out
 
 
-def driven_channels(arm, S, name, keys):
+def driven_channels(arm, S, name, keys, scales=None):
     """keys: list of (t, Matrix basis). Writes drivers on MCH_TF_<name> loc/rot reading TransformAmount."""
     pbn = 'MCH_TF_' + name if S.bones[name].mch else name
     pb = arm.pose.bones[pbn]
@@ -313,10 +314,15 @@ def driven_channels(arm, S, name, keys):
         locs.append((t, l))
         rots.append((t, e))
     made = 0
-    for path, series in (('location', locs), ('rotation_euler', rots)):
+    chans = [('location', locs), ('rotation_euler', rots)]
+    if scales:
+        chans.append(('scale', scales))
+    for path, series in chans:
         for i in range(3):
             vals = [v[i] for _, v in series]
-            if max(abs(x) for x in vals) < 1e-5 and abs(vals[-1] - vals[0]) < 1e-5:
+            if path != 'scale' and max(abs(x) for x in vals) < 1e-5 and abs(vals[-1] - vals[0]) < 1e-5:
+                continue
+            if path == 'scale' and max(abs(x - 1.0) for x in vals) < 1e-5:
                 continue
             fc = pb.driver_add(path, i)
             dr = fc.driver
@@ -349,11 +355,17 @@ def wire_transform_drivers(arm, S):
         if not b.mch:
             continue
         BT = basis_for(S, n, 'T', arm)
+        fr = []
         if b.keys:
             keys = []
             for t, frac, off in b.keys:
                 keys.append((t, L.lerp_mat(Matrix(), BT, frac) @ off))
+                fr.append((t, frac))
         else:
             keys = [(t, L.lerp_mat(Matrix(), BT, f)) for t, f in ease_keys(b.win)]
-        total += driven_channels(arm, S, n, keys)
+            fr = list(ease_keys(b.win))
+        scales = None
+        if b.tscale:
+            scales = [(t, Vector([1.0 + (s - 1.0) * f for s in b.tscale])) for t, f in fr]
+        total += driven_channels(arm, S, n, keys, scales)
     return total

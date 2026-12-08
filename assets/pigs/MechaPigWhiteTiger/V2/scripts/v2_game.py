@@ -122,6 +122,10 @@ def build_mesh():
     while gme.uv_layers:
         gme.uv_layers.remove(gme.uv_layers[0])
     gme.uv_layers.new(name='UVMap')
+    # edit-mode UV ops silently do nothing while the game collection is hidden in the viewport
+    glc = bpy.context.view_layer.layer_collection.children['16_Optimized_Game_Model']
+    glc.exclude = False
+    glc.hide_viewport = False
     ov = view3d_override()
     for o in bpy.context.selected_objects:
         o.select_set(False)
@@ -144,16 +148,22 @@ MAPS = [('BaseColor', 'sRGB'), ('Normal', 'Non-Color'), ('Roughness', 'Non-Color
         ('Emission', 'sRGB')]
 
 
+_IMGS = {}
+
+
 def img(nm, cs):
     full = 'T_MechaPigWhiteTiger_' + nm
+    if full in _IMGS:              # same image for every pass of one bake (a baked image can report size 0 until
+        return _IMGS[full]         # reloaded, which used to recreate it and drop the earlier passes)
     im = bpy.data.images.get(full)
-    if im is None or im.size[0] != RESO:
+    if im is None or im.size[0] != RESO or im.packed_file is not None:
         if im:
             bpy.data.images.remove(im)
         im = bpy.data.images.new(full, RESO, RESO, alpha=False, float_buffer=False)
     im.colorspace_settings.name = cs
     im.filepath_raw = TEX + "\\" + full + ".png"
     im.file_format = 'PNG'
+    _IMGS[full] = im
     return im
 
 

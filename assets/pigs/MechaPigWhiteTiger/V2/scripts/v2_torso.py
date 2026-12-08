@@ -5,14 +5,14 @@ import v2_lib as L
 import v2_parts_core as PC
 
 TAU = math.tau
-PIG_AXIS_Z = 0.31
+PIG_AXIS_Z = 0.355
 
 
 def SP(u, v, dr=0.0):
     """Pig barrel surface (pig world). u 0 front .. 1 rump, v 0 top, +pi/2 left (+X)."""
     y = -0.17 + 0.575 * u
-    e = max(1e-4, (1 - abs(2 * u - 1) ** 3.2)) ** 0.42
-    a, b = 0.225 * e + dr, 0.195 * e + dr
+    e = max(1e-4, (1 - abs(2 * u - 1) ** 3.0)) ** 0.45
+    a, b = 0.280 * e + dr, 0.228 * e + dr
     s, c = math.sin(v), math.cos(v)
     return Vector((a * math.copysign(abs(s) ** (2 / 2.3), s), y, PIG_AXIS_Z + b * math.copysign(abs(c) ** (2 / 2.3), c)))
 
@@ -52,16 +52,16 @@ def bones(S):
     # shared shoulder plates (white, striped top third) slide along the scapula rail
     for sd, sx in (('L', 1), ('R', -1)):
         A('Armor_Shoulder_' + sd, 'Chest_CTRL',
-          P=barrel_frame(0.25, 1.72 * sx, 0.008),
-          T=pf((0.222 * sx, -0.37, 0.66), (1 * sx, -0.12, 0.22), (-0.04 * sx, 0.34, 0.94)),
+          P=barrel_frame(0.25, 1.72 * sx, 0.042),
+          T=pf((0.272 * sx, -0.37, 0.66), (1 * sx, -0.12, 0.22), (-0.04 * sx, 0.34, 0.94)),
           win=(0.25, 0.80), coll='Armor', shape='diamond', shape_scale=0.12,
           keys=[(0.12, 0.0, Matrix()), (0.25, 0.0, Matrix.Translation((0, 0, 0.018))),
                 (0.45, 0.25, Matrix.Translation((0, 0, 0.07)) @ Matrix.Rotation(math.radians(-25), 4, 'Y')),
                 (0.65, 0.65, Matrix.Translation((0, 0, 0.05)) @ Matrix.Rotation(math.radians(-12), 4, 'Y')),
                 (0.85, 0.97, Matrix.Translation((0, 0, 0.01))), (0.95, 1.0, Matrix())])
         A('Armor_Haunch_' + sd, 'Pelvis_CTRL',
-          P=barrel_frame(0.78, 1.70 * sx, 0.008),
-          T=pf((0.215 * sx, 0.50, 0.58), (1 * sx, 0.22, 0.10), (0, -0.30, 1)),
+          P=barrel_frame(0.78, 1.70 * sx, 0.042),
+          T=pf((0.265 * sx, 0.50, 0.58), (1 * sx, 0.22, 0.10), (0, -0.30, 1)),
           win=(0.25, 0.80), coll='Armor', shape='diamond', shape_scale=0.12,
           keys=[(0.12, 0.0, Matrix()), (0.25, 0.0, Matrix.Translation((0, 0, 0.018))),
                 (0.45, 0.25, Matrix.Translation((0, 0, 0.07)) @ Matrix.Rotation(math.radians(25), 4, 'Y')),
@@ -76,8 +76,9 @@ def bones(S):
               @ rot_about_y(ang, (0, 0.10, PIG_AXIS_Z), (0, 0.10 + 0.032, tiger_axis(0.13) + 0.03)) @ Pm)
         if sd == 'R':
             Tm = Tm @ Matrix.Translation((0, 0, 0.007))
+        # the saddle also retracts (0.75 cross-section) so it tucks inside the slimmer tiger belly line
         A('Armor_Saddle_' + sd, 'Spine_03', P=Pm, T=Tm, win=(0.18, 0.62), coll='Armor', shape='diamond',
-          shape_scale=0.12,
+          shape_scale=0.12, tscale=(0.75, 0.92, 0.75),
           keys=[(0.10, 0.0, Matrix()), (0.20, 0.0, Matrix.Translation((0, 0, 0.02))),
                 (0.32, 0.18, Matrix.Translation((0, 0, 0.06))), (0.45, 0.55, Matrix.Translation((0, 0, 0.06))),
                 (0.56, 0.92, Matrix.Translation((0, 0, 0.015))), (0.64, 1.0, Matrix())])
@@ -92,12 +93,12 @@ def bones(S):
                 (0.66, 1.0, Matrix())])
     # tiger-only top plates stowed inside the pig body
     A('Armor_Withers', 'Chest_CTRL', P=pf((0, 0.02, 0.40), (0, -0.05, 1), (0, -1, 0)),
-      T=pf((0, -0.36, 0.86), (0, 0.05, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
+      T=pf((0, -0.36, 0.885), (0, 0.05, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
       shape_scale=0.12)
     A('Armor_Rump_Top', 'Pelvis_CTRL', P=pf((0, 0.19, 0.41), (0, 0.1, 1), (0, -1, 0)),
-      T=pf((0, 0.49, 0.818), (0, 0.15, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
+      T=pf((0, 0.49, 0.835), (0, 0.15, 1), (0, -1, 0)), win=(0.40, 0.86), coll='Armor', shape='diamond',
       shape_scale=0.12)
-    A('Armor_Rump_Cap', 'Pelvis_CTRL', P=pf((0, 0.405, 0.285), (0, 1, -0.05), (0, 0, 1)),
+    A('Armor_Rump_Cap', 'Pelvis_CTRL', P=pf((0, 0.41, 0.335), (0, 1, -0.05), (0, 0, 1)),
       T=pf((0, 0.695, 0.585), (0, 1, -0.25), (0, 0.2, 1)), win=(0.30, 0.75), coll='Armor', shape='diamond',
       shape_scale=0.12)
     A('Armor_Chest_Front', 'Chest_CTRL', P=pf((0, -0.205, 0.20), (0, -1, -0.45), (0, -0.3, 1)),
@@ -141,19 +142,19 @@ def lift_curves(curves2d, surf, zoff=0.0):
 def band_stripes(y0, y1, rx, rz, zc, seed=0):
     """Two stripes per waist band, from near the spine down each side (tiger world coords)."""
     curves = []
-    for k, (fy, vend, hw) in enumerate([(0.28, 1.95, 0.027), (0.74, 1.7, 0.022)]):
+    for k, (fy, vend, hw) in enumerate([(0.06, 2.3, 0.046), (0.48, 2.0, 0.040)]):
         for sx in (1, -1):
             pts = []
             n = 10
             for i in range(n):
                 t = i / (n - 1)
                 v = (0.12 + (vend - 0.12) * t) * sx
-                y = y0 + (y1 - y0) * (fy + 0.10 * t + 0.03 * math.sin(3 * t + seed))
+                y = y0 + (y1 - y0) * (fy + 0.42 * t + 0.07 * math.sin(3.4 * t + seed))
                 s, c = math.sin(v), math.cos(v)
                 x = rx * math.copysign(abs(s) ** (2 / 2.3), s)
                 z = zc + rz * math.copysign(abs(c) ** (2 / 2.3), c)
                 pts.append(Vector((x * 1.02, y, z + (0.004 if c > 0 else -0.004))))
-            curves.append((pts, PC.taper(n, hw, start=0.2, tip=0.0)))
+            curves.append((pts, PC.taper(n, hw, start=0.15, tip=0.45)))
     return curves
 
 
@@ -186,7 +187,8 @@ def geometry(cx):
     v, f = L.tube((0, -0.16, -0.05), (0, -0.172, -0.05), 0.038, n=28, cap0='flat', cap1='flat')
     g.add(v, f, 2)
     g.transform(Matrix.Translation((0, -0.03, -0.03)))
-    cx.part('Mech_Chest_Frame', 'Chest_CTRL', g, 'core', ['titanium', 'silver', 'energy'])
+    # white ceramic shell: it shows between the neck collars and the withers in the tiger (ref: white chest)
+    cx.part('Mech_Chest_Frame', 'Chest_CTRL', g, 'core', ['white', 'silver', 'energy'])
     g = L.Geo()
     v, f = L.superellipsoid(0.15, 0.14, 0.15, 2.6, 2.8, 32, 16)
     g.add(v, f, 0)
@@ -202,18 +204,18 @@ def geometry(cx):
     cx.part('Mech_Energy_Core', 'Energy_Core_CTRL', g, 'core', ['energy', 'silver'])
 
     # ---- telescopic waist bands (tiger world authoring, striped)
-    bands = [('Spine_05', -0.255, -0.075, 0.205, 0.215), ('Spine_04', -0.115, 0.065, 0.192, 0.200),
-             ('Spine_03', 0.025, 0.205, 0.179, 0.186), ('Spine_02', 0.165, 0.345, 0.166, 0.172)]
+    bands = [('Spine_05', -0.255, -0.075, 0.255, 0.250), ('Spine_04', -0.115, 0.065, 0.240, 0.226),
+             ('Spine_03', 0.025, 0.205, 0.226, 0.204), ('Spine_02', 0.165, 0.345, 0.215, 0.186)]
     for k, (bn, y0, y1, rx, rz) in enumerate(bands):
-        zc = tiger_axis((y0 + y1) / 2) - 0.035 - 0.012 * (3 - k) / 3
-        g, Sf = PC.arc_band(y0, y1, rx, rz, -2.30, 2.30, thick=0.011, nu=14, nv=52, flare=0.035, zc=zc, lip=0.02)
+        zc = tiger_axis((y0 + y1) / 2) + 0.18 - rz       # common top line, belly tucks up toward the hips
+        g, Sf = PC.arc_band(y0, y1, rx, rz, -2.70, 2.70, thick=0.011, nu=14, nv=52, flare=0.035, zc=zc, lip=0.02)
         PC.apply_stripes(g, band_stripes(y0, y1, rx, rz, zc, seed=k))
         cx.part('Armor_Waist_Band_%d' % (k + 1), bn, g, 'torso', ['stripe'], space='T')
     # ---- withers + rump top (tiger only, striped)
-    for nm, bn, y0, y1, rx, rz in (('Armor_Withers_Plate', 'Armor_Withers', -0.48, -0.235, 0.205, 0.205),
-                                   ('Armor_Rump_Top_Plate', 'Armor_Rump_Top', 0.345, 0.63, 0.205, 0.196)):
+    for nm, bn, y0, y1, rx, rz in (('Armor_Withers_Plate', 'Armor_Withers', -0.48, -0.235, 0.262, 0.215),
+                                   ('Armor_Rump_Top_Plate', 'Armor_Rump_Top', 0.345, 0.63, 0.258, 0.206)):
         zc = tiger_axis((y0 + y1) / 2) - 0.0 + (0.0 if 'Withers' in nm else -0.005)
-        top = 0.86 if 'Withers' in nm else 0.818
+        top = 0.885 if 'Withers' in nm else 0.835
         zc = top - rz
         g, Sf = PC.arc_band(y0, y1, rx, rz, -1.05, 1.05, thick=0.012, nu=14, nv=28, flare=0.05, zc=zc)
         curves = []
@@ -225,7 +227,7 @@ def geometry(cx):
                     v = (0.10 + 1.0 * t) * sx
                     y = y0 + (y1 - y0) * (fy + 0.08 * t)
                     pts.append(Sf(y, v) + Vector((0, 0, 0.003)))
-                curves.append((pts, PC.taper(8, 0.026 - 0.003 * j, start=0.2, tip=0.0)))
+                curves.append((pts, PC.taper(8, 0.040 - 0.004 * j, start=0.5, tip=0.5)))
         PC.apply_stripes(g, curves)
         cx.part(nm, bn, g, 'torso', ['stripe'], space='T')
 
@@ -260,16 +262,22 @@ def geometry(cx):
             g = PC.mirror_geo(g)
         cx.part('Armor_Haunch_' + sd + '_Plate', 'Armor_Haunch_' + sd, g, 'torso', ['stripe', 'silver', 'glow'])
         # pig saddle half (black) authored on the pig barrel
-        v0, v1 = (0.03, 1.50) if sx > 0 else (-1.50, -0.03)
+        v0, v1 = (0.03, 2.55) if sx > 0 else (-2.55, -0.03)
 
         def sad(u, v):
-            t = min(1.0, max(0.0, (abs(v) - 0.35) / 0.85))
-            return SP(u, v, 0.012 + 0.022 * t * t * (3 - 2 * t))
-        verts, faces, prm = L.patch(sad, 0.10, 0.94, v0, v1, 30, 24)
-        vv, ff = L.solidify_patch(verts, faces, 30, 24, 0.013, normal_sign=1.0)
+            return SP(u, v, 0.012)
+        verts, faces, prm = L.patch(sad, 0.03, 0.95, v0, v1, 32, 30)
+        vv, ff = L.solidify_patch(verts, faces, 32, 30, 0.013, normal_sign=1.0)
         g = L.Geo()
         g.add(vv, ff, 0)
-        cx.part('Armor_Pig_Saddle_' + sd, 'Armor_Saddle_' + sd, g, 'torso', ['black'], space='P')
+        # patchwork like the reference: white panels over the shoulders (front top), black spine line + rump
+        for i, fc in enumerate(g.f):
+            c = sum((g.v[k] for k in fc), Vector()) / len(fc)
+            u = (c.y + 0.17) / 0.575
+            vv_ = abs(math.atan2(c.x, c.z - PIG_AXIS_Z))
+            if 0.14 < u < 0.47 and 0.22 < vv_ < 1.25:
+                g.mi[i] = 1
+        cx.part('Armor_Pig_Saddle_' + sd, 'Armor_Saddle_' + sd, g, 'torso', ['black', 'white'], space='P')
         # pig side panel (black rounded shield with bolts and an ice-blue light slit)
         ol = PC.ol_superellipse(0.20, 0.15, 3.2)
         g, surf = PC.shield(ol, Rx=0.9, Ry=0.2, thick=0.013, nr=7)
@@ -277,7 +285,7 @@ def geometry(cx):
         v, f = L.tube((-0.06, -0.045, surf(0, -0.045) - 0.002), (0.06, -0.045, surf(0, -0.045) - 0.002), 0.0045,
                       n=10, cap0='round', cap1='round')
         g.add(v, f, 2)
-        c_s = SP(0.49, 1.85 * sx, 0.012)
+        c_s = SP(0.49, 1.85 * sx, 0.026)
         nrm = Vector((math.sin(1.85) * sx, 0, math.cos(1.85))).normalized()
         g.transform(PC.plate_frame(c_s, nrm, (0, 0, 1)))
         cx.part('Armor_Pig_Side_Panel_' + sd, 'Armor_Side_' + sd, g, 'torso', ['black', 'silver', 'glow'], space='P')

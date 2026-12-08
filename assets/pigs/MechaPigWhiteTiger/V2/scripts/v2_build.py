@@ -99,6 +99,18 @@ TO.geometry(cx)
 LG.geometry(cx)
 HD.geometry(cx)
 TL.geometry(cx)
+# tiger stripes appear with the transformation (the pig is plain black/white); pig crest markings stay
+for o in cx.parts:
+    o['stripe_always'] = 1.0 if ('_Pig_' in o.name and 'Cheek' not in o.name) else 0.0
+sm = bpy.data.materials['M_Ceramic_White_Tiger_Stripes']
+sm.node_tree.animation_data_clear()
+fc = sm.node_tree.nodes['StripeReveal'].outputs[0].driver_add('default_value')
+v = fc.driver.variables.new()
+v.name = 'ta'
+v.type = 'SINGLE_PROP'
+v.targets[0].id = arm
+v.targets[0].data_path = 'pose.bones["Root_CTRL"]["TransformAmount"]'
+fc.driver.expression = 'min(1.0, max(0.0, (ta - 0.30) / 0.35))'
 bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- ground lock

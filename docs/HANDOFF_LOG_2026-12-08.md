@@ -8,3 +8,11 @@
 - ไฟล์ local `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (V1 ต้นฉบับไม่ถูกเขียนทับ)
 - สคริปต์/ภาพ/texture/วิดีโอใน `assets/pigs/MechaPigWhiteTiger/V2/` รายละเอียด `docs/HANDOFF_MECHA_PIG_WHITE_TIGER_V2_2026-12-08.md`
 - ยังไม่ได้นำเข้า Roblox Studio และไม่ได้แตะ P026 (V1) ใน Studio
+
+## Claude: Mecha Pig ↔ White Tiger V2 รอบ 2 (แก้ตามภาพอ้างอิงทุกมุม)
+- หมู: ตัวกลมขึ้น จมูกยาวขึ้น หน้าขาวแถบดำพาดตา หางม้วนเห็นชัด กีบใหญ่ขึ้น หูกว้างปลายแหลม
+- เสือ: ลำตัวกว้าง ท้องคอด ลายหนาและเฉียง ลายโผล่ตามการแปลงร่าง (StripeReveal) พุงไม่เป็นแผ่นดำ (แผ่นอานหด 0.75) ลายหน้าหนาขึ้น หางโค้ง S อกขาว
+- ทำใหม่ทั้งหมด: VFX 58, 13 actions, ภาพ 20, ชีต A–D, วิดีโอ 5 คลิป, แผนที่การแปลงร่าง
+- เวอร์ชันเกมลดเหลือ 19,827 tris (ต่ำกว่า 20k ต่อ mesh), bake atlas ใหม่ (แก้บั๊ก UV และบั๊ก bake ที่ทำให้ texture ไม่ตรง UV), FBX ตรวจ import กลับแล้ว, QA ใหม่
+- ภาพเทียบกับภาพอ้างอิงใน `assets/pigs/MechaPigWhiteTiger/V2/review_round2/` รายละเอียดหัวข้อ 0 ใน `docs/HANDOFF_MECHA_PIG_WHITE_TIGER_V2_2026-12-08.md`
+- ยังต่างจากภาพ: ขาหมูสั้นกว่า, แก้มหมูเหลี่ยม, หลังเสือแบนไม่มีโหนกไหล่ และไม่ได้ย่อตัว

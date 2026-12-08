@@ -2,13 +2,39 @@
 
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
-- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
-- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (25.1 MB, pack รูปครบ 17/17, เปิดซ้ำตรวจแล้ว)
+- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว และแก้รอบ 2 ตามภาพอ้างอิงทุกมุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
+- **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (23.2 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 248 objects, 304 bones, 13 actions)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
-- **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (43.8 MB) + โฟลเดอร์ `.fbm` texture
+- **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (43.5 MB) + โฟลเดอร์ `.fbm` texture
 - **ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/` (สคริปต์, ภาพ JPG, ชีต, texture, วิดีโอ, `TRANSFORMATION_MAP.md`, `stats.json`, `qa_game_model.json`)
   - ไม่ได้ใส่ `.blend` (25 MB) และ `.fbx` (44 MB) ลง git เพราะใหญ่ สร้าง FBX ใหม่ได้จาก `.blend` ด้วย `v2_export.py`
   - ไฟล์ V1 (P026) ใน `assets/pigs/MechaPigWhiteTiger/` เดิมไม่ได้แก้
+  - ภาพเทียบกับภาพอ้างอิงของรอบ 2 อยู่ใน `V2/review_round2/`  `cmp_r22_pig` / `cmp_r22_tiger` (มุม hero, ข้าง, หน้า + ภาพอ้างอิง), `cmp_r22_cu` (ภาพใกล้หัวทั้งสองร่าง), `sheet_tf_r22` (เฟรมการแปลงร่าง วิ่ง กระโดด), `game_r22` (เวอร์ชันเกม)
+- **สำรองรอบ 1:** `V2\backup_round1_Mecha_Pig_White_Tiger_Transformer_V2.blend`
+
+---
+
+## 0. รอบ 2: แก้ตามภาพอ้างอิงทุกมุม
+
+ผู้ใช้ทักว่ารอบแรกไม่ได้เทียบภาพอ้างอิงทุกมุม รอบนี้เทียบ hero / ข้าง / หน้า / หลัง / บน / ภาพใกล้หัว ทุกครั้งที่แก้ (`check_all.ps1 -Tag rN`)
+
+**ร่างหมู**
+- ตัวกลมขึ้น (ลำตัวทรงถังโค้งกว่าเดิม) ลายขาวดำเป็นแผ่น ปุ่มข้อต่อไหล่/สะโพกโผล่ให้เห็น
+- จมูกยาวขึ้นราว 3.5 ซม. หน้าขาวมีแถบดำพาดตา หางม้วนเห็นชัด กีบใหญ่ขึ้น
+- หูกว้างขึ้น ปลายแหลม (เดิมผอมสูงคล้ายหูกระต่าย)
+
+**ร่างเสือ**
+- ลำตัวกว้างขึ้น ท้องคอดขึ้นไปทางสะโพก ลายหนาขึ้นและเฉียงไปด้านหลัง อุ้งเท้าและเล็บใหญ่ขึ้น ขาห่างกันขึ้น
+- ลายเสือโผล่ตามการแปลงร่าง: node `StripeReveal` ใน `M_Ceramic_White_Tiger_Stripes` ขับด้วย TA (เริ่ม 0.30 เต็มที่ 0.65) ชิ้นที่ชื่อมี `_Pig_` (ยกเว้นแก้ม) มี attribute `stripe_always` = 1 ลายของหมูจึงอยู่ตลอด
+- พุงไม่เป็นแผ่นดำใหญ่แล้ว: แผ่นอานหมูสีดำหมุนลงไปเป็นเกราะท้องแล้วหดเหลือ 0.75 (`tscale` ใหม่ใน `v2_rig.Bone`, driver ที่ scale ของ `MCH_TF_Armor_Saddle_*`) จึงซ่อนอยู่ใต้แถบเอว
+- หน้า: ลายหน้าผาก คิ้ว ใบแก้ม หนาขึ้น และมีลายเฉียงสองเส้นบนแผ่นแก้ม (ซ่อนในร่างหมู)
+- หาง: ออกจากสะโพกต่ำเกือบขนาน แล้วโค้งขึ้นเป็นรูป S ปลายงอไปข้างหน้า (เดิมตั้งตรงขึ้นฟ้า)
+- `Mech_Chest_Frame` เปลี่ยนเป็นเซรามิกขาว ไม่มีลูกกลมดำโผล่ระหว่างคอกับไหล่
+
+**ที่ยังต่างจากภาพอ้างอิง (รู้แล้ว)**
+- หมู: ขาสั้นกว่าภาพอ้างอิง (ในภาพขายาวราว 1/3 ของความสูง) แผ่นแก้มยังดูเหลี่ยม หัวยังมีขอบหมวกที่หน้าผาก
+- เสือ: ลำตัวด้านบนยังแบนตรง ไม่มีโหนกไหล่ และยืนตรง ไม่ได้ย่อตัวเหมือนภาพ
+- ขาเสือหนากับขาหมูเรียวขัดกัน เพราะเป็นชิ้นเดียวกันที่ยืด/หด
 
 ---
 
@@ -16,18 +42,18 @@
 
 | รายการ | ค่า |
 |---|---|
-| ชิ้นส่วนกลไก (render master) | 160 ชิ้น, 182,908 tris |
+| ชิ้นส่วนกลไก (render master) | 160 ชิ้น, 190,188 tris |
 | Armature `ARM_Mecha_Pig_WhiteTiger` | 304 bones (142 deform) |
-| Drivers | 508 ตัว (0 invalid) |
+| Drivers | 515 ตัว (armature + วัสดุ + VFX) |
 | VFX objects | 58 ชิ้น (Energy 22, Electricity 24, Sparks 7, Trails 5) |
 | วัสดุ | 12 แบบ (`M_Ceramic_White`, `M_Ceramic_White_Tiger_Stripes`, `M_Ice_Blue_Glow`, `M_Claw_Chrome` ฯลฯ) |
 | แอนิเมชัน | 13 actions ที่ 30 FPS |
-| ขนาดร่างหมู (TA 0) | 0.62 × 0.94 × 0.67 m |
-| ขนาดร่างเสือ (TA 1) | 0.55 × 2.14 × 1.41 m (รวมหาง) |
+| ขนาดร่างหมู (TA 0) | 0.64 × 0.99 × 0.67 m |
+| ขนาดร่างเสือ (TA 1) | 0.67 × 2.23 × 1.22 m (รวมหาง) |
 | Objects ในไฟล์ | 248 |
-| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 24,159 tris, 13,039 verts, 1 วัสดุ `M_Game_Atlas`, 142 vertex groups |
+| เวอร์ชันเกม `SM_MechaPigWhiteTiger_Game` | 19,827 tris (ต่ำกว่า 20k ต่อ mesh), 10,860 verts, 1 วัสดุ `M_Game_Atlas`, 142 vertex groups |
 | Atlas | 2048² × 5 แผ่น (BaseColor, Normal, Roughness, Metallic, Emission) |
-| FBX (import กลับตรวจแล้ว) | 1 armature 288 bones, 1 mesh 24,157 tris, 13 actions, 5 images |
+| FBX (import กลับตรวจแล้ว) | 1 armature 288 bones, 1 mesh 19,825 tris, 13 actions, 5 images |
 
 ## 2. การควบคุม
 
@@ -91,7 +117,8 @@
 4. `v2_anim.py` แอนิเมชัน 13 ชุด (ตรวจด้วย `v2_anim_check.py`)
 5. `v2_final.py` ภาพ 01–19 + ภาพเทียบ → `compose_20.py` (Python ระบบ + Pillow) → `sheets.py` ชีต A–D
 6. `v2_videos.py` วิดีโอ (headless: `blender -b V2.blend -P v2_videos.py -- [ชื่อคลิป]`)
-7. `v2_game.py` ตั้ง `STEP` = `mesh` → `bake` → `material` (ตัวเลือก `TARGET`, `RESO`)
+7. `v2_game.py` ตั้ง `STEP` = `mesh` → `bake` → `material` (ตัวเลือก `TARGET` ตอนนี้ใช้ 19500, `RESO`) แล้ว `run_game_check.py` เรนเดอร์ตรวจ และ `v2_qa_game.py` เขียน `qa_game_model.json`
+   - แก้บั๊กรอบนี้: `STEP mesh` ต้องเปิด collection `16_Optimized_Game_Model` ใน viewport ไม่อย่างนั้น UV ไม่ถูก unwrap (สคริปต์เปิดให้เองแล้ว) และ `bake` เคยสร้างรูปใหม่ทุก pass ทำให้เหลือแค่ pass สุดท้าย (แก้แล้ว ใช้รูปเดียวทุก pass และไม่ใช้รูปที่ pack ค้างไว้)
 8. `v2_export.py` FBX → ตรวจด้วย `verify_fbx.py` (headless)
 9. `v2_map.py` สร้าง `TRANSFORMATION_MAP.md`
 
@@ -99,25 +126,27 @@
 
 | ตรวจ | ร่างหมู (TA 0) | ร่างเสือ (TA 1) |
 |---|---|---|
-| ระยะจากพื้น | 0.0001 m | 0.0 m |
-| คู่หน้าซ้อนกัน (z-fighting) | 1,653 คู่ | 227 คู่ |
-| ชิ้นลอย (ไม่แตะชิ้นอื่น) | 30 | 25 |
-| หน้าประกบหลังชนหลัง | 701 คู่ | 407 คู่ |
-| จุดซ้ำ | 28 | 28 |
+| ระยะจากพื้น | -0.0003 m | 0.0 m |
+| คู่หน้าซ้อนกัน (z-fighting) | 1,243 คู่ | 142 คู่ |
+| ชิ้นลอย (ไม่แตะชิ้นอื่น) | 23 | 27 |
+| หน้าประกบหลังชนหลัง | 498 คู่ | 269 คู่ |
+| จุดซ้ำ | 34 | 34 |
 
 ## 9. ข้อจำกัดที่รู้แล้ว (ยังไม่ได้แก้)
 
 - **z-fighting ในร่างหมู** ส่วนใหญ่เป็นชิ้นเสือที่หดซ้อนอยู่ข้างในเกราะหมู (มองไม่เห็นจากข้างนอก) แต่ตัว master เองก็มีหน้าระนาบเดียวกันอยู่ด้านในด้วย
 - **ชิ้นลอย 25–30 ชิ้น** เป็นหมุดและชิ้นเล็กที่วางชิดผิวแต่ไม่ได้ต่อกัน
 - **จมูกหมูในเวอร์ชันเกมดูเหลี่ยม** หลังลด poly
-- **UV** 2,585 islands ความละเอียดประมาณ 391 px/m บน atlas 2048 ถ้าต้องการคมกว่านี้ใช้ `RESO = 4096`
+- **UV** 2,656 islands ความละเอียดประมาณ 313 px/m บน atlas 2048 ถ้าต้องการคมกว่านี้ใช้ `RESO = 4096`
+- **ลายเสือในเวอร์ชันเกมเป็น texture นิ่ง** ชิ้นที่ใช้ร่วมกัน (ไหล่ สะโพก แก้ม) จึงมีลายเสือติดอยู่ในร่างหมูด้วย ต่างจากตัว master ที่ลายค่อยๆ โผล่ ถ้าจะให้เหมือนต้องสลับ texture หรือ SurfaceAppearance ตอนแปลงร่างในเกม
+- **แผ่นอานหดด้วย bone scale** FBX มี scale key แต่ Roblox ไม่น่าจะเล่น scale ของ bone ใน animation ได้ (ยังไม่ได้ทดสอบ) ถ้าไม่ได้ พุงเสือในเกมจะเห็นแผ่นดำเหมือนรอบแรก
 - **ร่างหมูในตัว master** ชิ้นต่ำสุดจมพื้นประมาณ 7 มม. (เวอร์ชันเกมแก้แล้ว 0.0001 m)
 - **Roblox:** ยังไม่ได้ทดสอบ FBX นี้ใน Studio, driver และ GN ไม่ออกไปกับ FBX (ทุก action ถูก bake เป็น bone keys)
-- **ลิมิต triangle ต่อ mesh ของ Roblox:** โพสต์ใน DevForum (ไม่ใช่เอกสารทางการ) บอกราว 20k tris ต่อ mesh และบางโพสต์ของ skinned mesh บอก 10k ต่อ MeshPart ตอนนี้เวอร์ชันเกมเป็น mesh เดียว 24,159 tris จึงน่าจะต้องแยกเป็น 2–3 mesh (เช่น หัว+หาง / ลำตัว / ขา) ก่อน import ไม่อย่างนั้น importer อาจลด poly ให้เอง
+- **ลิมิต triangle ต่อ mesh ของ Roblox:** โพสต์ใน DevForum (ไม่ใช่เอกสารทางการ) บอกราว 20k tris ต่อ mesh และบางโพสต์ของ skinned mesh บอก 10k ต่อ MeshPart รอบนี้ลดเวอร์ชันเกมเหลือ 19,827 tris ให้ต่ำกว่า 20k แล้ว ถ้าลิมิตจริงคือ 10k ยังต้องแยกเป็น 2 mesh
 
 ## 10. ถ้าจะนำลง Roblox ต่อ
 
-1. แยกเวอร์ชันเกมเป็น 2–3 mesh ที่ไม่เกินลิมิต triangle ต่อ mesh (ใช้ attribute `part_id` แยกได้) แล้ว export ใหม่ จากนั้น import ด้วย 3D Importer (rig + animations) แล้วตรวจจำนวน bone และ tris ต่อ MeshPart
+1. import ด้วย 3D Importer (rig + animations) แล้วตรวจจำนวน bone และ tris ต่อ MeshPart ถ้า importer บอกว่าเกินลิมิต ให้แยกเป็น 2 mesh (ใช้ attribute `part_id` แยกได้) แล้ว export ใหม่
 2. อัปโหลด texture 5 แผ่นเป็น SurfaceAppearance (Emission ใช้ผ่าน Neon หรือ Highlight แยก)
 3. อัปโหลด 13 แอนิเมชันเป็น Animation asset
 4. ทำ VFX ใหม่ในเอนจินตามชีต A/C

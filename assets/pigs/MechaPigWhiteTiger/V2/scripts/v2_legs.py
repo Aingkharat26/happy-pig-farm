@@ -35,7 +35,7 @@ def bones(S):
                   @ Matrix.Rotation(math.radians(14 * hx * sx), 4, 'Y'),
                   length=0.03, win=(0.58, 0.86), coll='Paw', shape='diamond', shape_scale=0.06)
             # toes: folded up and gathered in the pig form, spread and planted in the tiger form
-            psc = 1.24 if front else 1.14
+            psc = 1.62 if front else 1.48
             for k in range(4):
                 spread = (-1.5 + k) * 0.033 * psc
                 ang = (-1.5 + k) * 9.0
@@ -78,7 +78,7 @@ def U(x, y, zup):
     return Vector((x, y, -zup))
 
 
-def leg_stripes(y0, y1, r, count, hw=0.020, around=(FRONT - 1.5, FRONT + 1.7)):
+def leg_stripes(y0, y1, r, count, hw=0.030, around=(FRONT - 1.5, FRONT + 1.7)):
     curves = []
     for k in range(count):
         yy = y0 + (y1 - y0) * (k + 0.6) / (count + 0.2)
@@ -133,7 +133,7 @@ def geometry(cx):
             mid = 'Leg_%s_Wrist' % lg if front else 'Leg_%s_Hock' % lg
             # --- upper segment (2 stages)
             lpU, ltU = seg_len(S, up)
-            ru = 0.086 if front else 0.102
+            ru = 0.088 if front else 0.104
             drum(cx, 'Mech_%s_Shoulder_Drum' % lg if front else 'Mech_%s_Hip_Drum' % lg, up, ru * 0.82, 0.11, coll, mir)
             armour_segment(cx, 'Armor_%s_Upper_Sleeve' % lg, up, 0.0, lpU, ru, ru * 0.9, coll, stripes=0, mirror=mir,
                            bulge=0.012 if not front else 0.008)
@@ -141,7 +141,7 @@ def geometry(cx):
                            stripes=2, mirror=mir, bulge=0.004)
             # --- lower segment (3 stages)
             lpL, ltL = seg_len(S, lo)
-            rl = 0.072 if front else 0.068
+            rl = 0.084 if front else 0.080
             drum(cx, 'Mech_%s_%s_Drum' % (lg, 'Elbow' if front else 'Knee'), lo, rl * 0.86, 0.10, coll, mir)
             armour_segment(cx, 'Armor_%s_Lower_Sleeve' % lg, lo, 0.0, lpL, rl, rl * 0.96, coll, stripes=0, mirror=mir,
                            bulge=0.008)
@@ -151,7 +151,7 @@ def geometry(cx):
                            stripes=1, mirror=mir, bulge=0.003)
             # --- wrist / hock (2 stages)
             lpW, ltW = seg_len(S, mid)
-            rw = 0.056 if front else 0.054
+            rw = 0.064 if front else 0.062
             drum(cx, 'Mech_%s_%s_Drum' % (lg, 'Wrist' if front else 'Hock'), mid, rw * 0.9, 0.09, coll, mir)
             armour_segment(cx, 'Armor_%s_%s_Sleeve' % (lg, 'Wrist' if front else 'Hock'), mid, 0.0, lpW, rw, rw * 0.95,
                            coll, stripes=0, mirror=mir, bulge=0.003, cuff=False)
@@ -167,7 +167,7 @@ def geometry(cx):
                 cx.part('Mech_%s_Piston_%s' % (lg, part), 'Piston_%s_%s' % (lg, part), g, coll, [mat, 'silver'])
             # --- paw: palm, pads, toes, claws, hooves
             paw = 'Leg_%s_Paw' % lg
-            sc = 1.24 if front else 1.14
+            sc = 1.62 if front else 1.48
             g = L.Geo()
             v, f = L.superellipsoid(0.056 * sc, 0.05 * sc, 0.024, 2.6, 2.6, 24, 12)
             g.add(v, f, 0)
@@ -208,11 +208,11 @@ def geometry(cx):
                 hb = 'Hoof_%s_%s' % (lg, hk)
                 g = L.Geo()
                 # half hoof: rounded box split at x = 0, graphite black with a silver rim
-                v, f = L.superellipsoid(0.031, 0.060, 0.037, 2.7, 2.7, 18, 12)
+                v, f = L.superellipsoid(0.046, 0.082, 0.05, 2.7, 2.7, 18, 12)
                 g.add(v, f, 0)
-                g.transform(Matrix.Translation(U(0.033 * hx, 0.026, 0.001)))
+                g.transform(Matrix.Translation(U(0.047 * hx, 0.03, 0.012)))
                 o = len(g.v)
-                v, f = L.tube(U(0.033 * hx, -0.024, 0.03), U(0.033 * hx, 0.076, 0.03), 0.0065, n=10, cap0='round',
+                v, f = L.tube(U(0.047 * hx, -0.036, 0.05), U(0.047 * hx, 0.096, 0.05), 0.0075, n=10, cap0='round',
                               cap1='round')
                 g.add(v, f, 1)
                 if mir:
