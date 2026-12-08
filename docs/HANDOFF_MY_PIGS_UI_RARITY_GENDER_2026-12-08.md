@@ -34,3 +34,11 @@
   3. Removed the idle hint message (`กดปุ่มดูแลด้านล่าง หรือลากหมูเพื่อหมุนดู 360°`) on non-Status tabs and hid the separate blue `detail.Rename` (`เปลี่ยนชื่อ`) button.
   4. Added click-to-rename (`openRenameDialog`) directly on **both** the header pig name (`head.PigName` via `NameRenameBtn`) and the **ชื่อหมู (Name)** info tile (`ClickToRename`, with hover highlight) when `record.CanRename == true`.
 - **QA**: Verified in Play mode (0 Luau errors); fixed initial missing-glyph `✎` character on the Name tile so all text renders cleanly in `GothamBold`.
+
+---
+
+## Follow-up: Genetics Tab Overflow / Clipping Fix
+- **Root Cause**: The `Genetics` (`พันธุกรรม`) tab previously stacked 10–11 single-column rows (`26px` + `5px` padding = `305px–336px`) inside a `260px` (`ClipsDescendants = true`) container, slicing row 9 (`สายพันธุ์`) in half and hiding row 10 (`ผสมพันธุ์ได้`).
+- **Fix** (`game.StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`):
+  - Converted the `Genetics` tab to the same clean **5-row × 2-column** card layout (`5 * 46 + 4 * 5 = 250px <= 256px`) used by the `General` tab, highlighting `Potential` (`ศักยภาพ`) and `Eligible` (`ผสมพันธุ์ได้`) in gold and folding pregnancy percentage inline into `Eligible` when pregnant.
+- **QA**: Visually verified in Play mode (`Genetics` tab) — all 10 fields fit cleanly with zero clipping and 0 Luau errors.
