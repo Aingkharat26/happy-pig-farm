@@ -4,7 +4,7 @@
 - **Place Name**: `[BETA TEST] HAPPY PIG FARM`
 - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
 - **Creator User ID**: `1224025393`
-- **Saved Studio Version**: TeamCreate **Version 447** (`Saved to Roblox`)
+- **Saved Studio Version**: TeamCreate **Version 448** (`Saved to Roblox`)
 
 ---
 
@@ -12,7 +12,7 @@
 
 ### A. Base Growth Times by Rarity & 150% Care Speed Cap
 - **`PigGrowthConfig`**: Common `8m` (`480s`), Uncommon `20m` (`1200s`), Rare `45m` (`2700s`), Epic `1h 30m` (`5400s`), Legendary `3h` (`10800s`), Special `6h` (`21600s`), Secret `12h` (`43200s`), Limited `24h` (`86400s`); `CareBands.ExcellentRate = 1.5` (150% max care growth).
-- **UI**: Updated `GameHUD` (`MyPigs`) and `PigInspectController` to show Juvenile & Adult remaining times and `เลี้ยงดีๆ โตไวสุด 150%`.
+- **UI**: Updated `GameHUD` (`MyPigs`) and `PigInspectController` to show Juvenile & Adult remaining times and clarify when VIP ×1.5 stacks (`โตไว 225% (ดูแลดีสูงสุด 150% × VIP 1.5x)` vs `เลี้ยงดีๆ โตไวสุด 150% • VIP ×1.5`).
 
 ### B. P025 (`SleighPig`) Farm-Bound Flight & Walk-Over 3D Star Coins (`100–500 Coins`)
 - **`ImportedPigSkin.lua` & `SleighCoinService.lua`**:
