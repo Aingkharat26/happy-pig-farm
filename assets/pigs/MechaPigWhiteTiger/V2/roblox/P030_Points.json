@@ -1,0 +1,82 @@
+{
+ "Eye_L": {
+  "bone": "Head_CTRL",
+  "offset": [
+   0.3876,
+   -0.8185,
+   0.0049
+  ]
+ },
+ "Eye_R": {
+  "bone": "Head_CTRL",
+  "offset": [
+   -0.3876,
+   -0.8185,
+   0.0049
+  ]
+ },
+ "Mouth": {
+  "bone": "Head_CTRL",
+  "offset": [
+   -0.0,
+   -0.826,
+   -0.4543
+  ]
+ },
+ "Core": {
+  "bone": "Energy_Core_CTRL",
+  "offset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Back": {
+  "bone": "Spine_03",
+  "offset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Paw_FL": {
+  "bone": "Leg_FL_Paw",
+  "offset": [
+   0.0,
+   -0.14,
+   -0.014
+  ]
+ },
+ "Paw_FR": {
+  "bone": "Leg_FR_Paw",
+  "offset": [
+   0.0,
+   -0.14,
+   -0.014
+  ]
+ },
+ "Paw_RL": {
+  "bone": "Leg_RL_Paw",
+  "offset": [
+   0.0,
+   -0.14,
+   -0.014
+  ]
+ },
+ "Paw_RR": {
+  "bone": "Leg_RR_Paw",
+  "offset": [
+   0.0,
+   -0.14,
+   -0.014
+  ]
+ },
+ "TailTip": {
+  "bone": "Tail_14",
+  "offset": [
+   0.0,
+   0.0644,
+   -0.121
+  ]
+ }
+}

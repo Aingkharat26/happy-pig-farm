@@ -1,0 +1,296 @@
+{
+ "swap_time": {
+  "Transform_Pig_To_Tiger": 2.133,
+  "Transform_Tiger_To_Pig": 2.867
+ },
+ "tris": {
+  "P030_Shared": 16988,
+  "P030_PigOnly": 1538,
+  "P030_TigerOnly": 2652
+ },
+ "verts": {
+  "P030_Shared": 9421,
+  "P030_PigOnly": 787,
+  "P030_TigerOnly": 1342
+ },
+ "bones": 147,
+ "plan": {
+  "Armor_Rump_Cap": [
+   [
+    "Armor_Rump_Cap",
+    "P030_PigOnly",
+    "P",
+    1.0
+   ]
+  ],
+  "Armor_Rump_Rear": [
+   [
+    "Armor_Rump_Rear",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Armor_Saddle_L": [
+   [
+    "Armor_Saddle_L",
+    "P030_PigOnly",
+    "P",
+    1.0
+   ],
+   [
+    "Armor_Saddle_L_T",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Armor_Saddle_R": [
+   [
+    "Armor_Saddle_R",
+    "P030_PigOnly",
+    "P",
+    1.0
+   ],
+   [
+    "Armor_Saddle_R_T",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Armor_Withers": [
+   [
+    "Armor_Withers",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Head_Brow_L": [
+   [
+    "Head_Brow_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Brow_R": [
+   [
+    "Head_Brow_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_CTRL": [
+   [
+    "Head_CTRL",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Cheek_Blade_L": [
+   [
+    "Head_Cheek_Blade_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Cheek_Blade_R": [
+   [
+    "Head_Cheek_Blade_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Cheek_L": [
+   [
+    "Head_Cheek_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Cheek_R": [
+   [
+    "Head_Cheek_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Ear_L": [
+   [
+    "Head_Ear_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Ear_R": [
+   [
+    "Head_Ear_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Ear_Tip_L": [
+   [
+    "Head_Ear_Tip_L",
+    "P030_PigOnly",
+    "P",
+    1.0
+   ],
+   [
+    "Head_Ear_Tip_L_T",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Head_Ear_Tip_R": [
+   [
+    "Head_Ear_Tip_R",
+    "P030_PigOnly",
+    "P",
+    1.0
+   ],
+   [
+    "Head_Ear_Tip_R_T",
+    "P030_TigerOnly",
+    "T",
+    1.0
+   ]
+  ],
+  "Head_Fang_Upper_L": [
+   [
+    "Head_Fang_Upper_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Fang_Upper_R": [
+   [
+    "Head_Fang_Upper_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Forehead_Dome": [
+   [
+    "Head_Forehead_Dome",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Forehead_Tiger": [
+   [
+    "Head_Forehead_Tiger",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Muzzle_Bridge": [
+   [
+    "Head_Muzzle_Bridge",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Snout_Face": [
+   [
+    "Head_Snout_Face",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Snout_Housing": [
+   [
+    "Head_Snout_Housing",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Snout_Ring2": [
+   [
+    "Head_Snout_Ring2",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Upper_Teeth": [
+   [
+    "Head_Upper_Teeth",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Whisker_Pad_L": [
+   [
+    "Head_Whisker_Pad_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Head_Whisker_Pad_R": [
+   [
+    "Head_Whisker_Pad_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Jaw_CTRL": [
+   [
+    "Jaw_CTRL",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Jaw_Fang_L": [
+   [
+    "Jaw_Fang_L",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ],
+  "Jaw_Fang_R": [
+   [
+    "Jaw_Fang_R",
+    "P030_Shared",
+    "P",
+    0.9835
+   ]
+  ]
+ },
+ "glb_bytes": 1515284,
+ "pig_bounds_conv": [
+  [
+   -0.981025755405426,
+   -2.096766710281372,
+   -0.0008781254291534424
+  ],
+  [
+   0.9811311960220337,
+   1.6049106121063232,
+   3.132591724395752
+  ]
+ ]
+}

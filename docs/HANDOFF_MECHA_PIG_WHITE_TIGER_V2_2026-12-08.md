@@ -2,7 +2,7 @@
 
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
-- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **ยังไม่ได้นำเข้า Roblox Studio** และไม่ได้แตะ P026 (V1) ที่อยู่ใน Studio ตอนนี้
+- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **นำเข้า Roblox Studio แล้วเป็นหมูตัวใหม่ P030** (หัวข้อ 11, TeamCreate v436) ไม่ได้แตะ P026 (V1)
 - **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 259 objects, 306 bones, 13 actions, game mesh 19,856 tris)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
 - **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (41.8 MB) + โฟลเดอร์ `.fbm` texture
@@ -177,3 +177,74 @@
 3. อัปโหลด 13 แอนิเมชันเป็น Animation asset
 4. ทำ VFX ใหม่ในเอนจินตามชีต A/C
 5. ตัดสินใจว่าจะแทน P026 (V1) หรือเป็นหมูตัวใหม่
+
+(หัวข้อ 10 เป็นแผนเดิม ทำจริงแล้วตามหัวข้อ 11 ซึ่งต่างจากแผน: ใช้ GLB ที่สร้างจากสคริปต์ ไม่ใช่ FBX และเป็นหมูตัวใหม่ P030)
+
+---
+
+## 11. P030 ในเกม (Roblox Studio)
+
+- **Place:** [BETA TEST] HAPPY PIG FARM (placeId 117448148254928) บันทึกแล้ว **TeamCreate v436** ยังไม่ได้ publish ให้ผู้เล่น
+- **Template:** `ServerStorage.AssetTemplates.Pigs.Limited.P030_MechaTigerV2`
+- **Registry:** `{"P030","MechaTigerV2","Mecha White Tiger Pig V2","หมูหุ่นรบเสือขาว V2","Limited",6,100,"Limited Event"}` motion `MechaTigerTransform`, BodyScale 1.65, ไม่มีเพศ, ผสมพันธุ์ไม่ได้
+- **ไฟล์ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/roblox/`
+  - `scripts/v2_roblox.py` export headless จาก V2 blend (ไม่ save ทับ): `blender -b Mecha_Pig_White_Tiger_Transformer_V2.blend -y -P scripts/v2_roblox.py` ได้ `P030_MechaTigerV2.glb` (1.5 MB), `P030_AnimPoses.json` (7.1 MB), `P030_Points.json`, `P030_Export.json`
+  - `scripts/v2_animsaves_rbxm.py` สร้าง `P030_AnimSaves.rbxm` (KeyframeSequence 12 ท่า, 3.9 MB) จาก AnimPoses
+  - `install_p030_template.lua` สคริปต์สร้าง template ใน Studio (Edit mode)
+  - `ImportedPigSkin_P030_block.lua` สำเนาบล็อกที่ใส่ใน `ImportedPigSkin`
+  - `tex/FX_P030_*.png` texture VFX, `screens/` ภาพทดสอบใน Play
+  - ไม่ได้ใส่ GLB, AnimPoses.json, rbxm และ atlas 1024 ลง git (สร้างใหม่ได้จากสคริปต์ ไฟล์ local อยู่ที่ `...\V2\roblox\`)
+
+### 11.1 ทำไมแยก 3 mesh
+Roblox เล่น scale ของ bone ไม่ได้ ชิ้นที่ย่อ/ขยายระหว่างร่างจึงแยกเป็น MeshPart และ cross-fade ด้วย Transparency ตอนสลับร่าง
+- **P030_Shared** (16,988 tris) ชิ้นที่ขนาดเท่ากันทั้งสองร่าง หัวทั้งกลุ่มต่างกันไม่ถึง 6% จึงใช้ขนาดกลาง k = 0.9835 (หัวในเกมคือ scale 1.20 ของ master ปรับเป็นค่ากลาง)
+- **P030_PigOnly** (1,538) Rump_Cap, Saddle_L/R, Ear_Tip_L/R ขนาดร่างหมู
+- **P030_TigerOnly** (2,652) Withers, Rump_Rear และสำเนา Saddle_L_T/R_T, Ear_Tip_L_T/R_T ขนาดร่างเสือ (bone `_T` แยก)
+- เกณฑ์: ชิ้นที่ scale < 0.6 ในร่างใดร่างหนึ่งถือว่าเป็นของอีกร่าง
+- rig แบน: bone ทุกตัวอยู่ใต้ Root ไม่มี rotation ตอน rest ท่าเก็บเป็น delta ในแกน Blender (Root ของ GLB หมุน (x,y,z)→(-x,z,y) แต่ bone ลูกใช้แกน Blender) หน่วย 1 m = 3.5 studs หัวหันไป -Z
+
+### 11.2 ท่าและเวลา
+- 12 ท่า 30 FPS: Pig_Idle, Pig_Walk, Pig_Run, Pig_Jump, Transform_Pig_To_Tiger, Tiger_Idle, Tiger_Walk, Tiger_Run, Tiger_Sprint, Tiger_Roar, Tiger_Jump, Transform_Tiger_To_Pig
+- จุดสลับ mesh (TransformAmount ผ่าน 0.5): หมู→เสือ 2.133 s, เสือ→หมู 2.867 s (เก็บเป็น attribute `SwapToTiger` / `SwapToPig`)
+- **TigerShow** (16.5 s, เล่นเองเป็นช่วงๆ, หลังตื่น, และตอนลูบ): Transform_Pig_To_Tiger 0–5 → Tiger_Roar 5–7 → Tiger_Run 7–9 → Tiger_Jump 9–10.2 → Tiger_Idle 10.2–11.5 → Transform_Tiger_To_Pig 11.5–16.5
+- เดินปกติใช้ Pig_Walk/Run/Jump/Idle
+
+### 11.3 VFX ในเอนจิน (ปิดได้ด้วย `Workspace.PigSpecialEffects = false`)
+แสงที่แกนพลังงาน, ประกายไฟ, ไอน้ำ, ละอองแสง, วงเวทย์บนพื้น, คลื่นกระแทก, ระเบิดตอนสลับร่าง (แฟลช + ทรงกลม Neon), เสาแสง (Beam), แสงที่ตา, trail ที่เท้า 4 ข้างและหาง, โดมโล่ตาข่าย (ForceField), วงคลื่นเสียงตอนคำราม (0.55 / 0.78 / 1.0 s), emissive กระพริบ
+
+### 11.4 Asset ID (creator userId 1224025393)
+| ของ | Asset | Image |
+|---|---|---|
+| Rig (Model) | 135548562142122 | |
+| AnimSaves (Model) | 77354887187798 | |
+| BaseColor | 134783358859056 | 131979443413416 |
+| Normal | 139855984527059 | 114757237778229 |
+| Roughness | 71857877475029 | 125783009023320 |
+| Metallic | 134336029298474 | 120984129630733 |
+| EmissiveMask | 109897653594526 | 132852456542886 |
+| FX Ring | 73130178418420 | 94277561701079 |
+| FX Sigil | 121428965848234 | 111772099356211 |
+| FX Hex | 103855531065930 | 117389825739622 |
+
+ใช้ซ้ำจาก P025: Glow 81057301838675, Sparkle 135691831476461, Streak 70481746034386 (rig 121353741367197 และ AnimSaves ชุดแรกเป็นของที่อัปโหลดผิดทิศ ไม่ได้ใช้)
+
+### 11.5 สคริปต์ที่แก้ใน Studio
+- `ReplicatedStorage.Shared.Config.PigBreedRegistry` แถว P030 + motion/modelRef/bodyScale/animProfile + isObtainable/FixedGender/BreedingEnabled
+- `ServerScriptService.Pigs.PigAI` P030 → "TigerShow" 3 จุด (โชว์เอง, หลังตื่น, ลูบ)
+- `ServerScriptService.Pigs.PigCareService` P030 ส่ง TigerShowStarted/Queued
+- `StarterPlayer...Controllers.PigAnimationController` ยกเว้น locomotion ของ P030
+- `StarterPlayer...UI.RewardsAndAdminUI` สีการ์ดและป้าย 🐯
+- `ReplicatedStorage.Shared.Config.PigInformationText` ข้อความ TigerShow ไม่ระบุ P026 แล้ว (ใช้ร่วม)
+- `ReplicatedStorage.Shared.Modules.ImportedPigSkin` บล็อก V2 (bindMechaTigerV2 / stepMechaTigerV2 / resetMechaTigerV2) เลือกเมื่อ visual มี attribute `MechaTigerVersion = 2` P026 ยังใช้โค้ดเดิม
+
+### 11.6 ตรวจแล้ว
+- หมูเกิดในฟาร์ม 1 เป็นตัวโต scale 1.65 เดินได้ สีกลางวันตรงกับภาพเวอร์ชันเกมใน Blender (`screens/01_pig_day.jpg`)
+- ลูบ → TigerShowStarted, t=1.0 โล่ (`02`), t=2.2 ระเบิดสลับร่าง PigOnly 0.94 / TigerOnly 0.06 (`03`), t=4.8 ร่างเสือครบ (`04`), Tiger_Roar ตาเรือง (`05`), จบ TigerShow กลับเป็นหมู (PigOnly 0, TigerOnly 1)
+
+### 11.7 ข้อจำกัด / ยังไม่ได้ทำ
+- ลายเสือใน atlas เป็นแบบนิ่ง ชิ้นที่ใช้ร่วมจึงมีลายในร่างหมูด้วย (เหมือนเวอร์ชันเกมใน Blender)
+- ตอนกลางคืนตัวดูดำมาก (ผิวโลหะสะท้อนฟ้ามืด) ถ้าต้องการให้สว่างขึ้นลด Metalness หรือเพิ่ม emissive
+- Output มีคำเตือน "Failed to upload TexturePack (Referenced Asset 5 is NOT found)" แต่ texture ขึ้นในเกมปกติ
+- หัวใช้ scale กลาง 0.9835 ร่างเสือหัวเล็กกว่า master ประมาณ 1.6% ร่างหมูใหญ่กว่า 1.7%
+- ยังไม่ได้ทดสอบบนมือถือ และยังไม่ได้ทำเสียงคำราม
+- ทดสอบใน Play ใช้ remote จริง บัญชีแอดมินจึงได้หมู P030 1 ตัว และหมูในฟาร์ม 1 ถูก GrowAllAdult

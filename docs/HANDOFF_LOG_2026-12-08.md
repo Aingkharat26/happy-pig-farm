@@ -27,3 +27,11 @@
 - ตามที่ผู้ใช้ทัก: ยกคอและหัวเสือขึ้น 0.10 m (หัวสูงเกือบเท่าแนวหลังเหมือนภาพข้าง) แล้วทำภาพ วิดีโอ โมเดลเกม FBX ใหม่ทั้งชุด
 - ตามที่ผู้ใช้ทักว่ามุมข้างเสือไม่ตรง: ขาหน้ายื่นไปข้างหน้า เท้าอยู่ใต้หัว ไหล่เป็นโหนกแล้วลาดไปก้น อ้าปากกว้างขึ้น ทำของใหม่ทั้งชุด (เกม 19,856 tris)
 - เพิ่มเอฟเฟ็ค 10 ชิ้น (VFX รวม 68): เสาแสง, โดมโล่ตาข่าย, วงเวทย์บนพื้น, ละอองแสงลอย, ทรงกลมพลังงานระเบิด, วงคลื่นเสียงจากปากตอนคำราม, แสงประกายที่ตา ทำภาพ 20 ภาพ ชีต และวิดีโอใหม่
+
+## Claude: นำ V2 เข้าเกมเป็น P030 (Mecha White Tiger Pig V2)
+- Studio place [BETA TEST] HAPPY PIG FARM บันทึกแล้ว **TeamCreate v436** (ยังไม่ได้ publish)
+- template `ServerStorage.AssetTemplates.Pigs.Limited.P030_MechaTigerV2`: 3 MeshPart (Shared 16,988 / PigOnly 1,538 / TigerOnly 2,652 tris), 148 bones, 12 ท่า, SurfaceAppearance + emissive, VFX ในเอนจิน
+- ต่อสคริปต์: PigBreedRegistry, PigAI, PigCareService, PigAnimationController, RewardsAndAdminUI, PigInformationText, ImportedPigSkin (บล็อก V2 ใหม่ แยกจาก P026)
+- ทดสอบใน Play: หมูเดิน, ลูบ → TigerShow, โล่, ระเบิดตอนสลับร่าง, เสือ, คำราม ภาพใน `assets/pigs/MechaPigWhiteTiger/V2/roblox/screens/`
+- ผลข้างเคียงจากการทดสอบ: บัญชีแอดมินได้หมู P030 จริง 1 ตัว (ทางจดหมาย) และหมูในฟาร์ม 1 ถูก GrowAllAdult เป็นตัวโต
+- P026 (V1) ไม่ได้แตะ รายละเอียดหัวข้อ 11 ใน `docs/HANDOFF_MECHA_PIG_WHITE_TIGER_V2_2026-12-08.md`
