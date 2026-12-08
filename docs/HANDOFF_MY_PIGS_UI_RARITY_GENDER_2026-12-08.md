@@ -75,3 +75,13 @@
   - `game.StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` (`makeBtn` stroke upgraded to `1.6px` opaque + all 10 `FredokaOne` -> `GothamBlack`)
   - `game.StarterPlayer.StarterPlayerScripts.UI.PigCareHUD` (all 12 `FredokaOne` -> `GothamBlack`)
 - **QA**: Visually verified **My Pigs** in Play mode — all Thai tabs, buttons, and titles now render crisp and bold with clean dark outlines and 0 Luau errors.
+
+---
+
+## Follow-up: Restrict Factory / Workshop / Farmhouse Prompts to Own Farm Only
+- **Root Cause**: `ProximityPromptService.PromptTriggered` in `GameHUD` opened `Factory`, `Crafting`, and `FarmhouseUpgrade` modals without checking whether the prompt's `FarmId` matched `player:GetAttribute("FarmId")`, and other farms' prompts remained `Enabled = true` on the client.
+- **Edited Script**: `game.StarterPlayer.StarterPlayerScripts.UI.GameHUD`
+- **Changes**:
+  - Added `OWN_FARM_ONLY_PROMPTS` (`FactoryPrompt`, `CraftingPrompt`, `FarmhouseUpgradePrompt`), `getPromptFarmId`, `isOwnFarmPrompt`, and automatic client-side visibility sync (`syncAllOwnFarmPrompts` + `workspace.DescendantAdded` + `FarmId` attribute listener) so other players' farm prompts are disabled (`Enabled = false`) on the client.
+  - Added ownership guard + warning toast inside `PromptTriggered` for all three prompts as a second layer of protection.
+- **QA**: Verified live in Play mode (`LocalPlayer FarmId = 1`) — `FarmId=1` `FactoryPrompt` & `CraftingPrompt` are `Enabled=true`, while `FarmId=2..6` are all `Enabled=false` (0 Luau errors).
