@@ -2,7 +2,7 @@
 
 - **วันที่:** 2026-12-08
 - **เครื่องมือ:** Blender 5.3.0 เท่านั้น (bpy, bmesh, Armature, Drivers, Constraints, Geometry Nodes, Shader Nodes) ทำสดใน Blender ที่เปิดอยู่ผ่าน socket ของ add-on (`P025_SleighPig/scripts/blender_live.py`)
-- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **นำเข้า Roblox Studio แล้วเป็นหมูตัวใหม่ P030** (หัวข้อ 11, TeamCreate v436) ไม่ได้แตะ P026 (V1)
+- **สถานะ:** งานใน Blender ครบตาม master prompt V2 แล้ว แก้รอบ 2 ตามภาพอ้างอิงทุกมุม และแก้รอบ 3 ตามภาพ turnaround (Ref03) ครบ 5 มุมแล้ว (ดูหัวข้อ 0) **นำเข้า Roblox Studio แล้วเป็นหมูตัวใหม่ P030** (หัวข้อ 11, TeamCreate v437) ไม่ได้แตะ P026 (V1)
 - **ไฟล์หลัก (local):** `D:\ModelPigHappyPigFarm\Mecha_Pig_White_Tiger_Transformer\V2\Mecha_Pig_White_Tiger_Transformer_V2.blend` (22.8 MB, pack รูปที่เป็นไฟล์ครบทุกรูป, เปิดซ้ำแบบ headless ตรวจแล้ว: 259 objects, 306 bones, 13 actions, game mesh 19,856 tris)
 - **ไฟล์ V1 ต้นฉบับไม่ถูกเขียนทับ:** `...\Mecha_Pig_White_Tiger_Transformer\Mecha_Pig_White_Tiger_Transformer.blend`
 - **FBX เกม (local):** `...\V2\export\MechaPigWhiteTiger_Game.fbx` (41.8 MB) + โฟลเดอร์ `.fbm` texture
@@ -184,7 +184,7 @@
 
 ## 11. P030 ในเกม (Roblox Studio)
 
-- **Place:** [BETA TEST] HAPPY PIG FARM (placeId 117448148254928) บันทึกแล้ว **TeamCreate v436** ยังไม่ได้ publish ให้ผู้เล่น
+- **Place:** [BETA TEST] HAPPY PIG FARM (placeId 117448148254928) บันทึกแล้ว **TeamCreate v437** (v436 = ติดตั้งครั้งแรก, v437 = เสือวิ่งไปจริง) ยังไม่ได้ publish ให้ผู้เล่น
 - **Template:** `ServerStorage.AssetTemplates.Pigs.Limited.P030_MechaTigerV2`
 - **Registry:** `{"P030","MechaTigerV2","Mecha White Tiger Pig V2","หมูหุ่นรบเสือขาว V2","Limited",6,100,"Limited Event"}` motion `MechaTigerTransform`, BodyScale 1.65, ไม่มีเพศ, ผสมพันธุ์ไม่ได้
 - **ไฟล์ใน repo:** `assets/pigs/MechaPigWhiteTiger/V2/roblox/`
@@ -208,6 +208,11 @@ Roblox เล่น scale ของ bone ไม่ได้ ชิ้นที�
 - จุดสลับ mesh (TransformAmount ผ่าน 0.5): หมู→เสือ 2.133 s, เสือ→หมู 2.867 s (เก็บเป็น attribute `SwapToTiger` / `SwapToPig`)
 - **TigerShow** (16.5 s, เล่นเองเป็นช่วงๆ, หลังตื่น, และตอนลูบ): Transform_Pig_To_Tiger 0–5 → Tiger_Roar 5–7 → Tiger_Run 7–9 → Tiger_Jump 9–10.2 → Tiger_Idle 10.2–11.5 → Transform_Tiger_To_Pig 11.5–16.5
 - เดินปกติใช้ Pig_Walk/Run/Jump/Idle
+- **เสือวิ่งไปจริง (v437):** ท่า Tiger_Run เป็นท่าวิ่งอยู่กับที่ server จึงขยับตัวหมูเองช่วง 7.0–10.2 s ของ TigerShow (`SHOW_RUN` ใน `ServerScriptService.Pigs.PigAI` + เงื่อนไข `AI.ShowRunning` ใน `PigService` ให้เรียก `AI.Move` ทุกเฟรม)
+  - ความเร็ว 7.5 studs/s × scale (1.65 = 12.4 studs/s) วัดจากความเร็วที่เท้าเสือไถลไปข้างหลังตอนแตะพื้นใน Tiger_Run เท้าจึงไม่ลื่น ช่วง Tiger_Jump 6.0 × scale
+  - เลือกจุดหมายในคอกที่ทางโล่ (Route.Clear + Ground.Sample) ถ้าชนรั้วหรือหมูตัวอื่นจะหาทางใหม่ เลี้ยวได้ 3.4 rad/s
+  - ทดสอบใน Play: ลูบแล้วตัวอยู่กับที่ 0–7 s, วิ่งไป 31 studs ช่วง 7–10.2 s แล้วหยุดแปลงร่างกลับที่จุดใหม่
+  - P026 ไม่ได้เปลี่ยน (`SHOW_RUN` มีแค่ P030)
 
 ### 11.3 VFX ในเอนจิน (ปิดได้ด้วย `Workspace.PigSpecialEffects = false`)
 แสงที่แกนพลังงาน, ประกายไฟ, ไอน้ำ, ละอองแสง, วงเวทย์บนพื้น, คลื่นกระแทก, ระเบิดตอนสลับร่าง (แฟลช + ทรงกลม Neon), เสาแสง (Beam), แสงที่ตา, trail ที่เท้า 4 ข้างและหาง, โดมโล่ตาข่าย (ForceField), วงคลื่นเสียงตอนคำราม (0.55 / 0.78 / 1.0 s), emissive กระพริบ
