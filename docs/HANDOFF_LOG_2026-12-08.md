@@ -36,3 +36,14 @@
 - ผลข้างเคียงจากการทดสอบ: บัญชีแอดมินได้หมู P030 จริง 1 ตัว (ทางจดหมาย) และหมูในฟาร์ม 1 ถูก GrowAllAdult เป็นตัวโต
 - P026 (V1) ไม่ได้แตะ รายละเอียดหัวข้อ 11 ใน `docs/HANDOFF_MECHA_PIG_WHITE_TIGER_V2_2026-12-08.md`
 - แก้ตามผู้ใช้ทัก "ร่างเสือวิ่งอยู่ที่เดิม": server ขยับ P030 ช่วงวิ่ง/กระโดดของ TigerShow (7.0–10.2 s) ที่ 12.4 studs/s ตามจังหวะเท้า หลบรั้วและหมูตัวอื่น (`PigAI` `SHOW_RUN`, `PigService`) ทดสอบแล้ววิ่งไป 31 studs บันทึก **TeamCreate v437**
+
+## Antigravity: แก้ Badge แจ้งเตือนปุ่มจดหมายจม/โดนตัดในกรอบ (`MailBadge`)
+- Place: `[BETA TEST] HAPPY PIG FARM` (`placeId: 117448148254928`, `universeId: 10780225925`) — แก้ไขใน Edit mode (ยังไม่ได้ save/publish ขึ้น Cloud)
+- สคริปต์ที่แก้: `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI`
+- สาเหตุ:
+  1. `makeHudSquareTile` ตั้ง `wrap.ClipsDescendants = true` (บรรทัด 235) ทำให้ `MailBadge` ที่เป็นลูกของ `MailWrap` (`AnchorPoint = (1, 0)`, `Position = UDim2.new(1, 5, 0, -5)`) ถูกตัดขอบบนและขวาจมเข้าไปในกรอบปุ่ม
+  2. `stroke(mailBadge, Color3.new(1, 1, 1), 2.2)` (บรรทัด 371) ไม่ได้ระบุ `Enum.ApplyStrokeMode.Border` จึงกลายเป็นเส้นขอบตัวอักษร (`Contextual`) ทำให้เลขสีขาวหนาขึ้นแทนที่จะเป็นขอบวงกลมสีขาวรอบ badge สีแดง
+- การแก้ไข:
+  - เปลี่ยน `wrap.ClipsDescendants = false` (ตัว `btn` ด้านในยังคง `btn.ClipsDescendants = true` เพื่อคงมุมโค้งและ sheen)
+  - เพิ่ม `Enum.ApplyStrokeMode.Border` ให้ `stroke(mailBadge, Color3.new(1, 1, 1), 2.2, Enum.ApplyStrokeMode.Border)`
+- ผลทดสอบ: ทดสอบใน Studio Play mode (`Client` DataModel) ยืนยัน `MailWrap.ClipsDescendants == false` และตรวจภาพจริงด้วย `screen_capture` แล้วพบว่าวงกลมสีแดงขอบขาวลอยพ้นมุมขวาบนของปุ่ม "จดหมาย" สวยงาม ไม่โดนตัดขอบและไม่ทับปุ่ม "ร้านค้า" ด้านบน
