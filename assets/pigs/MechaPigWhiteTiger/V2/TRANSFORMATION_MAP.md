@@ -59,31 +59,31 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 
 | ชิ้นส่วน | กระดูก | เกาะกับ | เลื่อน (ซม.) | หมุน (°) | ช่วง TA | เฟรม | ช่วงการแปลงร่าง | เลื่อนในโลก (ซม.) |
 |---|---|---|---:|---:|---|---|---|---:|
-| Head_Ear_Base_L | Head_Ear_L | Head_CTRL | 0.4 | 24 | 0.62-0.86 | 79-113 | ขาและอุ้งเท้า → หัวและหาง | 46.5 |
-| Head_Ear_Base_R | Head_Ear_R | Head_CTRL | 0.4 | 24 | 0.62-0.86 | 79-113 | ขาและอุ้งเท้า → หัวและหาง | 46.5 |
-| Head_Ear_Tip_L | Head_Ear_Tip_L | Head_Ear_L | 12.4 | 0 | 0.62-0.84 | 79-110 | ขาและอุ้งเท้า → หัวและหาง | 47.7 |
-| Head_Ear_Tip_R | Head_Ear_Tip_R | Head_Ear_R | 12.4 | 0 | 0.62-0.84 | 79-110 | ขาและอุ้งเท้า → หัวและหาง | 47.7 |
-| Head_Pig_Cheek_L | Head_Cheek_L | Head_CTRL | 3.8 | 14 | 0.55-0.86 | 72-113 | ขาและอุ้งเท้า → หัวและหาง | 41.3 |
-| Head_Pig_Cheek_R | Head_Cheek_R | Head_CTRL | 3.8 | 14 | 0.55-0.86 | 72-113 | ขาและอุ้งเท้า → หัวและหาง | 41.3 |
-| Head_Pig_Forehead_Dome | Head_Forehead_Dome | Head_CTRL | 3.2 | 0 | 0.55-0.85 | 72-111 | ขาและอุ้งเท้า → หัวและหาง | 40.5 |
-| Head_Pig_Snout_Face | Head_Snout_Face | Head_Snout_Ring2 | 3.5 | 0 | 0.58-0.67 | 75-85 | ขาและอุ้งเท้า | 17.2 |
-| Head_Pig_Snout_Housing | Head_Snout_Housing | Head_CTRL | 13.0 | 0 | 0.65-0.79 | 82-103 | ขาและอุ้งเท้า → หัวและหาง | 23.6 |
-| Head_Pig_Snout_Ring2 | Head_Snout_Ring2 | Head_Snout_Housing | 3.0 | 0 | 0.58-0.66 | 75-84 | ขาและอุ้งเท้า | 20.5 |
-| Head_Skull_Core | Head_CTRL | Neck_CTRL | 10.6 | 22 | 0.55-0.88 | 72-116 | ขาและอุ้งเท้า → หัวและหาง | 40.2 |
-| Head_Tiger_Brow_L | Head_Brow_L | Head_CTRL | 7.2 | 30 | 0.80-0.94 | 104-129 | หัวและหาง → ล็อกเกราะ | 48.2 |
-| Head_Tiger_Brow_R | Head_Brow_R | Head_CTRL | 7.2 | 30 | 0.80-0.94 | 104-129 | หัวและหาง → ล็อกเกราะ | 48.2 |
-| Head_Tiger_Cheek_Blades_L | Head_Cheek_Blade_L | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 47.0 |
-| Head_Tiger_Cheek_Blades_R | Head_Cheek_Blade_R | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 47.0 |
-| Head_Tiger_Fang_Lower_L | Jaw_Fang_L | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 40.9 |
-| Head_Tiger_Fang_Lower_R | Jaw_Fang_R | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 40.9 |
-| Head_Tiger_Fang_Upper_L | Head_Fang_Upper_L | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 43.0 |
-| Head_Tiger_Fang_Upper_R | Head_Fang_Upper_R | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 43.0 |
-| Head_Tiger_Forehead_Plate | Head_Forehead_Tiger | Head_CTRL | 3.7 | 0 | 0.66-0.90 | 83-120 | ขาและอุ้งเท้า → หัวและหาง | 47.3 |
-| Head_Tiger_Lower_Jaw | Jaw_CTRL | Head_CTRL | 8.0 | 9 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 41.6 |
-| Head_Tiger_Muzzle_Bridge | Head_Muzzle_Bridge | Head_CTRL | 10.1 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 50.0 |
-| Head_Tiger_Upper_Teeth | Head_Upper_Teeth | Head_CTRL | 8.9 | 0 | 0.72-0.88 | 89-116 | ขาและอุ้งเท้า → หัวและหาง | 43.6 |
-| Head_Tiger_Whisker_Pad_L | Head_Whisker_Pad_L | Head_CTRL | 10.4 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 47.5 |
-| Head_Tiger_Whisker_Pad_R | Head_Whisker_Pad_R | Head_CTRL | 10.4 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 47.5 |
+| Head_Ear_Base_L | Head_Ear_L | Head_CTRL | 0.4 | 24 | 0.62-0.86 | 79-113 | ขาและอุ้งเท้า → หัวและหาง | 48.3 |
+| Head_Ear_Base_R | Head_Ear_R | Head_CTRL | 0.4 | 24 | 0.62-0.86 | 79-113 | ขาและอุ้งเท้า → หัวและหาง | 48.3 |
+| Head_Ear_Tip_L | Head_Ear_Tip_L | Head_Ear_L | 12.4 | 0 | 0.62-0.84 | 79-110 | ขาและอุ้งเท้า → หัวและหาง | 47.1 |
+| Head_Ear_Tip_R | Head_Ear_Tip_R | Head_Ear_R | 12.4 | 0 | 0.62-0.84 | 79-110 | ขาและอุ้งเท้า → หัวและหาง | 47.1 |
+| Head_Pig_Cheek_L | Head_Cheek_L | Head_CTRL | 3.8 | 14 | 0.55-0.86 | 72-113 | ขาและอุ้งเท้า → หัวและหาง | 45.5 |
+| Head_Pig_Cheek_R | Head_Cheek_R | Head_CTRL | 3.8 | 14 | 0.55-0.86 | 72-113 | ขาและอุ้งเท้า → หัวและหาง | 45.5 |
+| Head_Pig_Forehead_Dome | Head_Forehead_Dome | Head_CTRL | 3.2 | 0 | 0.55-0.85 | 72-111 | ขาและอุ้งเท้า → หัวและหาง | 43.2 |
+| Head_Pig_Snout_Face | Head_Snout_Face | Head_Snout_Ring2 | 3.5 | 0 | 0.58-0.67 | 75-85 | ขาและอุ้งเท้า | 25.1 |
+| Head_Pig_Snout_Housing | Head_Snout_Housing | Head_CTRL | 13.0 | 0 | 0.65-0.79 | 82-103 | ขาและอุ้งเท้า → หัวและหาง | 30.0 |
+| Head_Pig_Snout_Ring2 | Head_Snout_Ring2 | Head_Snout_Housing | 3.0 | 0 | 0.58-0.66 | 75-84 | ขาและอุ้งเท้า | 27.6 |
+| Head_Skull_Core | Head_CTRL | Neck_CTRL | 6.9 | 2 | 0.55-0.88 | 72-116 | ขาและอุ้งเท้า → หัวและหาง | 44.0 |
+| Head_Tiger_Brow_L | Head_Brow_L | Head_CTRL | 7.2 | 30 | 0.80-0.94 | 104-129 | หัวและหาง → ล็อกเกราะ | 51.6 |
+| Head_Tiger_Brow_R | Head_Brow_R | Head_CTRL | 7.2 | 30 | 0.80-0.94 | 104-129 | หัวและหาง → ล็อกเกราะ | 51.6 |
+| Head_Tiger_Cheek_Blades_L | Head_Cheek_Blade_L | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 50.6 |
+| Head_Tiger_Cheek_Blades_R | Head_Cheek_Blade_R | Head_CTRL | 16.5 | 26 | 0.72-0.92 | 89-126 | ขาและอุ้งเท้า → ล็อกเกราะ | 50.6 |
+| Head_Tiger_Fang_Lower_L | Jaw_Fang_L | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.8 |
+| Head_Tiger_Fang_Lower_R | Jaw_Fang_R | Jaw_CTRL | 4.5 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.8 |
+| Head_Tiger_Fang_Upper_L | Head_Fang_Upper_L | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.7 |
+| Head_Tiger_Fang_Upper_R | Head_Fang_Upper_R | Head_Upper_Teeth | 5.0 | 0 | 0.86-0.96 | 112-132 | หัวและหาง → ล็อกเกราะ | 44.7 |
+| Head_Tiger_Forehead_Plate | Head_Forehead_Tiger | Head_CTRL | 3.7 | 0 | 0.66-0.90 | 83-120 | ขาและอุ้งเท้า → หัวและหาง | 50.1 |
+| Head_Tiger_Lower_Jaw | Jaw_CTRL | Head_CTRL | 8.0 | 9 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 45.1 |
+| Head_Tiger_Muzzle_Bridge | Head_Muzzle_Bridge | Head_CTRL | 10.1 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 53.6 |
+| Head_Tiger_Upper_Teeth | Head_Upper_Teeth | Head_CTRL | 8.9 | 0 | 0.72-0.88 | 89-116 | ขาและอุ้งเท้า → หัวและหาง | 46.7 |
+| Head_Tiger_Whisker_Pad_L | Head_Whisker_Pad_L | Head_CTRL | 10.4 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 51.0 |
+| Head_Tiger_Whisker_Pad_R | Head_Whisker_Pad_R | Head_CTRL | 10.4 | 0 | 0.70-0.88 | 87-116 | ขาและอุ้งเท้า → หัวและหาง | 51.0 |
 
 ## เกราะลำตัว (Torso armor)
 
@@ -93,8 +93,8 @@ TIGER_TO_PIG ใช้กลไกชุดเดียวกันย้อน�
 | Armor_Chest_Front_Plate | Armor_Chest_Front | Chest_CTRL | 6.2 | 5 | 0.30-0.78 | 42-102 | ขยายลำตัว → หัวและหาง | 42.6 |
 | Armor_Haunch_L_Plate | Armor_Haunch_L | Pelvis_CTRL | 6.1 | 26 | 0.12-0.95 | 18-130 | ปลดล็อกเกราะ → ล็อกเกราะ | 31.6 |
 | Armor_Haunch_R_Plate | Armor_Haunch_R | Pelvis_CTRL | 6.1 | 26 | 0.12-0.95 | 18-130 | ปลดล็อกเกราะ → ล็อกเกราะ | 31.6 |
-| Armor_Neck_Collar_1 | Neck_CTRL | Chest_CTRL | 7.9 | 34 | 0.45-0.82 | 57-107 | ขยายลำตัว → หัวและหาง | 40.0 |
-| Armor_Neck_Collar_2 | Neck_Collar_Stage2 | Neck_CTRL | 7.5 | 0 | 0.50-0.82 | 65-107 | ขยายลำตัว → หัวและหาง | 42.2 |
+| Armor_Neck_Collar_1 | Neck_CTRL | Chest_CTRL | 5.9 | 10 | 0.45-0.82 | 57-107 | ขยายลำตัว → หัวและหาง | 41.7 |
+| Armor_Neck_Collar_2 | Neck_Collar_Stage2 | Neck_CTRL | 7.5 | 0 | 0.50-0.82 | 65-107 | ขยายลำตัว → หัวและหาง | 46.3 |
 | Armor_Pig_Saddle_L | Armor_Saddle_L | Spine_03 | 21.3 | 112 | 0.10-0.64 | 15-82 | ปลุกพลังงาน → ขาและอุ้งเท้า | 15.7 |
 | Armor_Pig_Saddle_R | Armor_Saddle_R | Spine_03 | 13.6 | 112 | 0.10-0.64 | 15-82 | ปลุกพลังงาน → ขาและอุ้งเท้า | 20.2 |
 | Armor_Pig_Side_Panel_L | Armor_Side_L | Chest_CTRL | 28.6 | 46 | 0.10-0.66 | 15-84 | ปลุกพลังงาน → ขาและอุ้งเท้า | 47.8 |

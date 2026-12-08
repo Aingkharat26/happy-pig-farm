@@ -99,9 +99,9 @@ def build_skeleton():
         prev = n
     A('Chest_CTRL', prev, P=((0, -0.08, 0.33), (0, -0.15, 0.335)), T=((0, -0.36, 0.66), (0, -0.48, 0.66)),
       win=(0.30, 0.72), coll='Body', shape='circle', shape_scale=1.7)
-    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.36), (0, -0.225, 0.355)), T=((0, -0.48, 0.645), (0, -0.62, 0.52)),
+    A('Neck_CTRL', 'Chest_CTRL', P=((0, -0.15, 0.36), (0, -0.225, 0.355)), T=((0, -0.48, 0.66), (0, -0.62, 0.615)),
       win=(0.45, 0.82), coll='Head', shape='circle', shape_scale=1.2)
-    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.355), (0, -0.345, 0.355)), T=((0, -0.62, 0.52), (0, -0.74, 0.485)), pscale=(1.22, 1.22, 1.22), tscale=(1.18, 1.18, 1.18),
+    A('Head_CTRL', 'Neck_CTRL', P=((0, -0.225, 0.355), (0, -0.345, 0.355)), T=((0, -0.62, 0.615), (0, -0.74, 0.59)), pscale=(1.22, 1.22, 1.22), tscale=(1.18, 1.18, 1.18),
       win=(0.55, 0.88), coll='Head', shape='circle', shape_scale=1.6)
 
     # ---------------- legs (left defined, right mirrored)
