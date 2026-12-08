@@ -1,70 +1,57 @@
-# Hand-off: Growth Rates, P025 3D Star Coins & Lv.4 Potion Packs (2026-12-08)
+# Hand-off: Growth Rates, P025 Farm-Bound Star Coins & Shop UI Redesign (2026-12-08)
 
 ## 1. Roblox Studio & Place Status
 - **Place Name**: `[BETA TEST] HAPPY PIG FARM`
 - **Place ID**: `117448148254928` | **Universe ID**: `10780225925`
 - **Creator User ID**: `1224025393`
-- **Saved Studio Version**: TeamCreate **Version 441** (`Saved to Roblox`)
+- **Saved Studio Version**: TeamCreate **Version 447** (`Saved to Roblox`)
 
 ---
 
 ## 2. Summary of Changes
 
 ### A. Base Growth Times by Rarity & 150% Care Speed Cap
-- Updated `game.ReplicatedStorage.Shared.Config.PigGrowthConfig`:
-  - **Common**: `8 นาที` (`AdultSeconds = 480`, `JuvenileSeconds = 180`)
-  - **Uncommon**: `20 นาที` (`AdultSeconds = 1200`, `JuvenileSeconds = 450`)
-  - **Rare**: `45 นาที` (`AdultSeconds = 2700`, `JuvenileSeconds = 1020`)
-  - **Epic**: `1 ชั่วโมง 30 นาที` (`AdultSeconds = 5400`, `JuvenileSeconds = 2025`)
-  - **Legendary**: `3 ชั่วโมง` (`AdultSeconds = 10800`, `JuvenileSeconds = 4050`)
-  - **Special**: `6 ชั่วโมง` (`AdultSeconds = 21600`, `JuvenileSeconds = 8100`)
-  - **Secret**: `12 ชั่วโมง` (`AdultSeconds = 43200`, `JuvenileSeconds = 16200`)
-  - **Limited**: `24 ชั่วโมง` (`AdultSeconds = 86400`, `JuvenileSeconds = 32400`)
-  - **`CareBands.ExcellentRate = 1.5`** (เลี้ยงดีๆ โตไวสูงสุด **150%**).
-- Updated **My Pigs (`GameHUD.lua`)** and **Pig Inspect (`PigInspectController.lua`)**:
-  - Displays remaining time to **Juvenile (วัยรุ่น)** and **Adult (โตเต็มวัย)** adjusted by current care speed rate (`Speed / โตไว %`), plus the **150%** care bonus hint (`เลี้ยงดีๆ โตไวสุด 150%`).
+- **`PigGrowthConfig`**: Common `8m` (`480s`), Uncommon `20m` (`1200s`), Rare `45m` (`2700s`), Epic `1h 30m` (`5400s`), Legendary `3h` (`10800s`), Special `6h` (`21600s`), Secret `12h` (`43200s`), Limited `24h` (`86400s`); `CareBands.ExcellentRate = 1.5` (150% max care growth).
+- **UI**: Updated `GameHUD` (`MyPigs`) and `PigInspectController` to show Juvenile & Adult remaining times and `เลี้ยงดีๆ โตไวสุด 150%`.
 
-### B. P025 (`SleighPig`) Sky-Flight 3D Star Coin Drops (`500–5,000 Coins`)
-- Created 3D Star Coin asset `SM_StarCoin3D` from `icon_13_star_coin.png`:
-  - Uploaded via Open Cloud: Model **`rbxassetid://76956218440825`** (`Approved`), Image **`rbxassetid://104764216986961`** (`Approved`).
-  - Installed at `game.ReplicatedStorage.Shared.Assets.SM_StarCoin3D` (scaled to `2.20 × 0.33 × 2.20` studs, golden finish `RGB(255, 206, 52)`).
-- Added **`game.ServerScriptService.Services.SleighCoinService`** (started in `ServerScriptService.Main`):
-  - Monitors `P025` pigs performing `PigAction == "SleighShow"` during sky flight (`t = 1.4s..9.4s`), drops coins every `1.2s` onto raycasted farm ground.
-  - Weighted random reward **500–5,000 Coins** (`Common 500–1,500`, `Medium 1,500–3,000`, `Rare 3,000–5,000`), server-validated claim (`EconomyService.AddCoins`) with `25s` lifetime.
-- Added **`game.StarterPlayer.StarterPlayerScripts.Controllers.SleighCoinController`** (started in `StarterPlayerScripts.Main`):
-  - Spawns upright spinning 3D `SM_StarCoin3D` coins with golden `PointLight` + sparkle `ParticleEmitter`.
-  - Supports walk-into auto-collect (`4.75` studs), `ProximityPrompt`, and `ClickDetector`, with floating `"+X Coins!"` / `"★ LUCKY! +X Coins!"` billboard and chime sound.
+### B. P025 (`SleighPig`) Farm-Bound Flight & Walk-Over 3D Star Coins (`100–500 Coins`)
+- **`ImportedPigSkin.lua` & `SleighCoinService.lua`**:
+  - Clamped `SleighShow` sky flight (`targetX`, `targetZ`) and dropped coin `startPos` / `landPos` strictly inside the owner's `FarmPlots` safe bounds (`[center ± (halfSize - 10)]`) so neither the sleigh nor dropped coins leave the fence.
+  - Changed coin reward range to **100–500 Coins** (`Common` 65%: `100–220`, `Medium` 25%: `221–360`, `Rare` 10%: `361–500`).
+  - Enforced **owner-only visibility & collection**: `Spawn`, `Sync`, `Collected`, and `Expire` fire only to `Players:GetPlayerByUserId(ownerId)` when `ownerId ~= 0`, and `handleClaim` + client `spawnVisualCoin` reject non-owners.
+- **`SleighCoinController.lua`**:
+  - Removed `ProximityPrompt` (`[E]`) and `ClickDetector` — players collect coins automatically by walking over them (`PICKUP_RADIUS = 5.75` studs).
 
-### C. Potions Lv.1–4 & Lv.4 Robux Shop Packs
-- Updated **`game.ReplicatedStorage.Shared.Config.ItemRegistry`**:
-  - **Lv.1 (`I004`)**: `+5 นาที` (`GrowthBoostSeconds = 300`).
-  - **Lv.2 (`I007`)**: `+20 นาที` (`GrowthBoostSeconds = 1200`).
-  - **Lv.3 (`I008`)**: `+1 ชั่วโมง` (`GrowthBoostSeconds = 3600`).
-  - **Lv.4 1 ขวด (`I009`)**: `99 R$` (`DevProductId = 3739719274`).
-  - **Lv.4 แพ็ค 3 ขวด (`I014`)**: `249 R$` (ปกติ `297 R$`, ลด `48 R$` ~16%, `~83 R$/ขวด`, ป้าย **`🔥 ขายดี`**), `DevProductId = 3741585737`, Icon **`rbxassetid://138173914863963`**.
-  - **Lv.4 แพ็ค 5 ขวด (`I015`)**: `389 R$` (ปกติ `495 R$`, ลด `106 R$` ~21%, `~78 R$/ขวด`, ป้าย **`⭐ คุ้มสุด! (เหมือนซื้อ 4 แถม 1)`**), `DevProductId = 3741586043`, Icon **`rbxassetid://134465975929293`**.
-- Updated **`FarmUpgradeAndFactoryService.lua`**, **`RobuxShopService.lua`**, **`PigMarketUI.lua`**, and **`GameHUD.lua`**:
-  - Added `GrowthBoostSeconds` support for time-based potions (`I004`/`I007`/`I008`), `GrantItemId` + `GrantQuantity` bundle granting for `I014`/`I015`, strikethrough original prices, per-bottle price display, and promotional badges.
+### C. Robux Shop Redesign (`GameHUD.lua`)
+- Rebuilt into a cozy wooden-farm frame (`ROBUX SHOP` / `ร้านค้า ROBUX`) with cream inner panel, red `×` close button, and two tabs (**`GAME PASSES` / `เกมพาส`** and **`POTIONS` / `โพชั่น`**).
+- Shows only currently active products:
+  - **Game Pass**: `VIP Farm Pass` golden highlight card (`VIP` pill) using the user-supplied VIP ticket icon (`rbxassetid://119966086694245`).
+  - **Potions**: 3-column grid featuring `I009` Lv.4 1x (`99 R$`, `rbxassetid://85051331527795`), `I014` Lv.4 3-Pack (`249 R$` vs `297 R$`, `🔥 ขายดี`, `rbxassetid://81351868588986`), `I015` Lv.4 5-Pack (`389 R$` vs `495 R$`, `⭐ คุ้มสุด! (เหมือนซื้อ 4 แถม 1)`, `rbxassetid://132935852543104`), and `I003` (`5 R$`).
+  - Wrapped Robux Shop modal construction inside a scoped `do ... end` block and attached to `screen` so `GameHUD` stays cleanly within Luau's 200-local limit.
+
+### D. NPC Farm Shop Redesign (`PigMarketUI.lua`)
+- Rebuilt into a cozy wooden-farm frame (`FARM SHOP` / `ร้านค้าฟาร์ม`) with top-left coin pill, red `×` close button, and **`PIGS` (`น้องหมู`)** / **`ITEMS` (`ไอเทม`)** tabs.
+- **`PIGS` tab 2-column layout**:
+  - **Left (~38%)**: Featured **Common Pig** card (`COMMON` pill, `🕒 8 นาที` / `🕒 8m`, golden `200 Coin` button with Coin icon after price).
+  - **Right (~62%)**: **`BREED TO UNLOCK!`** (`ผสมพันธุ์เพื่อปลดล็อก!`) card with custom 2-pigs + heart → mystery `?` pig diagram (`rbxassetid://111785760364986`) and 3x2 colored rarity pills (`UNCOMMON`, `RARE`, `EPIC`, `LEGEND`, `SPECIAL`, `SECRET`).
+- **`ITEMS` tab**: Removed Robux-only Lv.4 potions (`I009`, `I014`, `I015`) from NPC Shop so NPC Shop sells only Coin items (`I001`, `I002`, `I004`, `I007`, `I008`, `I010`, `I011`, `I012`).
 
 ---
 
 ## 3. Deliverable Assets (Mirrored in `happy-pig-farm`)
-- [`assets/ui/shop/T_Potion_Lv4_Pack3.png`](../assets/ui/shop/T_Potion_Lv4_Pack3.png) (`rbxassetid://138173914863963`)
-- [`assets/ui/shop/T_Potion_Lv4_Pack5.png`](../assets/ui/shop/T_Potion_Lv4_Pack5.png) (`rbxassetid://134465975929293`)
-- [`assets/ui/shop/qa_shop_5pack_2026-12-08.jpg`](../assets/ui/shop/qa_shop_5pack_2026-12-08.jpg)
-- [`assets/ui/shop/qa_shop_3pack_1pack_2026-12-08.jpg`](../assets/ui/shop/qa_shop_3pack_1pack_2026-12-08.jpg)
-- [`assets/ui/shop/qa_sleigh_starcoin_2026-12-08.jpg`](../assets/ui/shop/qa_sleigh_starcoin_2026-12-08.jpg)
+- [`assets/ui/shop/T_RobuxShop_VIPPass.png`](../assets/ui/shop/T_RobuxShop_VIPPass.png) (`rbxassetid://119966086694245`)
+- [`assets/ui/shop/T_Potion_Lv4_Single.png`](../assets/ui/shop/T_Potion_Lv4_Single.png) (`rbxassetid://85051331527795`)
+- [`assets/ui/shop/T_Potion_Lv4_Pack3.png`](../assets/ui/shop/T_Potion_Lv4_Pack3.png) (`rbxassetid://81351868588986`)
+- [`assets/ui/shop/T_Potion_Lv4_Pack5.png`](../assets/ui/shop/T_Potion_Lv4_Pack5.png) (`rbxassetid://132935852543104`)
+- [`assets/ui/shop/T_BreedToUnlock_Diagram.png`](../assets/ui/shop/T_BreedToUnlock_Diagram.png) (`rbxassetid://111785760364986`)
+- QA Captures:
+  - [`assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg`](../assets/ui/shop/qa_farm_shop_pigs_2026-12-08.jpg)
+  - [`assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg`](../assets/ui/shop/qa_robux_shop_vip_2026-12-08.jpg)
+  - [`assets/ui/shop/qa_robux_shop_potions_2026-12-08.jpg`](../assets/ui/shop/qa_robux_shop_potions_2026-12-08.jpg)
 
 ---
 
 ## 4. QA / Playtest Verification
-- **Studio Playtest #1 & #2**: `0` Client/Server script errors in `get_console_output` (only pre-existing Studio `TexturePack` reference warning).
-- **Verified**:
-  - `PigGrowthConfig` durations (`480s` Common .. `86400s` Limited) & `ExcellentRate = 1.5`.
-  - `P025` `SleighShow` spawned 3D Star Coins (`SleighCoinsClient`); walking onto a coin increased player `Coins` by `+782` (`1,817,086 -> 1,817,868`), upright vertical spin verified in Playtest #2.
-  - Shop Robux & Game Pass UI visually verified with 5-Pack (`389 R$`), 3-Pack (`249 R$`), and 1x (`99 R$`) cards, badges, and custom pack icons.
-
----
-
-## 5. Pending Next Steps (Creator Dashboard)
-- Verify in **Roblox Creator Dashboard** that `I009` (`3739719274`) is priced at **99 R$**, `I014` (`3741585737`) at **249 R$**, and `I015` (`3741586043`) at **389 R$**.
+- **Studio Playtest**: `0` Client/Server script errors in `get_console_output`.
+- **P025 Coins**: Verified `7` coins spawned strictly inside `Farm 1` bounds, `0` `ProximityPrompt`s, `0` `ClickDetector`s, owner-only `OwnerUserId = 1224025393`, and walk-over collection added Coins (`1,794,601 -> 1,795,831` across collected coins).
+- **Shop UIs**: Verified both `ร้านค้า ROBUX` (`เกมพาส` VIP + `โพชั่น` 3-col grid) and `ร้านค้าฟาร์ม` (`น้องหมู` 2-col Common + Breed-to-Unlock + `200 Coin`, `ไอเทม` Coin-only) visually via `screen_capture`.
