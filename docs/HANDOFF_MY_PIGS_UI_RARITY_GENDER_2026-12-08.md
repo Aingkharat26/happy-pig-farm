@@ -82,6 +82,6 @@
 - **Root Cause**: `ProximityPromptService.PromptTriggered` in `GameHUD` opened `Factory`, `Crafting`, and `FarmhouseUpgrade` modals without checking whether the prompt's `FarmId` matched `player:GetAttribute("FarmId")`, and other farms' prompts remained `Enabled = true` on the client.
 - **Edited Script**: `game.StarterPlayer.StarterPlayerScripts.UI.GameHUD`
 - **Changes**:
-  - Added `OWN_FARM_ONLY_PROMPTS` (`FactoryPrompt`, `CraftingPrompt`, `FarmhouseUpgradePrompt`), `getPromptFarmId`, `isOwnFarmPrompt`, and automatic client-side visibility sync (`syncAllOwnFarmPrompts` + `workspace.DescendantAdded` + `FarmId` attribute listener) so other players' farm prompts are disabled (`Enabled = false`) on the client.
-  - Added ownership guard + warning toast inside `PromptTriggered` for all three prompts as a second layer of protection.
-- **QA**: Verified live in Play mode (`LocalPlayer FarmId = 1`) — `FarmId=1` `FactoryPrompt` & `CraftingPrompt` are `Enabled=true`, while `FarmId=2..6` are all `Enabled=false` (0 Luau errors).
+  - Added `OWN_FARM_ONLY_PROMPTS` (`FactoryPrompt`, `CraftingPrompt`, `FarmhouseUpgradePrompt`, `OpenTroughUI`, `ActivatePigShower`), `getPromptFarmId`, `isOwnFarmPrompt`, and automatic client-side visibility sync (`syncAllOwnFarmPrompts` + `workspace.DescendantAdded` + `FarmId` attribute listener + `Enabled` property guard against server cooldown re-enable) so other players' farm prompts are hidden (`Enabled = false`) on the client.
+  - Added ownership guard + warning toast inside `PromptTriggered` for factory/crafting/farmhouse prompts and guarded `ActivatePigShower` animation trigger.
+- **QA**: Verified live in Play mode (`LocalPlayer FarmId = 1`) — `Farm 1` (`ActivatePigShower`, `CraftingPrompt`, `FactoryPrompt`, `OpenTroughUI`) are all `Enabled=true`, while `Farm 2..6` are all `Enabled=false` (0 Luau errors).
