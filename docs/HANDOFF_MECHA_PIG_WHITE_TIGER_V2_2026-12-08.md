@@ -70,8 +70,8 @@
 |---|---|
 | ชิ้นส่วนกลไก (render master) | 161 ชิ้น, 197,100 tris |
 | Armature `ARM_Mecha_Pig_WhiteTiger` | 306 bones (143 deform) |
-| Drivers | 533 ตัว (armature + วัสดุ + VFX) |
-| VFX objects | 58 ชิ้น (Energy 22, Electricity 24, Sparks 7, Trails 5) |
+| Drivers | 574 ตัว (armature + วัสดุ + VFX) |
+| VFX objects | 68 ชิ้น (Energy 31, Electricity 24, Sparks 8, Trails 5) |
 | วัสดุ | 12 แบบ (`M_Ceramic_White`, `M_Ceramic_White_Tiger_Stripes`, `M_Ice_Blue_Glow`, `M_Claw_Chrome` ฯลฯ) |
 | แอนิเมชัน | 13 actions ที่ 30 FPS |
 | ขนาดร่างหมู (TA 0) | 0.56 × 1.06 × 0.89 m (รวมหู) |

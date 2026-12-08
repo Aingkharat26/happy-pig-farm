@@ -1,12 +1,12 @@
 {
  "bones": 306,
- "drivers": 536,
+ "drivers": 574,
  "parts": 161,
  "tris": 202276,
  "vfx": {
-  "12_VFX_Energy": 22,
+  "12_VFX_Energy": 31,
   "13_VFX_Electricity": 24,
-  "14_VFX_Sparks": 7,
+  "14_VFX_Sparks": 8,
   "15_VFX_Trails": 5
  },
  "actions": {

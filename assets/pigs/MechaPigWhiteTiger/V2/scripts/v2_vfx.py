@@ -385,6 +385,334 @@ for lg in ('FL', 'FR', 'RL', 'RR'):
 g = ribbon(0.35, 0.014, Vector((0, -1, 0)), Vector((0, 0, 1)))
 obj('VFX_Run_Trail_Tail', g, '15_VFX_Trails', M_TRAIL, 'Tail_14', 'L')
 
+# ------------------------------------------------------------------ round 3 extra VFX (user: "add cool effects")
+# light pillar, hex shield lattice, rotating floor sigil, rising energy motes, energy burst, roar sonic rings, eye flares
+def vfx_mat_fx(name, color, strength, alpha_expr, props, wave=None, objcolor=False):
+    """Emission over transparency. alpha = driven factor * vertex attribute 'fade' (soft edges)
+    [* (0.3 + 0.7 * wave)] [* object colour R]. wave = (axis 'X'/'Y'/'Z', frequency, speed)."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = color
+    em.inputs['Strength'].default_value = strength
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    fac = nt.nodes.new('ShaderNodeValue')
+    fac.label = 'VFX_Alpha'
+    drive(fac.outputs[0], 'default_value', alpha_expr, props)
+    at = nt.nodes.new('ShaderNodeAttribute')
+    at.attribute_type = 'GEOMETRY'
+    at.attribute_name = 'fade'
+    cur = nt.nodes.new('ShaderNodeMath')
+    cur.operation = 'MULTIPLY'
+    nt.links.new(fac.outputs[0], cur.inputs[0])
+    nt.links.new(at.outputs['Fac'], cur.inputs[1])
+    if wave:
+        axis, freq, speed = wave
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(tc.outputs['Object'], sep.inputs[0])
+        tm = nt.nodes.new('ShaderNodeValue')
+        fc = tm.outputs[0].driver_add('default_value')
+        fc.driver.type = 'SCRIPTED'
+        fc.driver.expression = 'frame * %g' % speed
+        m1 = nt.nodes.new('ShaderNodeMath')
+        m1.operation = 'MULTIPLY_ADD'
+        m1.inputs[1].default_value = freq
+        nt.links.new(sep.outputs[axis], m1.inputs[0])
+        nt.links.new(tm.outputs[0], m1.inputs[2])
+        sn = nt.nodes.new('ShaderNodeMath')
+        sn.operation = 'SINE'
+        nt.links.new(m1.outputs[0], sn.inputs[0])
+        rng = nt.nodes.new('ShaderNodeMapRange')
+        rng.inputs['From Min'].default_value = -1.0
+        rng.inputs['To Min'].default_value = 0.3
+        nt.links.new(sn.outputs[0], rng.inputs['Value'])
+        m2 = nt.nodes.new('ShaderNodeMath')
+        m2.operation = 'MULTIPLY'
+        nt.links.new(cur.outputs[0], m2.inputs[0])
+        nt.links.new(rng.outputs[0], m2.inputs[1])
+        cur = m2
+    if objcolor:
+        oi = nt.nodes.new('ShaderNodeObjectInfo')
+        sc_ = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(oi.outputs['Color'], sc_.inputs[0])
+        m3 = nt.nodes.new('ShaderNodeMath')
+        m3.operation = 'MULTIPLY'
+        nt.links.new(cur.outputs[0], m3.inputs[0])
+        nt.links.new(sc_.outputs[0], m3.inputs[1])
+        cur = m3
+    cl = nt.nodes.new('ShaderNodeClamp')
+    nt.links.new(cur.outputs[0], cl.inputs[0])
+    nt.links.new(cl.outputs[0], mix.inputs[0])
+    try:
+        m.surface_render_method = 'BLENDED'
+    except Exception:
+        pass
+    m.use_backface_culling = False
+    return m
+
+
+def fx_obj(name, geo, fade, coll, mat, bone=None, space='T'):
+    ob = obj(name, geo, coll, mat, bone, space)
+    a = ob.data.attributes.new('fade', 'FLOAT', 'POINT')
+    a.data.foreach_set('value', fade)
+    ob.data.update()
+    return ob
+
+
+SURGE = 'min(1, e*1.3) * %s' % WIN                       # mid-transformation energy
+BURST = 'sin(3.14159*s)'                                  # shockwave pulse (end of transform, roar)
+M_PILLAR = vfx_mat_fx('M_VFX_Light_Pillar', ICE, 4.0, '0.22 * ' + SURGE, [E, T_], wave=('Z', 14.0, -0.30))
+M_SHIELD = vfx_mat_fx('M_VFX_Hex_Shield', ICE, 7.0, '(0.5 * %s + 0.15 * %s)' % (SURGE, BURST), [E, T_, SW],
+                      wave=('Z', 9.0, 0.22))
+M_SIGIL = vfx_mat_fx('M_VFX_Floor_Sigil', ICE, 8.0, 'max(0.9 * %s, 0.8 * %s)' % (SURGE, BURST), [E, T_, SW])
+M_MOTE = vfx_mat('M_VFX_Energy_Mote', WHITE_E, 12.0, '1', [])
+M_BURST = vfx_mat_fx('M_VFX_Energy_Burst', ICE, 9.0, '0.7 * (1 - s) ** 3 * min(1, s * 12) * (s > 0.01)', [SW])
+M_ROAR = vfx_mat_fx('M_VFX_Roar_Ring', ICE, 12.0, '1', [], objcolor=True)
+M_FLARE = vfx_mat_fx('M_VFX_Eye_Flare', WHITE_E, 22.0,
+                     'min(1, max(0, (t - 0.85) * 6.7)) * (0.45 + 0.25*sin(frame*0.21) + 0.6*e) + 0.9*%s' % BURST,
+                     [T_, E, SW])
+
+# light pillar: open cylinder of light rising from the floor, soft at the top, energy bands travel upward
+g, fade = L.Geo(), []
+n, rows, R0, H = 64, 12, 0.78, 2.1
+verts, faces = [], []
+for j in range(rows + 1):
+    z = H * j / rows
+    for i in range(n):
+        a = TAU * i / n
+        verts.append((math.cos(a) * R0 * 0.9, math.sin(a) * R0 * 1.25, z))
+        fade.append((1 - j / rows) ** 1.6)
+for j in range(rows):
+    for i in range(n):
+        k0, k1 = j * n + i, j * n + (i + 1) % n
+        faces.append((k0, k1, k1 + n, k0 + n))
+g.add(verts, faces)
+ob = fx_obj('VFX_Light_Pillar', g, fade, '12_VFX_Energy', M_PILLAR)
+ob.location = (0, 0.05, 0.0)
+
+# hex shield lattice: geodesic dome of thin glowing struts around the body, scanning band, flares with the shockwave
+import bmesh
+bm = bmesh.new()
+bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+edges = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges]
+bm.free()
+g, fade = L.Geo(), []
+for a, b in edges:
+    if a.z < -0.05 and b.z < -0.05:
+        continue
+    pa = Vector((a.x * 0.92, a.y * 1.38, a.z * 1.0))
+    pb = Vector((b.x * 0.92, b.y * 1.38, b.z * 1.0))
+    v, f = L.tube(tuple(pa), tuple(pb), 0.0022, n=5, cap0='flat', cap1='flat')
+    g.add(v, f)
+    fade += [min(1.0, 0.25 + max(0.0, p[2]) * 1.2) for p in v]
+ob = fx_obj('VFX_Hex_Shield', g, fade, '12_VFX_Energy', M_SHIELD)
+ob.location = (0, 0.05, 0.02)
+for ax in range(3):
+    drive(ob, 'scale', '0.85 + 0.25*t + 0.08*sin(3.14159*s)', [T_, SW], ax)
+drive(ob, 'rotation_euler', 'frame * 0.004', [], 2)
+
+# floor sigil: rotating tech rune circle (rings, spokes, circuit ticks, inner hexagon)
+g, fade = L.Geo(), []
+
+
+def flat_ring(r, w, n=128, a0=0.0, a1=TAU, gaps=0, f=1.0):
+    vv, ff = [], []
+    segs = n
+    for i in range(segs + 1):
+        a = a0 + (a1 - a0) * i / segs
+        vv += [(math.cos(a) * (r - w), math.sin(a) * (r - w), 0), (math.cos(a) * r, math.sin(a) * r, 0)]
+    for i in range(segs):
+        if gaps and (i * gaps // segs) % 2 == 1:
+            continue
+        ff.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+    o = len(g.v)
+    g.add(vv, ff)
+    fade.extend([f] * len(vv))
+
+
+flat_ring(1.05, 0.012)
+flat_ring(0.98, 0.030, gaps=24, f=0.8)
+flat_ring(0.80, 0.008)
+flat_ring(0.62, 0.018, gaps=12, f=0.9)
+flat_ring(0.42, 0.010)
+for k in range(24):                                       # radial circuit ticks
+    a = TAU * k / 24
+    r0, r1 = (0.82, 0.96) if k % 2 == 0 else (0.82, 0.90)
+    d, s_ = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+    w = 0.006
+    p = [d * r0 + s_ * w, d * r0 - s_ * w, d * r1 - s_ * w, d * r1 + s_ * w]
+    g.add([tuple(q) for q in p], [(0, 1, 2, 3)])
+    fade.extend([0.9] * 4)
+for k in range(6):                                        # inner hexagon
+    a0, a1 = TAU * k / 6, TAU * (k + 1) / 6
+    pa, pb = Vector((math.cos(a0), math.sin(a0), 0)) * 0.58, Vector((math.cos(a1), math.sin(a1), 0)) * 0.58
+    dn = (pb - pa).normalized()
+    nn = Vector((-dn.y, dn.x, 0)) * 0.006
+    g.add([tuple(pa + nn), tuple(pa - nn), tuple(pb - nn), tuple(pb + nn)], [(0, 1, 2, 3)])
+    fade.extend([1.0] * 4)
+ob = fx_obj('VFX_Floor_Sigil', g, fade, '12_VFX_Energy', M_SIGIL)
+ob.location = (0, 0.05, 0.006)
+drive(ob, 'rotation_euler', 'frame * 0.012', [], 2)
+for ax in range(2):
+    drive(ob, 'scale', '0.75 + 0.45*t + 0.25*sin(3.14159*s)', [T_, SW], ax)
+
+
+# rising energy motes (Geometry Nodes): points on a floor disc drift upward and shrink, density follows the surge
+def mote_tree():
+    name = 'GN_VFX_Motes'
+    ng = bpy.data.node_groups.get(name)
+    if ng:
+        bpy.data.node_groups.remove(ng)
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes
+    gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    dens = N.new('ShaderNodeValue')
+    drive(dens.outputs[0], 'default_value', '(%s + 0.6*%s) * 260' % (SURGE, BURST), [E, T_, SW])
+    dist = N.new('GeometryNodeDistributePointsOnFaces')
+    dist.inputs['Seed'].default_value = 11
+    ng.links.new(gi.outputs[0], dist.inputs['Mesh'])
+    ng.links.new(dens.outputs[0], dist.inputs['Density'])
+    rv = N.new('FunctionNodeRandomValue')
+    rv.data_type = 'FLOAT'
+    rv.inputs['Seed'].default_value = 3
+    tm = N.new('GeometryNodeInputSceneTime')
+    sp_ = N.new('ShaderNodeMath')
+    sp_.operation = 'MULTIPLY_ADD'                          # frame * 0.011 + random
+    sp_.inputs[1].default_value = 0.011
+    ng.links.new(tm.outputs['Frame'], sp_.inputs[0])
+    ng.links.new(rv.outputs[0], sp_.inputs[2])
+    fr = N.new('ShaderNodeMath')
+    fr.operation = 'FRACT'
+    ng.links.new(sp_.outputs[0], fr.inputs[0])
+    hz = N.new('ShaderNodeMath')
+    hz.operation = 'MULTIPLY'
+    hz.inputs[1].default_value = 1.7
+    ng.links.new(fr.outputs[0], hz.inputs[0])
+    sw_ = N.new('ShaderNodeMath')                           # sideways sway
+    sw_.operation = 'SINE'
+    m6 = N.new('ShaderNodeMath')
+    m6.operation = 'MULTIPLY'
+    m6.inputs[1].default_value = 9.0
+    ng.links.new(sp_.outputs[0], m6.inputs[0])
+    ng.links.new(m6.outputs[0], sw_.inputs[0])
+    m7 = N.new('ShaderNodeMath')
+    m7.operation = 'MULTIPLY'
+    m7.inputs[1].default_value = 0.03
+    ng.links.new(sw_.outputs[0], m7.inputs[0])
+    cmb = N.new('ShaderNodeCombineXYZ')
+    ng.links.new(m7.outputs[0], cmb.inputs['X'])
+    ng.links.new(hz.outputs[0], cmb.inputs['Z'])
+    setp = N.new('GeometryNodeSetPosition')
+    ng.links.new(dist.outputs['Points'], setp.inputs['Geometry'])
+    ng.links.new(cmb.outputs[0], setp.inputs['Offset'])
+    ico = N.new('GeometryNodeMeshIcoSphere')
+    ico.inputs['Radius'].default_value = 0.008
+    ico.inputs['Subdivisions'].default_value = 1
+    shrink = N.new('ShaderNodeMath')
+    shrink.operation = 'SUBTRACT'
+    shrink.inputs[0].default_value = 1.0
+    ng.links.new(fr.outputs[0], shrink.inputs[1])
+    iop = N.new('GeometryNodeInstanceOnPoints')
+    ng.links.new(setp.outputs[0], iop.inputs['Points'])
+    ng.links.new(ico.outputs['Mesh'], iop.inputs['Instance'])
+    ng.links.new(shrink.outputs[0], iop.inputs['Scale'])
+    sm = N.new('GeometryNodeSetMaterial')
+    sm.inputs['Material'].default_value = M_MOTE
+    ng.links.new(iop.outputs[0], sm.inputs['Geometry'])
+    ng.links.new(sm.outputs[0], go.inputs[0])
+    return ng
+
+
+g = L.Geo()
+vv, ff = [(0, 0, 0)], []
+for i in range(48):
+    a = TAU * i / 48
+    vv.append((math.cos(a) * 0.85, math.sin(a) * 1.15, 0))
+for i in range(48):
+    ff.append((0, 1 + i, 1 + (i + 1) % 48))
+g.add(vv, ff)
+ob = obj('VFX_Energy_Motes', g, '14_VFX_Sparks', M_MOTE)
+ob.location = (0, 0.05, 0.0)
+md = ob.modifiers.new('Motes', 'NODES')
+md.node_group = mote_tree()
+
+# energy burst: wire sphere that blasts outward with the shockwave (end of transformation, roar)
+bm = bmesh.new()
+bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=10, radius=1.0)
+edges = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges]
+bm.free()
+g, fade = L.Geo(), []
+for a, b in edges:
+    v, f = L.tube(tuple(a), tuple(b), 0.0022, n=4, cap0='flat', cap1='flat')
+    g.add(v, f)
+    fade += [0.35 + 0.65 * abs(p[2]) ** 0.5 for p in v]
+ob = fx_obj('VFX_Energy_Burst', g, fade, '12_VFX_Energy', M_BURST)
+ob.location = (0, 0.0, 0.5)
+for ax in range(3):
+    drive(ob, 'scale', '0.3 + 2.6 * s ** 0.5', [SW], ax)
+
+# roar sonic rings: three rings fired out of the mouth (Head_CTRL), growing and fading as they travel
+hb = S.bones['Head_CTRL']
+for k in range(3):
+    g, fade = L.Geo(), []
+    n = 64
+    vv, ff = [], []
+    for i in range(n):
+        a = TAU * i / n
+        for rr, fz in ((0.86, 0.0), (1.0, 1.0), (1.14, 0.0)):
+            vv.append((math.cos(a) * rr, 0.0, math.sin(a) * rr * 0.8))
+            fade.append(fz)
+    for i in range(n):
+        j = (i + 1) % n
+        for q in range(2):
+            ff.append((3 * i + q, 3 * i + q + 1, 3 * j + q + 1, 3 * j + q))
+    g.add(vv, ff)
+    # authored in Head_CTRL bone space (Y = forward out of the mouth); the pig rest frame maps to the tiger head
+    ob = fx_obj('VFX_Roar_Ring_%d' % (k + 1), g, fade, '12_VFX_Energy', M_ROAR, 'Head_CTRL', 'L')
+    p = 'max(0, min(1, (s - %g) * 1.8))' % (0.12 * k)
+    # delta offsets are in the rest (pig) frame: head forward = world -Y there
+    drive(ob, 'delta_location', '-(0.20 + 1.30 * %s)' % p, [SW], 1)
+    drive(ob, 'delta_location', '-0.11', [], 2)
+    for ax in range(3):
+        drive(ob, 'delta_scale', '0.12 + 0.75 * %s' % p, [SW], ax)
+    ob.color = (1, 1, 1, 1)
+    drive(ob, 'color', 'sin(3.14159 * %s) * (t > 0.95)' % p, [SW, T_], 0)
+
+# eye flares: anamorphic star streaks on the tiger eyes (crossed soft quads, visible from any angle)
+sk = bpy.data.objects['Head_Skull_Core']
+eye_slot = [i for i, s_ in enumerate(sk.material_slots) if s_.material and 'Eye' in s_.material.name]
+for side in (1, -1):
+    pts = [sk.matrix_basis @ sk.data.vertices[vi].co for pl in sk.data.polygons if pl.material_index in eye_slot
+           for vi in pl.vertices]
+    pts = [p_ for p_ in pts if p_.x * side > 0]
+    if not pts:
+        continue
+    c = sum(pts, Vector()) / len(pts)
+    c = c + Vector((0, -0.012, 0))
+    g, fade = L.Geo(), []
+    for (ax1, l1), (ax2, l2) in (((0, 0.20), (2, 0.010)), ((0, 0.20), (1, 0.010)), ((2, 0.07), (0, 0.008)),
+                                 ((2, 0.07), (1, 0.008))):
+        e1, e2 = Vector((0, 0, 0)), Vector((0, 0, 0))
+        e1[ax1], e2[ax2] = l1, l2
+        vv = [c - e1 + e2 * 0, c - e2, c + e2, c + e1, c]
+        # fan: tip-, centre-low, centre-high, tip+ ; soft at the tips
+        g.add([tuple(c - e1), tuple(c - e2), tuple(c + e1), tuple(c + e2)], [(0, 1, 2, 3)])
+        fade += [0.0, 1.0, 0.0, 1.0]
+    v, f = L.superellipsoid(0.016, 0.016, 0.016, 2.0, 2.0, 10, 6)
+    g.add([tuple(Vector(q) + c) for q in v], f)
+    fade += [1.0] * len(v)
+    fx_obj('VFX_Eye_Flare_%s' % ('L' if side > 0 else 'R'), g, fade, '12_VFX_Energy', M_FLARE, 'Head_CTRL', 'P')
+
 # mechanism tidy: the pig back light strip slides down into the spine channel as the saddle halves open
 strip = bpy.data.objects['FX_Pig_Back_Light_Strip']
 drive(strip, 'delta_location', '-0.095 * min(1, max(0, (t - 0.15) / 0.5))', [T_], 2)
