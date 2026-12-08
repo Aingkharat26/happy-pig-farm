@@ -23,3 +23,14 @@
 
 ## Pending Next Steps
 - Save / Publish place in Roblox Studio when ready to push live.
+
+---
+
+## Follow-up: Pig Inspect UI Cleanup & Click-to-Rename
+- **Edited Script**: `game.StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`
+- **Changes**:
+  1. Hid redundant top-right language toggle (`head.Language`) and expanded `head.PigName` / `head.Breed` width.
+  2. Removed `DragHint` (`ลากเพื่อหมุนดูรอบตัว 360°`) and hid `portrait.Rotate` (`หมุน`) button; expanded `portrait.Stage` full-width across the bottom of the 3D portrait (360° drag rotation still works directly on the portrait).
+  3. Removed the idle hint message (`กดปุ่มดูแลด้านล่าง หรือลากหมูเพื่อหมุนดู 360°`) on non-Status tabs and hid the separate blue `detail.Rename` (`เปลี่ยนชื่อ`) button.
+  4. Added click-to-rename (`openRenameDialog`) directly on **both** the header pig name (`head.PigName` via `NameRenameBtn`) and the **ชื่อหมู (Name)** info tile (`ClickToRename`, with hover highlight) when `record.CanRename == true`.
+- **QA**: Verified in Play mode (0 Luau errors); fixed initial missing-glyph `✎` character on the Name tile so all text renders cleanly in `GothamBold`.
