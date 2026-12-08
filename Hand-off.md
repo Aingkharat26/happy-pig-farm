@@ -1,5 +1,34 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-09 — หมูใหม่ P027 Celestial Star Princess Pig (Blender, รอผู้ใช้ดู render)
+รายละเอียดเต็ม: [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
+
+- **สิ่งที่เปลี่ยน**
+  - สร้างหมู Special ตัวใหม่ **P027** (P027–P029 ว่าง) ด้วยสคริปต์ Blender ทั้งหมด
+  - ตัวหมู: ผิวกาแล็กซี่ + ละอองดาวทอง, เส้นกลุ่มดาวเรืองแสง, ดาวหน้าผาก
+  - เครื่องประดับ: มงกุฎดาวคริสตัล + สร้อยมุก, ปกลูกไม้ + จี้พระจันทร์, กำไลกีบทองลายดาว
+  - VFX aura แยก collection (`P027_VFX_Aura`) เปิด/ปิดได้: วงโคจร 3 วง, ดาวเคราะห์คริสตัล, ดาวลอย, ละอองดาว, ดาวตก, วงเวทย์บนพื้น — วนลูป 5 วิ
+  - Game version 5 mesh, bake texture แล้ว
+    - Body 14,991 tris / Glow 5,050 / Tiara 7,532 / Collar 13,994 / Cuffs 6,000
+    - export FBX + GLB ที่ `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\export\`
+- **ตำแหน่ง**
+  - ต้นฉบับ: `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\`
+  - repo: `assets/pigs/CelestialStarPrincess/` (scripts, renders, sheets, textures, video; ไม่มี .blend/.fbx/.glb ตาม .gitignore)
+  - **ยังไม่ได้ import เข้า Roblox Studio** (ผู้ใช้ขอดู render ก่อน)
+- **Asset ID**: ยังไม่มี (ยังไม่อัปโหลด)
+- **สำรองไว้**: ไม่ได้แก้ไฟล์เดิมใด ๆ, .blend สร้างใหม่ได้จากสคริปต์
+- **ทดสอบแล้ว**
+  - build จาก scene ว่างสำเร็จ
+  - render พรีวิว 3 รอบ แล้วแก้สี / แสง / หู / มงกุฎ / VFX
+  - render จริง Cycles 8 ภาพ + reference sheet + วิดีโอ loop
+  - render game mesh ตรวจ bake แล้ว (แก้ทองที่ bake ออกมาดำ)
+- **ค้าง**
+  - รอผู้ใช้อนุมัติดีไซน์
+  - ยังไม่มีริก/แอนิเมชันเกม
+  - ยังไม่ตัดสินใจ tier "Special" ใน `PigBreedRegistry`
+  - ยังไม่ได้ทำ installer Roblox
+- **ทำต่อ**: ดูคำสั่งในหัวข้อ "วิธีทำต่อ" ของ hand-off เต็ม
+
 ## 2026-12-09 — เสียง + VFX ตอนโชว์ของหมู Limited (P023 / P025 / P030)
 รายละเอียดเต็ม (asset ID ทุกเสียง, เวลาแต่ละจังหวะ): [docs/HANDOFF_LIMITED_PIGS_FX_SFX_2026-12-09.md](docs/HANDOFF_LIMITED_PIGS_FX_SFX_2026-12-09.md)
 
