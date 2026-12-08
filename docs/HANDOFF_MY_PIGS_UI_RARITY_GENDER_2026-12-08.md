@@ -64,3 +64,14 @@
   1. Upgraded `♂` / `♀` symbols in **My Pigs** (`TextSize = 34`) and **Breeding Dialog** (`TextSize = 32`) to `Enum.Font.GothamBlack` with a same-color contextual `UIStroke` (`1.3px`) so the glyphs render thick, bold, and immediately readable.
   2. Added `HeadSex` (`TextSize = 36`, `GothamBlack`, vivid blue/pink with dark-wood `2.4px` stroke) directly in front of `head.PigName` in the **Pig Inspect** header, automatically shifting `head.PigName` and hiding cleanly for genderless pigs.
 - **QA**: Visually verified both **My Pigs** and **Pig Inspect** in Play mode — bold symbols aligned cleanly with zero errors.
+
+---
+
+## Follow-up: Unified Bold Thai Typography & Crisp Button Text Outlines Across All UI Scripts
+- **Root Cause**: `Enum.Font.FredokaOne` lacks Thai bold glyphs (falling back to thin regular Thai), and `makeBtn`/`polishSmallBtn` in `GameHUD`, `makeButton` in `PigMarketUI`, and `makeBtn` in `RewardsAndAdminUI` used faint (`0.6px`, `0.48` transparency) or missing contextual text strokes.
+- **Edited Scripts**:
+  - `game.StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`makeBtn`, `polishSmallBtn`, and all 36 `FredokaOne` -> `GothamBlack`)
+  - `game.StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` (`makeButton` contextual `TextOutline` `1.6px` + all 11 `FredokaOne` -> `GothamBlack`)
+  - `game.StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` (`makeBtn` stroke upgraded to `1.6px` opaque + all 10 `FredokaOne` -> `GothamBlack`)
+  - `game.StarterPlayer.StarterPlayerScripts.UI.PigCareHUD` (all 12 `FredokaOne` -> `GothamBlack`)
+- **QA**: Visually verified **My Pigs** in Play mode — all Thai tabs, buttons, and titles now render crisp and bold with clean dark outlines and 0 Luau errors.
