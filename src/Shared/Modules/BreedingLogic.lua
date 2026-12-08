@@ -1,0 +1,220 @@
+--!strict
+-- ReplicatedStorage.Shared.Modules.BreedingLogic
+-- ระบบคำนวณและสุ่มระดับความหายากของลูกหมู (Pig Breeding System)
+-- * รัน RollPigRarity ฝั่ง Server เพื่อป้องกันการโกง และแชร์ GetChances / GetPotionInfo ให้ฝั่ง UI แสดงผลแบบเรียลไทม์ *
+
+local BreedingLogic = {}
+
+-- ============================================================================
+-- [1] ส่วนตั้งค่าสมดุลเกม (CONFIG) - ปรับจูนตัวเลขทั้งหมดได้จากตรงนี้
+-- ============================================================================
+
+-- ลำดับระดับหมูจากต่ำไปสูง (กฎเหล็ก: ห้ามใส่ "Limited" ในตารางสุ่มนี้เด็ดขาด — Limited หาได้จากอีเวนต์เท่านั้น)
+local RARITY_ORDER: { string } = {
+	"Common",
+	"Uncommon",
+	"Rare",
+	"Epic",
+	"Legend",
+	"Special",
+	"Secret",
+}
+
+-- น้ำหนักพื้นฐานในการสุ่มลูกหมู (Base Weights)
+local BASE_WEIGHTS: { [string]: number } = {
+	Common = 65,
+	Uncommon = 24,
+	Rare = 8,
+	Epic = 2.3,
+	Legend = 0.5,
+	Special = 0.15,
+	Secret = 0.05,
+}
+
+-- กลุ่มระดับที่จะได้รับตัวคูณโชค (Luck Multiplier)
+local BOOSTED_RARITIES: { [string]: boolean } = {
+	Rare = true,
+	Epic = true,
+	Legend = true,
+	Special = true,
+	Secret = true,
+}
+
+-- คะแนนยีนของพ่อแม่หมูแต่ละระดับ (Gene Scores)
+local GENE_SCORES: { [string]: number } = {
+	Common = 0,
+	Uncommon = 10,
+	Rare = 25,
+	Epic = 50,
+	Legend = 90,
+	Special = 150,
+	Secret = 250,
+}
+
+-- ข้อมูลน้ำยายีน (Gene Potions Config) สำหรับคำนวณโบนัสและแสดงผลบน UI / Shop / Tooltip
+local POTIONS: { [number]: { Name: string, BonusScore: number, LuckPercentText: string, Description: string } } = {
+	[0] = {
+		Name = "None",
+		BonusScore = 0,
+		LuckPercentText = "+0%",
+		Description = "ไม่ใช้น้ำยายีน (โอกาสปกติ)",
+	},
+	[1] = {
+		Name = "Gene Potion Lv.1",
+		BonusScore = 15,
+		LuckPercentText = "+30% Rare Luck",
+		Description = "เพิ่มโอกาสได้หมูระดับ Rare – Secret ขึ้น +30% (1.3 เท่า) สำหรับการผสมพันธุ์ 1 ครั้ง",
+	},
+	[2] = {
+		Name = "Gene Potion Lv.2",
+		BonusScore = 35,
+		LuckPercentText = "+70% Rare Luck",
+		Description = "เพิ่มโอกาสได้หมูระดับ Rare – Secret ขึ้น +70% (1.7 เท่า) สำหรับการผสมพันธุ์ 1 ครั้ง",
+	},
+	[3] = {
+		Name = "Gene Potion Lv.3",
+		BonusScore = 70,
+		LuckPercentText = "+140% Rare Luck",
+		Description = "เพิ่มโอกาสได้หมูระดับ Rare – Secret ขึ้น +140% (2.4 เท่า) สำหรับการผสมพันธุ์ 1 ครั้ง",
+	},
+}
+
+-- ตัวแปรตั้งค่าสูตรตัวคูณโชค
+local LUCK_SCORE_DIVISOR = 50        -- ตัวหารคะแนนรวม (1 + totalScore / 50)
+local LUCKY_PASS_MULTIPLIER = 1.5    -- ตัวคูณพิเศษสำหรับผู้เล่นที่มี Lucky Pass
+local MAX_LUCK_MULTIPLIER = 10       -- เพดานตัวคูณโชคสูงสุด (ไม่เกิน 10 เท่า)
+local DEFAULT_RARITY = "Common"      -- ค่าเริ่มต้นปลอดภัยเมื่อส่ง Rarity ผิด
+local DEFAULT_POTION_LEVEL = 0       -- ค่าเริ่มต้นปลอดภัยเมื่อส่ง Potion Level ผิด
+
+-- ============================================================================
+-- [2] ฟังก์ชันตรวจสอบความถูกต้อง (Validation) และคำนวณภายใน
+-- ============================================================================
+
+local rng = Random.new()
+
+-- ตรวจสอบชื่อระดับหมู ห้ามเป็น Limited และต้องมีอยู่ในตาราง BASE_WEIGHTS
+local function validateRarity(rarityInput: any, label: string): string
+	if type(rarityInput) ~= "string" then
+		warn(("[BreedingLogic] %s ไม่ใช่ string (%s) -> fallback เป็น '%s'"):format(label, typeof(rarityInput), DEFAULT_RARITY))
+		return DEFAULT_RARITY
+	end
+	if rarityInput == "Limited" then
+		warn(("[BreedingLogic] %s เป็น 'Limited' ซึ่งห้ามใช้ในระบบสุ่มผสมพันธุ์ -> fallback เป็น '%s'"):format(label, DEFAULT_RARITY))
+		return DEFAULT_RARITY
+	end
+	if BASE_WEIGHTS[rarityInput] == nil or GENE_SCORES[rarityInput] == nil then
+		warn(("[BreedingLogic] ไม่พบระดับ '%s' สำหรับ %s -> fallback เป็น '%s'"):format(rarityInput, label, DEFAULT_RARITY))
+		return DEFAULT_RARITY
+	end
+	return rarityInput
+end
+
+-- ตรวจสอบระดับน้ำยายีน (ต้องเป็นจำนวนเต็ม 0 ถึง 3)
+local function validatePotionLevel(levelInput: any): number
+	if type(levelInput) ~= "number" then
+		if levelInput ~= nil then
+			warn(("[BreedingLogic] potionLevel ไม่ใช่ตัวเลข (%s) -> fallback เป็น %d"):format(typeof(levelInput), DEFAULT_POTION_LEVEL))
+		end
+		return DEFAULT_POTION_LEVEL
+	end
+	local floored = math.floor(levelInput)
+	if floored ~= levelInput or floored < 0 or floored > 3 then
+		warn(("[BreedingLogic] potionLevel (%s) อยู่นอกช่วง 0-3 -> fallback เป็น %d"):format(tostring(levelInput), DEFAULT_POTION_LEVEL))
+		return DEFAULT_POTION_LEVEL
+	end
+	return floored
+end
+
+-- คำนวณตัวคูณโชคและตารางน้ำหนักสุ่มใหม่ตามสูตร 5 ขั้นตอน
+local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLevel: any, hasLuckyPass: any): ({ [string]: number }, number)
+	local p1 = validateRarity(parent1Rarity, "parent1Rarity")
+	local p2 = validateRarity(parent2Rarity, "parent2Rarity")
+	local pLevel = validatePotionLevel(potionLevel)
+	local luckyPass = (hasLuckyPass == true)
+
+	-- ขั้นที่ 1: หาค่าเฉลี่ยคะแนนยีนของพ่อแม่หมู
+	local avgParentScore = (GENE_SCORES[p1] + GENE_SCORES[p2]) / 2
+
+	-- ขั้นที่ 2: บวกคะแนนโบนัสจากน้ำยายีน
+	local potionData = POTIONS[pLevel] or POTIONS[DEFAULT_POTION_LEVEL]
+	local totalScore = avgParentScore + potionData.BonusScore
+
+	-- ขั้นที่ 3: คำนวณตัวคูณโชคพื้นฐาน
+	local luckMultiplier = 1 + (totalScore / LUCK_SCORE_DIVISOR)
+
+	-- ขั้นที่ 4: คูณเพิ่ม 1.5 เท่าถ้ามี Lucky Pass แล้วล็อกเพดานสูงสุดไม่ให้เกิน 10
+	if luckyPass then
+		luckMultiplier *= LUCKY_PASS_MULTIPLIER
+	end
+	luckMultiplier = math.min(luckMultiplier, MAX_LUCK_MULTIPLIER)
+
+	-- ขั้นที่ 5: คำนวณน้ำหนักสุ่มใหม่ของแต่ละระดับ
+	local weights: { [string]: number } = {}
+	local totalWeight = 0
+	for _, rarityName in ipairs(RARITY_ORDER) do
+		local baseW = BASE_WEIGHTS[rarityName]
+		local finalW = if BOOSTED_RARITIES[rarityName] then (baseW * luckMultiplier) else baseW
+		weights[rarityName] = finalW
+		totalWeight += finalW
+	end
+
+	return weights, totalWeight
+end
+
+-- ============================================================================
+-- [3] ฟังก์ชันสาธารณะ (Public API)
+-- ============================================================================
+
+-- 1) สุ่มระดับลูกหมู 1 ตัว (แนะนำให้เรียกใช้ฝั่ง Server เท่านั้นเพื่อป้องกันการโกง)
+function BreedingLogic.RollPigRarity(
+	parent1Rarity: string,
+	parent2Rarity: string,
+	potionLevel: number?,
+	hasLuckyPass: boolean?
+): string
+	local weights, totalWeight = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass)
+
+	-- ขั้นที่ 6: Weighted Random สุ่มหาระดับลูกหมู 1 ตัว
+	local roll = rng:NextNumber() * totalWeight
+	local cumulative = 0
+	for _, rarityName in ipairs(RARITY_ORDER) do
+		cumulative += weights[rarityName]
+		if roll <= cumulative then
+			return rarityName
+		end
+	end
+
+	return DEFAULT_RARITY
+end
+
+-- 2) คืนค่าตารางเปอร์เซ็นต์โอกาสออกจริงของแต่ละระดับ (ทศนิยม 2 ตำแหน่ง) สำหรับโชว์บนหน้า UI แบบเรียลไทม์
+function BreedingLogic.GetChances(
+	parent1Rarity: string,
+	parent2Rarity: string,
+	potionLevel: number?,
+	hasLuckyPass: boolean?
+): { [string]: number }
+	local weights, totalWeight = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass)
+	local chances: { [string]: number } = {}
+
+	for _, rarityName in ipairs(RARITY_ORDER) do
+		local pct = (weights[rarityName] / totalWeight) * 100
+		-- ปัดเศษเป็นทศนิยม 2 ตำแหน่ง
+		chances[rarityName] = math.floor(pct * 100 + 0.5) / 100
+	end
+
+	return chances
+end
+
+-- 3) คืนค่าข้อมูลน้ำยายีน (Name, LuckPercentText, Description) สำหรับแสดงใน Shop และ Tooltip
+function BreedingLogic.GetPotionInfo(potionLevel: number?): { Name: string, LuckPercentText: string, Description: string }
+	local validLevel = validatePotionLevel(potionLevel)
+	local info = POTIONS[validLevel] or POTIONS[DEFAULT_POTION_LEVEL]
+	return {
+		Name = info.Name,
+		LuckPercentText = info.LuckPercentText,
+		Description = info.Description,
+	}
+end
+
+return BreedingLogic
