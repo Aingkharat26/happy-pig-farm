@@ -1,17 +1,17 @@
-# Hand-off Log: P025 Coin Drop Lifetime 60 Seconds (`2026-12-08`)
+# Hand-off Log: P025 Coin Drop Lifetime 20 Seconds (`2026-12-08`)
 
 ## 1. สถานะ Place / Studio
 - **Place:** `[BETA TEST] HAPPY PIG FARM` (`placeId: 117448148254928`, `universeId: 10780225925`)
-- **TeamCreate Version:** ล่าสุดหลังบันทึก (`Saved to Roblox`)
+- **TeamCreate Version:** `463` (`Saved to Roblox`)
 
 ## 2. สรุปการเปลี่ยนแปลง
-- ปรับระยะเวลาเก็บเหรียญดาวจากหมู `P025` (`Christmas Magic Sleigh Pig`) จากเดิม `25` วินาที เป็น **`60` วินาที (1 นาที)** หากไม่เก็บภายใน 1 นาทีเหรียญจะหายไป:
+- ปรับระยะเวลาเก็บเหรียญดาวจากหมู `P025` (`Christmas Magic Sleigh Pig`) เป็น **`20` วินาที** (จากเดิม 25s → ทดลอง 60s → สรุปที่ 20s เพื่อสมดุลกับการแสดง `SleighShow` 11 วินาที):
   1. `ServerScriptService.Services.SleighCoinService`:
-     - เปลี่ยน `COIN_LIFETIME = 25.0` → **`COIN_LIFETIME = 60.0`**
-     - อัปเดตคอมเมนต์ประกอบเป็น `60s`
+     - เปลี่ยน `COIN_LIFETIME` → **`COIN_LIFETIME = 20.0`**
+     - อัปเดตคอมเมนต์ประกอบเป็น `20s`
   2. `StarterPlayer.StarterPlayerScripts.Controllers.SleighCoinController`:
-     - เปลี่ยนค่า fallback `ExpiresAt` จาก `+ 25` → **`+ 60`** วินาที
+     - เปลี่ยนค่า fallback `ExpiresAt` → **`+ 20`** วินาที
 
 ## 3. ผลตรวจสอบ (QA)
-- ตรวจสอบ `SleighCoinService` และ `SleighCoinController` ใน Studio (`execute_luau`) ยืนยันค่า `COIN_LIFETIME = 60.0` และ fallback `+ 60` ครบถ้วน
-- บันทึก Place ขึ้น Roblox Cloud แล้ว
+- ตรวจสอบ `SleighCoinService` และ `SleighCoinController` ใน Studio (`execute_luau`) ยืนยันค่า `COIN_LIFETIME = 20.0` และ fallback `+ 20` ครบถ้วน
+- บันทึก Place ขึ้น Roblox Cloud แล้ว (`TeamCreate Version 463`)
