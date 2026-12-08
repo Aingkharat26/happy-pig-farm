@@ -53,3 +53,14 @@
   3. Restyled `GenePanel` from harsh dark navy to Cozy Valley soft lavender/cream cards matching the rest of the UI.
   4. Redesigned partner rows (`68px` height, auto-sorted with eligible partners first): bare blue `♂` / pink `♀` gender symbol, 2-line left-aligned hierarchy (`Name • Breed (Stars)` + `Power • ★ • Gen • Health`), rarity-colored border/background for eligible mates, clean right-hand status pill (`พร้อมผสม` / `✓ เลือกแล้ว` / reason), and high-contrast green selection styling.
 - **QA**: Visually verified in Play mode (`BreedDialog`) — zero Luau errors, crisp hierarchy and Cozy Valley theme consistency.
+
+---
+
+## Follow-up: Larger & Bolder Gender Symbols Across All Screens + Pig Inspect Header
+- **Edited Scripts**:
+  - `game.StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`addPigCardTitle`)
+  - `game.StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController` (`HeadSex` in header + `Sex` in `BreedDialog` partner rows)
+- **Changes**:
+  1. Upgraded `♂` / `♀` symbols in **My Pigs** (`TextSize = 34`) and **Breeding Dialog** (`TextSize = 32`) to `Enum.Font.GothamBlack` with a same-color contextual `UIStroke` (`1.3px`) so the glyphs render thick, bold, and immediately readable.
+  2. Added `HeadSex` (`TextSize = 36`, `GothamBlack`, vivid blue/pink with dark-wood `2.4px` stroke) directly in front of `head.PigName` in the **Pig Inspect** header, automatically shifting `head.PigName` and hiding cleanly for genderless pigs.
+- **QA**: Visually verified both **My Pigs** and **Pig Inspect** in Play mode — bold symbols aligned cleanly with zero errors.
