@@ -5,6 +5,7 @@ local bindMechaTiger: (Model, {[string]: Bone}) -> any
 local PigKeyframeTrack = require(script.Parent.PigKeyframeTrack)
 local Looks = require(script.Parent.Parent.Config.PigGrowthConfig).Looks
 local Registry = require(script.Parent.Parent.Config.PigBreedRegistry)
+local ShowFX = require(script.Parent.PigShowFX) -- [Limited FX+SFX 2026-12-09] เสียง + VFX ตอนโชว์ (ตั้งค่าที่ Config.PigShowFXConfig)
 local Workspace = game:GetService("Workspace")
 local KeyframeSequenceProvider = game:GetService("KeyframeSequenceProvider")
 local registeredIds: {[KeyframeSequence]: string} = setmetatable({}, {__mode = "k"})
@@ -1342,6 +1343,7 @@ function Skin.Reset(skin)
             for _, b in ipairs(mt.fx.trails) do b.Enabled = false end
         end
         updateAeroExhaust(skin, nil)
+        ShowFX.Reset(skin) -- [Limited FX+SFX 2026-12-09]
         for _, bone in pairs(skin.bones) do
             bone.Transform = CFrame.identity
         end
@@ -1453,14 +1455,17 @@ function Skin.Step(skin, clip, pose, speed, time, dt, seed, level)
         local effectiveClip = if moving and not run and clip == "Idle" then "Walk" else clip
         if skin.sleigh then
             stepSleigh(skin, effectiveClip, speed, time, dt)
+            ShowFX.Step(skin, dt) -- [Limited FX+SFX 2026-12-09]
             return
         end
         if skin.mechaTiger then
             if skin.mechaTiger.v2 then
                 stepMechaTigerV2(skin, effectiveClip, speed, time, dt)
+                ShowFX.Step(skin, dt) -- [Limited FX+SFX 2026-12-09]
                 return
             end
             stepMechaTiger(skin, effectiveClip, speed, time, dt)
+            ShowFX.Step(skin, dt) -- [Limited FX+SFX 2026-12-09]
             return
         end
         if next(skin.tracks) then
@@ -1495,6 +1500,7 @@ function Skin.Step(skin, clip, pose, speed, time, dt, seed, level)
             local activeTrack = skin.currentTrack
             if type(activeTrack) == "table" then activeTrack:Step(dt) end
             if isAero then updateAeroExhaust(skin, skin.currentName) end
+            ShowFX.Step(skin, dt) -- [Limited FX+SFX 2026-12-09]
             return
         end
         -- Procedural Bone fallback (works even in published live servers without uploaded Animation IDs!)
