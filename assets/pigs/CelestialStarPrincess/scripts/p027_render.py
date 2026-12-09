@@ -33,7 +33,7 @@ vl = scn.view_layers[0]
 # camera presets: (location, target, lens, ortho_scale or None, vfx on?)
 TGT = Vector((0, -0.05, 0.62))
 CAMS = {
-    "beauty": ((-2.55, -3.55, 1.55), (0.0, -0.08, 0.70), 50, None, True),
+    "beauty": ((-2.75, -3.85, 1.65), (0.05, -0.05, 0.78), 45, None, True),
     "beauty_far": ((-3.2, -4.4, 1.9), (0.0, 0.0, 0.62), 45, None, True),
     "front": ((0, -6, 0.62), (0, 0, 0.62), 0, 1.45, False),
     "side": ((6, 0, 0.62), (0, 0, 0.62), 0, 1.45, False),
@@ -106,7 +106,7 @@ def setup_comp():
         rl = ng.nodes.new("CompositorNodeRLayers")
         gl = ng.nodes.new("CompositorNodeGlare")
         out = ng.nodes.new("NodeGroupOutput")
-        for k, v in (("Type", "Bloom"), ("Threshold", 0.9), ("Strength", 0.55), ("Size", 0.6)):
+        for k, v in (("Type", "Bloom"), ("Threshold", 0.9), ("Strength", 0.85), ("Size", 0.6)):
             if k in gl.inputs:
                 try:
                     gl.inputs[k].default_value = v

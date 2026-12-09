@@ -18,8 +18,8 @@
   "roblox": "Material Neon, Color (255,190,90)"
  },
  "Tiara": {
-  "tris": 7532,
-  "verts": 3914,
+  "tris": 7372,
+  "verts": 3830,
   "texture": 1024,
   "bake": "{'FINISHED'}",
   "maps": [
@@ -53,32 +53,18 @@
    "T_P027_Cuffs_Emissive.png"
   ]
  },
- "VFX": {
-  "P027_GameVFX_Ring_A": 2560,
-  "P027_GameVFX_Ring_B": 2560,
-  "P027_GameVFX_Ring_C": 2560,
-  "P027_GameVFX_MagicCircle": 4000,
-  "P027_GameVFX_ShootingStarTrail": 640,
-  "P027_GameVFX_ShootingStarHead": 20,
-  "P027_GameVFX_Planet_A_planet_lav": 960,
-  "P027_GameVFX_Planet_B_planet_blue": 960,
-  "P027_GameVFX_Planet_B_planet_pink": 960,
-  "P027_GameVFX_Planet_C_planet_mint": 960,
-  "P027_GameVFX_StarPlanet_A": 20
- },
  "files": {
-  "P027_Game_Body.fbx": 1273580,
-  "P027_Game_Glow.fbx": 180204,
-  "P027_Game_Tiara.fbx": 751404,
-  "P027_Game_Collar.fbx": 1382316,
+  "P027_Game_Body.fbx": 1285164,
+  "P027_Game_Glow.fbx": 180300,
+  "P027_Game_Tiara.fbx": 749916,
+  "P027_Game_Collar.fbx": 1385964,
   "P027_Game_Cuffs.fbx": 275884,
-  "P027_CelestialStarPrincess_Game.fbx": 3810764,
-  "P027_CelestialStarPrincess_VFXKit.fbx": 362924,
-  "P027_CelestialStarPrincess_Game.glb": 3661924
+  "P027_CelestialStarPrincess_Game.fbx": 3824588,
+  "P027_CelestialStarPrincess_Game.glb": 3671556
  },
  "body_dims_m": [
   0.8,
   1.493,
-  1.194
+  1.155
  ]
 }

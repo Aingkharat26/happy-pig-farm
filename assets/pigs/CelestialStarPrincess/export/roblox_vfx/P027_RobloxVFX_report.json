@@ -1,0 +1,25 @@
+{
+ "tris": {
+  "P027_RVFX_RingGold": 1152,
+  "P027_RVFX_RingThin": 960,
+  "P027_RVFX_Planet": 360,
+  "P027_RVFX_PlanetCoreStar": 20,
+  "P027_RVFX_PlanetCoreSwirl": 340,
+  "P027_RVFX_Star": 20,
+  "P027_RVFX_ConstellationCluster": 164,
+  "P027_RVFX_ShootingStarTrail": 288,
+  "P027_RVFX_GroundCircle": 586
+ },
+ "files": {
+  "P027_RobloxVFX_Meshes.fbx": 4060,
+  "P027_RVFX_RingGold.fbx": 44204,
+  "P027_RVFX_RingThin.fbx": 39644,
+  "P027_RVFX_Planet.fbx": 22924,
+  "P027_RVFX_PlanetCoreStar.fbx": 15692,
+  "P027_RVFX_PlanetCoreSwirl.fbx": 24492,
+  "P027_RVFX_Star.fbx": 15676,
+  "P027_RVFX_ConstellationCluster.fbx": 19372,
+  "P027_RVFX_ShootingStarTrail.fbx": 21116,
+  "P027_RVFX_GroundCircle.fbx": 27084
+ }
+}

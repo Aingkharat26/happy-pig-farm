@@ -1,5 +1,50 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-09 — P027 รอบ 2: เอฟเฟคแสง + Aura ตามภาพ concept ใหม่ + Roblox VFX kit (รอผู้ใช้ดู)
+รายละเอียดเต็ม: หัวข้อ "รอบ 2" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
+
+- **สิ่งที่เปลี่ยน**
+  - ดีไซน์
+    - หูทั้ง 2 ข้างพับไปข้างหน้าแล้วห้อยลง
+    - มงกุฎอยู่กลางหัว
+    - หางขดใหญ่ มองเห็นชัด
+    - ชมพูในหูขอบเนียน
+    - กำไลใน game ไม่เรืองแสงเกินแล้ว
+  - Aura ใหม่ตามภาพ
+    - วงโคจรทอง 3 วง + วงลาเวนเดอร์ 1 วง
+    - ดาวเคราะห์คริสตัลมีดาว/เกลียวทองข้างใน
+    - ละอองดาวตามวง, กลุ่มดาว 4 กลุ่ม, ดาวตก
+    - glow อุ่นรอบตัว + ไฟทองเต้น, วงแสงบนพื้น
+    - bloom แรงขึ้น
+  - Roblox VFX kit (ยังไม่ import)
+    - mesh วง / ดาวเคราะห์ / ดาว / กลุ่มดาว / หางดาวตก / วงพื้น (ทุกชิ้นต่ำกว่า 1,200 tris)
+    - sprite 7 ไฟล์ (ประกาย, ดาว, ละออง, flipbook 4x4, trail, decal วงเวทย์, glow)
+    - สคริปต์แผน `roblox/P027_AuraController.lua` (PointLight + ParticleEmitter 3 ตัว + หมุนวงฝั่ง client)
+  - render ใหม่ทั้งหมด + reference sheet + วิดีโอ loop
+  - game re-bake: Body 14,991 / Glow 5,050 / Tiara 7,372 / Collar 13,994 / Cuffs 6,000 tris
+- **ตำแหน่ง**
+  - ต้นฉบับ: `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\` (VFX kit อยู่ที่ `export\roblox_vfx\`)
+  - repo: `assets/pigs/CelestialStarPrincess/` (renders, sheets, videos, scripts, `roblox/`, `export/roblox_vfx/textures/`)
+  - **ยังไม่ได้ import เข้า Studio**
+- **Asset ID**: ยังไม่มี (sprite ยังไม่อัปโหลด, `TEX` ในสคริปต์ยังเป็น 0)
+- **สำรองไว้**
+  - ผลงานรอบ 1 อยู่ที่ `P027_CelestialStarPrincess\backup\round1_2026-12-09\`
+  - ใน git ดูได้ที่ commit `1e1968c`
+- **ทดสอบแล้ว**
+  - build ใหม่จาก scene ว่าง
+  - render Cycles 8 ภาพ ตรวจด้วยตาแล้ว
+  - bake game ใหม่ + render ตรวจ
+  - export VFX kit สำเร็จ
+  - ยังไม่ได้ทดสอบใน Roblox
+- **ค้าง**
+  - รอผู้ใช้อนุมัติ
+  - อัปโหลด sprite + ใส่ asset id
+  - ติดตั้ง VFX ใน Studio
+  - ริก/แอนิเมชัน
+  - tier Special
+  - glow รอบตัวทำให้ผิวขุ่นเล็กน้อย ปรับได้ใน `rim_glow_mat()`
+- **ทำต่อ**: ดูแผนติดตั้ง Roblox (instance tree, ตาราง emitter, ค่าแสง) ใน hand-off เต็ม
+
 ## 2026-12-09 — หมูใหม่ P027 Celestial Star Princess Pig (Blender, รอผู้ใช้ดู render)
 รายละเอียดเต็ม: [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
 

@@ -260,8 +260,9 @@ for part, (names, budget, size) in PARTS.items():
         alpha = img_np(img)[..., 0].copy()
         restore(u)
         emi_l = np.clip(emi[..., :3], 0, None)
-        e_mask = np.clip(emi_l.max(axis=2) / max(1e-6, np.percentile(emi_l.max(axis=2), 99.7)), 0, 1)
-        colour = np.clip(col[..., :3] + emi_l * 0.35, 0, 1)
+        # absolute scale (emission 3.0 -> mask 1): gold trim (0.15) stays dark, stars/stardust (7-9) glow
+        e_mask = np.clip(emi_l.max(axis=2) / 3.0, 0, 1)
+        colour = np.clip(col[..., :3] + np.clip(emi_l - 0.5, 0, None) * 0.35, 0, 1)
         rgba = np.dstack([lin2srgb(colour), np.clip(alpha, 0, 1)])
         base = os.path.join(TEX, f"T_P027_{part}")
         cim = save_png(rgba, base + "_Color.png", alpha=(part == "Collar"))
@@ -302,30 +303,7 @@ for part, (names, budget, size) in PARTS.items():
         info["roblox"] = "Material Neon, Color (255,190,90)"
     report[part] = info
 
-# ------------------------------------------------------------------ VFX kit (simplified meshes, flat emissive)
-VFX_KEEP = ["P027_VFX_Ring_A", "P027_VFX_Ring_B", "P027_VFX_Ring_C", "P027_VFX_MagicCircle",
-            "P027_VFX_ShootingStarTrail", "P027_VFX_ShootingStarHead"]
-for c in vl.layer_collection.children["P027_CelestialStarPrincess"].children:
-    if c.name == "P027_VFX_Aura":
-        c.exclude = False
-dg = bpy.context.evaluated_depsgraph_get()
-vcol = bpy.data.collections.get("P027_Game_VFX") or bpy.data.collections.new("P027_Game_VFX")
-if vcol.name not in scn.collection.children:
-    scn.collection.children.link(vcol)
-vfx_objs = []
-for n in VFX_KEEP + [o.name for o in bpy.data.objects if o.name.startswith("P027_VFX_Planet_")
-                     or o.name.startswith("P027_VFX_StarPlanet_")]:
-    src = bpy.data.objects[n]
-    me = eval_copy(src)
-    me = decimate(me, 4000)
-    me.name = n.replace("P027_VFX_", "P027_GameVFX_")
-    ob = bpy.data.objects.new(me.name, me)
-    vcol.objects.link(ob)
-    vfx_objs.append(ob)
-    report.setdefault("VFX", {})[ob.name] = tri_count(me)
-for c in vl.layer_collection.children["P027_CelestialStarPrincess"].children:
-    if c.name == "P027_VFX_Aura":
-        c.exclude = True
+# VFX kit for Roblox lives in p027_roblox_vfx.py (meshes) + p027_roblox_tex.py (sprites)
 
 
 # ------------------------------------------------------------------ export
@@ -349,8 +327,6 @@ for o in game_objs:
     report["files"][os.path.basename(p)] = export([o], p)[1]
 p = os.path.join(EXP, "P027_CelestialStarPrincess_Game.fbx")
 report["files"][os.path.basename(p)] = export(game_objs, p)[1]
-p = os.path.join(EXP, "P027_CelestialStarPrincess_VFXKit.fbx")
-report["files"][os.path.basename(p)] = export(vfx_objs, p)[1]
 try:
     p = os.path.join(EXP, "P027_CelestialStarPrincess_Game.glb")
     for o in vl.objects:

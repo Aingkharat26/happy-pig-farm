@@ -251,6 +251,47 @@ M["gem"] = L.principled("M_P027_StarGem", LAVENDER, rough=0.03, trans=0.85, ior=
 M["lace_w"] = mat_lace("M_P027_LacePearl", PEARL, (1.0, 0.95, 0.98))
 M["lace_l"] = mat_lace("M_P027_LaceLavender", (0.72, 0.62, 0.98), (0.88, 0.82, 1.0))
 
+
+def smooth(e0, e1, x):
+    t = min(1.0, max(0.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+def mat_ear():
+    """Galaxy skin + soft pink inner ear driven by the vertex attribute 'pink'."""
+    m = M["galaxy"].copy()
+    m.name = "M_P027_GalaxyEar"
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    lk = b.inputs["Base Color"].links[0]
+    src = lk.from_socket
+    nt.links.remove(lk)
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "pink"
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(at.outputs["Fac"], mx.inputs["Factor"])
+    nt.links.new(src, mx.inputs[6])
+    mx.inputs[7].default_value = (0.95, 0.48, 0.62, 1)
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    # no stardust emission on the pink part
+    le = b.inputs["Emission Strength"].links[0]
+    es = le.from_socket
+    nt.links.remove(le)
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "MULTIPLY"
+    one = nt.nodes.new("ShaderNodeMath")
+    one.operation = "SUBTRACT"
+    one.inputs[0].default_value = 1.0
+    nt.links.new(at.outputs["Fac"], one.inputs[1])
+    nt.links.new(es, inv.inputs[0])
+    nt.links.new(one.outputs[0], inv.inputs[1])
+    nt.links.new(inv.outputs[0], b.inputs["Emission Strength"])
+    return m
+
+
+M["ear"] = mat_ear()
+
 # ------------------------------------------------------------------ 1. skin (metaball union)
 K = 0.575  # isolated ball surface radius / element radius (stiffness 2, threshold 0.6)
 mb = bpy.data.metaballs.new("MB_P027_Skin")
@@ -435,12 +476,16 @@ for s in (1, -1):
         t = max(0.0, min(1.0, v.co.z / Lr))
         v.co.x *= (1.0 - 0.55 * t ** 1.6) * (1.0 + 0.25 * math.sin(math.pi * t))
 
-    def _pink(c):
-        zc_, hz = 0.135, 0.115
-        hx = 0.080 * (1.0 - 0.45 * min(1.0, max(0.0, c.z / Lr)))
-        return c.y < -0.012 and (c.x / hx) ** 2 + ((c.z - zc_) / hz) ** 2 < 1.0
-    pink = [f.index for f in bm.faces if _pink(f.calc_center_median())]
-    bend = math.radians(128)
+    # smooth inner-ear pink mask (vertex attribute "pink", mixed in the ear shader -> no stair steps)
+    pl = bm.verts.layers.float.new("pink")
+    for v in bm.verts:
+        c = v.co
+        hx = 0.082 * (1.0 - 0.45 * min(1.0, max(0.0, c.z / Lr)))
+        e = math.sqrt((c.x / hx) ** 2 + ((c.z - 0.135) / 0.118) ** 2)
+        fe = 1.0 - smooth(0.70, 1.0, e)
+        fy = smooth(-0.006, -0.020, c.y)
+        v[pl] = fe * fy
+    bend = math.radians(118)
     R = Lr / bend
     for v in bm.verts:
         z, y = max(0.0, v.co.z), v.co.y
@@ -448,24 +493,23 @@ for s in (1, -1):
         cy_, cz_ = -(R - R * math.cos(th)), R * math.sin(th)
         v.co.y = cy_ + y * math.cos(th)
         v.co.z = cz_ + y * math.sin(th) + min(0.0, v.co.z)
-    rot = Matrix.Rotation(s * math.radians(22), 4, "Z") @ Matrix.Rotation(s * math.radians(32), 4, "Y")
+    rot = (Matrix.Rotation(s * math.radians(24), 4, "Z") @ Matrix.Rotation(s * math.radians(42), 4, "Y") @
+           Matrix.Rotation(math.radians(38), 4, "X"))   # lean forward + outward, then flop down
     L.place(bm, eb - en_ * 0.035, rot)
-    bm.faces.ensure_lookup_table()
-    for i in pink:
-        bm.faces[i].material_index = 1
-    L.obj_from_bm("P027_Ear_" + ("R" if s > 0 else "L"), bm, [M["galaxy"], M["earin"]], C_PIG)
+    L.obj_from_bm("P027_Ear_" + ("R" if s > 0 else "L"), bm, M["ear"], C_PIG)
 
 # curly tail
-tp_, tn_ = hit((0, 0.15, 0.56), (0, 1, 0.35))
-F = L.frame(tn_, Z)
-pts = []
-for i in range(30):
-    t = i / 29
-    a = t * 2 * math.pi * 1.6
-    rr = 0.038 * (1 - 0.35 * t)
-    pts.append(tp_ - tn_ * 0.02 + tn_ * (0.025 + 0.07 * t) + F.col[0].xyz * rr * math.cos(a) +
-               F.col[1].xyz * (rr * math.sin(a) + 0.03 * t))
-L.obj_from_bm("P027_Tail", L.tube_bm(pts, [0.024 * (1 - 0.45 * i / 29) for i in range(30)], 10),
+tp_, tn_ = hit((0, 0.15, 0.58), (0, 1, 0.55))
+tail_dir = (tn_ + Z * 0.6).normalized()           # curl rises up-back so it reads from the side
+F = L.frame(tail_dir, Y)
+pts = [tp_ - tn_ * 0.03, tp_ + tail_dir * 0.03]
+for i in range(1, 40):
+    t = i / 39
+    a = t * 2 * math.pi * 1.75
+    rr = 0.058 * (1 - 0.4 * t)
+    pts.append(tp_ + tail_dir * (0.06 + 0.07 * t) + F.col[0].xyz * rr * math.sin(a) +
+               F.col[1].xyz * (rr * (1 - math.cos(a))))
+L.obj_from_bm("P027_Tail", L.tube_bm(pts, [0.030 * (1 - 0.5 * i / (len(pts) - 1)) for i in range(len(pts))], 12),
               M["galaxy"], C_PIG)
 
 # ------------------------------------------------------------------ 3. constellations + forehead star
@@ -524,7 +568,7 @@ def tiara_dir(phi_deg, e_deg):
 
 
 def band_e(phi):
-    return 56 - 9 * (abs(phi) / 62) ** 2
+    return 66 - 9 * (abs(phi) / 62) ** 2
 
 
 band_pts, band_n = [], []
@@ -547,7 +591,7 @@ c_mid = len(band_pts) // 2
 C0 = (band_pts[c_mid - 1] + band_pts[c_mid]) / 2
 n0 = (band_n[c_mid - 1] + band_n[c_mid]).normalized()
 U = (Z - n0 * Z.dot(n0)).normalized()
-U = (U * 0.45 + Z * 0.55).normalized()
+U = (U * 0.25 + Z * 0.75).normalized()
 FX = X.copy()
 FW = FX.cross(U).normalized()        # crest facing (forward/up)
 CREST_S = 1.25
@@ -638,8 +682,8 @@ for (pa, pb) in ((-14, -46), (14, 46)):
     L.place(drop, q + down * 0.052 + n * 0.012, L.frame(n, -down))
     L.merge_bm(pearls, drop)
 
-# crescent moon charm hanging at the right end of the band
-pe, ne = band_pts[-2], band_n[-2]
+# crescent moon charm hanging at the centre of the band (symmetric, under the star gem)
+pe, ne = C0 - U * 0.006, n0
 down = (-Z - ne * (-Z).dot(ne)).normalized()
 L.tube_bm([pe + down * 0.01, pe + down * 0.032], 0.0025, 5, bm=gold)
 moon = L.bm_prism(L.crescent_poly(0.028), 0.009)

@@ -114,3 +114,115 @@ python scripts\p027_sheet.py                                                    
 - ค่าที่ปรับบ่อยอยู่ต้นไฟล์ `p027_build.py`: palette, `SK` (ขนาดตัว/หัว/ขา), `CONST` (กลุ่มดาว), `CREST_S` (ขนาดมงกุฎ)
 - VFX อยู่ที่ `RINGS` ใน `p027_vfx.py`
 - มุมกล้องอยู่ที่ `CAMS` ใน `p027_render.py`
+
+---
+
+## รอบ 2 (2026-12-09) — เอฟเฟคแสง + Aura ตามภาพ concept ใหม่ของผู้ใช้
+ผู้ใช้ขอ: "ให้มีเอฟเฟคแสงด้วยนะ Aura ด้วยนะ" พร้อมภาพ concept ใหม่ (หมูอยู่กลางวงโคจรทอง, ดาวเคราะห์คริสตัล, กลุ่มดาว, ดาวตก, วงแสงบนพื้น)
+
+### สิ่งที่เปลี่ยน
+- **ดีไซน์ตัวหมู**
+  - หูทั้ง 2 ข้างพับไปข้างหน้าแล้วห้อยลง (เดิมข้างหนึ่งดูตั้งเหมือนเขา)
+  - มงกุฎย้ายขึ้นไปอยู่ตรงกลางบนหัว ระหว่างหู และตั้งตรงขึ้น
+  - จี้พระจันทร์เสี้ยวย้ายมาห้อยตรงกลาง ให้สมมาตร
+  - หางขดใหญ่ขึ้นและม้วนขึ้น มองเห็นชัดจากด้านข้าง
+  - ชมพูในหูเปลี่ยนเป็น mask แบบไล่ระดับ (vertex attribute `pink` + material `M_P027_GalaxyEar`) ขอบเนียน ไม่เป็นขั้นบันไดแล้ว
+- **Aura ใหม่** (`scripts/p027_vfx.py` เขียนใหม่ทั้งไฟล์ ยังอยู่ใน collection `P027_VFX_Aura` เปิด/ปิดได้)
+  - วงโคจรทอง 3 วง (A/B/C) เป็นหลัก + วงลาเวนเดอร์-ฟ้าเส้นบาง 1 วง (D) ทุกวงมี halo เรืองแสง
+  - ดาวเคราะห์คริสตัลใส 6 ดวงวิ่งตามวง ข้างในมีเกลียวทอง / ดาวทอง / ละอองทอง (มีลูกแก้วทองที่มีดาวข้างใน และลูกสีทองอ่อน)
+  - ละอองดาวสีทองตามวง หนาแน่นตรงด้านหลังดาวเคราะห์
+  - กลุ่มดาวลอย 4 กลุ่ม (ดาวต่อเส้น), ดาวลอย 9 ดวง, ประกายรอบตัว
+  - ดาวตกมุมขวาบน
+  - glow อุ่นรอบตัวหมู (rim glow shell) + ไฟ PointLight สีทองที่ค่อย ๆ เต้น
+  - วงเวทย์ + วงแสงบนพื้น
+  - bloom ใน compositor แรงขึ้น (0.55 → 0.85)
+  - ทุกอย่างวนลูปพอดี 120 เฟรม
+- **Game textures**
+  - Emissive mask ใช้สเกลค่าจริง (emission 3.0 = 1) กำไลกีบไม่เรืองแสงเกินแล้ว
+  - ขอบชมพูในหูเนียนขึ้น
+- **Roblox VFX kit (ใหม่, ยังไม่ import)**
+  - Mesh `export/roblox_vfx/` (สร้างด้วย `scripts/p027_roblox_vfx.py`) จำนวน tris:
+    - RingGold 1,152 / RingThin 960
+    - Planet 360 / PlanetCoreStar 20 / PlanetCoreSwirl 340
+    - Star 20 / ConstellationCluster 164
+    - ShootingStarTrail 288 / GroundCircle 586
+    - ไฟล์: แยกชิ้น `.fbx` + รวม `P027_RobloxVFX_Meshes.fbx`
+  - Sprite `export/roblox_vfx/textures/` (สร้างด้วย `scripts/p027_roblox_tex.py`)
+    - `T_P027_FX_Sparkle4` (ประกาย 4 แฉก)
+    - `T_P027_FX_Star5` (ดาวทอง)
+    - `T_P027_FX_Dust` (ละออง)
+    - `T_P027_FX_SparkleFlipbook_4x4` (ประกายกระพริบ 16 เฟรม)
+    - `T_P027_FX_RingTrail` (Beam/Trail ละอองตามวง)
+    - `T_P027_FX_GroundCircle` (decal วงเวทย์)
+    - `T_P027_FX_Glow`
+    - พรีวิวรวม: `renders/P027_RobloxVFX_Sprites.png`
+  - สคริปต์แผน `roblox/P027_AuraController.lua` (ModuleScript ฝั่ง client, คอมเมนต์ไทย, **ยังไม่ได้ใส่ใน Studio**)
+
+### แผนติดตั้งใน Roblox (ทำหลังผู้ใช้อนุมัติ)
+**Instance tree**
+```
+ReplicatedStorage.Assets.VFX.P027Aura          (Folder: template)
+  RingGold        MeshPart  Neon  Color 255,170,70     (P027_RVFX_RingGold)
+  RingThin        MeshPart  Neon  Color 170,170,255    (P027_RVFX_RingThin)
+  Planet          MeshPart  Glass Transparency 0.35 Reflectance 0.3
+  PlanetCoreStar  MeshPart  Neon  Color 255,200,110
+  PlanetCoreSwirl MeshPart  Neon  Color 255,200,110
+  Star            MeshPart  Neon  Color 255,200,110
+  Constellation   MeshPart  Neon  Color 255,215,150
+ReplicatedStorage.Shared.Modules.P027Aura      (ModuleScript = roblox/P027_AuraController.lua)
+<pig model>.P027Aura (สร้างตอนรันบน client)
+  AuraCore (Part ใส) -> PointLight + ParticleEmitter x3
+  GroundCircle (Part บาง) -> Decal วงเวทย์ (หมุนช้า)
+  RingA..D + Planet + Core (Anchored, CanCollide=false, CastShadow=false) + Trail ตามดาวเคราะห์
+```
+
+**ParticleEmitter**
+| ชื่อ | Texture | Rate | Lifetime | Size | อื่น ๆ |
+|---|---|---|---|---|---|
+| Stardust | Dust | 40 | 1.5–2.8 | 0.08xL/4 → 0 | ทรงกลมผิว, LightEmission 1, สีทอง → ทองอ่อน |
+| Sparkles | SparkleFlipbook 4x4 | 6 | 0.8–1.2 | 0.35xL/4 | Flipbook OneShot, LightEmission 1 |
+| FloatStars | Star5 | 2 | 3–4 | 0 → 0.25xL/4 → 0 | ลอยขึ้น (Acceleration Y 0.15), RotSpeed ±40 |
+
+(L = ความยาวตัวหมูใน stud)
+
+**แสงและการหมุน**
+- PointLight: สี 255,185,110, Brightness 2.2 (เต้น ±0.4), Range 2.2xL, Shadows ปิด
+- หมุนด้วย `RenderStepped` ฝั่ง client
+  - วงหมุน 0.2 รอบ/วินาที (A, C ทางหนึ่ง / B, D สวนทาง)
+  - มุมเอียงวงเท่ากับใน Blender
+  - ดาวเคราะห์วิ่งตามวง + core หมุนในตัว
+  - decal พื้นหมุน 0.6 rad/s
+- ต้องอัปโหลด sprite 7 ไฟล์แล้วใส่ asset id ใน `TEX` ที่หัวสคริปต์
+- ถ้าใช้ทั้งฟาร์มหลายตัว ควรเปิดออร่าเฉพาะตอนอยู่ใกล้กล้อง
+
+### ไฟล์ render รอบ 2 (ใน repo: `assets/pigs/CelestialStarPrincess/`)
+- `renders/P027_beauty.png` (aura เต็ม), `renders/P027_beauty_far.png`
+- `renders/P027_front.png`, `P027_side.png`, `P027_back.png`, `P027_q34.png`, `P027_tiara.png`, `P027_collar.png`
+- `renders/P027_GameMesh_front/q34/tiara.png`
+- `sheets/P027_CelestialStarPrincess_RefSheet.png`
+- `videos/P027_idle_aura_loop_0001-0120.mp4`
+- `renders/P027_RobloxVFX_Sprites.png`
+
+### Tris รอบ 2
+- Hero: หมู 107,157 / เครื่องประดับ 29,076 / aura 153,067 (render เท่านั้น)
+- Game: Body 14,991 / Glow 5,050 / Tiara 7,372 / Collar 13,994 / Cuffs 6,000
+
+### สำรองไว้
+- ผลงานรอบ 1 ทั้งหมด (renders, sheets, videos, textures, .blend ทั้ง 2 ไฟล์, VFXKit.fbx เดิม) อยู่ที่ `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\backup\round1_2026-12-09\`
+- ใน git ดูรอบ 1 ได้ที่ commit `1e1968c`
+
+### ทดสอบแล้ว
+- build ใหม่จาก scene ว่างสำเร็จ
+- render พรีวิว 1 รอบ แล้วลด rim glow ลง และขยายดาวเคราะห์ให้ใหญ่และสว่างขึ้น
+- render จริง Cycles 192 samples 8 ภาพ ตรวจด้วยตาแล้ว
+- bake game ใหม่ แล้ว render ตรวจ: กำไลไม่เรืองแสงเกิน, ขอบชมพูในหูเนียน
+- export VFX kit สำเร็จ (ดู `export/roblox_vfx/P027_RobloxVFX_report.json`)
+- **ยังไม่ได้ทดสอบใน Roblox** (ยังไม่ import)
+
+### ค้าง
+- รอผู้ใช้อนุมัติดีไซน์ + aura
+- ยังไม่ได้ import เข้า Studio และยังไม่ได้อัปโหลด sprite (ยังไม่มี asset id)
+- ยังไม่มีริก/แอนิเมชันเกม
+- tier "Special" ใน registry ยังต้องตัดสินใจ
+- glow รอบตัวใน render ทำให้ผิวดูสว่าง/ขุ่นขึ้นเล็กน้อย
+  - ปรับได้ที่ `rim_glow_mat()` ใน `p027_vfx.py` (ค่า `fa` = ความทึบ, `st` = ความแรง)

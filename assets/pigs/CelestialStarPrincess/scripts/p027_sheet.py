@@ -43,7 +43,7 @@ for _ in range(500):
     d.point((x, y), fill=(c, c, min(255, c + 40)))
 
 d.text((60, 40), "P027  ·  Celestial Star Princess Pig", font=font(78, True), fill=GOLD)
-d.text((64, 135), "Happy Pig Farm · Special tier · reference sheet (Blender Cycles render, review before Roblox import)",
+d.text((64, 135), "Happy Pig Farm · Special tier · reference sheet round 2 · light + aura (Cycles render, review before Roblox import)",
        font=font(34), fill=LAV)
 
 
@@ -82,7 +82,7 @@ for i, (nm, col) in enumerate(PAL):
     d.text((x + 105, y + 26), nm, font=font(28), fill=(235, 230, 255))
 notes = ["Galaxy skin + golden stardust, constellations on flanks/back", "Star tiara: lavender crystal star, filigree,",
          "  pearl swags + teardrops, crescent moon charm", "Lace collar (pearl/lavender) + crescent pendant",
-         "Gold star hoof cuffs · VFX = separate toggle collection"]
+         "Gold star hoof cuffs · aura: 3 gold rings + lavender ring,", "  crystal planets, constellations, stardust trails, rim glow"]
 for i, n in enumerate(notes):
     d.text((px, py + 330 + i * 42), "• " + n if not n.startswith("  ") else "   " + n.strip(), font=font(27),
            fill=(220, 215, 245))
