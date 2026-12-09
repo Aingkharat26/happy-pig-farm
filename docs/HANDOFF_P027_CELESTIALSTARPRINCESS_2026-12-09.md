@@ -226,3 +226,103 @@ ReplicatedStorage.Shared.Modules.P027Aura      (ModuleScript = roblox/P027_AuraC
 - tier "Special" ใน registry ยังต้องตัดสินใจ
 - glow รอบตัวใน render ทำให้ผิวดูสว่าง/ขุ่นขึ้นเล็กน้อย
   - ปรับได้ที่ `rim_glow_mat()` ใน `p027_vfx.py` (ค่า `fa` = ความทึบ, `st` = ความแรง)
+
+---
+
+## รอบ 3 (2026-12-09) — นำลงเกมเป็น **P021** (Roblox Studio, TeamCreate v490, ยังไม่ publish)
+ผู้ใช้สั่ง: "นำลงเกมส์เลยเป็น P021" — งานนี้สร้างใน Blender ในชื่อ P027 แต่ในเกมใช้ ID **P021**
+
+### P021 เดิมคืออะไร
+- เดิม P021 = **Ninja Hog** (Epic/Special "นินจา") แต่**ถูกลบออกจาก `PigBreedRegistry` ไปก่อนแล้ว** และไม่มีโมเดลเหลือใน `ServerStorage.AssetTemplates.Pigs` (โฟลเดอร์ `Special` ว่าง)
+- ที่ยังเหลืออยู่คือโค้ดเก่าที่อ้าง `"P021"`:
+  - `PigStats` (+40% พลังผจญภัย, `NinjaCritBonus`)
+  - `AdventureService` / `CoopBossService` (`IsNinja`)
+  - `FarmUpgradeAndFactoryService.applyNinjaAccessories` (ใส่อนุภาคนินจาสีแดง)
+  - `Localization.BreedRaritySpecial` ("Special ★★★★★ (Ninja)")
+  - คอมเมนต์ใน `FestivalGachaService`
+- สิ่งที่ผมแก้:
+  - ปิดอนุภาคนินจาสำหรับ P021 (ไม่ให้ทับ aura)
+  - เอาคำว่า "(นินจา)/(Ninja)" ออกจากชื่อ tier Special
+- **โบนัสเกมเพลย์ของนินจายังทำงานกับ P021** (+40% พลังผจญภัย, ถูกนับเป็นนินจาใน Adventure/CoopBoss) ต้องให้ผู้ใช้ตัดสินใจว่าจะเก็บไว้หรือเอาออก
+- ถ้ามีผู้เล่นที่ยังมีข้อมูลหมู P021 (นินจา) เก่าใน DataStore หมูตัวนั้นจะกลายเป็นเจ้าหญิงดาว
+
+### สิ่งที่เพิ่ม/เปลี่ยนในเกม
+- **Template**: `ServerStorage.AssetTemplates.Pigs.Special.P021_CelestialStarPrincess`
+  - RootPart อยู่ที่จุดกำเนิด เท้าอยู่ที่ y=0
+  - 20 bone (ริกแบบเดียวกับ P030: bone แบนใต้ Root)
+  - AnimSaves 6 ท่า: `01_Idle` `02_Walk` `03_Run` `04_Eat` `05_Sleep` `06_HappyJump`
+  - 10 MeshPart:
+    - Body / Tiara / Collar / Cuffs ใช้ SurfaceAppearance (Color/Roughness/Metalness/Emissive)
+    - Glow ใช้ Neon ทองอ่อน
+    - AuraGold Neon / AuraHalo Neon ใส 0.82 / AuraLav Neon / AuraGlass Glass ใส 0.45 / AuraGround Neon
+  - `P021_AuraVolume` (ลูกบอลล่องหน เชื่อมกับ RootPart) มี:
+    - PointLight `P021_AuraLight`
+    - ParticleEmitter: `P021_Stardust`, `P021_Sparkles` (flipbook 4x4), `P021_FloatStars`
+- **`PigBreedRegistry`**: เพิ่ม `P021 CelestialStarPrincessPig`
+  - ชื่อ "Celestial Star Princess Pig" / "หมูเจ้าหญิงดาวกาแล็กซี่"
+  - **Rarity "Special"** (tier นี้มีครบทั้งเกมอยู่แล้ว: สี, growth, economy, leaderboard, ข้อความ)
+  - ★5, BasePower 80, ได้จาก "Special Event", IsObtainable, ผสมพันธุ์ได้
+  - BodyScale **1.5** (สูงราว 4.6 stud ตอนโต, วงออร่ากว้างราว 8.4 stud)
+- **`ImportedPigSkin`**: เพิ่ม `bindCelestialAura` / `stepCelestialAura` (สำเนาที่ `roblox/ImportedPigSkin_P021_block.lua`)
+  - หมุนวง A–D, ดาวลอย และวงเวทย์บนพื้นทุกเฟรม (ฝั่ง client)
+  - กลุ่มดาวลอยขึ้นลง และไฟเต้น
+  - ปิดทั้งหมดเมื่อ `workspace:GetAttribute("PigSpecialEffects") == false`
+  - ตั้ง aura ให้ `CanQuery=false` (คลิกทะลุได้)
+- **`PigAnimationController`**: เพิ่ม P021 ในเงื่อนไข Idle → Walk/Run แบบเดียวกับ P023/P025/P030
+- **`FarmUpgradeAndFactoryService`**: P021 ไม่ใส่อนุภาคนินจาแล้ว
+- **`Localization`**: ชื่อ tier Special ไม่มี "(นินจา)" แล้ว
+
+### Asset ID
+| อะไร | Asset ID | Image ID (ใช้ในเกม) |
+|---|---|---|
+| ริก + mesh (GLB → Model) | 128604321029624 | – |
+| AnimSaves (rbxm) | 128396405015282 | – |
+| T_P021_Body_Color / Rough / Metal / Emissive | Decal 117126432156407 / 117850208810373 / 107467943708654 / 88195825421685 | 73795085641399 / 134967260249720 / 114701514300311 / 89175881276970 |
+| T_P021_Collar_Color / Rough / Metal / Emissive | 96256507898112 / 112618157956743 / 82446953564054 / 80668465419246 | 76314456484399 / 78286768943345 / 116060343313817 / 116881091941391 |
+| T_P021_Cuffs_Color / Rough / Metal / Emissive | 89334913386463 / 100324930451366 / 76264264050093 / 122696561706082 | 132594570824026 / 135793696246500 / 138807645448068 / 140217564503731 |
+| T_P021_Tiara_Color / Rough / Metal / Emissive | 120239862424280 / 93400098300059 / 78076158910656 / 124108637367366 | 81200318483082 / 75503916197193 / 121344875092086 / 130056352876355 |
+| FX Dust / Glow / SparkleFlipbook / Star5 / Sparkle4 | 108203870156674 / 104259709700018 / 109796166617212 / 137755880133772 / 103596125007794 | 132289028589529 / 125742611731763 / 117217093629112 / 94078402300613 / 121354712709448 |
+
+### Tris ในเกม (ต่อ 1 ตัว)
+- รวม 61,377 tris
+- ตัวหมู: Body 14,991 / Glow 5,050 / Tiara 7,372 / Collar 13,994 / Cuffs 6,000
+- ออร่า: AuraGold 6,824 / Halo 3,072 / Lav 1,472 / Glass 1,344 / Ground 1,258
+
+### Pipeline (ทำซ้ำได้)
+1. ส่งออกจาก Blender (headless, ไม่ save .blend) ได้ GLB + `P021_AnimPoses.json` + `P021_Export.json` ใน `roblox/`
+   ```
+   blender -b P027_CelestialStarPrincess_Game.blend --python-exit-code 1 -P scripts/p021_roblox.py
+   ```
+2. `python scripts/p021_animsaves_rbxm.py` → `roblox/P021_AnimSaves.rbxm`
+3. อัปโหลดด้วย Open Cloud `POST /assets/v1/assets`
+   - GLB/rbxm เป็น Model
+   - PNG เป็น Decal แล้วหา image id ด้วย `InsertService:LoadAsset(decalId)`
+4. รัน `roblox/install_p021_template.lua` ใน Studio (Edit) เพื่อสร้าง template ใหม่
+- ไฟล์ .glb และ .rbxm อยู่ในเครื่องที่ `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\roblox\` (ไม่อยู่ใน git)
+
+### สำรองไว้
+- `ServerStorage.Backups.P021Install_2026-12-09` เก็บสคริปต์ต้นฉบับก่อนแก้: `ImportedPigSkin`, `PigBreedRegistry`, `FarmUpgradeAndFactoryService`, `Localization`, `PigAnimationController`
+- ไม่ได้ลบโมเดลใด ๆ ในเกม (P021 เดิมไม่มีโมเดลเหลือแล้ว)
+
+### ทดสอบแล้ว (Studio Play)
+- Admin GivePig P021 → ClaimAll → GrowAllAdult: หมูเกิดใน Farm 1 (`Workspace.World.FarmPlots.Farm 1`)
+  - scale 1.5
+  - เดินได้ หลับ/ตื่นได้ (ท่า 05_Sleep ตัวต่ำลง ขาพับ)
+- ออร่า:
+  - วงหมุนจริง (Bone.Transform ของ Aura_Ring_A เปลี่ยนทุกเฟรม)
+  - เห็นวงทอง วงเวทย์บนพื้น ดาวลอย และประกาย
+- Output: ไม่มี script error
+  - มีเตือน "Asset content representation is being generated" ช่วงแรก เพราะ asset เพิ่งอัปโหลด หายเองเมื่อประมวลผลเสร็จ
+- ประสิทธิภาพ: client ~157 fps (เฟรมแย่สุด 16 ms) ตอนมีหมู P021 1 ตัวในฟาร์ม
+- ภาพหน้าจอ: `assets/pigs/CelestialStarPrincess/renders/roblox/P021_Studio_Play_Front.jpg`, `P021_Studio_Play_Sleep.jpg`, `P021_Studio_Play_Farm_Wide.jpg`
+- Save ลง Roblox แล้ว (**TeamCreate v490**), **ยังไม่ได้ publish**
+
+### ค้าง / ทำต่อ
+- ผู้ใช้ตัดสินใจ: โบนัสนินจาเก่า (+40% พลัง, `IsNinja`) จะเก็บให้ P021 หรือเอาออก
+- ถ้าจะ publish ให้ผู้ใช้กด Publish เอง
+- ยังไม่มีท่าโชว์พิเศษ (show action แบบ P023/P025/P030) และยังไม่มีเสียง
+- ยังไม่ได้ทำไอคอน/การ์ดสีพิเศษใน Admin panel และร้านค้า
+- ยังไม่ได้ตั้งราคา/ช่องทางได้รับจริง (`EconomyConfig.PigPrices`, gacha/event) ตอนนี้ได้จาก Admin เท่านั้น
+- ปรับขนาด: แก้ `bodyScales.P021` ใน `PigBreedRegistry`
+- ปรับความเร็ววงหมุน: แก้ `CELESTIAL_SPIN` ใน `ImportedPigSkin`
+- ปรับความสว่าง: ค่า `LOOK` / emitter ใน `install_p021_template.lua` (รันใหม่ได้)

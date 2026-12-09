@@ -1,5 +1,41 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-09 — นำหมู Celestial Star Princess ลงเกมเป็น **P021** (Studio TeamCreate v490, ยังไม่ publish)
+รายละเอียดเต็ม: หัวข้อ "รอบ 3" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md) (ทำใน Blender ในชื่อ P027)
+
+- **P021 เดิม**
+  - เป็น Ninja Hog ซึ่งถูกเอาออกจาก registry ไปแล้วและไม่มีโมเดลเหลือ
+  - โค้ดโบนัสนินจาเก่าที่อ้าง P021 ยังอยู่ (+40% พลังผจญภัย, `IsNinja`) **รอผู้ใช้ตัดสินใจ**
+- **สิ่งที่เปลี่ยน**
+  - template ใหม่ `ServerStorage.AssetTemplates.Pigs.Special.P021_CelestialStarPrincess`
+    - ริก 20 bone, ท่าฟาร์ม 6 ท่า
+    - 10 MeshPart พร้อม PBR / Neon / Glass
+    - PointLight + ParticleEmitter 3 ตัว
+  - `PigBreedRegistry`: P021 tier **Special** ★5, BasePower 80, BodyScale 1.5
+  - `ImportedPigSkin`: aura หมุนทุกเฟรม (วง 4 วง, ดาว, วงเวทย์บนพื้น) ปิดได้ด้วย `PigSpecialEffects=false`
+  - `PigAnimationController`: เพิ่ม P021 ในเงื่อนไข Walk/Run
+  - `FarmUpgradeAndFactoryService`: ไม่ใส่อนุภาคนินจาให้ P021
+  - `Localization`: ชื่อ tier Special ไม่มี "(Ninja)" แล้ว
+- **ตำแหน่งในเกม**
+  - หมูเกิดในแปลงฟาร์มของผู้เล่น (ทดสอบที่ `Workspace.World.FarmPlots.Farm 1`)
+  - ตอนนี้ได้จาก Admin panel เท่านั้น
+- **Asset ID**
+  - ริก 128604321029624
+  - AnimSaves 128396405015282
+  - texture 16 ไฟล์ + sprite 5 ไฟล์ (ตารางอยู่ใน hand-off เต็ม)
+- **สำรองไว้**: `ServerStorage.Backups.P021Install_2026-12-09` (สคริปต์ต้นฉบับ 5 ตัว)
+- **ทดสอบแล้ว**
+  - Play: GivePig → ClaimAll → GrowAllAdult แล้วหมูเกิด
+  - เดินได้ หลับได้, aura หมุน, ไม่มี script error
+  - client ~157 fps
+  - ภาพอยู่ที่ `assets/pigs/CelestialStarPrincess/renders/roblox/`
+- **ค้าง**
+  - ตัดสินใจเรื่องโบนัสนินจา
+  - publish (ผู้ใช้กดเอง)
+  - ท่าโชว์ + เสียง
+  - ไอคอน/ราคา/ช่องทางได้รับในเกม
+- **ทำต่อ**: pipeline `scripts/p021_roblox.py` → `p021_animsaves_rbxm.py` → อัปโหลด → `roblox/install_p021_template.lua`
+
 ## 2026-12-09 — P027 รอบ 2: เอฟเฟคแสง + Aura ตามภาพ concept ใหม่ + Roblox VFX kit (รอผู้ใช้ดู)
 รายละเอียดเต็ม: หัวข้อ "รอบ 2" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
 
