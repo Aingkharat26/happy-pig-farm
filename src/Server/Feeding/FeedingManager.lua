@@ -466,6 +466,8 @@ function FeedingManager.FeedTrough(player, troughModel, foodType)
 		queued[pig] = entry
 		local brain = pig.Brain
 		brain.FeedHold = true
+		-- [P025 fix 2026-12-09] ยกเลิกโชว์แปลงร่างที่กำลังเล่นอยู่ (Sleigh/AeroJet/Tiger) → client พากลับเป็นร่างหมูเอง
+		if brain.Action or brain.PendingAction then AI.CancelAction(brain, now) end
 		AI.CancelCare(brain, now)          -- ยกเลิกการเดินไปกินน้ำที่ค้างอยู่ (PigCareService จะ detach ticket เอง)
 		AI.WakeForCare(brain, now)
 		brain.Model:SetAttribute("FeedQueueState", "Waiting")
@@ -523,6 +525,9 @@ local function stepSession(s, now)
 				cur.State, cur.EatStart = "Eating", now
 				brain.Model:SetAttribute("FeedQueueState", "Eating")
 				brain.Model:SetAttribute("CareState", "Eating")
+			elseif (brain.Action or brain.PendingAction) and not brain.CareRoute then
+				-- [P025 fix 2026-12-09] มี action อื่นค้าง (เช่นโชว์) → ยกเลิกแล้วค่อยเดินไปกิน
+				AI.CancelAction(brain, now)
 			elseif now - cur.Since > Config.SeekTimeout then
 				s.Current = nil
 				skip(s, cur, "SeekTimeout")

@@ -1,5 +1,182 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-09 — นำหมู Celestial Star Princess ลงเกมเป็น **P021** (Studio TeamCreate v490, ยังไม่ publish)
+รายละเอียดเต็ม: หัวข้อ "รอบ 3" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md) (ทำใน Blender ในชื่อ P027)
+
+- **P021 เดิม**
+  - เป็น Ninja Hog ซึ่งถูกเอาออกจาก registry ไปแล้วและไม่มีโมเดลเหลือ
+  - โค้ดโบนัสนินจาเก่าที่อ้าง P021 ยังอยู่ (+40% พลังผจญภัย, `IsNinja`) **รอผู้ใช้ตัดสินใจ**
+- **สิ่งที่เปลี่ยน**
+  - template ใหม่ `ServerStorage.AssetTemplates.Pigs.Special.P021_CelestialStarPrincess`
+    - ริก 20 bone, ท่าฟาร์ม 6 ท่า
+    - 10 MeshPart พร้อม PBR / Neon / Glass
+    - PointLight + ParticleEmitter 3 ตัว
+  - `PigBreedRegistry`: P021 tier **Special** ★5, BasePower 80, BodyScale 1.5
+  - `ImportedPigSkin`: aura หมุนทุกเฟรม (วง 4 วง, ดาว, วงเวทย์บนพื้น) ปิดได้ด้วย `PigSpecialEffects=false`
+  - `PigAnimationController`: เพิ่ม P021 ในเงื่อนไข Walk/Run
+  - `FarmUpgradeAndFactoryService`: ไม่ใส่อนุภาคนินจาให้ P021
+  - `Localization`: ชื่อ tier Special ไม่มี "(Ninja)" แล้ว
+- **ตำแหน่งในเกม**
+  - หมูเกิดในแปลงฟาร์มของผู้เล่น (ทดสอบที่ `Workspace.World.FarmPlots.Farm 1`)
+  - ตอนนี้ได้จาก Admin panel เท่านั้น
+- **Asset ID**
+  - ริก 128604321029624
+  - AnimSaves 128396405015282
+  - texture 16 ไฟล์ + sprite 5 ไฟล์ (ตารางอยู่ใน hand-off เต็ม)
+- **สำรองไว้**: `ServerStorage.Backups.P021Install_2026-12-09` (สคริปต์ต้นฉบับ 5 ตัว)
+- **ทดสอบแล้ว**
+  - Play: GivePig → ClaimAll → GrowAllAdult แล้วหมูเกิด
+  - เดินได้ หลับได้, aura หมุน, ไม่มี script error
+  - client ~157 fps
+  - ภาพอยู่ที่ `assets/pigs/CelestialStarPrincess/renders/roblox/`
+- **ค้าง**
+  - ตัดสินใจเรื่องโบนัสนินจา
+  - publish (ผู้ใช้กดเอง)
+  - ท่าโชว์ + เสียง
+  - ไอคอน/ราคา/ช่องทางได้รับในเกม
+- **ทำต่อ**: pipeline `scripts/p021_roblox.py` → `p021_animsaves_rbxm.py` → อัปโหลด → `roblox/install_p021_template.lua`
+
+## 2026-12-09 — P027 รอบ 2: เอฟเฟคแสง + Aura ตามภาพ concept ใหม่ + Roblox VFX kit (รอผู้ใช้ดู)
+รายละเอียดเต็ม: หัวข้อ "รอบ 2" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
+
+- **สิ่งที่เปลี่ยน**
+  - ดีไซน์
+    - หูทั้ง 2 ข้างพับไปข้างหน้าแล้วห้อยลง
+    - มงกุฎอยู่กลางหัว
+    - หางขดใหญ่ มองเห็นชัด
+    - ชมพูในหูขอบเนียน
+    - กำไลใน game ไม่เรืองแสงเกินแล้ว
+  - Aura ใหม่ตามภาพ
+    - วงโคจรทอง 3 วง + วงลาเวนเดอร์ 1 วง
+    - ดาวเคราะห์คริสตัลมีดาว/เกลียวทองข้างใน
+    - ละอองดาวตามวง, กลุ่มดาว 4 กลุ่ม, ดาวตก
+    - glow อุ่นรอบตัว + ไฟทองเต้น, วงแสงบนพื้น
+    - bloom แรงขึ้น
+  - Roblox VFX kit (ยังไม่ import)
+    - mesh วง / ดาวเคราะห์ / ดาว / กลุ่มดาว / หางดาวตก / วงพื้น (ทุกชิ้นต่ำกว่า 1,200 tris)
+    - sprite 7 ไฟล์ (ประกาย, ดาว, ละออง, flipbook 4x4, trail, decal วงเวทย์, glow)
+    - สคริปต์แผน `roblox/P027_AuraController.lua` (PointLight + ParticleEmitter 3 ตัว + หมุนวงฝั่ง client)
+  - render ใหม่ทั้งหมด + reference sheet + วิดีโอ loop
+  - game re-bake: Body 14,991 / Glow 5,050 / Tiara 7,372 / Collar 13,994 / Cuffs 6,000 tris
+- **ตำแหน่ง**
+  - ต้นฉบับ: `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\` (VFX kit อยู่ที่ `export\roblox_vfx\`)
+  - repo: `assets/pigs/CelestialStarPrincess/` (renders, sheets, videos, scripts, `roblox/`, `export/roblox_vfx/textures/`)
+  - **ยังไม่ได้ import เข้า Studio**
+- **Asset ID**: ยังไม่มี (sprite ยังไม่อัปโหลด, `TEX` ในสคริปต์ยังเป็น 0)
+- **สำรองไว้**
+  - ผลงานรอบ 1 อยู่ที่ `P027_CelestialStarPrincess\backup\round1_2026-12-09\`
+  - ใน git ดูได้ที่ commit `1e1968c`
+- **ทดสอบแล้ว**
+  - build ใหม่จาก scene ว่าง
+  - render Cycles 8 ภาพ ตรวจด้วยตาแล้ว
+  - bake game ใหม่ + render ตรวจ
+  - export VFX kit สำเร็จ
+  - ยังไม่ได้ทดสอบใน Roblox
+- **ค้าง**
+  - รอผู้ใช้อนุมัติ
+  - อัปโหลด sprite + ใส่ asset id
+  - ติดตั้ง VFX ใน Studio
+  - ริก/แอนิเมชัน
+  - tier Special
+  - glow รอบตัวทำให้ผิวขุ่นเล็กน้อย ปรับได้ใน `rim_glow_mat()`
+- **ทำต่อ**: ดูแผนติดตั้ง Roblox (instance tree, ตาราง emitter, ค่าแสง) ใน hand-off เต็ม
+
+## 2026-12-09 — หมูใหม่ P027 Celestial Star Princess Pig (Blender, รอผู้ใช้ดู render)
+รายละเอียดเต็ม: [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md)
+
+- **สิ่งที่เปลี่ยน**
+  - สร้างหมู Special ตัวใหม่ **P027** (P027–P029 ว่าง) ด้วยสคริปต์ Blender ทั้งหมด
+  - ตัวหมู: ผิวกาแล็กซี่ + ละอองดาวทอง, เส้นกลุ่มดาวเรืองแสง, ดาวหน้าผาก
+  - เครื่องประดับ: มงกุฎดาวคริสตัล + สร้อยมุก, ปกลูกไม้ + จี้พระจันทร์, กำไลกีบทองลายดาว
+  - VFX aura แยก collection (`P027_VFX_Aura`) เปิด/ปิดได้: วงโคจร 3 วง, ดาวเคราะห์คริสตัล, ดาวลอย, ละอองดาว, ดาวตก, วงเวทย์บนพื้น — วนลูป 5 วิ
+  - Game version 5 mesh, bake texture แล้ว
+    - Body 14,991 tris / Glow 5,050 / Tiara 7,532 / Collar 13,994 / Cuffs 6,000
+    - export FBX + GLB ที่ `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\export\`
+- **ตำแหน่ง**
+  - ต้นฉบับ: `D:\ModelPigHappyPigFarm\P027_CelestialStarPrincess\`
+  - repo: `assets/pigs/CelestialStarPrincess/` (scripts, renders, sheets, textures, video; ไม่มี .blend/.fbx/.glb ตาม .gitignore)
+  - **ยังไม่ได้ import เข้า Roblox Studio** (ผู้ใช้ขอดู render ก่อน)
+- **Asset ID**: ยังไม่มี (ยังไม่อัปโหลด)
+- **สำรองไว้**: ไม่ได้แก้ไฟล์เดิมใด ๆ, .blend สร้างใหม่ได้จากสคริปต์
+- **ทดสอบแล้ว**
+  - build จาก scene ว่างสำเร็จ
+  - render พรีวิว 3 รอบ แล้วแก้สี / แสง / หู / มงกุฎ / VFX
+  - render จริง Cycles 8 ภาพ + reference sheet + วิดีโอ loop
+  - render game mesh ตรวจ bake แล้ว (แก้ทองที่ bake ออกมาดำ)
+- **ค้าง**
+  - รอผู้ใช้อนุมัติดีไซน์
+  - ยังไม่มีริก/แอนิเมชันเกม
+  - ยังไม่ตัดสินใจ tier "Special" ใน `PigBreedRegistry`
+  - ยังไม่ได้ทำ installer Roblox
+- **ทำต่อ**: ดูคำสั่งในหัวข้อ "วิธีทำต่อ" ของ hand-off เต็ม
+
+## 2026-12-09 — เสียง + VFX ตอนโชว์ของหมู Limited (P023 / P025 / P030)
+รายละเอียดเต็ม (asset ID ทุกเสียง, เวลาแต่ละจังหวะ): [docs/HANDOFF_LIMITED_PIGS_FX_SFX_2026-12-09.md](docs/HANDOFF_LIMITED_PIGS_FX_SFX_2026-12-09.md)
+
+- **สิ่งที่เปลี่ยน**
+  - ใหม่ `Shared.Config.PigShowFXConfig`: config กลางแยกตาม BreedId (เสียง / VFX / เวลา) คอมเมนต์ภาษาไทย
+  - ใหม่ `Shared.Modules.PigShowFX`: ตัวเล่นฝั่ง client
+    - ยิงเสียงหรือ VFX ตามชื่อคลิป + เวลาในคลิป
+    - เสียงวนพร้อมเฟด
+    - สร้าง Sound ไว้ล่วงหน้า เสียงจึงไม่ดีเลย์
+  - `ImportedPigSkin`: เพิ่ม `ShowFX.Step` ต่อท้าย step ของ Sleigh / Tiger V1, V2 / คีย์เฟรมทั่วไป และ `ShowFX.Reset` ใน `Skin.Reset` (ไม่ได้ลบโค้ดเดิม)
+  - **P023**
+    - VFX ใหม่: วงแหวนพลังงาน, ประกายไฟแผงเกราะ, ไฟเรืองแสงแกนกลาง, แสงวาบตอนแปลงเสร็จ, ไฟจุดเครื่อง + ควันท้ายเจ็ต, ฝุ่น + คลื่นกระแทกตอนลงจอด
+    - เสียง: เซอร์โว, ชาร์จพลัง, ล็อกเกราะ, จุดเครื่อง, เครื่องเจ็ตวน, บูสต์, ลงจอด
+  - **P030**: เสียงคำราม (Tiger Roars 11) + เสียงครางต่ำ และเสียงแปลงร่างทั้งสองทาง ตรงกับจังหวะแสงวาบ SwapToTiger/SwapToPig
+  - **P025**: เสียงกระดิ่งวิเศษตอนแปลงร่าง, ลมวูบ, กระดิ่งเลื่อนวนระหว่างบิน, แตะพื้น (VFX เดิมครบแล้ว)
+  - สวิตช์ใหม่ `Workspace.PigShowSounds = false` ปิดเสียงโชว์ / `PigSpecialEffects = false` ปิด VFX ใหม่ด้วย
+  - export ลง repo
+    - `src/Shared/Config/PigShowFXConfig.lua`
+    - `src/Shared/Modules/PigShowFX.lua`
+    - `src/Shared/Modules/ImportedPigSkin.lua`
+- **Asset ID เสียง (โหลดได้ทุกตัว)**
+  - 9118981164, 9118377325, 9120732643, 9113469138, 9119414209, 82496091617037, 9114376837
+  - 9118201688, 9120048710, 9126100173
+  - 9119447936, 9119448154, 9113840530, 9113840624, 9114826038
+- **สำรองไว้**: `ServerStorage.Backups.LimitedFX_2026-12-09` (ImportedPigSkin ก่อนแก้)
+- **ทดสอบแล้ว (Play)**
+  - โคลน template ทั้ง 3 ตัวแล้วเล่นโชว์ตามเวลาจริงบน client: เสียงทุกจังหวะเล่นตรงเวลา IsLoaded=true และ VFX P023 ถูกสร้างครบ
+  - หลัง Reset ไม่มีเสียงค้าง
+  - P025 ตัวจริงใน Farm 1 ได้ pool เสียงครบ
+  - console ไม่มี error ใหม่
+- **ค้าง**
+  - ยังไม่ได้ฟังด้วยหูและดู VFX ด้วยตา (screenshot ติดหน้าโหลด) ควรเปิด Play แล้วปรับความดัง/ขนาดใน config
+  - P023/P030 ตัวจริงในฟาร์มยังไม่ได้ทดสอบ
+  - **ยังไม่ได้ Save/Publish place**
+
+## 2026-12-09 — แก้ P025 (Sleigh Pig) ไม่ยอมกินอาหาร
+รายละเอียดเต็ม: [docs/HANDOFF_FEEDING_QUEUE_2026-12-08.md](docs/HANDOFF_FEEDING_QUEUE_2026-12-08.md) (หัวข้อ "แก้ P025 ไม่กินอาหาร")
+
+- **สาเหตุ**
+  - `PigAI.Move` เช็กชนด้วย Spherecast ที่ขยายตามขนาดหมู
+  - P025 ใหญ่ ×2.8 ทรงกลมจึงกว้าง ~3.4 stud และชน `SM_FoodWaterStation_Mesh` ก่อนถึงจุดกิน
+  - หมูจึงยืนนิ่ง (MoveSpeed 0) ครบ 20 วิ แล้วถูกข้ามคิว (SeekTimeout) ผลที่เห็นคือ Done:4/6, 5/6
+  - rig P025 (และ P030) ไม่มีคลิป Eat ต่อให้ได้กินก็แค่ยืน Pig_Idle
+- **สิ่งที่เปลี่ยน**
+  - `PigAI`
+    - ช่วงท้ายของ care route (≤ 3.5 × ขนาดหมู) ใช้ทรงกลมเช็กชนขนาดไม่เกิน ×1.2
+    - ห้ามเริ่มโชว์ Sleigh/AeroJet/Tiger ระหว่าง FeedHold (RequestAction / RequestAeroPet)
+    - ทิ้ง SleepAfterAeroJet / AeroJetAfterWake ระหว่างคิว
+  - `FeedingManager`: ตอนเทอาหาร และตอนหมูตัวหน้ากำลัง Seeking ถ้ามี action/โชว์ค้างอยู่จะยกเลิก (หมูกลับเป็นร่างหมู)
+  - `PigCareService.Pet`: ลูบหมูที่อยู่ในคิวกินไม่ได้ (CareBusy)
+  - `ImportedPigSkin`: เพิ่ม `applyEatPose` ท่าก้มหัว + เคี้ยวแบบ procedural ให้ rig ที่ไม่มีคลิป Eat (P025 Sleigh, P026/P030 Tiger) ใช้เฉพาะตอนเป็นร่างหมู
+  - export สคริปต์ลง repo: `src/Server/Pigs/PigAI.lua`, `src/Server/Pigs/PigCareService.lua`, `src/Shared/Modules/ImportedPigSkin.lua`, `src/Server/Feeding/FeedingManager.lua`
+- **สำรองไว้**: `ServerStorage.Backups.FeedingP025Fix_2026-12-09` (PigAI, FeedingManager, ImportedPigSkin, PigCareService ก่อนแก้)
+- **ทดสอบแล้ว (Play ใน Studio)**
+  - ก่อนแก้ (คอก 6 ตัว): Done:4/6, 5/6 และ P025 ค้างห่างราง ~5 stud
+  - หลังแก้ P025 ตัวเดียว: RiceBran 3 รอบ ได้ Done:1/1 ทุกรอบ น้ำหนัก +1.5 kg ทุกรอบ (0.5 × 3 Limited)
+  - หลังแก้ P025 ตัวเดียว: SweetCorn ได้ +6 kg
+  - หลังแก้ P025 + P001 ×3: ได้ Done:4/4 สองรอบ ทั้งรอบที่ P025 ได้คิวแรกและคิวสุดท้าย
+  - ท่ากิน: จมูก P025 ลดจาก 2.56 เหลือ 1.19 stud เหนือ root ระหว่าง Eating
+  - console ไม่มี error ใหม่
+- **ค้าง**
+  - ยังไม่ได้ดูท่าก้มหัวด้วยตา (screenshot ติดหน้าโหลด) วัดได้แค่ตัวเลขตำแหน่ง bone
+  - P023/P030 ไม่ได้ทดสอบใน Play เพราะไม่มีในคอกทดสอบ แต่โค้ดแก้ครอบคลุม (ขนาด ×2 / ×1.65)
+  - P024/P026 ไม่อยู่ใน PigBreedRegistry
+  - ยังไม่ได้ทดสอบกรณีโชว์กำลังเล่นอยู่ตอนเทอาหาร
+  - **ยังไม่ได้ Save/Publish place**
+
 ## 2026-12-08 — ระบบให้อาหารหมูแบบเข้าคิว + อาหาร 10 ชนิด + ร้านลิลี่ + ท่าเทแยกตามอาหาร
 รายละเอียดเต็ม: [docs/HANDOFF_FEEDING_QUEUE_2026-12-08.md](docs/HANDOFF_FEEDING_QUEUE_2026-12-08.md)
 

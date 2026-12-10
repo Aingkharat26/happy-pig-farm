@@ -91,3 +91,37 @@ API ของ FeedingManager: `RegisterNewPig(pigModel)`, `FeedTrough(player, tr
 
 ## วิธีย้อนกลับ
 คัดลอกสคริปต์จาก `ServerStorage.Backups.Feeding_2026-12-08` กลับไปที่ `OriginalPath` (เปิด Enabled), ลบ `FeedingManager` และ `FoodPieces`
+
+## แก้ P025 ไม่กินอาหาร (2026-12-09)
+- **อาการ**
+  - เทอาหารในคอกที่มี P025 (Christmas Magic Sleigh Pig ×2.8) แล้วได้ `LastFeedResult` = Done:4/6 หรือ 5/6
+  - P025 เดิน (PigState=Walking) แต่ MoveSpeed=0 ค้างห่างราง ~5 stud จนครบ SeekTimeout 20 วิ แล้วถูกข้ามคิวและได้ถุงคืน
+- **สาเหตุ**
+  - `PigAI.Move` เช็กสิ่งกีดขวางด้วย `Spherecast(radius 1.22 × rigScale, สูง 1.42 × rigScale)`
+  - สำหรับ ×2.8 ทรงกลมกว้าง 3.4 stud ซึ่งชน `SM_FoodWaterStation_Mesh` ก่อนถึงจุดกิน (log ฝั่ง server ยืนยันว่า hit=SM_FoodWaterStation_Mesh ทุก tick)
+  - `Route.Find` ใช้ขนาดปกติตอนหาเส้นทาง จึงได้เส้นทาง แต่ตอนเดินจริงถูกบล็อก
+  - rig `P025_SleighPig` มีแค่ Pig_Idle / Pig_Run / Pig_AirRun / Transform / Sleigh_Fly ไม่มี Eat (P030 ก็ไม่มี) จึงยืนเฉยตอนกิน
+- **แก้**
+  - `PigAI`
+    - `CARE_FINAL_APPROACH = 3.5` และ `CARE_CAST_SCALE_MAX = 1.2`
+    - เมื่อเดิน care route และเหลือระยะ ≤ 3.5 × ขนาดหมู ใช้ `castScale = min(rigScale, 1.2)` ทั้ง Spherecast และ Route.Clear ของ detour
+  - `PigAI.RequestAction` / `RequestAeroPet`: ปฏิเสธ AeroJetShow / SleighShow / TigerShow ถ้า `brain.FeedHold`
+  - `PigAI.Decide`: ระหว่าง FeedHold ล้าง `SleepAfterAeroJet` / `AeroJetAfterWake`
+  - `FeedingManager.FeedTrough`: `AI.CancelAction` ถ้ามี action/โชว์ค้างอยู่ จากนั้น client จะพากลับเป็นร่างหมูเอง (ร่อนลงแล้ว Transform_ToPig)
+  - `FeedingManager.stepSession` (Seeking): ถ้ามี action อื่นที่ไม่ใช่ Eating ค้างอยู่ ยกเลิกก่อนแล้วค่อย SeekCare
+  - `PigCareService.Pet`: หมูที่อยู่ในคิวลูบไม่ได้ (CareBusy) กันโชว์และกัน Happy แทรก
+  - `ImportedPigSkin.applyEatPose`
+    - ซ้อนท่าบน Pig_Idle: ลำตัวก้ม 8° และหัวก้ม ~32° ±6° (ใช้ bone `Head`/`Head_CTRL`)
+    - เคี้ยวด้วย bone `Mouth`/`Jaw_CTRL`
+    - หมุนรอบแกนขวาของหมู ใช้กับ P025 (stepSleigh) และ P026/P030 (stepMechaTiger/V2) เฉพาะตอนเป็นร่างหมู
+- **สำรอง**: `ServerStorage.Backups.FeedingP025Fix_2026-12-09` (PigAI, FeedingManager, ImportedPigSkin, PigCareService ก่อนแก้)
+- **ทดสอบหลังแก้**
+  - P025 ตัวเดียว: RiceBran 3 รอบ ได้ Done:1/1 ทุกรอบ (38.6 → 40.1 → 41.6 → 43.1 kg)
+  - P025 ตัวเดียว: SweetCorn +6 kg
+  - P025 + P001 ×3: Done:4/4 สองรอบ (P025 ได้คิวแรกรอบหนึ่ง และคิวสุดท้ายอีกรอบ)
+  - ท่ากิน: bone Snout สูงจาก root 2.56 → 1.19 stud ระหว่าง Eating
+- **ยังไม่ได้ทดสอบ**
+  - ดูภาพท่ากินด้วยตา
+  - P023 / P030 ใน Play
+  - เทอาหารตอนโชว์ Sleigh กำลังบิน
+- **ย้อนกลับ**: ลบสคริปต์ทั้ง 4 แล้ว copy จาก `ServerStorage.Backups.FeedingP025Fix_2026-12-09` กลับที่เดิม (PigAI/FeedingManager/PigCareService อยู่ใน `ServerScriptService.Pigs`, ImportedPigSkin อยู่ใน `ReplicatedStorage.Shared.Modules`)

@@ -1,0 +1,70 @@
+{
+ "Body": {
+  "tris": 14991,
+  "verts": 7540,
+  "texture": 1024,
+  "bake": "{'FINISHED'}",
+  "maps": [
+   "T_P027_Body_Color.png",
+   "T_P027_Body_Roughness.png",
+   "T_P027_Body_Metalness.png",
+   "T_P027_Body_Emissive.png"
+  ]
+ },
+ "Glow": {
+  "tris": 5050,
+  "verts": 2658,
+  "texture": 0,
+  "roblox": "Material Neon, Color (255,190,90)"
+ },
+ "Tiara": {
+  "tris": 7372,
+  "verts": 3830,
+  "texture": 1024,
+  "bake": "{'FINISHED'}",
+  "maps": [
+   "T_P027_Tiara_Color.png",
+   "T_P027_Tiara_Roughness.png",
+   "T_P027_Tiara_Metalness.png",
+   "T_P027_Tiara_Emissive.png"
+  ]
+ },
+ "Collar": {
+  "tris": 13994,
+  "verts": 7125,
+  "texture": 1024,
+  "bake": "{'FINISHED'}",
+  "maps": [
+   "T_P027_Collar_Color.png",
+   "T_P027_Collar_Roughness.png",
+   "T_P027_Collar_Metalness.png",
+   "T_P027_Collar_Emissive.png"
+  ]
+ },
+ "Cuffs": {
+  "tris": 6000,
+  "verts": 3040,
+  "texture": 512,
+  "bake": "{'FINISHED'}",
+  "maps": [
+   "T_P027_Cuffs_Color.png",
+   "T_P027_Cuffs_Roughness.png",
+   "T_P027_Cuffs_Metalness.png",
+   "T_P027_Cuffs_Emissive.png"
+  ]
+ },
+ "files": {
+  "P027_Game_Body.fbx": 1285164,
+  "P027_Game_Glow.fbx": 180300,
+  "P027_Game_Tiara.fbx": 749916,
+  "P027_Game_Collar.fbx": 1385964,
+  "P027_Game_Cuffs.fbx": 275884,
+  "P027_CelestialStarPrincess_Game.fbx": 3824588,
+  "P027_CelestialStarPrincess_Game.glb": 3671556
+ },
+ "body_dims_m": [
+  0.8,
+  1.493,
+  1.155
+ ]
+}
