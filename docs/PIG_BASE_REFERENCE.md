@@ -124,3 +124,37 @@ Root (non-deform, 0,0,0)
   2. `ReplicatedStorage.Shared.Config.PigEconomyConfig` — `PigPrices[BreedId]`.
   3. `ServerScriptService.Pigs.PigBreedingService` — `TIER_POOLS.<Tier>`.
 - **Shop Previews**: `ReplicatedStorage.Shared.PigPreviews` is **auto-generated at server start** by `PigService.publishShopPreviews()` — do not hand-build duplicate preview models.
+
+---
+
+## 7. Fast-Track Roblox Studio Phase B Cookbook & Swarm Token-Saving Playbook
+
+### Swarm vs MCP Architecture (Critical Token Saver)
+- **Swarm workers lack `Roblox_Studio` MCP access** (`server Roblox_Studio is not allowed in this context`). **NEVER** spawn a swarm worker for Roblox Studio or Open Cloud work.
+- Always run Studio/Open Cloud tasks via a **`define_subagent(EnableMCPTools=true, EnableWriteTools=true)`** subagent, and **reuse the same subagent** across Phase A recon and Phase B upload/assembly/playtest.
+- **Lean `/swarm` roster**: `sculptor` (`gemini-4-neon-xhigh`), `qa-verifier` (`gemini-4-neon-high`), `docs-git` (`gemini-4-neon-medium`), `monitor` (`gemini-4-neon-low`) — or shard `sculptor-1..N` across separate breed folders when building multiple pigs in parallel.
+
+### Blender Script Token Saver
+- **Do NOT copy** 1,100-line `qa_bake_export_render.py` or `export_roblox_clips.py` into each new breed folder.
+- Write **ONLY** a lean `assets/pigs/<Species>/scripts/build_<species>_pig.py` (~300–400 lines) importing `tools/pig_pipeline/pig_common.py`, and invoke `tools/pig_pipeline/bake_export_render.py --blend ... --species ... --stage all` and `tools/pig_pipeline/export_clips.py --blend ... --species ...` directly.
+
+### Roblox Phase B Fast Cookbook
+1. **Open Cloud Upload (`open_cloud_invoke`)**:
+   - Upload `.glb`: `POST /assets/v1/assets`, `scopes: ["asset:read", "asset:write"]`, `files: [{"name": "fileContent", "path": "<abs .glb path>"}]`, `body`:
+     `{"request":{"assetType":"Model","displayName":"<Species>","description":"<DisplayName> (<BreedId> <Tier>) GLB rig with 2K PBR textures","creationContext":{"creator":{"userId":"124810140"}}}}`
+   - Poll `GET /assets/v1/operations/<opId>` (`scopes: ["asset:read"]`) until `done: true` → extract `response.assetId` and verify moderation `Approved`/`Active` (`GET /assets/v1/assets/<assetId>`).
+2. **Template Assembly (`ServerStorage.AssetTemplates.Pigs.<Tier>.<BreedId>`)**:
+   - Load via `InsertService:LoadAsset(modelAssetId)` in `Edit` datamodel; scale uniformly to `Scale = 3.05` (`Size.Z = 3.9845` studs), seat so `MinY = 0.0000` & `RootBoneWorldY = 0.0000`, wire `RootPart`, `<Species>_MeshMotor6D`, and `AnimationController -> Animator`.
+   - Build `AnimSaves` (`01_Idle` `Loop=true`, `02_Walk` `Loop=true`, `06_HappyJump` `Loop=false`) from `assets/pigs/<Species>/exports/<Species>_RobloxClips.json`.
+   - Set `mesh.TextureID = sa.ColorMap`, `mesh:SetAttribute("PortraitUseTextureID", true)`, `GroundOffsetFromMesh = Vector3.new(0, 0, 0)`, `BreedId`, `Rarity`, `Species`; verify `sa.MetalnessMap` is non-empty and distinct from `ColorMap`/`NormalMap`/`RoughnessMap`.
+3. **3 Studio Script Patch Points**:
+   - `ReplicatedStorage.Shared.Config.PigBreedRegistry`: add `rows` entry, `modelRefs.<BreedId> = "<BreedId>"`, `animProfiles.<BreedId> = "StandardPigLegacy"`, and `isObtainable` (`id == "<BreedId>"`). **WARNING**: `P021` is already taken by `Special/CelestialStarPrincessPig` (`ServerStorage.AssetTemplates.Pigs.Special.P021_CelestialStarPrincess`) — never reuse `P021`!
+   - `ReplicatedStorage.Shared.Config.PigEconomyConfig`: add `<BreedId> = <price>` in `PigPrices`.
+   - `ServerScriptService.Pigs.PigBreedingService`: update `TIER_POOLS.<Tier>` (and fallback tiers if applicable).
+4. **Playtest Showcase & `น้องหมูของฉัน` Verification**:
+   - Spawn `<BreedId>` next to `P002` & `P015` on `CircularStonePlaza` (`groundY ≈ 3.456`: e.g. `[3.35, 3.456, 2.97]`, `[6.49, 3.456, 4.28]`, `[9.63, 3.456, 5.59]`; camera `[2.56, 7.29, 13.69]` → lookAt `[5.66, 5.04, 3.93]`) with `01_Idle` looping.
+   - Grant & claim via remotes: `RS.Remotes.AdminPanelAction:InvokeServer("GivePig", lp.UserId, "<BreedId>", 1)` → `RS.Remotes.MailAction:InvokeServer("List")` → find unclaimed `entry.Rewards.PigBreedId == "<BreedId>"` → `RS.Remotes.MailAction:InvokeServer("Claim", mailId)`, then verify true-color 3D portrait in `น้องหมูของฉัน`.
+   - Confirm **`0` game script errors**, stop Play mode, confirm Edit `Workspace` has **`0` temporary objects**, and call `save_place`.
+
+### Git Push Non-Interactive Guard
+- Always set `$env:GIT_TERMINAL_PROMPT="0"` (PowerShell) or `GIT_TERMINAL_PROMPT=0` before `git push origin DrNeet-DEV` so Windows Git Credential Manager fails fast instead of hanging. If credentials are required, leave the clean commit on local `DrNeet-DEV` and inform the user to push via **Fork**.

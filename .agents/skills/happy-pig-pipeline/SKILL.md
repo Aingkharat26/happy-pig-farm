@@ -8,7 +8,7 @@ description: >-
 
 # Happy Pig Farm — Fast-Start Pig Breed Pipeline
 
-Skip re-reading all `tools/blender-skills/skills/blender-*/SKILL.md` manuals and legacy 1,700-line breed scripts. Start here + read [PIG_BASE_REFERENCE.md](../../../docs/PIG_BASE_REFERENCE.md) once (~140 lines) for all exact `NormalPig.blend` coordinates, 24-bone motion envelopes, QA thresholds, and Roblox Studio parity rules.
+Skip re-reading all `tools/blender-skills/skills/blender-*/SKILL.md` manuals and legacy 1,700-line breed scripts. Start here + read [PIG_BASE_REFERENCE.md](../../../docs/PIG_BASE_REFERENCE.md) once for all exact `NormalPig.blend` coordinates, 24-bone motion envelopes, QA thresholds, Roblox Studio Phase B Cookbook, and Swarm token-saving rules.
 
 Only consult a specialized `tools/blender-skills/skills/blender-*/SKILL.md` if troubleshooting an error or introducing a new Blender technique not covered by `tools/pig_pipeline/`.
 
@@ -16,8 +16,8 @@ Only consult a specialized `tools/blender-skills/skills/blender-*/SKILL.md` if t
 
 ## 4-Step Fast-Path Workflow
 
-### Step 1 — Write a Short `build_<species>_pig.py` (~300–400 lines)
-Place at `assets/pigs/<Species>/scripts/build_<species>_pig.py` and import `tools/pig_pipeline`:
+### Step 1 — Write ONLY a Short `build_<species>_pig.py` (~300–400 lines)
+Place at `assets/pigs/<Species>/scripts/build_<species>_pig.py` and import `tools/pig_pipeline` (**do NOT copy** `qa_bake_export_render.py` or `export_roblox_clips.py` into each breed folder — invoke `tools/pig_pipeline/` directly in Steps 2–3):
 ```python
 import os, sys
 sys.path.insert(0, r"C:\Users\mketc\OneDrive\Documents\HappinessPig\tools")
@@ -59,9 +59,10 @@ Run headlessly (PowerShell 5.1):
 ```
 Writes `assets/pigs/<Species>/exports/<Species>_RobloxClips.json` (`01_Idle`, `02_Walk`, `06_HappyJump`).
 
-### Step 4 — Visual QA & Roblox Studio Parity
+### Step 4 — Visual QA, Roblox Studio Phase B & Git Sync
 1. Visually inspect all 3 rendered PNGs (`<Species>_Hero_34.png`, `<Species>_Ortho_4View_Reference.png`, `<Species>_QA_ContactSheet.png`) using `read_file` before declaring Blender work done.
-2. Upload `.glb` via Open Cloud (`creator.userId = "124810140"`), install under `ServerStorage.AssetTemplates.Pigs.<Tier>.<BreedId>` (`Scale = 3.05`, `MinY = 0.0000`, `mesh.TextureID = sa.ColorMap`, `PortraitUseTextureID = true`, distinct `sa.MetalnessMap`), and update the 3 Studio scripts listed in [PIG_BASE_REFERENCE.md](../../../docs/PIG_BASE_REFERENCE.md).
+2. **Roblox Studio / Open Cloud (MCP Subagent Only)**: Never assign Studio/Open Cloud to a `/swarm` worker (swarm workers lack `Roblox_Studio` MCP access). Run Phase A + Phase B via one reused `define_subagent(EnableMCPTools=true, EnableWriteTools=true)` following the **Section 7 Phase B Cookbook** in [PIG_BASE_REFERENCE.md](../../../docs/PIG_BASE_REFERENCE.md) (`POST /assets/v1/assets` with `creator.userId = "124810140"`, `Scale = 3.05`, `MinY = 0.0000`, `mesh.TextureID = sa.ColorMap`, `PortraitUseTextureID = true`, distinct `sa.MetalnessMap`, 3 Studio scripts, `CircularStonePlaza` + `AdminPanelAction("GivePig")` Playtest, clean Edit workspace, `save_place`). Note: **`P021` is already taken** by `Special/CelestialStarPrincessPig`.
+3. **Git Push Guard**: Stage only non-binary files on `DrNeet-DEV` (never `.blend`/`.glb`/`.fbx`) and always run `$env:GIT_TERMINAL_PROMPT="0"; git push origin DrNeet-DEV` so Windows GCM never hangs; if credentials are required, inform the user to push via **Fork**.
 
 ---
 
