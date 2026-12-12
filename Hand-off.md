@@ -1,5 +1,20 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ลบโบนัสนินจาเก่าออกจาก P021 + เลิกขาย "อาหารหมูพื้นฐาน" (I001) ในร้าน (Studio TeamCreate v501, ยังไม่ publish)
+รายละเอียด: [docs/HANDOFF_P021_NINJA_FOOD_2026-12-13.md](docs/HANDOFF_P021_NINJA_FOOD_2026-12-13.md)
+
+- **สิ่งที่เปลี่ยน**
+  - `ReplicatedStorage.Shared.Modules.PigStats` (ComputePower): ลบ `if pig.BreedId == "P021" then power *= NinjaCritBonus` → P021 โตเต็มวัย พลัง 162 → 116
+  - `ReplicatedStorage.Shared.Config.AdventureConfig`: `NinjaCritBonus` เหลือไว้แต่ไม่มีใครใช้แล้ว (แก้คอมเมนต์)
+  - `ReplicatedStorage.Shared.Config.ItemRegistry` I001: เพิ่ม `ForSale=false` → ไม่โชว์ในร้านลิลี่ และ server ปฏิเสธ `BuyItem I001` ("Invalid")
+- **ไม่ได้ลบ I001 ทั้งหมด** เพราะยังผูกกับ: โค้ด `WELCOME` (×3), รางวัลออนไลน์ 5 นาที (×3), ดรอปด่านผจญภัย 1, ปุ่ม Admin GiveItem และ `PigCareConfig.RiceBran.LegacyItemIds` (ของที่มีอยู่นับเป็นรำข้าว ใช้ให้อาหารได้ตามเดิม)
+- **ไม่พบ** `IsNinja` ใน AdventureService/CoopBossService แล้ว (โบนัสเหลือจุดเดียวที่ PigStats)
+- **สำรองไว้**: `ServerStorage.Backups.P021NinjaFood_2026-12-13` (PigStats, AdventureConfig, ItemRegistry, Localization)
+- **ทดสอบแล้ว (Play)**: ร้านหน้า Items 1–3 ไม่มีการ์ดอาหารหมูพื้นฐาน, ซื้อ I001 ผ่าน remote = Invalid, ให้อาหารผักกาดสดที่ Farm 1 = `FeedStarted:FreshCabbage:5`, ไม่มี script error ของเกม
+- **ภาพ**: `docs/screenshots/shop_2026-12-13/`
+- **ยังค้าง**: ข้อความนินจาอื่นที่ไม่กระทบเกมเพลย์ (Localization `NinjaHogTag`/`GameSubtitle`/`Tip2`/`GachaSubtitle`, NPCConfig คำทักทาย) ยังพูดถึง Ninja Hog — ถ้าต้องการให้แก้ข้อความด้วยบอกได้; รางวัล WELCOME/ออนไลน์ยังแจก I001 (ใช้ได้เป็นรำข้าว) ถ้าอยากเปลี่ยนเป็น I016 ก็แก้ RewardsConfig
+- **วิธีย้อนกลับ**: คัดลอก Source จากโฟลเดอร์สำรองกลับไปที่สคริปต์เดิม
+
 ## 2026-12-09 — นำหมู Celestial Star Princess ลงเกมเป็น **P021** (Studio TeamCreate v490, ยังไม่ publish)
 รายละเอียดเต็ม: หัวข้อ "รอบ 3" ใน [docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md](docs/HANDOFF_P027_CELESTIALSTARPRINCESS_2026-12-09.md) (ทำใน Blender ในชื่อ P027)
 
