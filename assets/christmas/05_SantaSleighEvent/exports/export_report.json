@@ -1,0 +1,184 @@
+{
+ "exports": [
+  {
+   "file": "Santa_Rigged.fbx",
+   "ok": true,
+   "bytes": 202956
+  },
+  {
+   "file": "Reindeer_Rigged.fbx",
+   "ok": true,
+   "bytes": 194828
+  },
+  {
+   "file": "Sleigh.fbx",
+   "ok": true,
+   "bytes": 187244
+  },
+  {
+   "file": "DropItem_GiftBox.fbx",
+   "ok": true,
+   "bytes": 26748
+  },
+  {
+   "file": "DropItem_CandyCane.fbx",
+   "ok": true,
+   "bytes": 40892
+  },
+  {
+   "file": "SantaSleigh_Assembly.fbx",
+   "ok": true,
+   "bytes": 398924
+  }
+ ],
+ "verify": {
+  "Santa_Rigged.fbx": {
+   "objects": [
+    "Santa.001",
+    "SantaRig.001"
+   ],
+   "col_attrs": {
+    "Santa.001": [
+     "Col"
+    ]
+   },
+   "bones": [
+    "S_Root",
+    "S_Spine",
+    "S_Head",
+    "Arm_L",
+    "Arm_R",
+    "Leg_L",
+    "Leg_R"
+   ],
+   "actions": {
+    "SantaRig.001|SantaRig|Santa_SitWave": [
+     1.0,
+     49.0
+    ]
+   }
+  },
+  "Reindeer_Rigged.fbx": {
+   "objects": [
+    "Reindeer.001",
+    "ReindeerRig.001"
+   ],
+   "col_attrs": {
+    "Reindeer.001": [
+     "Col"
+    ]
+   },
+   "bones": [
+    "R_Root",
+    "R_Body",
+    "R_Neck",
+    "R_Head",
+    "R_Tail",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR"
+   ],
+   "actions": {
+    "ReindeerRig.001|ReindeerRig|Reindeer_FlyRun": [
+     1.0,
+     25.0
+    ]
+   }
+  },
+  "Sleigh.fbx": {
+   "objects": [
+    "Sleigh_Body.001",
+    "Sleigh_GiftSack.001",
+    "Sleigh_Lantern.001",
+    "Sleigh_LanternGlass.001",
+    "Sleigh_Reins.001",
+    "Sleigh_Shafts.001"
+   ],
+   "col_attrs": {
+    "Sleigh_Body.001": [
+     "Col"
+    ],
+    "Sleigh_GiftSack.001": [
+     "Col"
+    ],
+    "Sleigh_Lantern.001": [
+     "Col"
+    ],
+    "Sleigh_LanternGlass.001": [
+     "Col"
+    ],
+    "Sleigh_Reins.001": [
+     "Col"
+    ],
+    "Sleigh_Shafts.001": [
+     "Col"
+    ]
+   },
+   "actions": {}
+  },
+  "DropItem_GiftBox.fbx": {
+   "objects": [
+    "DropItem_GiftBox.001"
+   ],
+   "col_attrs": {
+    "DropItem_GiftBox.001": [
+     "Col"
+    ]
+   },
+   "actions": {}
+  },
+  "DropItem_CandyCane.fbx": {
+   "objects": [
+    "DropItem_CandyCane.001"
+   ],
+   "col_attrs": {
+    "DropItem_CandyCane.001": [
+     "Col"
+    ]
+   },
+   "actions": {}
+  },
+  "SantaSleigh_Assembly.fbx": {
+   "objects": [
+    "Reindeer.001",
+    "Santa.001",
+    "SantaSleigh_Assembly.001",
+    "Sleigh_Body.001",
+    "Sleigh_GiftSack.001",
+    "Sleigh_Lantern.001",
+    "Sleigh_LanternGlass.001",
+    "Sleigh_Reins.001",
+    "Sleigh_Shafts.001"
+   ],
+   "col_attrs": {
+    "Reindeer.001": [
+     "Col"
+    ],
+    "Santa.001": [
+     "Col"
+    ],
+    "Sleigh_Body.001": [
+     "Col"
+    ],
+    "Sleigh_GiftSack.001": [
+     "Col"
+    ],
+    "Sleigh_Lantern.001": [
+     "Col"
+    ],
+    "Sleigh_LanternGlass.001": [
+     "Col"
+    ],
+    "Sleigh_Reins.001": [
+     "Col"
+    ],
+    "Sleigh_Shafts.001": [
+     "Col"
+    ]
+   },
+   "actions": {}
+  }
+ },
+ "blend": "D:\\ModelPigHappyPigFarm\\ChristmasSleighEvent\\ChristmasSleighEvent.blend"
+}

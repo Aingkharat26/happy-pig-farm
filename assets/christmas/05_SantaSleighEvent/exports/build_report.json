@@ -1,0 +1,71 @@
+{
+ "scale": {
+  "santa_k": 0.3071619904177594,
+  "reindeer_k": 0.36649215300156823,
+  "sleigh_k": 0.5
+ },
+ "tris": {
+  "Santa": 5396,
+  "Reindeer": 4638,
+  "Sleigh_Body": 5164,
+  "Sleigh_GiftSack": 970,
+  "Sleigh_Lantern": 340,
+  "Sleigh_LanternGlass": 168,
+  "Sleigh_Reins": 400,
+  "Sleigh_Shafts": 432,
+  "DropItem_GiftBox": 580,
+  "DropItem_CandyCane": 1224,
+  "Sleigh_total": 7474
+ },
+ "dims_m": {
+  "Santa": [
+   0.869,
+   0.664,
+   1.217
+  ],
+  "Reindeer": [
+   0.597,
+   1.154,
+   1.408
+  ],
+  "Sleigh_Body": [
+   1.486,
+   3.02,
+   1.251
+  ],
+  "DropItem_GiftBox": [
+   0.512,
+   0.512,
+   0.627
+  ],
+  "DropItem_CandyCane": [
+   0.343,
+   0.092,
+   0.618
+  ]
+ },
+ "layout_sleigh_local_m": {
+  "santa_root": [
+   0.0,
+   0.32978057861328125,
+   -0.1244659423828125
+  ],
+  "reindeer_root": [
+   0.0,
+   -2.79021954536438,
+   -0.33359843492507935
+  ],
+  "reindeer_scale": 1.45,
+  "sleigh_origin_from_floor": 0.6335984468460083
+ },
+ "actions": {
+  "Santa_SitWave": [
+   1.0,
+   49.0
+  ],
+  "Reindeer_FlyRun": [
+   1.0,
+   25.0
+  ]
+ }
+}

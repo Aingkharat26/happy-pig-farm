@@ -1,5 +1,16 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — Christmas Sleigh Event: โมเดล Santa / กวางน้อย / ลากเลื่อน + ของดรอป สร้างใหม่ใน Blender ที่เปิดอยู่ (ยังไม่ลง Roblox)
+รายละเอียด: [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md) · ไฟล์ใน repo: `assets/christmas/05_SantaSleighEvent/`
+
+- **สิ่งที่เปลี่ยน**: เขียน `xmas_build.py` ใหม่ทั้งหมด (เมตร, vertex color `Col` + material เดียว) สร้าง Santa (5,396 tris, `SantaRig`, `Santa_SitWave` 2 วิ), Reindeer (4,638 tris, `ReindeerRig`, `Reindeer_FlyRun` 1 วิ), Sleigh 6 ชิ้น (รวม 7,474 tris), `DropItem_GiftBox`, `DropItem_CandyCane`, ชุดบิน `SantaSleigh_Assembly`
+- **ตำแหน่ง**: `D:\ModelPigHappyPigFarm\ChristmasSleighEvent\` (`ChristmasSleighEvent.blend`, `exports\*.fbx` 6 ไฟล์, `renders\`) — .blend/.fbx ไม่ขึ้น git
+- **Asset ID**: ยังไม่มี (ยังไม่อัปโหลด)
+- **สำรองไว้**: draft เดิมไม่ได้เก็บ (ยังไม่เคยใช้งาน/ทดสอบ ถูกเขียนทับตามสั่ง)
+- **ทดสอบแล้ว**: tris ผ่านงบ, turnaround/contact sheet ตรวจด้วยตา (แก้แผงหน้าลากเลื่อน), export 6 FBX แล้ว import กลับเช็กชื่อ object/bone/`Col`/take อนิเมชัน
+- **ยังค้าง**: อัปโหลด/ติดตั้งใน Studio; สคริปต์ Luau อีเวนต์ (commit `b93e0c5` จาก cloud session) จะเพิ่มแยกต่างหาก
+- **วิธีทำต่อ**: รัน `xmas_build.py` → `xmas_render.py` → `xmas_export.py` ผ่าน `blender_live.py` (ดู hand-off เต็ม)
+
 ## 2026-12-13 — ลบโบนัสนินจาเก่าออกจาก P021 + เลิกขาย "อาหารหมูพื้นฐาน" (I001) ในร้าน (Studio TeamCreate v501, ยังไม่ publish)
 รายละเอียด: [docs/HANDOFF_P021_NINJA_FOOD_2026-12-13.md](docs/HANDOFF_P021_NINJA_FOOD_2026-12-13.md)
 
