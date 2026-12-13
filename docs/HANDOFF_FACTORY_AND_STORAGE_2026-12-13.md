@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **580**
+- **TeamCreate Saved Version:** **584**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -54,3 +54,10 @@
   - ขยาย `GlassShowcase` `ViewportFrame` เป็น `Position = (0.08, 0.14)`, `Size = (0.84, 0.67)` (ยังคงอยู่ด้านหลัง `GlassFrontOverlay` `ZIndex = 27`) ใช้ `Occupancy = 0.86`, `SpinSafe = true` ให้หมูทุกสายพันธุ์ยืนเต็มตัวเหนือแท่นภายในตู้กระจก
   - ปรับ `artBox` ของการ์ดสมุดหมูฝั่งซ้ายเป็น `Position = (0.5, 0.195)`, `Size = (0.84, 0.51)`
 - **ผลตรวจ Playtest QA (`portrait-qa`):** ผ่านทั้ง `P001` และ `P012` (`HoneybeePig` ที่มียอดหนวดและปีก) แสดงเต็มตัวไม่โดนตัดขอบ และ Console ฝั่ง Client/Server ไม่มี Lua Error
+
+## 7. ปรับขนาด `P021` (`CelestialStarPrincessPig`) ใน UI Portrait ให้เท่าหมูตัวอื่น (Version 584)
+- **สาเหตุ:** ตัวหมู `P021_Body/Collar/Cuffs/Glow/Tiara` มีขนาดจริง ~`2.34 × 3.43 × 3.96` (เท่ากับ `P002..P020`) แต่ชิ้นส่วนออร่าวงแหวนภายนอก (`P021_AuraGold/Halo/Lav/Glass/Ground`, กว้างถึง `7.37` studs) ขยาย Bounding Box จนกล้องถอยออกไป ~`20.6` ทำให้ตัวหมูดูเล็กกว่าตัวอื่นมาก
+- **`ReplicatedStorage.Shared.Modules.PigPortrait3D` (`cloneVisualPig`):**
+  - แยกชิ้นส่วนออร่าภายนอกออกจาก `coreParts` (คง `P021_Glow` ไว้ใน `coreParts`) และคำนวณศูนย์กลาง/ขนาดตัวจาก `coreParts`
+  - ย่อกลุ่ม `PortraitOrbitalAura` (`Model:ScaleTo` ≈ `0.537`) และ `PortraitGroundAura` (`≈ 0.566` รอบจุดกึ่งกลางเท้า) พร้อมโคลนและแยก `Aura_*` `Bone` เพื่อไม่ให้ MeshPart ที่มี Bone บิดเบี้ยว ส่งผลให้ระยะกล้อง `P021` ลดลงเหลือ `11.55` (ใกล้เคียง `P012 = 10.73`, `P020 = 10.91`) และตัวหมูโตเท่าตัวอื่นทั้งในการ์ดและใน `GlassShowcase`
+- **ผลตรวจ Playtest QA (`p021-qa`):** ผ่านทั้งด้าน Skinning, ขนาดตัวหมูเท่าตัวอื่น, วงแหวนออร่าโอบพอดีในตู้กระจกไม่ล้นขอบ และไม่มี Lua Error
