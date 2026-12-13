@@ -16,8 +16,8 @@
     Remotes (ReplicatedStorage.Remotes):
       EventStateChanged:FireAllClients(state, {eventStartsAt, phaseEndsAt, quota, eventId, nextStart})
       ItemCollectedVFX:FireClient(player, position, reward)
-    Reward: leaderstats.CandyCanes (temporary, not saved) + script.RewardGranted:Fire(player, amount)
-    -> the final currency (CandyCanes vs Coins) is still the owner's decision; hook RewardGranted to pay it.
+    Reward: CandyCanes, saved in player data via EconomyService.AddCandyCanes (PigDataStore Economy.CandyCanes).
+    leaderstats.CandyCanes mirrors the player attribute CandyCanes. script.RewardGranted:Fire(player, amount) after paying.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -27,6 +27,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Workspace = game:GetService("Workspace")
 
 local SantaEventControl = require(ServerScriptService.Services.SantaEventControl)
+local EconomyService = require(ServerScriptService.Services.EconomyService)
 
 local CONFIG = {
 	Period = 30 * 60,
@@ -125,7 +126,12 @@ local function leaderstat(player: Player): IntValue
 	if not v then
 		v = Instance.new("IntValue")
 		v.Name = "CandyCanes"
+		v.Value = tonumber(player:GetAttribute("CandyCanes")) or 0
 		v.Parent = ls
+		local iv = v :: IntValue
+		player:GetAttributeChangedSignal("CandyCanes"):Connect(function()
+			iv.Value = tonumber(player:GetAttribute("CandyCanes")) or 0
+		end)
 	end
 	return v :: IntValue
 end
@@ -203,10 +209,13 @@ local function claim(player: Player, item: Model)
 	if c.count >= CONFIG.Quota then
 		return
 	end
+	local reward = item:GetAttribute("Reward") or 1
+	if not EconomyService.AddCandyCanes(player, reward) then
+		return -- player data not loaded yet: leave the item for later
+	end
 	item:SetAttribute("Claimed", true)
 	c.count += 1
-	local reward = item:GetAttribute("Reward") or 1
-	leaderstat(player).Value += reward
+	leaderstat(player)
 	syncCount(player)
 	local pos = hitbox.Position
 	removeItem(item)

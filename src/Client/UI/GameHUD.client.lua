@@ -788,7 +788,7 @@ local rightStack = Instance.new("Frame")
 rightStack.Name = "RightResourceBars"
 rightStack.AnchorPoint = Vector2.new(1, 0)
 rightStack.Position = UDim2.new(1, -18, 0, 14)
-rightStack.Size = UDim2.fromOffset(232, 108)
+rightStack.Size = UDim2.fromOffset(232, 170)
 rightStack.BackgroundTransparency = 1
 rightStack.Parent = screen
 
@@ -826,7 +826,24 @@ local statPill = makeResourcePill(
     end
 )
 local statPillRow = rightStack:FindFirstChild("FarmStatsPill")
-if statPillRow and statPillRow:IsA("Frame") then statPillRow.LayoutOrder = 2 end
+if statPillRow and statPillRow:IsA("Frame") then statPillRow.LayoutOrder = 3 end
+
+-- [CandyCanes 2026-12-13] Santa event currency (saved in player data), shown under Coins
+local candyValueLbl = makeResourcePill(
+    rightStack,
+    "CandyCanesPill",
+    "rbxassetid://75388063341095",
+    Color3.fromRGB(255, 92, 104),
+    Color3.fromRGB(178, 28, 44),
+    Color3.fromRGB(255, 236, 238),
+    function() end
+)
+local candyPillRow = rightStack:FindFirstChild("CandyCanesPill")
+if candyPillRow and candyPillRow:IsA("Frame") then
+    candyPillRow.LayoutOrder = 2
+    local plus = candyPillRow:FindFirstChild("PlusBtn", true)
+    if plus and plus:IsA("GuiObject") then plus.Visible = false end -- nothing to buy yet
+end
 
 -- ============================================================
 -- 3. BOTTOM-RIGHT CORE ACTION TILES (Ranks, Bag, My Pigs, Social)
@@ -5683,6 +5700,7 @@ local function refreshHudStats()
     local pc = tonumber(player:GetAttribute("PigCount")) or 0
     local cap = tonumber(player:GetAttribute("FarmCapacity")) or 10
     coinValueLbl.Text = formatNumber(coins)
+    candyValueLbl.Text = formatNumber(tonumber(player:GetAttribute("CandyCanes")) or 0)
     statPill.Text = ("Lv.%d • %d/%d"):format(lv, pc, cap)
 end
 
@@ -7003,6 +7021,7 @@ end)
 screen.DescendantAdded:Connect(applyLangFont)
 
 player:GetAttributeChangedSignal("Coins"):Connect(refreshHudStats)
+player:GetAttributeChangedSignal("CandyCanes"):Connect(refreshHudStats)
 player:GetAttributeChangedSignal("PigUILanguage"):Connect(function()
     for _, d in ipairs(screen:GetDescendants()) do applyLangFont(d) end
     refreshTexts()

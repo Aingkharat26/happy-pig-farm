@@ -1,5 +1,29 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — CandyCanes เซฟลงข้อมูลผู้เล่น + แสดงใน HUD (Studio TeamCreate v528, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**:
+  - **`ServerScriptService.Data.PigDataStore`** (ไม่มีใน repo):
+    - ตอนโหลดเพิ่ม `economy.CandyCanes`: ต้องเป็นจำนวนเต็ม 0..MaxCoins ไม่งั้นเป็น 0 (เซฟเก่าได้ 0)
+    - ตั้ง player attribute `CandyCanes`
+    - เซฟไปกับ Economy ที่มีอยู่ (autosave 45 วิ, ตอนออกเกม, BindToClose)
+  - **`ServerScriptService.Services.EconomyService`** (ไม่มีใน repo): เพิ่ม `GetCandyCanes`, `AddCandyCanes(p,n)`, `RemoveCandyCanes(p,n)` (พร้อมใช้กับร้านแลกของภายหลัง)
+  - **`ChristmasEventServer`**:
+    - เก็บของ → `EconomyService.AddCandyCanes` ก่อน; ถ้าข้อมูลผู้เล่นยังไม่โหลด จะไม่เก็บ (ของยังอยู่ที่พื้น)
+    - `leaderstats.CandyCanes` แสดงตาม attribute
+  - **`GameHUD`**:
+    - เพิ่มแถบ `CandyCanesPill` ใต้ Coins สไตล์เดียวกัน ไอคอนลูกกวาดใหม่ `rbxassetid://75388063341095`
+    - ซ่อนปุ่ม + เพราะยังไม่มีร้าน
+    - `rightStack` สูง 108 → 170
+- **ไฟล์ใน repo**:
+  - `src/Server/Events/ChristmasEventServer.server.luau`, `src/Client/UI/GameHUD.client.lua`
+  - `assets/christmas/05_SantaSleighEvent/ui/CandyCaneIcon.png`, `HUD_CandyCanes.jpg`
+- **สำรอง**: `ServerStorage.Backups.CandyCanesSave_2026-12-13` (PigDataStore, EconomyService, ChristmasEventServer, GameHUD ก่อนแก้)
+- **ทดสอบแล้ว (Play)**:
+  - เริ่มอีเว้นท์ → เดินไปเก็บของจริง: attribute/leaderstat 0 → 2
+  - ใน Studio `PigDataStore` ใช้หน่วยความจำ (ทุก Play เริ่มจากสำเนาอ่านอย่างเดียว) จึงทดสอบเซฟด้วย `Store.Close` → `Store.Open` ในเซิร์ฟเดียวกัน: เพิ่ม 7 CandyCanes + 11 Coins → ปิด → เปิดใหม่ → candy=7, coins ตรง
+  - HUD แสดง 7, ไม่มี error/warning
+- **ค้าง**: ร้านแลก CandyCanes (ยังไม่มี); owner publish เอง
+
 ## 2026-12-13 — สกุลรางวัลอีเว้นท์ซานต้า: ใช้ CandyCanes
 - Owner เลือก **CandyCanes**: ใช้ `leaderstats.CandyCanes` ตามที่มีอยู่แล้ว (ชั่วคราว ไม่ save, รีเซ็ตเมื่อออกเกม) ไม่ต่อ Coins
 - ไม่ได้แก้โค้ดเกม: `ChristmasEventServer` ทำแบบนี้อยู่แล้ว (L124-127 สร้าง leaderstat, L214 `RewardGranted:Fire`)
