@@ -5,6 +5,8 @@
 
 ## 1. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (Robux shop, ~L7514)
 
+อัปเดต 2026-12-14 (owner สั่ง): **ลบปุ่มยาว "🎁 ส่งของขวัญให้เพื่อน" ที่ขอบล่างร้านออกแล้ว** (รก) และย้ายปุ่มกล่องของขวัญ 🎁 จากมุมซ้ายบนการ์ด มาไว้**ต่อท้ายปุ่มราคา R$ สีเขียว** ของแต่ละการ์ด (VIP + โพชั่น 4 ใบ)
+
 หลัง `local robuxShopTab ... = "Passes"` เพิ่ม helper:
 
 ```lua
@@ -18,12 +20,19 @@ local function openGiftUI(giftKey: string?)
         showToast(if lang() == "en" then "Gift shop is loading..." else "กำลังโหลดระบบส่งของขวัญ...", C.Coral)
     end
 end
-local function addGiftBoxBtn(card: Instance, giftKey: string)
+-- the gift box sits right after the green R$ price button: the price button is narrowed + moved left to make room
+local function addGiftBoxBtn(card: Instance, giftKey: string, priceBtn: GuiObject)
+    local py, ph = priceBtn.Position.Y.Scale, priceBtn.Size.Y.Scale
+    priceBtn.Position = UDim2.fromScale(0.40, py)
+    priceBtn.Size = UDim2.fromScale(0.64, ph)
     local gb = Instance.new("TextButton")
     gb.Name = "GiftBtn"
-    gb.AnchorPoint = Vector2.new(0, 0)
-    gb.Position = UDim2.new(0, 4, 0, 4)
-    gb.Size = UDim2.fromOffset(34, 34)
+    gb.AnchorPoint = Vector2.new(0, 1)
+    gb.Position = UDim2.fromScale(0.74, py - ph * 0.08)
+    gb.Size = UDim2.fromScale(0.22, ph * 0.84)
+    local gbAr = Instance.new("UIAspectRatioConstraint")
+    gbAr.AspectRatio = 1
+    gbAr.Parent = gb
     gb.BackgroundColor3 = Color3.fromRGB(236, 72, 120)
     gb.BorderSizePixel = 0
     gb.AutoButtonColor = true
@@ -46,48 +55,28 @@ local function addGiftBoxBtn(card: Instance, giftKey: string)
 end
 ```
 
-ก่อน `local rwSlotLayer = Instance.new("Frame")` เพิ่มปุ่ม "🎁 ส่งของขวัญให้เพื่อน" ที่ขอบล่างกรอบร้าน:
-
-```lua
--- [GiftSystem 2026-12-13] "send a gift" button on the Robux shop frame
-do
-    local sendGiftBtn = Instance.new("TextButton")
-    sendGiftBtn.Name = "SendGiftBtn"
-    sendGiftBtn.AnchorPoint = Vector2.new(0.5, 0)
-    sendGiftBtn.Position = UDim2.fromScale(0.5, 0.895)
-    sendGiftBtn.Size = UDim2.fromScale(0.34, 0.075)
-    sendGiftBtn.BackgroundColor3 = Color3.fromRGB(236, 72, 120)
-    sendGiftBtn.BorderSizePixel = 0
-    sendGiftBtn.Font = Enum.Font.FredokaOne
-    sendGiftBtn.TextScaled = true
-    sendGiftBtn.TextColor3 = Color3.new(1, 1, 1)
-    sendGiftBtn.Text = "🎁 ส่งของขวัญให้เพื่อน"
-    sendGiftBtn.ZIndex = 28
-    sendGiftBtn.Parent = robuxWoodFrame
-    corner(sendGiftBtn, 12)
-    -- UIStroke (Border) 2.4 white + UITextSizeConstraint 10..20 + UIPadding
-    sendGiftBtn.Activated:Connect(function()
-        openGiftUI(nil)
-    end)
-    robuxWoodFrame:GetPropertyChangedSignal("Visible"):Connect(function()
-        sendGiftBtn.Text = if lang() == "en" then "🎁 Send a Gift" else "🎁 ส่งของขวัญให้เพื่อน"
-    end)
-end
-```
-
-ในแท็บ Passes:
+ในแท็บ Passes (เรียกหลังสร้างปุ่ม Owned / BuyVIP):
 ```lua
 local ownsVip = player:GetAttribute("IsVIP") == true or player:GetAttribute("Pass_VIPFarmPass") == true -- gifted VIP counts
 ...
-if GiftCfg.Gifts.VIPPass and GiftCfg.Gifts.VIPPass.ProductId > 0 then
-    addGiftBoxBtn(card, "VIPPass")
-end
+local vipGiftable = GiftCfg.Gifts.VIPPass ~= nil and GiftCfg.Gifts.VIPPass.ProductId > 0
+if ownsVip then
+    local ownedBtn = makeGlossyBtn(card, "Owned", ...)
+    ownedBtn.AnchorPoint = Vector2.new(0.5, 1)
+    if vipGiftable then addGiftBoxBtn(card, "VIPPass", ownedBtn) end
+else
+    local buyGpBtn = makeGlossyBtn(card, "BuyVIP", ...)
+    buyGpBtn.AnchorPoint = Vector2.new(0.5, 1)
+    if vipGiftable then addGiftBoxBtn(card, "VIPPass", buyGpBtn) end
+    ...
 ```
-ในแท็บ Potions (ก่อนสร้างปุ่ม BuyRobux):
+ในแท็บ Potions (หลังสร้างปุ่ม BuyRobux):
 ```lua
+local buyBtn = makeGlossyBtn(card, "BuyRobux", ...)
+buyBtn.AnchorPoint = Vector2.new(0.5, 1)
 local giftSpec = GiftCfg.BySourceItemId[id]
 if giftSpec and giftSpec.ProductId > 0 then
-    addGiftBoxBtn(card, giftSpec.Key)
+    addGiftBoxBtn(card, giftSpec.Key, buyBtn)
 end
 ```
 
