@@ -682,18 +682,18 @@ panel.Name = "Trough"
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 panel.Size = UDim2.fromOffset(720, 540)
 panel.Position = UDim2.fromScale(0.5, 0.52)
-panel.BackgroundColor3 = C(20, 24, 38)
-panel.BackgroundTransparency = 0.04
+panel.BackgroundColor3 = C(255, 246, 224)
+panel.BackgroundTransparency = 0
 panel.Active = true
 panel.Visible = false
 panel.Parent = screen
-corner(panel, 18)
-addStroke(panel, C(68, 206, 255), 3, Enum.ApplyStrokeMode.Border)
+corner(panel, 20)
+addStroke(panel, C(132, 74, 34), 3.2, Enum.ApplyStrokeMode.Border)
 local pGrad = Instance.new("UIGradient")
 pGrad.Rotation = 90
 pGrad.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, C(30, 36, 56)),
-    ColorSequenceKeypoint.new(1, C(14, 18, 28)),
+    ColorSequenceKeypoint.new(0, C(255, 249, 234)),
+    ColorSequenceKeypoint.new(1, C(246, 230, 198)),
 })
 pGrad.Parent = panel
 
@@ -719,57 +719,83 @@ end
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watchCam)
 watchCam()
 
--- Header bar
+-- Header bar (Cozy Valley Warm Honey-Orange)
+local headerBar = Instance.new("Frame")
+headerBar.Name = "HeaderBar"
+headerBar.Position = UDim2.fromOffset(0, 0)
+headerBar.Size = UDim2.new(1, 0, 0, 52)
+headerBar.BackgroundColor3 = C(240, 152, 42)
+headerBar.BorderSizePixel = 0
+headerBar.Parent = panel
+corner(headerBar, 20)
+local hGrad = Instance.new("UIGradient")
+hGrad.Rotation = 90
+hGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, C(246, 174, 52)),
+    ColorSequenceKeypoint.new(1, C(224, 128, 32)),
+})
+hGrad.Parent = headerBar
+
+local headerCover = Instance.new("Frame")
+headerCover.Name = "BottomCover"
+headerCover.Position = UDim2.new(0, 0, 1, -16)
+headerCover.Size = UDim2.new(1, 0, 0, 16)
+headerCover.BackgroundColor3 = C(224, 128, 32)
+headerCover.BorderSizePixel = 0
+headerCover.Parent = headerBar
+
 local heading = Instance.new("TextLabel")
 heading.Name = "Title"
-heading.Position = UDim2.fromOffset(18, 12)
-heading.Size = UDim2.new(1, -76, 0, 34)
+heading.Position = UDim2.fromOffset(20, 8)
+heading.Size = UDim2.new(1, -80, 0, 36)
 heading.BackgroundTransparency = 1
 heading.Font = Enum.Font.FredokaOne
-heading.TextSize = 25
-heading.TextColor3 = C(255, 224, 102)
+heading.TextSize = 26
+heading.TextColor3 = C(255, 252, 240)
 heading.TextXAlignment = Enum.TextXAlignment.Left
 heading.Text = "รางอาหารและน้ำ"
-heading.Parent = panel
+heading.ZIndex = 2
+heading.Parent = headerBar
 heading:SetAttribute("_ThFont", "GothamBlack")
 applyLangFont(heading)
-fitText(heading, 16, 25)
-addStroke(heading, C(10, 12, 20), 2)
+fitText(heading, 16, 26)
+addStroke(heading, C(116, 58, 18), 2.2)
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.Name = "Close"
-closeBtn.Position = UDim2.new(1, -46, 0, 10)
-closeBtn.Size = UDim2.fromOffset(34, 34)
-closeBtn.BackgroundColor3 = C(224, 62, 76)
+closeBtn.Position = UDim2.new(1, -46, 0, 8)
+closeBtn.Size = UDim2.fromOffset(36, 36)
+closeBtn.BackgroundColor3 = C(224, 68, 76)
 closeBtn.TextColor3 = C(255, 255, 255)
 closeBtn.Font = Enum.Font.FredokaOne
 closeBtn.TextSize = 20
 closeBtn.Text = "×"
 closeBtn.BorderSizePixel = 0
-closeBtn.Parent = panel
+closeBtn.ZIndex = 2
+closeBtn.Parent = headerBar
 corner(closeBtn, 10)
-addStroke(closeBtn, C(255, 168, 176), 1.6, Enum.ApplyStrokeMode.Border)
+addStroke(closeBtn, C(148, 34, 42), 1.8, Enum.ApplyStrokeMode.Border)
 
 -- Dual Live Stock Meters (Food Bar + Water Bar)
 local function makeMeter(name: string, xPos: UDim2, fillCol: Color3): (TextLabel, Frame)
     local box = Instance.new("Frame")
     box.Name = name
     box.Position = xPos
-    box.Size = UDim2.new(0.5, -22, 0, 38)
-    box.BackgroundColor3 = C(12, 16, 26)
+    box.Size = UDim2.new(0.5, -24, 0, 38)
+    box.BackgroundColor3 = C(236, 218, 188)
     box.BorderSizePixel = 0
     box.Parent = panel
-    corner(box, 10)
-    addStroke(box, fillCol:Lerp(C(255, 255, 255), 0.2), 1.6, Enum.ApplyStrokeMode.Border)
+    corner(box, 11)
+    addStroke(box, C(184, 132, 78), 1.8, Enum.ApplyStrokeMode.Border)
 
     local bar = Instance.new("Frame")
     bar.Name = "Fill"
     bar.Size = UDim2.fromScale(1, 1)
     bar.BackgroundColor3 = fillCol
-    bar.BackgroundTransparency = 0.28
+    bar.BackgroundTransparency = 0.12
     bar.BorderSizePixel = 0
     bar.Parent = box
-    corner(bar, 9)
+    corner(bar, 10)
 
     local lbl = Instance.new("TextLabel")
     lbl.Name = "Text"
@@ -782,42 +808,53 @@ local function makeMeter(name: string, xPos: UDim2, fillCol: Color3): (TextLabel
     lbl.ZIndex = 3
     lbl.Parent = box
     fitText(lbl, 12, 17)
-    addStroke(lbl, C(10, 12, 20), 1.6)
+    addStroke(lbl, C(78, 42, 16), 1.8)
     return lbl, bar
 end
 
-local foodLbl, foodBar = makeMeter("FoodMeter", UDim2.fromOffset(16, 52), C(242, 178, 44))
-local waterLbl, waterBar = makeMeter("WaterMeter", UDim2.new(0.5, 6, 0, 52), C(52, 188, 246))
+local foodLbl, foodBar = makeMeter("FoodMeter", UDim2.fromOffset(18, 60), C(236, 162, 42))
+local waterLbl, waterBar = makeMeter("WaterMeter", UDim2.new(0.5, 6, 0, 60), C(56, 178, 238))
 
 -- Section label
 local pickTitle = Instance.new("TextLabel")
 pickTitle.Name = "PickTitle"
-pickTitle.Position = UDim2.fromOffset(20, 100)
-pickTitle.Size = UDim2.new(1, -40, 0, 26)
+pickTitle.Position = UDim2.fromOffset(20, 104)
+pickTitle.Size = UDim2.new(1, -40, 0, 24)
 pickTitle.BackgroundTransparency = 1
 pickTitle.Font = Enum.Font.FredokaOne
-pickTitle.TextSize = 18
-pickTitle.TextColor3 = C(216, 232, 255)
+pickTitle.TextSize = 17
+pickTitle.TextColor3 = C(72, 38, 16)
 pickTitle.TextXAlignment = Enum.TextXAlignment.Left
 pickTitle.Parent = panel
-fitText(pickTitle, 13, 18)
+fitText(pickTitle, 13, 17)
 
--- [Feeding 2026-12-08] ตารางเลือกอาหาร 10 ชนิด (Config.FoodMenu / FoodOrder) เลื่อนขึ้นลงได้
+-- [Feeding 2026-12-08] ตารางเลือกอาหาร 10 ชนิด (Cozy Valley Parchment Box + UIPadding so strokes never clip)
 local tierGrid = Instance.new("ScrollingFrame")
 tierGrid.Name = "FeedTierGrid"
-tierGrid.Position = UDim2.fromOffset(18, 130)
-tierGrid.Size = UDim2.new(1, -36, 0, 272)
-tierGrid.BackgroundTransparency = 1
+tierGrid.Position = UDim2.fromOffset(18, 132)
+tierGrid.Size = UDim2.new(1, -36, 0, 268)
+tierGrid.BackgroundColor3 = C(246, 230, 198)
+tierGrid.BackgroundTransparency = 0
 tierGrid.BorderSizePixel = 0
-tierGrid.ScrollBarThickness = 8
+tierGrid.ScrollBarThickness = 7
+tierGrid.ScrollBarImageColor3 = C(172, 120, 68)
 tierGrid.ScrollingDirection = Enum.ScrollingDirection.Y
 tierGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
 tierGrid.CanvasSize = UDim2.new()
 tierGrid.Parent = panel
+corner(tierGrid, 14)
+addStroke(tierGrid, C(184, 132, 78), 2, Enum.ApplyStrokeMode.Border)
+
+local gridPad = Instance.new("UIPadding")
+gridPad.PaddingTop = UDim.new(0, 8)
+gridPad.PaddingBottom = UDim.new(0, 8)
+gridPad.PaddingLeft = UDim.new(0, 8)
+gridPad.PaddingRight = UDim.new(0, 14)
+gridPad.Parent = tierGrid
 
 local gLayout = Instance.new("UIGridLayout")
-gLayout.CellSize = UDim2.new(0.5, -12, 0, 92)
-gLayout.CellPadding = UDim2.fromOffset(12, 10)
+gLayout.CellSize = UDim2.new(0.5, -6, 0, 92)
+gLayout.CellPadding = UDim2.fromOffset(10, 10)
 gLayout.SortOrder = Enum.SortOrder.LayoutOrder
 gLayout.Parent = tierGrid
 
@@ -861,9 +898,9 @@ local function updateTierSelection()
         local card = tierCards[id]
         if card and tier then
             local active = (selectedTier == id)
-            card.Btn.BackgroundColor3 = if active then tier.Color:Lerp(C(26, 30, 48), 0.52) else C(28, 34, 52)
-            card.Stroke.Color = if active then C(255, 224, 84) else tier.Color:Lerp(C(72, 82, 108), 0.5)
-            card.Stroke.Thickness = if active then 3.0 else 1.6
+            card.Btn.BackgroundColor3 = if active then tier.Color:Lerp(C(255, 248, 224), 0.72) else C(255, 255, 255)
+            card.Stroke.Color = if active then C(236, 152, 32) else C(208, 178, 138)
+            card.Stroke.Thickness = if active then 2.8 else 1.6
         end
     end
 end
@@ -873,13 +910,13 @@ for idx, id in ipairs(FOOD_ORDER) do
     local cardBtn = Instance.new("TextButton")
     cardBtn.Name = "Tier_" .. id
     cardBtn.LayoutOrder = idx
-    cardBtn.BackgroundColor3 = C(28, 34, 52)
+    cardBtn.BackgroundColor3 = C(255, 255, 255)
     cardBtn.BorderSizePixel = 0
     cardBtn.Text = ""
     cardBtn.AutoButtonColor = false
     cardBtn.Parent = tierGrid
     corner(cardBtn, 12)
-    local st = addStroke(cardBtn, tier.Color, 1.8, Enum.ApplyStrokeMode.Border)
+    local st = addStroke(cardBtn, C(208, 178, 138), 1.6, Enum.ApplyStrokeMode.Border)
 
     local icoBox = Instance.new("Frame")
     icoBox.Name = "FoodIconBox"
@@ -907,7 +944,7 @@ for idx, id in ipairs(FOOD_ORDER) do
     tLbl.BackgroundTransparency = 1
     tLbl.Font = Enum.Font.FredokaOne
     tLbl.TextSize = 19
-    tLbl.TextColor3 = C(255, 255, 255)
+    tLbl.TextColor3 = C(72, 38, 16)
     tLbl.TextXAlignment = Enum.TextXAlignment.Left
     tLbl.TextTruncate = Enum.TextTruncate.AtEnd
     tLbl.Parent = cardBtn
@@ -916,22 +953,22 @@ for idx, id in ipairs(FOOD_ORDER) do
     local badge = Instance.new("TextLabel")
     badge.Position = UDim2.new(1, -76, 0, 10)
     badge.Size = UDim2.fromOffset(66, 24)
-    badge.BackgroundColor3 = tier.Color:Lerp(C(18, 22, 34), 0.25)
+    badge.BackgroundColor3 = tier.Color:Lerp(C(255, 255, 255), 0.15)
     badge.Font = Enum.Font.FredokaOne
     badge.TextSize = 15
     badge.TextColor3 = C(255, 255, 255)
     badge.Text = if tier.WeightGainKg then ("+%s kg"):format(tostring(tier.WeightGainKg)) else tier.WeightMultText
     badge.Parent = cardBtn
     corner(badge, 7)
-    addStroke(badge, C(12, 14, 22), 1.4)
+    addStroke(badge, C(96, 52, 18), 1.3)
 
     local dLbl = Instance.new("TextLabel")
     dLbl.Position = UDim2.fromOffset(80, 38)
     dLbl.Size = UDim2.new(1, -90, 0, 22)
     dLbl.BackgroundTransparency = 1
-    dLbl.Font = Enum.Font.GothamMedium
+    dLbl.Font = Enum.Font.GothamBold
     dLbl.TextSize = 15
-    dLbl.TextColor3 = C(212, 226, 246)
+    dLbl.TextColor3 = C(132, 86, 48)
     dLbl.TextXAlignment = Enum.TextXAlignment.Left
     dLbl.TextTruncate = Enum.TextTruncate.AtEnd
     dLbl.Parent = cardBtn
@@ -943,7 +980,7 @@ for idx, id in ipairs(FOOD_ORDER) do
     pLbl.BackgroundTransparency = 1
     pLbl.Font = Enum.Font.FredokaOne
     pLbl.TextSize = 15
-    pLbl.TextColor3 = C(255, 224, 102)
+    pLbl.TextColor3 = C(168, 96, 22)
     pLbl.TextXAlignment = Enum.TextXAlignment.Left
     pLbl.TextTruncate = Enum.TextTruncate.AtEnd
     pLbl.Parent = cardBtn
@@ -965,7 +1002,7 @@ message.Size = UDim2.new(1, -36, 0, 24)
 message.BackgroundTransparency = 1
 message.Font = Enum.Font.FredokaOne
 message.TextSize = 16
-message.TextColor3 = C(142, 255, 182)
+message.TextColor3 = C(34, 138, 66)
 message.TextXAlignment = Enum.TextXAlignment.Center
 message.Text = ""
 message.Parent = panel
@@ -1369,7 +1406,7 @@ task.spawn(function()
                     local own = ownedFood[tid] or 0
                     c.Title.Text = L(t.NameTH, t.NameEN)
                     c.Desc.Text = L(("มี %d ถุง"):format(own), ("Own %d bags"):format(own))
-                    c.Desc.TextColor3 = if own >= need and need > 0 then C(150, 255, 170) else C(255, 150, 140)
+                    c.Desc.TextColor3 = if own >= need and need > 0 then C(36, 148, 68) else C(196, 62, 62)
                     c.Price.Text = L(("%s เหรียญ/ถุง"):format(tostring(t.Price or t.Cost or 0)), ("%s coins/bag"):format(tostring(t.Price or t.Cost or 0)))
                 end
             end

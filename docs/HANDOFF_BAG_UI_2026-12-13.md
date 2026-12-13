@@ -14,12 +14,12 @@ Updated the Player Backpack / Inventory modal (`openInventory()` in `src/Client/
    - Moved `I001` and `I016`–`I025` to `cat = "Food"`, keeping `I002`, `I004`, `I007`–`I009` in `cat = "Care"`.
 
 ## Feeding Trough UI (`PigCareHUD.client.lua` / `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD`)
-4. **Larger, Less Cramped Trough Modal**:
+4. **Larger, Less Cramped Trough Modal + Cozy Valley Theme + Zero Border Clipping**:
    - Enlarged `FarmCareStation.Trough` from `560×428` to `720×540` (with responsive `UIScale` down to 0.55 on small screens).
-   - Expanded `FeedTierGrid` height from `182` to `272` (`92px` tall cards with `12×10` padding and `8px` scrollbar) so 6 food cards fit comfortably at once.
-   - Simplified card text to remove redundant `+X kg/ตัว` and `(ร้านลิลี่)` repetition (`มี X ถุง` / `X เหรียญ/ถุง`), and enlarged action buttons to `44px` height.
-   - Added auto-selection of the first owned food in `refreshOwned()` when the currently selected food has `0` bags.
-   - Verified in Roblox Studio Play mode with zero Lua errors.
+   - Switched from dark navy (`20, 24, 38`) to the **Cozy Valley Warm Wood & Cream** theme matching `GameHUD` (warm cream panel, honey-orange header bar, parchment grid container, white cards, dark wood text).
+   - Added `UIPadding` (`Top=8, Bottom=8, Left=8, Right=14`) inside `FeedTierGrid` (`268px` tall, `92px` cards, `10×10` padding) so `UIStroke` borders never clip at container edges.
+   - Simplified card text (`มี X ถุง` / `X เหรียญ/ถุง`), enlarged action buttons to `44px`, and auto-selected the first owned food when `selectedTier` has `0` bags.
+   - Added **Section 3: UI Layout & Cozy Valley Theme Rule** to `GEMINI.md` so all future UI work prevents border clipping and follows the Cozy Valley theme.
 
 ## Files & Studio Paths
 - Repo: `src/Client/UI/GameHUD.client.lua`, `src/Client/UI/PigCareHUD.client.lua`

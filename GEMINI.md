@@ -33,3 +33,19 @@ Every time you modify, fix, or add assets, scripts, UI, or Roblox Studio configu
 3. **Commit & Push to `origin/DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)**:
    - Ensure you are on branch `DrNeet-DEV`, stage, commit with a clear message, and push to `origin/DrNeet-DEV`. Do **not** push directly to `main` unless explicitly requested.
    - If `git push` cannot complete non-interactively due to credential prompt, inform the user to push via **Fork**.
+
+## 3. UI Layout & Cozy Valley Theme Rule
+
+Every UI modal, panel, or HUD created or updated in this repository **MUST** follow these standards:
+
+1. **Never Clip Borders or Overflow Containers**:
+   - Always add `UIPadding` (at least `4-8px`, plus extra right padding `12-16px` when a scrollbar is present) inside every `ScrollingFrame` or card list so `UIStroke` borders never clip at container edges.
+   - Size `UIGridLayout` / `UIListLayout` cells cleanly within padded bounds, and use `fitText` / `TextTruncate` so text never overflows or overlaps badges/buttons.
+   - Visually verify in Roblox Studio Play mode (`screen_capture`) that no borders, cards, or text are clipped.
+
+2. **Consistent Cozy Valley Theme (Warm Wood & Cream — Never Dark/Black)**:
+   - Match the game's primary UI theme (`GameHUD` / `PigInformation`):
+     - **Panel**: Warm cream (`RGB(255, 246, 224)` to `RGB(246, 230, 198)`) with warm wood outer stroke (`RGB(132, 74, 34)`).
+     - **Header Bar**: Warm honey-orange gradient (`RGB(246, 174, 52)` -> `RGB(224, 128, 32)`) with white/cream title and red close button (`RGB(224, 68, 76)`).
+     - **Inner Containers / Grids**: Warm parchment (`RGB(246, 230, 198)`) with tan stroke (`RGB(184, 132, 78)`).
+     - **Cards & Text**: Crisp white (`RGB(255, 255, 255)`) or soft cream cards with dark wood primary text (`RGB(72, 38, 16)`) and warm brown secondary text (`RGB(132, 86, 48)`). Do **not** use dark navy or black modal backgrounds.
