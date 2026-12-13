@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **603**
+- **TeamCreate Saved Version:** **604**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -74,3 +74,21 @@
   - พื้นหลัง: [loading_bg_christmas_v2.png](../assets/ui/loading/loading_bg_christmas_v2.png) → `rbxassetid://121079830963804` (`1024×576`)
   - โลโก้: [logo_christmas_v2.png](../assets/ui/loading/logo_christmas_v2.png) → `rbxassetid://130620569684857` (`904×838`, ลบจุดฝุ่นโปร่งใสที่ขอบออกทั้งหมดแล้ว)
 - **`ReplicatedFirst.LoadingScreen`:** อัปเดต `HERO_ART_ID` และ `LOGO_ART_ID` พร้อมปรับ `logoImg.Rotation = 0` ให้โลโก้ "Raise a PIGGY! CHRISTMAS EVENT" ตั้งตรงสวยงาม
+
+## 10. ปรับโฉม UI ส่งของขวัญให้เพื่อน (`GiftShopUI`) ด้วย Custom GUI & Icons (Version 604)
+- **Assets ใหม่ (PNG โปร่งใส 8 ชิ้นใน `assets/ui/`):**
+  - พื้นหลังหน้าต่างหลัก: [gift_friend_bg.png](../assets/ui/gift_friend_bg.png) → `rbxassetid://97821083359670` (`1024×669`, aspect `1.530643`)
+  - ไอคอน VIP Pass: [gift_icon_vip_pass.png](../assets/ui/gift_icon_vip_pass.png) → `rbxassetid://75558664476012` (`144×144`)
+  - ไอคอน โพชั่นเร่งโต Lv.4 x1: [gift_icon_growth_x1.png](../assets/ui/gift_icon_growth_x1.png) → `rbxassetid://136646937437578` (`148×148`)
+  - ไอคอน โพชั่นเร่งโต Lv.4 (แพ็ค 3 ขวด): [gift_icon_growth_x3.png](../assets/ui/gift_icon_growth_x3.png) → `rbxassetid://115933964472598` (`158×158`)
+  - ไอคอน โพชั่นเร่งโต Lv.4 (แพ็ค 5 ขวด): [gift_icon_growth_x5.png](../assets/ui/gift_icon_growth_x5.png) → `rbxassetid://124973266195733` (`170×170`)
+  - ไอคอน Robux สีเขียว: [gift_icon_robux.png](../assets/ui/gift_icon_robux.png) → `rbxassetid://132301715525457` (`110×110`)
+  - ไอคอน Avatar สำรอง (User Placeholder): [gift_icon_user_placeholder.png](../assets/ui/gift_icon_user_placeholder.png) → `rbxassetid://110530300305388` (`96×96`)
+  - ไอคอนหมูส่องกล้อง (Searching Piggy): [gift_icon_searching_piggy.png](../assets/ui/gift_icon_searching_piggy.png) → `rbxassetid://137713074249049` (`126×126`)
+- **`StarterPlayer.StarterPlayerScripts.UI.GiftShopUI`** ([GiftShopUI.client.lua](../src/Client/UI/GiftShopUI.client.lua)):
+  - เปลี่ยน `Panel` เป็น `ImageLabel` ใช้พื้นหลัง `gift_friend_bg.png` (`ScaleType.Stretch` + `UIAspectRatioConstraint 1024/669` + responsive `UIScale`) พร้อม `Backdrop` โปร่งใส (`BackgroundTransparency = 1`, คงฟังก์ชันคลิกนอกกรอบเพื่อปิด)
+  - จัดวางคอนโทรลทั้งหมดตามพิกัด normalized rect ของพื้นหลัง (`closeBtn`, `giftList`, `searchBox`, `searchBtn`, `playerList`, `summary`, `buyBtn` พร้อม padding เว้นไอคอนของขวัญด้านซ้ายของปุ่มซื้อ) ไม่มีข้อความซ้อนทับ
+  - การ์ดของขวัญฝั่งซ้ายใช้สีครีมอบอุ่น (`#FFFDF5`) และสถานะเลือกไล่สีทอง (`#FFF7CE` → `#F5C860`) แสดงไอคอนเต็มไม่โดนตัดคู่กับไอคอน Robux สีเขียว + ราคา (`#1E8E4A`) และเลือกของขวัญชิ้นแรก (`VIPPass`) อัตโนมัติเมื่อเปิดแบบไม่ระบุรายการ
+  - กล่องรายชื่อผู้รับฝั่งขวาแสดงหมูส่องกล้อง (`SearchingPiggy`) เหนือข้อความเมื่อไม่มีผู้เล่นอื่นในเซิร์ฟ และใช้ `UserPlaceholder` เป็นรูปสำรองในแถวผู้เล่น
+  - คง logic เดิมของ Remotes, `MarketplaceService`, `L10n`, และ `OpenGiftUI` ครบ 100%
+- **ผลตรวจ Playtest QA (`gift-ui-qa`):** ตรวจสอบภาพ Playtest จริงและ Console แล้ว — พื้นหลังโปร่งใสไร้ขอบขาว, ไม่มีข้อความซ้อน, ไอคอนของขวัญ/Robux/หมูส่องกล้องแสดงครบไม่โดนตัด, ปุ่มค้นหาและปุ่มซื้อจัดตำแหน่งตรงเป๊ะ และมี **0 Lua errors**
