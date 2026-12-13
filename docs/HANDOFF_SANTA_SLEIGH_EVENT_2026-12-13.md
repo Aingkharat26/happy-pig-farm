@@ -65,6 +65,16 @@
   - ถ้าข้อความขึ้นผิดด้าน → แก้ `SCREEN_FACE`; ถ้าเข็มหมุนทวน → `CLOCK_DIR = -1`
 - ยังไม่ได้ติดตั้ง/ทดสอบใน Studio และยังไม่ได้ผูกกับสคริปต์ server ของอีเวนต์ (ต้องให้ server ตั้ง 3 attribute ข้างบน)
 
+## คำสั่งแอดมิน เปิดอีเวนต์ทันที (เพิ่ม 2026-12-13 รอบ 3, ติดตั้งใน Studio TeamCreate แล้ว ยังไม่ publish)
+- โมดูลใหม่ `ServerScriptService.Services.SantaEventControl` (สำเนา: `assets/christmas/05_SantaSleighEvent/roblox/SantaEventControl.luau`)
+  - `StartNow(by, duration)` (30–1800 วิ, ค่าเริ่ม 180) · `Stop(reason)` (แอดมินหยุด = ยกเลิกรอบที่ตั้งเวลาไว้ด้วย) · `ScheduleIn(minutes, by, duration)` (ถึงเวลาแล้วเปิดเอง)
+  - ตั้ง attribute บน ReplicatedStorage: `SantaEvent_Active`, `_StartedAt`, `_EndsAt`, `_NextStart`, `_StartedBy` → ป้าย `EventBoardDisplay` อ่านตัวนี้
+  - สัญญาณให้สคริปต์ server อีเวนต์: `ServerStorage.SantaEventSignals.StartRequested:Fire(duration, by)` / `StopRequested:Fire(reason)` หรือ `SantaEventControl.Started/Stopped`
+- แชต (แอดมินเท่านั้น, ใน Studio ทุกคน): `/santaevent` · `/santaevent 300` · `/santaevent stop` · `/santaevent in 10 [วินาที]` (alias `/xmasevent`, `!santa`)
+- แผงแอดมิน (F2 หรือ `/admin`) แท็บ Quick: การ์ด 🎅 "เปิดอีเวนต์เลื่อนซานต้าทันที" (180 วิ) และ "ปิดอีเวนต์เลื่อนซานต้า" → remote `AdminPanelAction` action `SantaEventStart` (param = วินาที) / `SantaEventStop`
+- จุดที่แก้ในสคริปต์เดิม (หา "SantaEvent" ในแต่ละไฟล์): `AdminCommandService` (require + branch "4.5 SANTA SLEIGH EVENT" + TextChatCommand `AdminSantaEvent`), `RewardsAndAdminService` (require + 2 action), `RewardsAndAdminUI` (2 การ์ดในรายการ Quick)
+- สำรอง: `ServerStorage.Backups.SantaEventAdmin_2026-12-13` — ย้อนกลับ: คัดลอก Source จากสำเนาสำรองกลับไปที่สคริปต์เดิม แล้วลบ `SantaEventControl`
+
 ## วิธีทำต่อ
 1. เปิด Blender + เปิด server ของ add-on "MCP for Blender" (พอร์ต 9876)
 2. `python ChristmasSleighEvent\scripts\blender_live.py D:/ModelPigHappyPigFarm/ChristmasSleighEvent/scripts/xmas_build.py` (สร้างใหม่) → `xmas_render.py` (ภาพตรวจ) → `xmas_export.py` (FBX + save .blend)

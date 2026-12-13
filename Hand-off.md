@@ -1,5 +1,17 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — คำสั่งแอดมิน "เปิดอีเวนต์เลื่อนซานต้าทันที" (Studio TeamCreate, ยังไม่ publish)
+รายละเอียด: หัวข้อ "คำสั่งแอดมิน" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md)
+
+- **สิ่งที่เปลี่ยน**
+  - ใหม่: `ServerScriptService.Services.SantaEventControl` (StartNow / Stop / ScheduleIn; ตั้ง attribute `SantaEvent_*` บน ReplicatedStorage + ยิง `ServerStorage.SantaEventSignals.StartRequested/StopRequested`)
+  - `AdminCommandService`: คำสั่งแชต `/santaevent [วินาที]` (เปิดทันที, ค่าเริ่ม 180 วิ), `/santaevent stop`, `/santaevent in <นาที> [วินาที]` (alias `/xmasevent`, `!santa`)
+  - `RewardsAndAdminService`: action `SantaEventStart` / `SantaEventStop`
+  - `RewardsAndAdminUI` (แผงแอดมิน F2 / `/admin` แท็บ Quick): การ์ด "เปิดอีเวนต์เลื่อนซานต้าทันที" (3 นาที) + "ปิดอีเวนต์เลื่อนซานต้า"
+- **สำรองไว้**: `ServerStorage.Backups.SantaEventAdmin_2026-12-13` (AdminCommandService, RewardsAndAdminService, RewardsAndAdminUI ก่อนแก้)
+- **ทดสอบแล้ว (Play)**: ปุ่ม/remote เปิด 60 วิ → Active=true เหลือ 59 วิ, ปิด → false; แชต `/santaevent 45`, `in 2` (NextStart 118 วิ), `stop` (ปิด + ยกเลิกรอบที่ตั้งไว้); แผงแอดมินแสดงการ์ดซานต้า 2 ใบ
+- **ข้อควรรู้**: ตอนนี้คำสั่งเปลี่ยนแค่ "สถานะอีเวนต์" (ป้ายนับเวลาอ่านได้) — ตัวเลื่อนบิน/ดรอปของยังไม่อยู่ในเกม ต้องให้สคริปต์ server อีเวนต์ (commit `b93e0c5`) ฟัง `SantaEventSignals.StartRequested`; คำสั่งแชตในระบบเดิมถูกจับ 2 ครั้ง (TextChatCommand + Chatted) — กับคำสั่งนี้ไม่มีผลเสีย
+
 ## 2026-12-13 — ป้ายบอกเวลาอีเวนต์เลื่อนซานต้า (EventBoard + นาฬิกา) ใน Blender + สคริปต์แสดงเวลา (ยังไม่ลง Roblox)
 รายละเอียด: หัวข้อ "ป้ายบอกเวลาอีเวนต์" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md)
 
