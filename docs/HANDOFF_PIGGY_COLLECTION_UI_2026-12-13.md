@@ -101,3 +101,12 @@
   1. อัปเดต `COL_TABS` ให้ใช้ Rarity Badge Asset IDs ใหม่ทั้ง 8 ชิ้น
   2. ขยาย `fillTrack` เป็น `380 / 1024` และจัดตำแหน่ง `Milestone25`–`Milestone100` เป็น `(42 + 382 * frac) / 1024` เพื่อทับจุดที่พื้นหลังวาดไว้พอดี ไม่เห็นภาพซ้อนที่ `75%` และ `100%`
   3. ย้อน `GlassShowcase` กลับเป็นกล่องแก้วโปร่งใสแบบเดิม (`BackgroundTransparency = 1`, `FillFactor = 1.88`, `FOV = 27/32`) ตามความต้องการของผู้ใช้
+
+---
+
+## 8. เพิ่มหน้าต่างเลือกโพชั่นเร่งโตใน PigInspectController (TeamCreate Version 553)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **553**)
+- **ไฟล์ที่แก้ไข:** `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`
+  - เมื่อกดปุ่ม `⚡ เร่งโต` (`detail.Actions.GrowthPotion`) หากหมูยังไม่โตเต็มวัย (`Adult`) จะดึงจำนวนไอเทมจาก `InventoryQuery` และเปิดหน้าต่าง **`GrowthPotionDialog`** แสดงโพชั่นเร่งโตทั้ง 4 ระดับ (`I004`, `I007`, `I008`, `I009`) พร้อมไอคอน คำอธิบาย และจำนวนที่มี (`xN`)
+  - กดปุ่ม `ใช้เลย` / `Use` บนโพชั่นที่มีอยู่เพื่อส่ง `PigActionExtra:InvokeServer("GrowthPotion", record.Id, pid)` พร้อมอัปเดตหลอดเติบโตและปิดหน้าต่างอัตโนมัติเมื่อหมูโตเต็มวัย
