@@ -62,3 +62,13 @@
   - `assets/ui/icon_christmas_farm_arch.png` → `rbxassetid://117667353433160` (Slot 5: ซุ้มประตูฟาร์มคริสต์มาส)
   - `assets/ui/icon_sleigh_pig_p025.png` → `rbxassetid://140497757083588` (Slot 6: หมูรถเลื่อนคริสต์มาส P025 แทน `ViewportFrame` เดิม)
 - **แก้ไข `StarterPlayer.StarterPlayerScripts.UI.CandyCaneShopUI`:** อัปเดต Asset IDs ใหม่ทั้ง 2 ช่อง และปรับระยะ `Preview_N` ให้อยู่ภายในกรอบเส้นประพอดี
+
+---
+
+## 7. เพิ่มแอนิเมชัน Merry the Elf, หน้าต่างจัดการสกินซุ้มประตูใน "ขยายฟาร์ม" และแก้ปุ่ม ล็อกอิน/ออร์เดอร์ เลื่อนซ่อน (TeamCreate Version 569)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **569**)
+- **ไฟล์ที่แก้ไข:**
+  1. `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`: เพิ่ม procedural idle animation (ขยับหายใจ/โยกตัวเบาๆ + ไม้เท้าลูกกวาดขยับตาม) และ approach animation (หันตัวรับและกระโดดทักทายเมื่อผู้เล่นเดินเข้าใกล้ `< 13 studs`) ให้ `MerryTheElf`
+  2. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`openUpgradeModal` → แท็บ `ขยายฟาร์ม`): เพิ่มการ์ด **🎄 สกินซุ้มประตูหน้าฟาร์ม** แสดงรูป `ChristmasFarmArch`, สถานะปลดล็อก, และปุ่ม **สวมใส่สกิน / ถอดสกินออก**
+  3. `StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`: เชื่อม `LoginOrdersRow` (`ล็อกอิน` และ `ออร์เดอร์`) กับ `player:GetAttributeChangedSignal("HudLeftCollapsed")` และ `ViewportSize` ให้เลื่อนซ่อน/แสดงพร้อมแถบเมนูซ้ายใน `GameHUD`
