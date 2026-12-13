@@ -1,5 +1,21 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — อีเว้นท์รถลากซานต้าเล่นได้จริงในเกม (Studio TeamCreate v509, ยังไม่ publish)
+รายละเอียดเต็ม: หัวข้อ "ติดตั้งในเกม" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md) · ภาพ: `assets/christmas/05_SantaSleighEvent/renders/roblox/`
+
+- **สิ่งที่เปลี่ยน (เพิ่มใหม่ทั้งหมด ไม่ได้แก้สคริปต์เดิม)**
+  - `ReplicatedStorage.EventAssets.SantaSleigh` (ลากเลื่อน x7 ยาว 36 studs, กวางมีกระดูก, ตะเกียง Neon + PointLight, Trail ทอง, ประกายดาว) · `EventAssets.DropItems.GiftBox` (Reward 2) / `CandyCane` (Reward 1)
+  - ป้าย `...CommunityPlaza.EventPlaza.SantaSleighEventBoard` อยู่ขอบลานฝั่งทางไป spawn หันเข้าน้ำพุ (จุด marker `EventNoticeBoard` เดิมมีแผงขายของตั้งอยู่ เลยย้าย)
+  - `Workspace.SleighWaypoints` Point1–12 (วงรอบลาน รัศมี ~140, สูง ~75) · `Workspace.EventSpawnZone` (ลานกลมรัศมี 36)
+  - `ReplicatedStorage.Remotes.EventStateChanged`, `ItemCollectedVFX`
+  - `ServerScriptService.ChristmasEventServer` · `StarterPlayerScripts.ChristmasEventClient` · `StarterPlayerScripts.EventBoardDisplay` (สำเนา: `src/Server/Events/`, `src/Client/Events/`)
+- **การทำงาน**: ทุก 30 นาที (xx:00/xx:30 UTC) → เตือน 60 วิ → บิน 3 นาที (ดรอปทุก 2.5 วิ, สูงสุด 80 ชิ้น, เก็บได้ 20 ชิ้น/คน/รอบ) → เก็บกวาด 2 นาที · แอดมินเปิดทันทีได้จากการ์ด F2 / `/santaevent [วินาที]`
+- **รางวัล (รอผู้ใช้ตัดสินใจ)**: ตอนนี้ให้ `leaderstats.CandyCanes` (ไม่ save) + ยิง `ChristmasEventServer.RewardGranted(player, amount)` — ถ้าจะจ่ายเป็น Coins ให้ต่อ BindableEvent นี้กับ `EconomyService.AddCoins`
+- **Asset ID**: SantaSleigh_Assembly 137409803869936 · Reindeer_Rigged 104709346136432 · Santa_Rigged 94313558036565 · GiftBox 106414823875695 · CandyCane 134892203758188 · EventBoard 88069317497635 · ตัวติดตั้งสคริปต์ 135302353714996 / 105430539062808 / 85982988461163
+- **สำรองไว้**: `ServerStorage.Backups.SantaEventInstall_2026-12-13` (สำเนา marker + RawImports ของทุกโมเดล) — ย้อนกลับ = ลบของใหม่ตามรายการข้างบน
+- **ทดสอบแล้ว (Play)**: ลากเลื่อนบินเอียงตามโค้ง (−25°…−7°), ของตกถึงพื้นพอดี (ก้น = จุดชนพื้น), เดินชนเก็บได้, ครบ 20 แล้วเก็บต่อไม่ได้, ระยะ >15 ไม่ให้เก็บ, ตอนจบท้องฟ้า/แสงกลับเป็นค่าของ DayNightService และของหายหมด, สถานะ Warning → Active จากการตั้งเวลา, ไม่มี script error
+- **ยังค้าง**: เลือกสกุลรางวัล, เสียง (`EventAssets.Sounds` JingleBells/HoHoHo/Collect ยังไม่มี), Santa ในลากเลื่อนเป็นท่านิ่ง (ไม่โบกมือ), publish ให้ผู้ใช้กดเอง
+
 ## 2026-12-13 — คำสั่งแอดมิน "เปิดอีเวนต์เลื่อนซานต้าทันที" (Studio TeamCreate, ยังไม่ publish)
 รายละเอียด: หัวข้อ "คำสั่งแอดมิน" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md)
 

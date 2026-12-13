@@ -75,6 +75,49 @@
 - จุดที่แก้ในสคริปต์เดิม (หา "SantaEvent" ในแต่ละไฟล์): `AdminCommandService` (require + branch "4.5 SANTA SLEIGH EVENT" + TextChatCommand `AdminSantaEvent`), `RewardsAndAdminService` (require + 2 action), `RewardsAndAdminUI` (2 การ์ดในรายการ Quick)
 - สำรอง: `ServerStorage.Backups.SantaEventAdmin_2026-12-13` — ย้อนกลับ: คัดลอก Source จากสำเนาสำรองกลับไปที่สคริปต์เดิม แล้วลบ `SantaEventControl`
 
+## ติดตั้งในเกม (รอบ 4, 2026-12-13, Studio TeamCreate v509, ยังไม่ publish)
+### นำเข้าโมเดล
+- อัปโหลด FBX ด้วย Open Cloud (`POST /assets/v1/assets`, Model) แล้ว `InsertService:LoadAsset`
+  - SantaSleigh_Assembly 137409803869936 · Reindeer_Rigged 104709346136432 · Santa_Rigged 94313558036565 · DropItem_GiftBox 106414823875695 · DropItem_CandyCane 134892203758188 · EventBoard 88069317497635
+- สีจาก vertex colour แสดงใน Roblox ได้เลย (ไม่ต้องมี texture)
+- MeshPart ที่ import มามี CFrame หมุน −90° รอบ X → ทุกโมเดลตั้ง `PrimaryPart.PivotOffset` ให้ pivot ตรงกับแกนโลก (ด้านหน้า = −Z = LookVector)
+- `EventAssets.SantaSleigh` = ชุด Assembly แต่เปลี่ยนกวางเป็น Reindeer_Rigged (มีกระดูก) วางราก `R_Root` ที่ (0, −0.335, −2.789) จาก Sleigh_Body, scale 1.45 แล้วทั้งชุด `ScaleTo(7)` → ยาว 36.5 studs
+- ของดรอป: GiftBox x4 (2.5 studs), CandyCane x4.6 (2.8 studs), part ชื่อ `Mesh`, attribute `Reward` 2 / 1
+- ป้าย: x(1/0.28) สูง 12.25 studs, tag `SantaEventBoard`, `ModelStreamingMode = Atomic`
+### ระบบ
+- `ChristmasEventServer` (server-authoritative)
+  - เฟส Waiting → Warning (60 วิ) → Active (180 วิ หรือตามแอดมิน) → Cleanup (120 วิ) → Waiting
+  - เปิดเองทุก 30 นาทีตาม `GetServerTimeNow()` ผ่าน `SantaEventControl.StartNow` (แหล่งข้อมูลเดียว); ฟัง `Started/Stopped`
+  - `SantaEvent_NextStart` = ค่าที่เร็วกว่าระหว่างรอบที่แอดมินตั้งกับรอบ 30 นาทีถัดไป
+  - attribute บน ReplicatedStorage: `SantaEvent_State`, `_PhaseEndsAt`, `_EventStartsAt`, `_EventId`, `_Quota`; ผู้เล่น: `SantaEvent_Collected`
+  - ดรอป: สุ่มในวงกลมรัศมี 36 รอบน้ำพุ, raycast ลง (ไม่นับโซน/ของดรอป/ตัวละคร/waypoints), ไม่เอาน้ำ, normal.Y < 0.55, จุดที่สูงกว่า Y 6 (หลังคา/น้ำพุ); ลองได้ 10 ครั้ง
+  - วางก้น bounding box ที่จุดชนพื้น, Beam ทอง 45 studs + PointLight, Hitbox 6x6x6 (Touched + ProximityPrompt "เก็บ")
+  - เก็บ: เช็คของยังอยู่/ยังไม่ถูกเก็บ, ระยะ HumanoidRootPart ≤ 15, โควตา 20/คน/รอบ (จำตาม UserId ออกแล้วเข้าใหม่ไม่รีเซ็ต)
+  - ปรับเวลา Cleanup ตอนทดสอบได้ด้วย attribute `CleanupTime` บนสคริปต์
+- `ChristmasEventClient`
+  - การ์ดเวลาบนกลางจอ (แตะเพื่อย่อ), แบนเนอร์เตือน, เสียงจาก `EventAssets.Sounds` ถ้ามี
+  - กลางคืน: เกมมี `ServerScriptService.World.DayNightService` เขียน Lighting 10 ครั้ง/วิ → client จำค่าจาก server แล้ว blend ไปค่ากลางคืนทุกเฟรม (ClockTime 21.5, Ambient, OutdoorAmbient, Brightness 2, Atmosphere) พอ blend กลับ 0 ค่าของ server กลับมาเอง
+  - แสงเหนือ (Beam 4 เส้น), หิมะรอบกล้อง, ParticleEmitter tag `ChristmasSnow` (หรือชื่อมี snow) Rate 120, part tag `ChristmasLight` เป็น Neon + เปิดไฟ
+  - ลากเลื่อนบินใน CurrentCamera: Catmull-Rom วงปิด ความเร็วคงที่ 45 วิ/รอบ ตำแหน่งจากเวลา server (ทุกคนเห็นตรงกัน), เอียงตามความเร็วเลี้ยว (สูงสุด 32°), ร่อนลงมาใน 5 วิแรก, ตอน Cleanup บินขึ้นหายใน 8 วิ
+  - กวางควบด้วย Bone.Transform (Leg_FL/FR/BL/BR, R_Body, R_Neck, R_Head, R_Tail)
+  - เก็บของ: ประกาย + "+N 🍬" ลอยขึ้น
+- `EventBoardDisplay`: เลือกหน้าที่จะแสดงข้อความจาก LookVector ของ pivot ป้าย (ไม่ fix หน้า)
+### ทดสอบ (Studio Play)
+- การ์ดแอดมิน (remote `SantaEventStart` 90 วิ / 40 วิ) → Active, ลากเลื่อนบิน, ท้องฟ้ากลางคืน
+- ลากเลื่อนเอียง −24.9°…−7.2° ระหว่างเลี้ยววง
+- ของ 5 ชิ้นแรก: ก้นชิ้น = พื้น 3.46 (CircularStonePlaza) ทุกชิ้น
+- ระยะ: ตัวละครอยู่ห่าง 40 studs แต่มี part แตะ hitbox → ไม่ได้ของ
+- เดินชน: เก็บได้ 20 ชิ้น หลังจากนั้นเก็บต่ออีก 3 ครั้งไม่ได้; RewardGranted ยิง 20 ครั้ง
+- Cleanup: ลากเลื่อนบินออกแล้วหาย, แสงเหนือหาย, ค่า Lighting ของ client = server (18.82 / 18.83), ของหายหมด, กลับ Waiting พร้อมรอบถัดไป
+- ตั้งเวลา `ScheduleIn` → Warning → Active เอง
+- ไม่มี script error ใน Output
+- ภาพ: `assets/christmas/05_SantaSleighEvent/renders/roblox/01–05`
+### ค้าง
+- สกุลรางวัล: CandyCanes (ชั่วคราว ไม่ save) หรือ Coins → ต่อ `ChristmasEventServer.RewardGranted`
+- เสียง: ใส่ Sound ชื่อ `JingleBells`, `HoHoHo`, `Collect` ใน `ReplicatedStorage.EventAssets.Sounds` ระบบจะเล่นเอง
+- Santa ในลากเลื่อนเป็นท่านิ่งจาก Assembly (Santa_Rigged อัปโหลดไว้แล้วถ้าจะทำท่าโบกมือ)
+- publish ให้ผู้ใช้กดเอง
+
 ## วิธีทำต่อ
 1. เปิด Blender + เปิด server ของ add-on "MCP for Blender" (พอร์ต 9876)
 2. `python ChristmasSleighEvent\scripts\blender_live.py D:/ModelPigHappyPigFarm/ChristmasSleighEvent/scripts/xmas_build.py` (สร้างใหม่) → `xmas_render.py` (ภาพตรวจ) → `xmas_export.py` (FBX + save .blend)

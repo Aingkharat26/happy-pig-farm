@@ -18,7 +18,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local TAG = "SantaEventBoard"
-local SCREEN_FACE = Enum.NormalId.Front -- flip to Back if the text shows on the wrong side after import
+local SCREEN_FACE = Enum.NormalId.Back -- the imported board faces its local +Z (checked in Studio 2026-12-13)
 local CLOCK_DIR = 1 -- set to -1 if the hands turn anticlockwise after import
 
 local COLORS = {
@@ -90,7 +90,7 @@ local function setup(model: Instance)
 	end
 	local hg = surface(header, "EventTitleGui")
 	local title = label(hg, "Title", UDim2.fromScale(0.03, 0.05), UDim2.fromScale(0.94, 0.9), COLORS.red)
-	title.Text = "อีเวนต์เลื่อนซานต้า"
+	title.Text = "อีเว้นท์รถลากซานต้า"
 	local sg = surface(screen, "EventCountdownGui")
 	local line1 = label(sg, "Line1", UDim2.fromScale(0.05, 0.06), UDim2.fromScale(0.9, 0.2), COLORS.cream)
 	local count = label(sg, "Count", UDim2.fromScale(0.05, 0.3), UDim2.fromScale(0.9, 0.4), COLORS.gold)
@@ -122,7 +122,7 @@ local function update(b: Board)
 		b.count.Text = fmt(nextStart - now)
 		b.line3.Text = "รอบถัดไป " .. os.date("%H:%M", math.floor(nextStart)) .. " น."
 	else
-		b.line1.Text = "อีเวนต์เลื่อนซานต้า"
+		b.line1.Text = "อีเว้นท์รถลากซานต้า"
 		b.count.Text = "เร็วๆ นี้"
 		b.line3.Text = "แจกของขวัญทั่วฟาร์ม!"
 	end
