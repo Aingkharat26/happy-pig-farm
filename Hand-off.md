@@ -1,5 +1,40 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — โหมดประหยัดแบต / ลดเอฟเฟกต์ ลดได้จริง + จำค่าการตั้งค่า (Studio TeamCreate v517, ยังไม่ publish)
+- **ปัญหาเดิม**:
+  - ปุ่มนี้ลดแค่ Rate ของอนุภาคที่มีอยู่ตอนกด (อนุภาคที่โหลดหรือสร้างทีหลังไม่ลด)
+  - อนุภาคแบบ burst ที่ Rate 0 กลับถูกตั้งเป็น 1
+  - ไม่ได้ปิดไฟ, เงา หรือ bloom
+  - การตั้งค่าทุกอย่างรีเซ็ตทุกครั้งที่เข้าเกม
+- **สิ่งที่ทำ**:
+  - `StarterPlayerScripts.PerformanceModeClient` (ใหม่) ทำงานเมื่อ `SettingLowDetail` = true:
+    - อนุภาคทุกตัวเหลือ 25% (รวมตัวที่ stream เข้ามา, ถูกสร้าง หรือถูกสคริปต์เปลี่ยน Rate ทีหลัง)
+    - ปิด PointLight/SpotLight/SurfaceLight ทั้งหมด (Neon ยังเรือง)
+    - Beam เหลือ 3 segments; ปิดคลื่นและแสงสะท้อนน้ำ
+    - ปิดโหมดแล้วคืนค่าเดิมทุกอย่าง
+  - `GameHUD`:
+    - โหมดนี้บังคับปิด Global Shadows, Bloom และ Color Correction
+    - เอาโค้ดลดอนุภาคแบบเดิมออก
+    - แก้ข้อความใต้ปุ่มให้บอกว่าปิดอะไรบ้าง
+    - โหลดและบันทึกการตั้งค่าทุกอย่าง
+    - เข้าเกมครั้งแรกบนมือถือ ถ้า FPS < 30 จะเปิดโหมดนี้ให้อัตโนมัติ 1 ครั้งพร้อม toast
+  - `ServerScriptService.PlayerSettingsService` (ใหม่): DataStore `PlayerSettings_v1` key `u_<UserId>`
+    - ตรวจค่าด้วย whitelist, เขียนได้ไม่เกิน 1 ครั้งต่อ 8 วิ, เขียนตอนออกเกมและตอนปิดเซิร์ฟ
+    - RemoteEvent `RS.Events.SaveSettings`
+  - `PlazaTransformClient`: โหมดนี้ลดจำนวนประกาย burst เหลือ 30% และไฟต้นคริสต์มาสไม่เปิด
+- **ไฟล์ใน repo**:
+  - `src/Client/Systems/PerformanceModeClient.client.luau`, `src/Server/Systems/PlayerSettingsService.server.luau`
+  - `src/Client/UI/GameHUD.client.lua` (patch เดียวกับใน Studio)
+  - `src/Client/Events/PlazaTransformClient.client.luau`
+- **หมายเหตุ**: `GameHUD` ใน Studio ใหม่กว่าใน repo (341k vs 323k ตัวอักษร) — ผม patch เฉพาะส่วนนี้ทั้งสองที่ ส่วนอื่นของ repo ยังไม่ sync
+- **สำรอง**: `ServerStorage.Backups.BatterySaver_2026-12-13.GameHUD` (ก่อน patch); ก่อนหน้าคือ v516 / git b0f6f2e
+- **ทดสอบแล้ว (Play)**:
+  - ไฟติด 130 → 0, อนุภาครวม 164 → 41 /วิ, Beam 87 อันเหลือ 3 segments, คลื่นน้ำ 0.15 → 0; ปิดโหมดแล้วกลับ 130/164 ครบ
+  - อนุภาคใหม่ 100 → 25; สคริปต์ตั้ง 200 → 50; ไฟที่สคริปต์สั่งเปิดยังปิดอยู่; ปิดโหมดแล้วกลับ 200/เปิด
+  - บันทึก lowDetail แล้ว Play ใหม่: โหลดกลับมาเป็นโหมดประหยัด, เงา/bloom/cc ปิด, ไฟ 0, ไม่มี error
+  - (หลังทดสอบได้รีเซ็ตค่าของบัญชี owner กลับเป็นปิดแล้ว)
+- **ค้าง**: ยังไม่ได้วัด FPS บนมือถือจริง; owner publish เอง
+
 ## 2026-12-13 — ลานกลาง: อีเว้นท์จบแล้วกลับเป็นน้ำพุทันที (Studio TeamCreate v516, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**: `PlazaTransformServer` ตอนนี้ให้ต้นไม้อยู่เฉพาะช่วง SantaEvent_State = Warning/Active
   - พอเข้า Cleanup (อีเว้นท์หมดเวลา หรือแอดมินสั่งหยุด) จะเปลี่ยนกลับเป็นน้ำพุทันที

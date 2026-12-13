@@ -285,6 +285,9 @@ local function burst(name: string, pos: Vector3, count: number, life: number?)
 	if not (tpl and tpl:IsA("ParticleEmitter")) then
 		return
 	end
+	if game:GetService("Players").LocalPlayer:GetAttribute("SettingLowDetail") == true then
+		count = math.max(1, math.floor(count * 0.3)) -- battery saver
+	end
 	local p = fxPart(pos, life or 4)
 	local e = tpl:Clone()
 	e.Parent = p
@@ -391,8 +394,11 @@ local function setLights(on: boolean)
 		b.part.Material = if on then Enum.Material.Neon else Enum.Material.SmoothPlastic
 		b.part.Color = if on then b.on else b.off
 	end
+	local saver = game:GetService("Players").LocalPlayer:GetAttribute("SettingLowDetail") == true
 	for _, l in treeLights do
-		l.Enabled = on
+		-- battery saver (PerformanceModeClient) keeps lights off; remember the wanted state for later
+		l:SetAttribute("PerfOrigEnabled", if saver then on else nil)
+		l.Enabled = on and not saver
 	end
 end
 

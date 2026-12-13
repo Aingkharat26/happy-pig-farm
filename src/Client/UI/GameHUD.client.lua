@@ -5740,6 +5740,67 @@ local userSettings = {
     showBadges = true,
 }
 
+-- [PerfSettings 2026-12-13] settings survive rejoin (ServerScriptService.PlayerSettingsService)
+local SETTINGS_KEYS = {
+    bgmEnabled = "boolean", bgmVolume = "number", bgmMode = "string", ambienceEnabled = "boolean",
+    ambienceVolume = "number", sfxEnabled = "boolean", sfxVolume = "number", lightingFX = "boolean",
+    shadows = "boolean", lowDetail = "boolean", cameraFOV = "number", showBadges = "boolean",
+}
+local settingsHadSave = false
+local settingsAutoChecked = false
+local settingsReady = false
+local settingsSaveQueued = false
+local lastSentSettings = ""
+
+local function loadSavedSettings()
+    local t0 = os.clock()
+    while player:GetAttribute("SettingsLoaded") ~= true and os.clock() - t0 < 6 do
+        task.wait(0.1)
+    end
+    local raw = player:GetAttribute("SavedSettingsJSON")
+    if type(raw) == "string" and raw ~= "" then
+        local ok, data = pcall(function()
+            return game:GetService("HttpService"):JSONDecode(raw)
+        end)
+        if ok and type(data) == "table" then
+            settingsHadSave = true
+            for k, ty in pairs(SETTINGS_KEYS) do
+                if typeof(data[k]) == ty then
+                    (userSettings :: any)[k] = data[k]
+                end
+            end
+            settingsAutoChecked = data.autoChecked == true
+        end
+    end
+    settingsReady = true
+end
+
+local function queueSaveSettings()
+    if not settingsReady or settingsSaveQueued then
+        return
+    end
+    settingsSaveQueued = true
+    task.delay(1.5, function()
+        settingsSaveQueued = false
+        local out = {}
+        for k in pairs(SETTINGS_KEYS) do
+            out[k] = (userSettings :: any)[k]
+        end
+        out.autoChecked = settingsAutoChecked
+        local ok, json = pcall(function()
+            return game:GetService("HttpService"):JSONEncode(out)
+        end)
+        if ok and json ~= lastSentSettings then
+            lastSentSettings = json
+            local ev = ReplicatedStorage:FindFirstChild("Events")
+            local r = ev and ev:FindFirstChild("SaveSettings")
+            if r and r:IsA("RemoteEvent") then
+                r:FireServer(out)
+            end
+        end
+    end)
+end
+
 local currentTrackIndex = 1
 local activeBgmSound: Sound? = nil
 local bgmPlaylistSeq = 0
@@ -5781,6 +5842,7 @@ local function applyAudioSettings()
 
     player:SetAttribute("SettingSFXEnabled", userSettings.sfxEnabled)
     player:SetAttribute("SettingSFXVolume", userSettings.sfxVolume)
+    queueSaveSettings()
 end
 
 local function playBgmTrack(idx: number)
@@ -5817,10 +5879,10 @@ local function applyVisualAndGameplaySettings()
     for _, effName in ipairs({ "ValleyBloom", "ValleyColorCorrection", "Phase323WarmDay" }) do
         local eff = Lighting:FindFirstChild(effName)
         if eff and eff:IsA("PostEffect") then
-            eff.Enabled = userSettings.lightingFX
+            eff.Enabled = userSettings.lightingFX and not userSettings.lowDetail
         end
     end
-    Lighting.GlobalShadows = userSettings.shadows
+    Lighting.GlobalShadows = userSettings.shadows and not userSettings.lowDetail
 
     local cam = workspace.CurrentCamera
     if cam then
@@ -5833,22 +5895,53 @@ local function applyVisualAndGameplaySettings()
     for _, desc in ipairs(workspace:GetDescendants()) do
         if desc:IsA("BillboardGui") then
             desc.Enabled = userSettings.showBadges
-        elseif desc:IsA("ParticleEmitter") then
-            if desc:GetAttribute("OrigRate") == nil then
-                desc:SetAttribute("OrigRate", desc.Rate)
-            end
-            local origRate = (desc:GetAttribute("OrigRate") :: number?) or desc.Rate
-            desc.Rate = if userSettings.lowDetail then math.max(1, math.floor(origRate * 0.25)) else origRate
         end
     end
+    -- particles / lights / beams / water: StarterPlayerScripts.PerformanceModeClient (reads SettingLowDetail)
+    queueSaveSettings()
 end
 
 -- Start chill upbeat farm music & morning birds on join
+local function autoDetectLowEnd()
+    -- first visit on a touch device: if it runs under 30 FPS, turn Battery Saver on once
+    local UIS = game:GetService("UserInputService")
+    local okPref, isTouch = pcall(function()
+        return UIS.PreferredInput == Enum.PreferredInput.Touch
+    end)
+    if not okPref then
+        isTouch = UIS.TouchEnabled and not UIS.KeyboardEnabled
+    end
+    if not isTouch then
+        return
+    end
+    task.wait(12)
+    if not userSettings.lowDetail then
+        local frames, t0 = 0, os.clock()
+        local conn = game:GetService("RunService").RenderStepped:Connect(function()
+            frames += 1
+        end)
+        task.wait(15)
+        conn:Disconnect()
+        local fps = frames / math.max(os.clock() - t0, 0.1)
+        if fps < 30 and not userSettings.lowDetail then
+            userSettings.lowDetail = true
+            applyVisualAndGameplaySettings()
+            showToast(if lang() == "en" then "Battery Saver is on for smoother play (change it in Settings)" else "เปิดโหมดประหยัดแบตให้อัตโนมัติ เพื่อให้เล่นลื่นขึ้น (ปิดได้ที่ตั้งค่า)", C.Green)
+        end
+    end
+    settingsAutoChecked = true
+    queueSaveSettings()
+end
+
 task.defer(function()
-    task.wait(0.5)
+    loadSavedSettings()
+    task.wait(0.2)
     playBgmTrack(1)
     applyAudioSettings()
     applyVisualAndGameplaySettings()
+    if not settingsHadSave and not settingsAutoChecked then
+        task.spawn(autoDetectLowEnd)
+    end
 end)
 
 local function openSettings()
@@ -6157,7 +6250,7 @@ local function openSettings()
         userSettings.shadows = v
         applyVisualAndGameplaySettings()
     end)
-    makeToggleRow(13, if isEn then "Battery Saver / Low Particles" else "โหมดประหยัดแบต / ลดเอฟเฟกต์", if isEn then "Reduces particle density around the map" else "ลดจำนวนอนุภาค/เอฟเฟกต์เพื่อลดอาการหน่วง", function() return userSettings.lowDetail end, function(v)
+    makeToggleRow(13, if isEn then "Battery Saver / Low Particles" else "โหมดประหยัดแบต / ลดเอฟเฟกต์", if isEn then "Fewer particles, decorative lights, shadows & bloom off - smoother on phones" else "ลดอนุภาค ปิดไฟประดับ เงา และแสงฟุ้ง ให้มือถือลื่นขึ้น", function() return userSettings.lowDetail end, function(v)
         userSettings.lowDetail = v
         applyVisualAndGameplaySettings()
     end)
