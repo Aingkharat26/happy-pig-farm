@@ -18,7 +18,9 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local TAG = "SantaEventBoard"
-local SCREEN_FACE = Enum.NormalId.Back -- the imported board faces its local +Z (checked in Studio 2026-12-13)
+-- The imported MeshParts keep a rotated CFrame, so the text face is picked at runtime: the face of the
+-- screen part that points along the board model's pivot LookVector (the board front).
+local SCREEN_FACE = Enum.NormalId.Front
 local CLOCK_DIR = 1 -- set to -1 if the hands turn anticlockwise after import
 
 local COLORS = {
@@ -41,14 +43,25 @@ local function label(parent: Instance, name: string, pos: UDim2, size: UDim2, co
 	return t
 end
 
-local function surface(part: BasePart, name: string): SurfaceGui
+local function faceToward(part: BasePart, dir: Vector3): Enum.NormalId
+	local best, bestDot = SCREEN_FACE, -2
+	for _, n in Enum.NormalId:GetEnumItems() do
+		local d = part.CFrame:VectorToWorldSpace(Vector3.FromNormalId(n)):Dot(dir)
+		if d > bestDot then
+			best, bestDot = n, d
+		end
+	end
+	return best
+end
+
+local function surface(part: BasePart, name: string, front: Vector3): SurfaceGui
 	local old = part:FindFirstChild(name)
 	if old then
 		old:Destroy()
 	end
 	local g = Instance.new("SurfaceGui")
 	g.Name = name
-	g.Face = SCREEN_FACE
+	g.Face = faceToward(part, front)
 	g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	g.PixelsPerStud = 50
 	g.LightInfluence = 0
@@ -88,16 +101,16 @@ local function setup(model: Instance)
 		warn("[EventBoardDisplay] screen/header part missing in", model:GetFullName())
 		return
 	end
-	local hg = surface(header, "EventTitleGui")
+	local front = (model :: Model):GetPivot().LookVector
+	local hg = surface(header, "EventTitleGui", front)
 	local title = label(hg, "Title", UDim2.fromScale(0.03, 0.05), UDim2.fromScale(0.94, 0.9), COLORS.red)
 	title.Text = "อีเว้นท์รถลากซานต้า"
-	local sg = surface(screen, "EventCountdownGui")
+	local sg = surface(screen, "EventCountdownGui", front)
 	local line1 = label(sg, "Line1", UDim2.fromScale(0.05, 0.06), UDim2.fromScale(0.9, 0.2), COLORS.cream)
 	local count = label(sg, "Count", UDim2.fromScale(0.05, 0.3), UDim2.fromScale(0.9, 0.4), COLORS.gold)
 	local line3 = label(sg, "Line3", UDim2.fromScale(0.05, 0.74), UDim2.fromScale(0.9, 0.18), COLORS.cream)
 
 	-- clock hands: the mesh pivot (bbox centre) sits on the clock axis, rest pose = 12 o'clock
-	local front = screen.CFrame:VectorToWorldSpace(Vector3.FromNormalId(SCREEN_FACE))
 	local hands = {}
 	for name, perTurn in { EventBoard_ClockHandHour = 12 * 3600, EventBoard_ClockHandMinute = 3600 } do
 		local p = model:FindFirstChild(name, true)
