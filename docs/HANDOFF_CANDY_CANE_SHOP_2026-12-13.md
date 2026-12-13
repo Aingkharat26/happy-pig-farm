@@ -1,0 +1,35 @@
+# Hand-off Log — Merry the Elf NPC, Candy Cane Exchange Shop & Christmas Farm Arch Skin — 2026-12-13
+
+## 1. Roblox Studio & TeamCreate Status
+- **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
+- **TeamCreate Saved Version:** **563**
+
+## 2. Uploaded Roblox Assets (Real Blender FBX & Clean UI PNGs)
+| Asset | Source File | Roblox Asset ID | Notes |
+|---|---|---|---|
+| **Merry the Elf Character (FBX)** | `assets/characters/merry_the_elf/MerryTheElf_Character.fbx` | `111725741184862` | Approved, 8,920 tris, placed in Plaza at `(1.6, 3.5, 13.03)` facing `+X` |
+| **Prop Candy Cane (FBX)** | `assets/characters/merry_the_elf/Prop_CandyCane.fbx` | `73064976228739` | Approved, 816 tris, placed beside Merry's left hand |
+| **Prop Gift Sack (FBX)** | `assets/characters/merry_the_elf/Prop_GiftSack.fbx` | `72242332285060` | Approved, 3,532 tris, placed beside Merry's feet |
+| **Christmas Farm Arch Skin (FBX)** | `assets/farm/christmas_farm_arch/ChristmasFarmArch.fbx` | `105898325203003` | Approved, 11,500 tris (`qa_check` roblox profile: `pass: True`, 0 errors/warnings), scaled `19.20 x 13.64 x 2.83` studs with `Neon` fairy lights + `PointLight` |
+| **Candy Cane Exchange Shop BG** | `assets/ui/candy_cane_exchange_bg.png` | `rbxassetid://89469549139499` | `1024x867` RGBA transparent border, cleaned placeholder text & blanked ribbons |
+| **Christmas Farm Arch Icon** | `assets/ui/icon_christmas_farm_arch.png` | `rbxassetid://87694629188553` | `332x218` RGBA rounded blue-sky preview for Slot 5 |
+
+## 3. Studio Instances & Scripts Added / Updated
+1. **NPC Placement:** `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.VillageNPCs.MerryTheElf`
+   - Standing at `(1.6, 3.5, 13.03)` in front of the cyan gift box at the Plaza Christmas Tree, facing `+X` toward the plaza (`4.75` studs tall matching Lily).
+   - Includes `CharacterMesh` (real Blender FBX), `Prop_CandyCane`, `Prop_GiftSack`, `NPCName` BillboardGui, and `CandyCaneShopPrompt` ProximityPrompt.
+2. **Farm Arch Skin Template:** `ReplicatedStorage.Shared.Assets.FarmSkins.ChristmasFarmArch`
+   - Uses real Blender FBX (`105898325203003`) with `ArchPivot` at bottom center `(0, 0, 0)` to replace `Farm X.EntranceGate.StylizedGateArch` cleanly while preserving `OwnerSign`.
+3. **Persistence (`ServerScriptService.Data.PigDataStore`):**
+   - Added `economy.UnlockedGateSkins` (`table`) and `economy.EquippedGateSkin` (`string`).
+4. **Server Service (`ServerScriptService.Services.CandyCaneShopService`, wired in `ServerScriptService.Main`):**
+   - Exposes `ReplicatedStorage.Remotes.CandyCaneShopAction` (`RemoteFunction`): `GetState` & `Redeem`.
+   - **Slot 5 (`Skin_ChristmasFarmArch`, `300 CC`):** Deducts `300` Candy Canes via `EconomyService.RemoveCandyCanes`, unlocks & equips `ChristmasFarmArch` onto the player's own farm entrance gate (subsequent clicks toggle equip/unequip for free). Auto-applies on join and restores default arch when player leaves.
+   - **Slot 6 (`Pig_P025`, `1,500 CC`):** Deducts `1,500` Candy Canes and grants Adult `P025` (`Christmas Magic Sleigh Pig`) via `PigService.GrantAdultPig` (with automatic refund if grant fails).
+5. **Client Shop GUI (`StarterPlayer.StarterPlayerScripts.UI.CandyCaneShopUI`):**
+   - Opens on `CandyCaneShopPrompt` trigger (`IgnoreGuiInset = true`, transparent backdrop).
+   - Displays live Candy Canes balance (`YOUR CANDY CANES`), Slots 1–4 as Coming Soon, Slot 5 (`EVENT SPECIAL`, Christmas Farm Arch `300 CC` + Equip/Unequip), and Slot 6 (`LIMITED EVENT PIG`, spinning 3D `P025` preview, `1,500 CC`).
+
+## 4. Blender & QA Verification
+- `tools/build_christmas_farm_arch.py`: `qa_check(profile="roblox")` **`pass: True` (0 errors, 0 warnings)**, saved `assets/farm/christmas_farm_arch/ChristmasFarmArch.blend` + `.fbx` + render `assets/farm/christmas_farm_arch/renders/christmas_farm_arch.png`.
+- Verified `MerryTheElf` facing direction in Studio (`faceX > rootX` -> facing `+X` out into Plaza).
