@@ -1,5 +1,18 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ป้ายราคาแพ็คโพชั่น Lv.4 ให้ตรงกับที่ Roblox เก็บจริง (Studio TeamCreate v555, ยังไม่ publish)
+เจ้าของเลือก "179 / 285 R$ (ตามที่เก็บจริง)" → แก้แค่ป้ายใน config ไม่แตะ dev product และราคา Coin
+
+| Item | ก่อน | หลัง |
+|---|---|---|
+| I014 แพ็ค 3 ขวด (dev product 3741585737 = 179 R$) | RobuxPrice 249, ประหยัด 48 R$ (16%), ~83 R$/ขวด | RobuxPrice **179**, ประหยัด 118 R$ (40%), ~60 R$/ขวด |
+| I015 แพ็ค 5 ขวด (dev product 3741586043 = 285 R$) | RobuxPrice 389, ประหยัด 106 R$ (21%), ~78 R$/ขวด, ป้าย "เหมือนซื้อ 4 แถม 1" | RobuxPrice **285**, ประหยัด 210 R$ (42%), ~57 R$/ขวด, ป้าย "⭐ คุ้มสุด!" |
+
+- ที่แก้: `ReplicatedStorage.Shared.Config.ItemRegistry` บรรทัด I014/I015 (RobuxPrice, SaveRobux, DiscountPct, PerBottleText, Badge I015, Desc/DescTH) — "ราคาเต็ม" ยังเป็น 297/495 (= 99 × 3 / × 5)
+- ร้าน Robux (GameHUD แท็บ Potions) อ่าน `RobuxPrice` จาก config ไม่มีตัวเลขเขียนตายในสคริปต์
+- สำรองไว้: `ServerStorage.Backups.PotionPackLabels_2026-12-13.ItemRegistry`
+- ทดสอบ: require ItemRegistry ใหม่ผ่าน ค่าออกมา 179 / 285; ไม่ได้กด Play (Studio มีอีก session ใช้อยู่)
+
 ## 2026-12-13 — ปรับเศรษฐกิจตามที่ owner เลือก (Studio TeamCreate, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (ทุกจุดมี comment `[EconomyBalance 2026-12-13]`):
   - `ReplicatedStorage.Shared.Config.PigEconomyConfig`: ฟาร์ม L2 25,000 → **8,000**, โรงงาน L2 20,000 → **6,000** (L3+ เดิม; UI อ่านราคาจาก server `NextCost` ไม่มีเลขฝังใน UI)
