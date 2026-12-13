@@ -80,3 +80,10 @@
 - **Place ID:** `117448148254928` (`TeamCreate` Saved Version **570**)
 - **แก้ไข `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`:**
   - คำนวณจุด `GroundPos` (กึ่งกลางใต้เท้าจาก `GetBoundingBox()`) และ `Offset` จาก `BasePivot` เพื่อหมุนแกน `Y` รอบจุดใต้เท้าโดยตรง และให้ `bob >= 0` เสมอ ทำให้ Merry the Elf ยืนติดพื้นและหมุนตัวรับผู้เล่นอยู่กับที่ ไม่ลอยหรือหมุนเหวี่ยงรอบจุดอื่น
+
+---
+
+## 9. นำแอนิเมชัน MerryTheElf ออกให้ยืนนิ่งตามที่ผู้ใช้ต้องการ (TeamCreate Version 571)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **571**)
+- **แก้ไข `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`:** นำบล็อกขยับ `CharacterMesh` / `Prop_CandyCane` ออก คงไว้เฉพาะ `local faceFolder = model:FindFirstChild("Face"); if not faceFolder then continue end` เพื่อให้ Merry the Elf ยืนนิ่งอยู่กับที่โดยไม่มี error
