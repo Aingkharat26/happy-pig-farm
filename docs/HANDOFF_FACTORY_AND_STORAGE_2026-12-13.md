@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **575**
+- **TeamCreate Saved Version:** **576**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -35,4 +35,4 @@
 - **`ServerScriptService.Services.PigService`:** แก้ `Config.StorageUpgrades` → `Market.StorageUpgrades` ใน `getStorageTierInfo` (บรรทัด 368) และ `ExpandStorage` (บรรทัด 982) แก้อาการ `attempt to get length of a nil value`
 - **`StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI`:** นำปุ่มไอคอน `กรอกโค้ด` ออกจากแถบ HUD ด้านซ้าย เลื่อน `จดหมาย` มาที่ตำแหน่ง `x=0` และผูก `HudLeftCollapsed` ให้เลื่อนซ่อนตามแถบหลัก
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD`:** เพิ่มส่วน **กรอกโค้ดรับของรางวัล (Redeem Code)** ไว้ล่างสุดของหน้าต่างตั้งค่า (`openSettings()`) เรียก `Remotes.RewardsAction:InvokeServer("RedeemCode", ...)`
-- **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`:** นำปุ่ม `ออร์เดอร์` (`OrdersTile`) ออกจาก HUD (ผู้เล่นกดดูจากบอร์ดในพลาซ่าผ่าน `NPCOrderBoardPrompt` แทน), ย้ายปุ่ม `ล็อกอิน` (`LoginTile`) ไปอยู่ข้าง `จดหมาย` (`x=88`, แถว `0.42, 138`) และปรับฟอนต์ `ล็อกอิน` ให้ใช้ `TextSize = 18` (`GothamBlack` ภาษาไทย / `FredokaOne` ภาษาอังกฤษ, `TextScaled = false`) พร้อมขอบขาว `Thickness = 2.6` ตรงกับปุ่ม `จดหมาย` และไอคอนอื่น ๆ
+- **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`:** นำปุ่ม `ออร์เดอร์` (`OrdersTile`) ออกจาก HUD (ผู้เล่นกดดูจากบอร์ดในพลาซ่าผ่าน `NPCOrderBoardPrompt` แทน), ย้ายปุ่ม `ล็อกอิน` (`LoginTile`) ไปอยู่ข้าง `จดหมาย` (`x=88`), ผูก `UIScale` และ `Position` กับ `LeftIconMenu` ตรงกับ `CodesAndMailRow`, เพิ่ม `UIGradient` + `Sheen` และปรับฟอนต์ `ล็อกอิน` ให้ใช้ `TextScaled = true` + `UITextSizeConstraint` (`13..22` ในภาษาไทย, `12..18` ในภาษาอังกฤษ) + ขอบขาว `Thickness = 2.6` ตรงกับปุ่ม `จดหมาย` และไอคอนอื่น ๆ 100% (ตรวจสอบผ่าน Playtest + `screen_capture`)
