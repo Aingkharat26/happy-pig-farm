@@ -680,7 +680,7 @@ screen.DescendantAdded:Connect(applyLangFont)
 local panel = Instance.new("Frame")
 panel.Name = "Trough"
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
-panel.Size = UDim2.fromOffset(560, 428)
+panel.Size = UDim2.fromOffset(720, 540)
 panel.Position = UDim2.fromScale(0.5, 0.52)
 panel.BackgroundColor3 = C(20, 24, 38)
 panel.BackgroundTransparency = 0.04
@@ -705,7 +705,7 @@ local function updatePanelScale()
     if not cam then return end
     local vp = cam.ViewportSize
     if vp.X < 40 or vp.Y < 40 then return end
-    panelScale.Scale = math.clamp(math.min((vp.X - 24) / 560, (vp.Y - 36) / 428), 0.55, 1)
+    panelScale.Scale = math.clamp(math.min((vp.X - 24) / 720, (vp.Y - 36) / 540), 0.55, 1)
 end
 local camConn: RBXScriptConnection? = nil
 local function watchCam()
@@ -792,32 +792,32 @@ local waterLbl, waterBar = makeMeter("WaterMeter", UDim2.new(0.5, 6, 0, 52), C(5
 -- Section label
 local pickTitle = Instance.new("TextLabel")
 pickTitle.Name = "PickTitle"
-pickTitle.Position = UDim2.fromOffset(18, 96)
-pickTitle.Size = UDim2.new(1, -36, 0, 26)
+pickTitle.Position = UDim2.fromOffset(20, 100)
+pickTitle.Size = UDim2.new(1, -40, 0, 26)
 pickTitle.BackgroundTransparency = 1
 pickTitle.Font = Enum.Font.FredokaOne
-pickTitle.TextSize = 17
+pickTitle.TextSize = 18
 pickTitle.TextColor3 = C(216, 232, 255)
 pickTitle.TextXAlignment = Enum.TextXAlignment.Left
 pickTitle.Parent = panel
-fitText(pickTitle, 12, 17)
+fitText(pickTitle, 13, 18)
 
 -- [Feeding 2026-12-08] ตารางเลือกอาหาร 10 ชนิด (Config.FoodMenu / FoodOrder) เลื่อนขึ้นลงได้
 local tierGrid = Instance.new("ScrollingFrame")
 tierGrid.Name = "FeedTierGrid"
-tierGrid.Position = UDim2.fromOffset(16, 126)
-tierGrid.Size = UDim2.new(1, -32, 0, 182)
+tierGrid.Position = UDim2.fromOffset(18, 130)
+tierGrid.Size = UDim2.new(1, -36, 0, 272)
 tierGrid.BackgroundTransparency = 1
 tierGrid.BorderSizePixel = 0
-tierGrid.ScrollBarThickness = 6
+tierGrid.ScrollBarThickness = 8
 tierGrid.ScrollingDirection = Enum.ScrollingDirection.Y
 tierGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
 tierGrid.CanvasSize = UDim2.new()
 tierGrid.Parent = panel
 
 local gLayout = Instance.new("UIGridLayout")
-gLayout.CellSize = UDim2.new(0.5, -10, 0, 84)
-gLayout.CellPadding = UDim2.fromOffset(8, 8)
+gLayout.CellSize = UDim2.new(0.5, -12, 0, 92)
+gLayout.CellPadding = UDim2.fromOffset(12, 10)
 gLayout.SortOrder = Enum.SortOrder.LayoutOrder
 gLayout.Parent = tierGrid
 
@@ -844,6 +844,14 @@ local function refreshOwned()
             for _, lid in ipairs(f.LegacyItemIds) do n += tonumber(items[lid]) or 0 end
         end
         ownedFood[fid] = n
+    end
+    if (ownedFood[selectedTier] or 0) <= 0 then
+        for _, fid in ipairs(FOOD_ORDER) do
+            if (ownedFood[fid] or 0) > 0 then
+                selectedTier = fid
+                break
+            end
+        end
     end
 end
 
@@ -875,39 +883,39 @@ for idx, id in ipairs(FOOD_ORDER) do
 
     local icoBox = Instance.new("Frame")
     icoBox.Name = "FoodIconBox"
-    icoBox.Position = UDim2.fromOffset(8, 13)
-    icoBox.Size = UDim2.fromOffset(54, 54)
+    icoBox.Position = UDim2.fromOffset(10, 16)
+    icoBox.Size = UDim2.fromOffset(60, 60)
     icoBox.BackgroundColor3 = tier.Color:Lerp(C(255, 255, 255), 0.78)
     icoBox.BorderSizePixel = 0
     icoBox.Parent = cardBtn
-    corner(icoBox, 11)
+    corner(icoBox, 12)
     addStroke(icoBox, tier.Color, 1.5, Enum.ApplyStrokeMode.Border)
 
     local icoImg = Instance.new("ImageLabel")
     icoImg.Name = "FoodIcon"
     icoImg.AnchorPoint = Vector2.new(0.5, 0.5)
     icoImg.Position = UDim2.fromScale(0.5, 0.5)
-    icoImg.Size = UDim2.fromOffset(44, 44)
+    icoImg.Size = UDim2.fromOffset(48, 48)
     icoImg.BackgroundTransparency = 1
     icoImg.Image = tier.Icon or ""
     icoImg.ScaleType = Enum.ScaleType.Fit
     icoImg.Parent = icoBox
 
     local tLbl = Instance.new("TextLabel")
-    tLbl.Position = UDim2.fromOffset(70, 6)
-    tLbl.Size = UDim2.new(1, -134, 0, 24)
+    tLbl.Position = UDim2.fromOffset(80, 10)
+    tLbl.Size = UDim2.new(1, -162, 0, 26)
     tLbl.BackgroundTransparency = 1
     tLbl.Font = Enum.Font.FredokaOne
-    tLbl.TextSize = 17
+    tLbl.TextSize = 19
     tLbl.TextColor3 = C(255, 255, 255)
     tLbl.TextXAlignment = Enum.TextXAlignment.Left
     tLbl.TextTruncate = Enum.TextTruncate.AtEnd
     tLbl.Parent = cardBtn
-    fitText(tLbl, 12, 17)
+    fitText(tLbl, 13, 19)
 
     local badge = Instance.new("TextLabel")
-    badge.Position = UDim2.new(1, -66, 0, 6)
-    badge.Size = UDim2.fromOffset(60, 22)
+    badge.Position = UDim2.new(1, -76, 0, 10)
+    badge.Size = UDim2.fromOffset(66, 24)
     badge.BackgroundColor3 = tier.Color:Lerp(C(18, 22, 34), 0.25)
     badge.Font = Enum.Font.FredokaOne
     badge.TextSize = 15
@@ -918,20 +926,20 @@ for idx, id in ipairs(FOOD_ORDER) do
     addStroke(badge, C(12, 14, 22), 1.4)
 
     local dLbl = Instance.new("TextLabel")
-    dLbl.Position = UDim2.fromOffset(70, 32)
-    dLbl.Size = UDim2.new(1, -78, 0, 24)
+    dLbl.Position = UDim2.fromOffset(80, 38)
+    dLbl.Size = UDim2.new(1, -90, 0, 22)
     dLbl.BackgroundTransparency = 1
     dLbl.Font = Enum.Font.GothamMedium
-    dLbl.TextSize = 14
+    dLbl.TextSize = 15
     dLbl.TextColor3 = C(212, 226, 246)
     dLbl.TextXAlignment = Enum.TextXAlignment.Left
     dLbl.TextTruncate = Enum.TextTruncate.AtEnd
     dLbl.Parent = cardBtn
-    fitText(dLbl, 11, 14)
+    fitText(dLbl, 12, 15)
 
     local pLbl = Instance.new("TextLabel")
-    pLbl.Position = UDim2.fromOffset(70, 58)
-    pLbl.Size = UDim2.new(1, -78, 0, 24)
+    pLbl.Position = UDim2.fromOffset(80, 62)
+    pLbl.Size = UDim2.new(1, -90, 0, 22)
     pLbl.BackgroundTransparency = 1
     pLbl.Font = Enum.Font.FredokaOne
     pLbl.TextSize = 15
@@ -939,7 +947,7 @@ for idx, id in ipairs(FOOD_ORDER) do
     pLbl.TextXAlignment = Enum.TextXAlignment.Left
     pLbl.TextTruncate = Enum.TextTruncate.AtEnd
     pLbl.Parent = cardBtn
-    fitText(pLbl, 11, 15)
+    fitText(pLbl, 12, 15)
 
     tierCards[id] = { Btn = cardBtn, Stroke = st, Title = tLbl, Desc = dLbl, Badge = badge, Price = pLbl }
     cardBtn.Activated:Connect(function()
@@ -952,8 +960,8 @@ updateTierSelection()
 -- Feedback message line
 local message = Instance.new("TextLabel")
 message.Name = "Feedback"
-message.Position = UDim2.fromOffset(16, 312)
-message.Size = UDim2.new(1, -32, 0, 24)
+message.Position = UDim2.fromOffset(18, 406)
+message.Size = UDim2.new(1, -36, 0, 24)
 message.BackgroundTransparency = 1
 message.Font = Enum.Font.FredokaOne
 message.TextSize = 16
@@ -983,9 +991,9 @@ local function makeActionBtn(name: string, pos: UDim2, size: UDim2, topCol: Colo
     return b
 end
 
-local btnFood = makeActionBtn("RefillFood", UDim2.fromOffset(16, 338), UDim2.new(0.5, -21, 0, 38), C(228, 152, 34), C(255, 224, 126))
-local btnWater = makeActionBtn("RefillWater", UDim2.new(0.5, 5, 0, 338), UDim2.new(0.5, -21, 0, 38), C(36, 166, 232), C(132, 232, 255))
-local btnBoth = makeActionBtn("RefillBoth", UDim2.fromOffset(16, 382), UDim2.new(1, -32, 0, 38), C(36, 186, 112), C(132, 255, 188))
+local btnFood = makeActionBtn("RefillFood", UDim2.fromOffset(18, 434), UDim2.new(0.5, -24, 0, 44), C(228, 152, 34), C(255, 224, 126))
+local btnWater = makeActionBtn("RefillWater", UDim2.new(0.5, 6, 0, 434), UDim2.new(0.5, -24, 0, 44), C(36, 166, 232), C(132, 232, 255))
+local btnBoth = makeActionBtn("RefillBoth", UDim2.fromOffset(18, 486), UDim2.new(1, -36, 0, 44), C(36, 186, 112), C(132, 255, 188))
 
 local station: Instance? = nil
 local farmId: number? = nil
@@ -1359,11 +1367,10 @@ task.spawn(function()
                 local c = tierCards[tid]
                 if t and c then
                     local own = ownedFood[tid] or 0
-                    local kg = tostring(t.WeightGainKg or t.WeightBonus or 0)
                     c.Title.Text = L(t.NameTH, t.NameEN)
-                    c.Desc.Text = L(("+%s kg/ตัว · มี %d ถุง"):format(kg, own), ("+%s kg/pig · own %d"):format(kg, own))
+                    c.Desc.Text = L(("มี %d ถุง"):format(own), ("Own %d bags"):format(own))
                     c.Desc.TextColor3 = if own >= need and need > 0 then C(150, 255, 170) else C(255, 150, 140)
-                    c.Price.Text = L(("%s เหรียญ/ถุง (ร้านลิลี่)"):format(tostring(t.Price or t.Cost or 0)), ("%s coins/bag (Lily)"):format(tostring(t.Price or t.Cost or 0)))
+                    c.Price.Text = L(("%s เหรียญ/ถุง"):format(tostring(t.Price or t.Cost or 0)), ("%s coins/bag"):format(tostring(t.Price or t.Cost or 0)))
                 end
             end
 
