@@ -1,5 +1,10 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — สกุลรางวัลอีเว้นท์ซานต้า: ใช้ CandyCanes
+- Owner เลือก **CandyCanes**: ใช้ `leaderstats.CandyCanes` ตามที่มีอยู่แล้ว (ชั่วคราว ไม่ save, รีเซ็ตเมื่อออกเกม) ไม่ต่อ Coins
+- ไม่ได้แก้โค้ดเกม: `ChristmasEventServer` ทำแบบนี้อยู่แล้ว (L124-127 สร้าง leaderstat, L214 `RewardGranted:Fire`)
+- `RewardGranted` (BindableEvent) ยังเก็บไว้ ถ้าภายหลังอยากให้ CandyCanes ใช้แลกของหรือ save ข้ามเซิร์ฟ ให้ต่อที่นี่
+
 ## 2026-12-13 — Server Size 50 → 6
 - เปลี่ยนผ่าน Open Cloud: `PATCH /cloud/v2/universes/10780225925/places/117448148254928?updateMask=serverSize` `{"serverSize":6}`
   - ตอบกลับ 200, serverSize = 6
@@ -104,7 +109,7 @@
   - `ReplicatedStorage.Remotes.EventStateChanged`, `ItemCollectedVFX`
   - `ServerScriptService.ChristmasEventServer` · `StarterPlayerScripts.ChristmasEventClient` · `StarterPlayerScripts.EventBoardDisplay` (สำเนา: `src/Server/Events/`, `src/Client/Events/`)
 - **การทำงาน**: ทุก 30 นาที (xx:00/xx:30 UTC) → เตือน 60 วิ → บิน 3 นาที (ดรอปทุก 2.5 วิ, สูงสุด 80 ชิ้น, เก็บได้ 20 ชิ้น/คน/รอบ) → เก็บกวาด 2 นาที · แอดมินเปิดทันทีได้จากการ์ด F2 / `/santaevent [วินาที]`
-- **รางวัล (รอผู้ใช้ตัดสินใจ)**: ตอนนี้ให้ `leaderstats.CandyCanes` (ไม่ save) + ยิง `ChristmasEventServer.RewardGranted(player, amount)` — ถ้าจะจ่ายเป็น Coins ให้ต่อ BindableEvent นี้กับ `EconomyService.AddCoins`
+- **รางวัล (ผู้ใช้เลือก CandyCanes แล้ว 2026-12-13)**: ตอนนี้ให้ `leaderstats.CandyCanes` (ไม่ save) + ยิง `ChristmasEventServer.RewardGranted(player, amount)` — ถ้าจะจ่ายเป็น Coins ให้ต่อ BindableEvent นี้กับ `EconomyService.AddCoins`
 - **Asset ID**: SantaSleigh_Assembly 137409803869936 · Reindeer_Rigged 104709346136432 · Santa_Rigged 94313558036565 · GiftBox 106414823875695 · CandyCane 134892203758188 · EventBoard 88069317497635 · ตัวติดตั้งสคริปต์ 135302353714996 / 105430539062808 / 85982988461163
 - **สำรองไว้**: `ServerStorage.Backups.SantaEventInstall_2026-12-13` (สำเนา marker + RawImports ของทุกโมเดล) — ย้อนกลับ = ลบของใหม่ตามรายการข้างบน
 - **ทดสอบแล้ว (Play)**: ลากเลื่อนบินเอียงตามโค้ง (−25°…−7°), ของตกถึงพื้นพอดี (ก้น = จุดชนพื้น), เดินชนเก็บได้, ครบ 20 แล้วเก็บต่อไม่ได้, ระยะ >15 ไม่ให้เก็บ, ตอนจบท้องฟ้า/แสงกลับเป็นค่าของ DayNightService และของหายหมด, สถานะ Warning → Active จากการตั้งเวลา, ไม่มี script error
