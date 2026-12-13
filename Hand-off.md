@@ -1,5 +1,13 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ป้ายบอกเวลาอีเวนต์เลื่อนซานต้า (EventBoard + นาฬิกา) ใน Blender + สคริปต์แสดงเวลา (ยังไม่ลง Roblox)
+รายละเอียด: หัวข้อ "ป้ายบอกเวลาอีเวนต์" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md)
+
+- **สิ่งที่เปลี่ยน**: เพิ่มป้ายประกาศสไตล์คริสต์มาส: เสาลายลูกกวาด, กระดานดำ, ป้ายหัวเรื่อง, นาฬิกาทองด้านบน, พวงฮอลลี่, กระดิ่ง, กล่องของขวัญ (6,112 tris, 3.16×0.79×3.43 ม. ≈ 11.3×2.8×12.3 studs) + `EventBoardDisplay.client.luau` (นับถอยหลัง/เวลารอบถัดไปบนจอ, หมุนเข็มนาฬิกาตามเวลาเครื่อง)
+- **ตำแหน่ง**: `D:\ModelPigHappyPigFarm\ChristmasSleighEvent\` (scripts `xmas_board*.py`, `exports\EventBoard.fbx`) · repo `assets/christmas/05_SantaSleighEvent/{scripts,renders,roblox}` · ในเกมตั้งใจวางที่ `EventPlaza.EventNoticeBoard`
+- **Asset ID**: ยังไม่มี · **สำรอง**: ไม่ต้อง (ของใหม่) · **ทดสอบแล้ว**: เรนเดอร์ 4 มุม + ภาพตัวอย่างข้อความ, export FBX แล้ว import กลับเช็กชื่อ + `Col` · ยังไม่ได้รันสคริปต์ใน Studio
+- **ยังค้าง**: import/ติดตั้งใน Studio, ให้สคริปต์ server ของอีเวนต์ (commit `b93e0c5`) ตั้ง attribute `SantaEvent_Active / SantaEvent_NextStart / SantaEvent_EndsAt` บน ReplicatedStorage
+
 ## 2026-12-13 — Christmas Sleigh Event: โมเดล Santa / กวางน้อย / ลากเลื่อน + ของดรอป สร้างใหม่ใน Blender ที่เปิดอยู่ (ยังไม่ลง Roblox)
 รายละเอียด: [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md) · ไฟล์ใน repo: `assets/christmas/05_SantaSleighEvent/`
 

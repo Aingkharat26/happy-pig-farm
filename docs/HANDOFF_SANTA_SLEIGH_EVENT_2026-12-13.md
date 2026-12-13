@@ -49,6 +49,22 @@
 - สคริปต์ Luau ของอีเวนต์ (ChristmasEventServer/Client + ตัวติดตั้ง Studio) ทำไว้แล้วโดย cloud session เป็น commit `b93e0c5` แต่ push ไม่ได้ — **จะถูกเพิ่มแยกต่างหาก** (ไม่ได้อยู่ใน commit นี้)
 - ยังไม่ได้ทดสอบอนิเมชันใน Roblox (rigid skin ต่อชิ้น — ถ้าต้องการให้ข้อพับเนียนขึ้น ต้องทำ weight แบบ blend เพิ่ม)
 
+## ป้ายบอกเวลาอีเวนต์ (เพิ่ม 2026-12-13 รอบ 2)
+- ในเกมมีจุดว่าง `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.EventPlaza.EventNoticeBoard` (EventConfig `Anchors.EventNoticeBoard = (-24, 0.06, -22)`) อยู่แล้ว → ทำป้ายนี้ไว้วางตรงนั้น
+- สร้างด้วย `scripts/xmas_board.py` ในซีนเดียวกัน (collection `XMAS_Board`, ข้อความตัวอย่างใน `XMAS_BoardPreview` ไม่ export; แท็ก `xmas_board` → `xmas_build.py` ไม่ลบ), เรนเดอร์ `xmas_board_render.py`, export `xmas_board_export.py`
+- Mesh ใน `EventBoard.fbx` (origin กลางฐาน Z=0, หน้า −Y, vertex color `Col`):
+  | ชื่อ | Tris | ใช้ทำอะไร |
+  |---|---|---|
+  | `EventBoard` | 6,004 | ตัวป้ายทั้งหมด |
+  | `EventBoard_Screen` | 2 | กระดานดำ 2.02×1.20 ม. (7.2×4.3 studs) สำหรับ SurfaceGui นับถอยหลัง |
+  | `EventBoard_Header` | 2 | แผ่นครีม 1.86×0.28 ม. สำหรับ SurfaceGui ชื่ออีเวนต์ |
+  | `EventBoard_ClockHandHour` / `_ClockHandMinute` | 52 / 52 | เข็มนาฬิกา, ท่าพัก = 12 นาฬิกา; มีจุดซ่อนในตัวนาฬิกาให้ bbox centre (= pivot ของ MeshPart) อยู่บนแกนนาฬิกา |
+- สคริปต์ `roblox/EventBoardDisplay.client.luau` (LocalScript ใน StarterPlayerScripts): หาป้ายจาก CollectionService tag `SantaEventBoard` หรือชื่อ `SantaSleighEventBoard`, สร้าง SurfaceGui บน Header/Screen, อ่าน attribute บน ReplicatedStorage:
+  - `SantaEvent_Active` (bool), `SantaEvent_NextStart`, `SantaEvent_EndsAt` (เวลาแบบ `workspace:GetServerTimeNow()`)
+  - รอ: "ซานต้ามาในอีก mm:ss / รอบถัดไป HH:MM น." · ระหว่างอีเวนต์: "ซานต้ามาแล้ว! + เวลาที่เหลือ" · ไม่มี attribute: "เร็วๆ นี้"
+  - ถ้าข้อความขึ้นผิดด้าน → แก้ `SCREEN_FACE`; ถ้าเข็มหมุนทวน → `CLOCK_DIR = -1`
+- ยังไม่ได้ติดตั้ง/ทดสอบใน Studio และยังไม่ได้ผูกกับสคริปต์ server ของอีเวนต์ (ต้องให้ server ตั้ง 3 attribute ข้างบน)
+
 ## วิธีทำต่อ
 1. เปิด Blender + เปิด server ของ add-on "MCP for Blender" (พอร์ต 9876)
 2. `python ChristmasSleighEvent\scripts\blender_live.py D:/ModelPigHappyPigFarm/ChristmasSleighEvent/scripts/xmas_build.py` (สร้างใหม่) → `xmas_render.py` (ภาพตรวจ) → `xmas_export.py` (FBX + save .blend)

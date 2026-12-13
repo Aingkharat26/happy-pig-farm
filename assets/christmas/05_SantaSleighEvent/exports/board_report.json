@@ -1,0 +1,39 @@
+{
+ "tris": {
+  "EventBoard": 6004,
+  "EventBoard_Screen": 2,
+  "EventBoard_Header": 2,
+  "EventBoard_ClockHandHour": 52,
+  "EventBoard_ClockHandMinute": 52,
+  "total": 6112
+ },
+ "dims_m": [
+  3.163,
+  0.789,
+  3.43
+ ],
+ "screen_m": [
+  2.02,
+  1.2
+ ],
+ "header_m": [
+  1.86,
+  0.28
+ ],
+ "clock_centre_m": [
+  0.0,
+  -0.029999999329447746,
+  2.859999895095825
+ ],
+ "studs": {
+  "board": [
+   11.3,
+   2.82,
+   12.25
+  ],
+  "screen": [
+   7.21,
+   4.29
+  ]
+ }
+}
