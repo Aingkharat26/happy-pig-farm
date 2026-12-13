@@ -82,3 +82,22 @@
   2. `ReplicatedStorage.Shared.Config.PigBreedRegistry`:
      - ปรับ `ObtainMethod` ของหมูระดับ `Uncommon`, `Rare`, `Epic`, `Legendary`, `Special` (และ `Secret`) ให้เป็น `"Breeding"` เท่านั้น
      - ปรับ `ObtainMethod` ของหมูระดับ `Limited` (`P023`, `P025`, `P030`) เป็น `"Event / Activities"` (แสดงเป็น `อีเว้นท์ / กิจกรรมต่างๆ` ในภาษาไทย)
+
+---
+
+## 7. แก้ Rarity Badges ขอบล่าง, ตำแหน่ง Milestone 75%/100% และย้อน GlassShowcase (TeamCreate)
+
+- **การแก้ไขไอคอน (`slice_icons.py`):** ขยายขอบเขตการตัด Y (`badges: 158..230`, `currencies: 275..336`, `controls: 382..442`) เพื่อไม่ให้ปลายด้านล่างของ Rarity Badges แหว่ง
+- **อัปโหลด Rarity Badges ใหม่ทั้ง 8 ชิ้น:**
+  - `badge_common.png` → `rbxassetid://128412805064015`
+  - `badge_uncommon.png` → `rbxassetid://101556593535229`
+  - `badge_rare.png` → `rbxassetid://137683388724133`
+  - `badge_epic.png` → `rbxassetid://96271062480969`
+  - `badge_legend.png` → `rbxassetid://107989758809436`
+  - `badge_special.png` → `rbxassetid://120626512390749`
+  - `badge_secret.png` → `rbxassetid://73029937462491`
+  - `badge_limited.png` → `rbxassetid://134311654228118`
+- **การแก้ไขใน `GameHUD`:**
+  1. อัปเดต `COL_TABS` ให้ใช้ Rarity Badge Asset IDs ใหม่ทั้ง 8 ชิ้น
+  2. ขยาย `fillTrack` เป็น `380 / 1024` และจัดตำแหน่ง `Milestone25`–`Milestone100` เป็น `(42 + 382 * frac) / 1024` เพื่อทับจุดที่พื้นหลังวาดไว้พอดี ไม่เห็นภาพซ้อนที่ `75%` และ `100%`
+  3. ย้อน `GlassShowcase` กลับเป็นกล่องแก้วโปร่งใสแบบเดิม (`BackgroundTransparency = 1`, `FillFactor = 1.88`, `FOV = 27/32`) ตามความต้องการของผู้ใช้
