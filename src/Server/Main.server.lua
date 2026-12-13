@@ -31,10 +31,12 @@ require(script.Parent.Services.MailService).Start()
 require(script.Parent.Services.AdminCommandService).Start()
 require(script.Parent.Services.RewardsAndAdminService).Start()
 require(script.Parent.Services.RobuxShopService).Start()
+require(script.Parent.Services.GiftService).Start() -- [GiftSystem 2026-12-13]
 require(script.Parent.Services.SleighCoinService).Start()
 require(script.Parent.Services.LeaderboardService).Start()
 require(script.Parent.Services.DailyLoginService).Start() -- [NewSystems 2026-12-13]
 require(script.Parent.Services.NPCOrderService).Start() -- [NewSystems 2026-12-13]
+require(script.Parent.Services.CandyCaneShopService).Start() -- [CandyCaneShop 2026-12-13]
 require(script.Parent.Services.CoopBossService).Start()
 
 PlayerService.Start()

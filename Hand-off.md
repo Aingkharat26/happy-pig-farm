@@ -1,5 +1,36 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ระบบส่งของขวัญด้วย Robux (Gift Game Pass / ไอเทม Robux ให้ผู้เล่นอื่น → เข้าจดหมายผู้รับ) (Studio TeamCreate, ยังไม่ publish)
+ทุกจุดมี comment `[GiftSystem 2026-12-13]` • โค้ดที่แก้ในสคริปต์ที่ repo ไม่เก็บทั้งไฟล์: `docs/PATCHES_GIFT_SYSTEM_2026-12-13.md`
+- **หลักการ**: Roblox ให้คนอื่นเป็นเจ้าของ Game Pass แทนไม่ได้ → สร้าง Developer Product "Gift: …" แยกต่อของ 1 ตัว ราคาเท่าของจริง; ProcessReceipt แยกซื้อเอง/ซื้อเป็นของขวัญได้ชัด. Pass ที่ได้เป็นของขวัญ = flag ในเซฟผู้รับ `Economy.GiftedPasses.VIPFarmPass` (ระบบเดิมของ MailService) → ตอนเข้าเกม `MailService.SyncAttributes` ตั้ง attribute `Pass_VIPFarmPass` ซึ่ง PlayerService/PigService ถือว่าเป็น VIP อยู่แล้ว (ไม่ต้องแก้ PlayerService)
+- **Developer Product ใหม่ (สร้างผ่าน Open Cloud, ราคาคงที่, isForSale=true)** — ID รวมไว้ที่ `ReplicatedStorage.Shared.Config.GiftConfig` ที่เดียว
+
+| ของขวัญ | ให้ผู้รับ | ราคา | Product ID |
+|---|---|---|---|
+| Gift: VIP Pass | flag VIPFarmPass (หมูโต 1.5×) | 299 R$ | 3745028340 |
+| Gift: Growth Potion Lv.4 | I009 ×1 | 99 R$ | 3745028476 |
+| Gift: Growth Potion 3-Pack | I009 ×3 | 249 R$ | 3745028484 |
+| Gift: Growth Potion 5-Pack | I009 ×5 | 389 R$ | 3745028490 |
+| Gift: Prank Poison Vial | I003 ×1 | 5 R$ | 3745028496 |
+
+  - Game Pass ในเกมมีตัวเดียว (VIP 2110463343); Developer Product เดิม 9 ตัว. **ไม่เปิดให้ส่ง Storage Lv.2-6** (เป็นการอัปเกรดทีละขั้นของแต่ละคน)
+  - ราคาแพ็ค 3/5 ขวดตั้งตามราคาจริงที่ Roblox เก็บตอนซื้อเอง (249/389 R$ บน Dashboard) — ⚠ การ์ดในร้านแสดง 179/285 R$ จาก `ItemRegistry.RobuxPrice` ซึ่งไม่ตรงกับ Dashboard (ปัญหาเดิม ไม่ได้แก้ owner ตัดสินใจว่าจะปรับฝั่งไหน)
+- **สิ่งที่เปลี่ยน / ไฟล์**
+  - ใหม่ `ReplicatedStorage.Shared.Config.GiftConfig` → `src/Shared/Config/GiftConfig.lua`
+  - ใหม่ `ServerScriptService.Services.GiftService` → `src/Server/Services/GiftService.lua`: Remote `GiftRequest` (`Lookup` ชื่อ/UserId → {UserId, Name, DisplayName}; `Request` giftKey,userId → ตรวจทุกอย่างฝั่งเซิร์ฟ + เก็บ `Economy.PendingGift` ในเซฟ**ผู้ซื้อ** แล้วเซิร์ฟเวอร์เปิด PromptProductPurchase; `Cancel`), Remote `GiftNotify` (แจ้งผลผู้ซื้อ), `ProcessReceipt`, `DrainInbox`; กันส่งให้ตัวเอง, กัน VIP ซ้ำ (UserOwnsGamePassAsync + attribute/flag), rate-limit (Request 2 วิ, Lookup 1 วิ), ปิด prompt ไม่ซื้อ → ล้าง pending
+  - แก้ `ServerScriptService.Services.RobuxShopService` (`src/…/RobuxShopService.lua`): ProcessReceipt ตัวเดิมตัวเดียว → ถ้าเป็น gift product ส่งให้ `GiftService.ProcessReceipt` (กันซ้ำด้วย `Economy.Receipts` เหมือนเดิม)
+  - แก้ `ServerScriptService.Services.MailService` (เพิ่มเข้า repo `src/Server/Services/MailService.lua`): `SendGiftMail` (Kind `PlayerGift` / `PassGift`, หัวข้อ "🎁 <ชื่อผู้ซื้อ> ส่งของขวัญให้คุณ!"), เช็คช่องกระเป๋าก่อนรับ (`ItemStackFull` — เดิมของเกิน stack หายแต่จดหมายถูกนับว่ารับแล้ว), Pass ที่มีอยู่แล้วตอนเปิดกล่อง → ได้เหรียญแทน 100/R$ (VIP = 29,900), จดหมายเกิน 40 ลบฉบับที่**รับแล้ว**ก่อน (ไม่ดันของขวัญที่ยังไม่เปิดทิ้ง; เกิน 80 ค่อยลบเก่าสุด)
+  - แก้ `ServerScriptService.Main` (`src/Server/Main.server.lua`): `GiftService.Start()`
+  - ใหม่ `StarterPlayer.StarterPlayerScripts.UI.GiftShopUI` → `src/Client/UI/GiftShopUI.client.lua`: หน้าต่าง "🎁 ส่งของขวัญให้เพื่อน" ซ้าย = เลือกของ (ราคาจริงจาก GetProductInfo), ขวา = ผู้เล่นในเซิร์ฟ (รูปหัว+ชื่อ) + ช่องค้นหาชื่อผู้ใช้ Roblox ใดก็ได้ → ปุ่ม "🎁 ซื้อเป็นของขวัญ • xx R$"; toast ผลลัพธ์
+  - แก้ `GameHUD` (patch doc): ปุ่ม 🎁 มุมซ้ายบนการ์ด VIP + โพชั่น 4 ใบ, ปุ่ม "🎁 ส่งของขวัญให้เพื่อน" ขอบล่างร้าน Robux, การ์ด VIP นับ `Pass_VIPFarmPass` (VIP ที่ได้เป็นของขวัญ) ว่า "มีแล้ว"
+  - แก้ `RewardsAndAdminUI` (patch doc): จดหมายของขวัญใช้ไอคอนกล่องของขวัญ + ปุ่ม "🎁 เปิดกล่อง"; `Localization` เพิ่ม `ItemStackFull`, `MailOpenGift`, `GiftSelf`, `GiftAlreadyOwned`, `NotFound`
+- **ทางส่งของ**: ผู้รับอยู่เซิร์ฟเดียวกัน → MailService ทันที; ไม่อยู่/อยู่เซิร์ฟอื่น → DataStore `GiftInbox_v1` key `u_<UserId>` (UpdateAsync ต่อท้าย, ไม่ซ้ำ Id, ค้างได้ 100) + MessagingService `GiftInbox_RaiseAPiggy` → เซิร์ฟของผู้รับย้ายเข้าจดหมายตอนเข้าเกม/ตอนได้ ping; รายการใน inbox แค่ "mark Delivered" (ลบหลัง 30 วัน) และกันซ้ำด้วย `Economy.GiftRefs` → เซิร์ฟล่มก่อนเซฟก็ส่งใหม่ได้ ไม่หาย ไม่เขียนลงโปรไฟล์คนอื่น. Studio ใช้ store แยก `GiftInbox_Studio_v1`
+- **กัน Robux หาย**: ไม่มี pending / หมดเวลา (15 นาที) / ผู้รับมี VIP แล้ว / inbox เต็ม → ของขวัญเข้าจดหมายผู้ซื้อเอง ("🎁 ของขวัญกลับมาหาคุณ" + เหตุผล); เขียน inbox ไม่สำเร็จ → `NotProcessedYet` ให้ Roblox ส่งใบเสร็จมาใหม่
+- **สำรองไว้**: `ServerStorage.Backups.GiftSystem_2026-12-13` (MailService, RobuxShopService, Main, RewardsAndAdminUI, GameHUD, Localization)
+- **ทดสอบแล้ว (Studio Play, 1 ผู้เล่น)**: Lookup "Roblox"/"156"(builderman) ✓, ชื่อมั่ว → NotFound ✓, ตัวเอง → IsSelf/GiftSelf ✓, key ผิด → Invalid ✓, กดถี่ → Wait ✓; **ซื้อจริงผ่านหน้าต่าง Studio test purchase** Potion3Pack → user 1 (offline) → ProcessReceipt → GiftInbox (Queued) ✓; ใบเสร็จจำลอง: ไม่มี pending → กลับเข้าจดหมายผู้ซื้อ ✓, pending หมดอายุ → กลับผู้ซื้อ ✓, ใบเสร็จซ้ำ → PurchaseGranted ไม่ซ้ำใน inbox ✓, DrainInbox → จดหมาย "🎁 builderman ส่งของขวัญให้คุณ!" 1 ฉบับ, เรียกซ้ำไม่ซ้ำ, inbox mark Delivered ✓; เปิดกล่อง VIP ตอนมี VIP แล้ว → +29,900 เหรียญ ✓; ลบ VIP ออกแล้วเปิดกล่อง → `Pass_VIPFarmPass=true` + flag ในเซฟ ✓, ลบ attribute แล้ว SyncAttributes (เหมือนเข้าเกมใหม่) → กลับมาเป็น VIP ✓; stack เต็ม → `ItemStackFull` จดหมายยังไม่ถูกรับ ✓; หน้าต่าง Gift / ปุ่มในร้าน / การ์ดจดหมายดูด้วยภาพแล้ว; console ไม่มี error ใหม่. ลบข้อมูลทดสอบใน `GiftInbox_Studio_v1` แล้ว
+- **ยังค้าง / ทดสอบไม่ได้ใน Studio**: ส่งให้ผู้เล่นคนที่ 2 ในเซิร์ฟเดียวกัน (Studio Play มีคนเดียว — ทางโค้ดเรียก `SendGiftMail` ตัวเดียวกับที่เทสแล้ว), MessagingService ข้ามเซิร์ฟ, เข้าเกมใหม่จริง (Studio เซฟในหน่วยความจำ) → เทสบนเซิร์ฟจริงหลัง publish ด้วย 2 บัญชี; ถ้าผู้รับ offline ได้ VIP จาก Gift ไปแล้ว (flag ยังไม่โหลด) ระบบจะไม่บล็อกตอนซื้อ แต่ตอนเปิดกล่องจะได้เหรียญแทน; ไอคอน Gift product เป็นค่าเริ่มต้น Roblox (เปลี่ยนใน Creator Dashboard ได้); ราคาแพ็คโพชั่นในการ์ดร้านไม่ตรง Dashboard (ดูด้านบน); publish
+- **วิธีทำต่อ**: เพิ่มของขวัญใหม่ = สร้าง Developer Product "Gift: …" แล้วเพิ่มแถวใน `GiftConfig.Gifts` (Kind Item: ItemId/Quantity/SourceItemId = id การ์ดในร้าน; Kind Pass: PassKey/GamePassId) ไม่ต้องแก้ GiftService. ถ้าจะย้อนกลับ: copy สคริปต์จาก Backups กลับ แล้วลบ GiftService/GiftConfig/GiftShopUI และตั้ง product "Gift: …" เป็น off-sale
+
 ## 2026-12-13 — หน้าแอดมิน: รายการไอเทมอัตโนมัติ + เอา I001 / I005 ออก (Studio TeamCreate, ยังไม่ publish)
 ทุกจุดมี comment `[AdminAutoItemList 2026-12-13]` — รายละเอียดใน `docs/HANDOFF_ADMIN_CONSOLE_2026-12-13.md` หัวข้อ 10
 - **กติกาอัตโนมัติ**: หน้าแอดมิน (แท็บ Economy & Items + ปุ่ม Give All Food) สร้างรายการจาก `ReplicatedStorage.Shared.Config.ItemRegistry` ตอนเปิดเกม — ไอเทมทุกตัวในตารางขึ้นเอง **ยกเว้น** ที่มี `Legacy=true` / `Removed=true` / `Hidden=true`; `ForSale=false` อย่างเดียวยังโชว์ (เช่น I013 น้ำยารีสเตตัส ที่ใช้เป็นรางวัล). เรียงตามหมวด Food → Consumable → Boost → Bundle → Prank แล้วตาม ID

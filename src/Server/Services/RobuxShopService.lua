@@ -1,5 +1,4 @@
 --!strict
--- Studio path: ServerScriptService.Services.RobuxShopService (the ONLY MarketplaceService.ProcessReceipt in the game)
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,6 +8,8 @@ local ItemRegistry = require(Shared.Config.ItemRegistry)
 local PigEconomyConfig = require(Shared.Config.PigEconomyConfig) -- [StorageUpgrade 2026-12-13]
 local EconomyService = require(script.Parent.EconomyService)
 local PigDataStore = require(script.Parent.Parent.Data.PigDataStore)
+local GiftConfig = require(Shared.Config.GiftConfig) -- [GiftSystem 2026-12-13]
+local GiftService = require(script.Parent.GiftService) -- [GiftSystem 2026-12-13]
 local RECEIPT_KEEP = 100 -- [GrowPotions 2026-12-13] จำ PurchaseId ล่าสุดไว้ใน Economy.Receipts กันให้ของซ้ำ
 
 local RobuxShopService = {}
@@ -84,6 +85,14 @@ function RobuxShopService.Start()
     end
 
     MarketplaceService.ProcessReceipt = function(receiptInfo)
+        -- [GiftSystem 2026-12-13] "Gift: ..." products -> GiftService (same receipt dedup via Economy.Receipts)
+        local gift = GiftConfig.ByProductId[receiptInfo.ProductId]
+        if gift then
+            local ok, decision = pcall(GiftService.ProcessReceipt, receiptInfo, gift, rememberReceipt)
+            if ok then return decision end
+            warn("[RobuxShop] gift receipt error: " .. tostring(decision))
+            return Enum.ProductPurchaseDecision.NotProcessedYet
+        end
         local storageTier = productToStorage[receiptInfo.ProductId]
         if storageTier then
             return processStorage(receiptInfo, storageTier)
