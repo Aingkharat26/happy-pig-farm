@@ -1,5 +1,14 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — อีเว้นท์ซานต้า: การ์ดเวลาบนสุดกลางจอ + เดินชนเก็บของ (Studio TeamCreate v510, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**
+  - `StarterPlayerScripts.ChristmasEventClient`: การ์ดเวลาอยู่ชิดขอบบนสุดกลางจอ (`IgnoreGuiInset = true`, y = 6) และวาดทับ HUD/แผงเควสต์ของเกม (`DisplayOrder = 50`); แบนเนอร์เตือนย้ายมาที่ y = 108
+  - `ServerScriptService.ChristmasEventServer`: เอา ProximityPrompt (ปุ่ม E) ออกจากของดรอป เก็บด้วยการเดินชน hitbox 6x6x6 อย่างเดียว (ยังเช็คระยะ ≤15 และโควตา 20 บน server เหมือนเดิม)
+  - สำเนาใน repo: `src/Client/Events/ChristmasEventClient.client.luau`, `src/Server/Events/ChristmasEventServer.server.luau`
+- **สำรองไว้**: เวอร์ชันก่อนหน้าอยู่ใน git commit `f05f3da` และ TeamCreate v509
+- **ทดสอบแล้ว (Play)**: ของดรอปไม่มี ProximityPrompt (0 ชิ้น); ใช้ `Humanoid:MoveTo` เดินไปหาของ 3 ชิ้น → เก็บได้ครบ 3 (0 → 3/20); การ์ดอยู่บนสุดกลางจอและไม่ถูกแผงเควสต์บัง (ภาพ `assets/christmas/05_SantaSleighEvent/renders/roblox/06_TimerCard_TopCentre_WalkPickup.jpg`)
+- **ยังค้าง**: เหมือนหัวข้อด้านล่าง (สกุลรางวัล, เสียง, publish)
+
 ## 2026-12-13 — อีเว้นท์รถลากซานต้าเล่นได้จริงในเกม (Studio TeamCreate v509, ยังไม่ publish)
 รายละเอียดเต็ม: หัวข้อ "ติดตั้งในเกม" ใน [docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md](docs/HANDOFF_SANTA_SLEIGH_EVENT_2026-12-13.md) · ภาพ: `assets/christmas/05_SantaSleighEvent/renders/roblox/`
 

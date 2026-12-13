@@ -280,7 +280,7 @@ local function spawnItem()
 			p.CanQuery = false
 		end
 	end
-	-- hitbox + beam + light + prompt
+	-- hitbox + beam + light (walk into it to collect)
 	local hb = Instance.new("Part")
 	hb.Name = "Hitbox"
 	hb.Size = Vector3.new(6, 6, 6)
@@ -317,13 +317,7 @@ local function spawnItem()
 	light.Range = 10
 	light.Brightness = 2
 	light.Parent = hb
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "เก็บ"
-	prompt.ObjectText = "ของขวัญซานต้า"
-	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 12
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = hb
+
 	hb.Parent = item
 	item:SetAttribute("SpawnedAt", now())
 	item.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
@@ -332,9 +326,8 @@ local function spawnItem()
 	liveItems[item] = true
 	itemCount += 1
 
-	prompt.Triggered:Connect(function(player)
-		claim(player, item)
-	end)
+	-- walk-over pickup only (no E prompt, owner request 2026-12-13)
+
 	hb.Touched:Connect(function(hit)
 		local player = Players:GetPlayerFromCharacter(hit.Parent)
 		if player then

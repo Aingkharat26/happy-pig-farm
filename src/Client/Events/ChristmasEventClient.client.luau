@@ -68,8 +68,8 @@ end
 local gui = Instance.new("ScreenGui")
 gui.Name = "ChristmasEventUI"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = false
-gui.DisplayOrder = 5
+gui.IgnoreGuiInset = true -- card sits at the very top centre, beside the Roblox top bar buttons
+gui.DisplayOrder = 50 -- drawn above the game's HUD/quest panels
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
 
@@ -78,7 +78,7 @@ card.Name = "TimerCard"
 card.AutoButtonColor = false
 card.Text = ""
 card.AnchorPoint = Vector2.new(0.5, 0)
-card.Position = UDim2.new(0.5, 0, 0, 58)
+card.Position = UDim2.new(0.5, 0, 0, 6)
 card.Size = UDim2.fromOffset(250, 92)
 card.BackgroundColor3 = Color3.fromRGB(150, 22, 34)
 card.BackgroundTransparency = 0.08
@@ -125,7 +125,7 @@ end)
 local banner = Instance.new("TextLabel")
 banner.Name = "WarningBanner"
 banner.AnchorPoint = Vector2.new(0.5, 0)
-banner.Position = UDim2.new(0.5, 0, 0, 160)
+banner.Position = UDim2.new(0.5, 0, 0, 108)
 banner.Size = UDim2.fromOffset(520, 46)
 banner.BackgroundColor3 = Color3.fromRGB(24, 60, 40)
 banner.BackgroundTransparency = 0.1
