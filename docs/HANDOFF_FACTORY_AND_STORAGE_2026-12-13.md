@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **576**
+- **TeamCreate Saved Version:** **578**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -36,3 +36,11 @@
 - **`StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI`:** นำปุ่มไอคอน `กรอกโค้ด` ออกจากแถบ HUD ด้านซ้าย เลื่อน `จดหมาย` มาที่ตำแหน่ง `x=0` และผูก `HudLeftCollapsed` ให้เลื่อนซ่อนตามแถบหลัก
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD`:** เพิ่มส่วน **กรอกโค้ดรับของรางวัล (Redeem Code)** ไว้ล่างสุดของหน้าต่างตั้งค่า (`openSettings()`) เรียก `Remotes.RewardsAction:InvokeServer("RedeemCode", ...)`
 - **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`:** นำปุ่ม `ออร์เดอร์` (`OrdersTile`) ออกจาก HUD (ผู้เล่นกดดูจากบอร์ดในพลาซ่าผ่าน `NPCOrderBoardPrompt` แทน), ย้ายปุ่ม `ล็อกอิน` (`LoginTile`) ไปอยู่ข้าง `จดหมาย` (`x=88`), ผูก `UIScale` และ `Position` กับ `LeftIconMenu` ตรงกับ `CodesAndMailRow`, เพิ่ม `UIGradient` + `Sheen` และปรับฟอนต์ `ล็อกอิน` ให้ใช้ `TextScaled = true` + `UITextSizeConstraint` (`13..22` ในภาษาไทย, `12..18` ในภาษาอังกฤษ) + ขอบขาว `Thickness = 2.6` ตรงกับปุ่ม `จดหมาย` และไอคอนอื่น ๆ 100% (ตรวจสอบผ่าน Playtest + `screen_capture`)
+
+## 5. ปรับโฉมหน้า `PIGGY DETAILS` ในสมุดหมู (Version 578)
+- **Asset ใหม่:** [showcase_glass_front_overlay.png](../assets/ui/showcase_glass_front_overlay.png) (`rbxassetid://120413881543015`) — เลเยอร์กระจกด้านหน้า + แสงสะท้อนทแยงแบบโปร่งใสตรงพิกัดตู้กระจกสีฟ้าเดิมใน `t_ui_piggy_collection.png`
+- **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`openPigdex` / Section 6):**
+  - คงพื้นหลังตู้กระจกสีฟ้าเดิมไว้ และจัดวาง `ViewportFrame` ให้อยู่ด้านในตู้กระจกเหนือฐาน (`Position = (0.16, 0.27)`, `Size = (0.68, 0.50)`, `FillFactor = 1.38`) พร้อมวาง `GlassFrontOverlay` (`ZIndex = 27`) ทับด้านหน้าให้หมูดูอยู่ **ข้างในตู้กระจกจริง** + ประกายดาวสำหรับระดับสูง/โหมดดูออร่า
+  - ป้าย Rarity (`RarityPill`) แบบไล่สีตามระดับความแรร์ + ขอบทอง/สีประจำระดับ + ไฮไลต์เงา + ดาว `★` และขอบตัวอักษร
+  - ชื่อหมู + เลข `No. XXX` จัดชิดซ้าย และการ์ดรายละเอียดครีม (`DetailCard`) แสดงข้อมูลจริงแบบ `RichText` ครบทั้ง `ที่มี/พลัง/Gen`, `ระดับ`, `มูลค่าพื้นฐาน` (`EconomyConfig.PigPrices`), `จุดเด่น` (รวมเวลาโต & ตัวคูณโรงงาน / ความสามารถพิเศษเฉพาะตัว), `เอฟเฟกต์พิเศษ`, และ `วิธีหา`
+  - ปุ่มล่าง 3 ปุ่ม (`สูตรลับหมู` เขียว, `ดูออร่า FX` ฟ้า/ทอง, `ถูกใจ` ครีม/ชมพู) ปรับเป็นปุ่ม 3 มิติเงางามพร้อมไอคอนตรงตามดีไซน์ใหม่
