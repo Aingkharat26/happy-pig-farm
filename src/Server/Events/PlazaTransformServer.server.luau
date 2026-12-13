@@ -5,8 +5,9 @@
 	Triggers:
 	  * Santa Sleigh Event loop (30 min): ChristmasEventServer publishes ReplicatedStorage attribute
 	    SantaEvent_State = Waiting | Warning | Active | Cleanup.
-	      Warning / Active / Cleanup -> Christmas tree      Waiting -> fountain
-	    (so the tree rises with the 60 s warning and sinks once the event has fully cleaned up)
+	      Warning / Active -> Christmas tree      Cleanup / Waiting -> fountain
+	    (the tree rises with the 60 s warning and turns back into the fountain as soon as the event ends,
+	     including an admin stop)
 	  * Studio test: toggle this Script's attribute TestChristmasMode in the Properties panel while playing.
 	  * Admin chat: "/plaza on", "/plaza off", "/plaza toggle" (players with attribute IsGameAdmin, or anyone in Studio).
 	  * Other server code: require(ServerScriptService.PlazaTransformServer.PlazaTransformService).SetPlazaState(bool)
@@ -19,7 +20,7 @@ local RunService = game:GetService("RunService")
 local Service = require(script:WaitForChild("PlazaTransformService"))
 Service.Init()
 
-local SANTA_ON: { [string]: boolean } = { Warning = true, Active = true, Cleanup = true }
+local SANTA_ON: { [string]: boolean } = { Warning = true, Active = true }
 
 local function onSantaState()
 	local st = ReplicatedStorage:GetAttribute("SantaEvent_State")

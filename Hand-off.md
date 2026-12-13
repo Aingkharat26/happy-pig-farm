@@ -1,10 +1,19 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ลานกลาง: อีเว้นท์จบแล้วกลับเป็นน้ำพุทันที (Studio TeamCreate v516, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**: `PlazaTransformServer` ตอนนี้ให้ต้นไม้อยู่เฉพาะช่วง SantaEvent_State = Warning/Active
+  - พอเข้า Cleanup (อีเว้นท์หมดเวลา หรือแอดมินสั่งหยุด) จะเปลี่ยนกลับเป็นน้ำพุทันที
+  - เดิมต้องรอจบ Cleanup อีก 120 วิ
+- **ไฟล์**: `src/Server/Events/PlazaTransformServer.server.luau` (ตาราง SANTA_ON)
+- **สำรอง**: ก่อนแก้คือ v515 / git aaeab28
+- **ทดสอบแล้ว (Play)**: SantaEventControl.StartNow → Active → plaza=true; พอเข้า Cleanup → plaza=false
+  - ฝั่ง client: น้ำพุกลับที่ y 7.1, ต้นไม้ถูกเก็บใต้ดิน, น้ำเปิดครบ 13/13 emitters, ไม่มี error
+
 ## 2026-12-13 — ลานกลาง: น้ำพุ ↔ ต้นคริสต์มาส (Studio TeamCreate v515, ยังไม่ publish)
 - **สิ่งที่ทำ**:
   - โมเดลใหม่จาก Blender: ต้นคริสต์มาสสูง 32 studs, ฝาวงแหวนหิน 8 ชิ้น, ของขวัญ 10, หมู 2, กองหิมะ 12, พวงม้านั่ง 4 ชุด
   - ระบบเปลี่ยนน้ำพุเป็นต้นไม้ 4 ขั้น (ต้นไม้ขึ้นราว 5.8 วิ / กลับเป็นน้ำพุ 5.0 วิ) มี VFX 4 แบบและ SFX 5 เสียง
-  - ผูกกับอีเว้นท์ซานต้า 30 นาที: ต้นไม้ขึ้นเมื่อ Warning/Active/Cleanup และกลับเป็นน้ำพุเมื่อ Waiting
+  - ผูกกับอีเว้นท์ซานต้า 30 นาที (แก้ไขภายหลัง: กลับเป็นน้ำพุเมื่อเข้า Cleanup)
 - **ตำแหน่ง**: `Workspace.PlazaEventSystem`, `RS.Events.PlazaTransformEvent`, `RS.VFX/SFX.PlazaTransition`, `SSS.PlazaTransformServer`(+`PlazaTransformService`), `SPS.PlazaTransformClient`
   - repo: `src/Server/Events/PlazaTransform*.luau`, `src/Client/Events/PlazaTransformClient.client.luau`, `assets/christmas/06_PlazaTransform/`
 - **Asset ID**: tree 92874280695801 · ring 93732217605318 · props 135925111574057 · scripts 85777124907797
