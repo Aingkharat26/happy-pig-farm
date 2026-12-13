@@ -185,8 +185,8 @@ def paint_body_color_attributes(ob, parts):
     # Panel A: Golden Sun Pig palette (rich warm 24K gold F0 reflectance + deep ruby crimson snout!)
     col_gold_body = srgb_to_linear("#F1C446")[:3]   # Rich warm 24K brushed gold
     col_hoof_gold = srgb_to_linear("#FFE27A")[:3]   # Bright mirror-polished 24K gold hooves
-    col_snout_ruby = srgb_to_linear("#B00926")[:3]  # Glossy deep jewel ruby crimson snout (Panel A!)
-    col_nostril = srgb_to_linear("#3A020C")[:3]     # Deep dark ruby-crimson inner nostrils
+    col_snout_ruby = srgb_to_linear("#EC7488")[:3]  # Glossy soft rosy coral-pink / rose-ruby snout (Panel A!)
+    col_nostril = srgb_to_linear("#8F344A")[:3]     # Warm deep berry-rose inner nostrils (soft, never harsh dark red)
     col_eye = srgb_to_linear("#0B0709")[:3]         # Glossy obsidian-black eyes
 
     for poly in me.polygons:
@@ -206,11 +206,11 @@ def paint_body_color_attributes(ob, parts):
             prop = (0.98, 0.14, 0.0, 0.0)  # Metallic = 0.98, Roughness ~0.12-0.16
         elif v0 in snout_v:
             if om[1] > 0.5:
-                base = (*col_snout_ruby, 0.095) # Glossy ruby snout (~0.08-0.12)
+                base = (*col_snout_ruby, 0.115) # Glossy rosy-ruby snout (~0.10-0.14)
                 mask = (0.0, 1.0, 0.0, 0.0)
                 prop = (0.0, 0.10, 0.0, 0.0)
             else:
-                base = (*col_nostril, 0.20)     # Deeper ruby-crimson nostrils
+                base = (*col_nostril, 0.22)     # Soft berry-rose nostrils
                 mask = (0.0, 0.0, 0.0, 0.0)
                 prop = (0.0, 0.12, 0.0, 0.0)
             isl = (0.0, 0.0, 0.0, 0.0)
@@ -1224,20 +1224,20 @@ def build_golden_sun_lookdev_material():
     hoof_rim_fac = _mul_math(nodes, links, mr_hoof_rim.outputs["Result"], attr_mask.outputs["Alpha"], (-20, -720))
     col_cur = _mix_rgba(nodes, links, hoof_rim_fac, col_cur, srgb_to_linear("#BA7E16"), (900, 500))
 
-    # --- 5. Glossy Ruby Crimson Snout Depth & Highlight Gradient ---
-    # Deeper ruby crimson around the snout base/sides, glossy jewel ruby on the front!
+    # --- 5. Glossy Soft Rosy-Ruby Snout Depth & Highlight Gradient ---
+    # Soft warm rose-berry depth around the snout base/sides, bright cute glossy rose-pink on front!
     mr_snout_y = nodes.new("ShaderNodeMapRange")
     mr_snout_y.interpolation_type = "SMOOTHSTEP"
     mr_snout_y.clamp = True
     mr_snout_y.inputs["From Min"].default_value = -0.620
     mr_snout_y.inputs["From Max"].default_value = -0.530
     mr_snout_y.inputs["To Min"].default_value = 0.0
-    mr_snout_y.inputs["To Max"].default_value = 0.68
+    mr_snout_y.inputs["To Max"].default_value = 0.52
     mr_snout_y.location = (220, -720)
     links.new(sep_xyz.outputs["Y"], mr_snout_y.inputs["Value"])
 
     snout_rim_fac = _mul_math(nodes, links, mr_snout_y.outputs["Result"], sep_mask.outputs["Green"], (440, -720))
-    col_cur = _mix_rgba(nodes, links, snout_rim_fac, col_cur, srgb_to_linear("#720518"), (1160, 440))
+    col_cur = _mix_rgba(nodes, links, snout_rim_fac, col_cur, srgb_to_linear("#C94E66"), (1160, 440))
 
     # --- 6. Subtle Cute Smile Crease Warm Gold Accent ---
     mul_x2 = nodes.new("ShaderNodeMath")

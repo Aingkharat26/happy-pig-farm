@@ -1,9 +1,9 @@
 # Hand-off: Legendary Pigs `P019` (`GoldenSunPig`) — 3D Props, 2K PBR + Metallic & Roblox Studio Integration (2026-12-11)
 
 ## Status
-- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`, Studio `Edit` mode, saved to Roblox Cloud **`version 499`**).
-- **Open Cloud Asset (`creator.userId = "124810140"`, No-Vertex-Color `.glb`, Distinct PBR `MetalnessMap`, Approved & Active)**:
-  - `P019` **Golden Sun Pig (`หมูสุริยันทองคำ`)**: Model `90809239783844` | `MeshId`: `rbxassetid://81493474465776` | `ColorMap` / `TextureID`: `rbxassetid://87671314634358` | `NormalMap`: `rbxassetid://112105859232522` | `RoughnessMap`: `rbxassetid://109349812068199` | `MetalnessMap`: `rbxassetid://103035128353957` | `TexturePack`: `rbxassetid://107695049081281`
+- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`Place ID: 117448148254928`, `Universe ID: 10780225925`, Studio `Edit` mode, saved to Roblox Cloud **`version 521`**).
+- **Open Cloud Asset (`creator.userId = "124810140"`, No-Vertex-Color `.glb` v2, Distinct PBR `MetalnessMap`, Approved & Active)**:
+  - `P019` **Golden Sun Pig (`หมูสุริยันทองคำ`)** *(v2 softer coral-rose snout + Solar Aura VFX)*: Model `71037842346302` *(v1 `90809239783844`)* | `MeshId`: `rbxassetid://81493474465776` | `ColorMap` / `TextureID`: `rbxassetid://131325233058792` | `NormalMap`: `rbxassetid://112105859232522` | `RoughnessMap`: `rbxassetid://72572496732832` | `MetalnessMap`: `rbxassetid://103035128353957` | `TexturePack`: `rbxassetid://74943009260127`
 - **Studio Template**: Installed at `ServerStorage.AssetTemplates.Pigs.Legendary.P019` with 1:1 `P002` / `P011`–`P018` parity:
   - Uniform `Scale = 3.05` (`Size = 2.3712 × 3.7836 × 3.9845` studs; `Size.Z = 3.9845` studs exact 1:1 body length parity with `P002` & `P015`, `MinY = 0.0000`, `RootBoneWorldY = 0.0000`, `GroundOffsetFromMesh = (0, 0, 0)`).
   - Single unified skinned `MeshPart` (`GoldenSunPig_Mesh`, `24` bones, `0` bone name mismatches vs `P015`, `GoldenSunPig_MeshMotor6D`, `AnimationController` + `Animator`, `AnimSaves`: `01_Idle` 31 kf `Loop=true`, `02_Walk` 17 kf `Loop=true`, `06_HappyJump` 21 kf `Loop=false`).
@@ -14,7 +14,7 @@
 ## Breed Specifications (`P019`)
 | BreedId | Species | DisplayName | DisplayNameTH | Rarity | Stars | BasePower | Price | 3D Props, PBR & Rigging |
 |---|---|---|---|---|---|---|---|---|
-| `P019` | `GoldenSunPig` | Golden Sun Pig | `หมูสุริยันทองคำ` | `Legendary` | 5★ | `75` | `8,000` coins | 24K brushed gold coat, polished gold hooves, glossy ruby snout & black eyes, 3D 9-ray sunburst halo behind/between ears (`Head`), multi-layered ivory-white wings with raised gold feather borders & spiral wing-root scrolls (`Spine`/`Chest`), `19,382` tris (`13,410` base + `1,700` halo + `2,136` wing_L + `2,136` wing_R), REST `0.7775 × 1.3064 × 1.2405 m`, Studio `Size: 2.3712 × 3.7836 × 3.9845` studs |
+| `P019` | `GoldenSunPig` | Golden Sun Pig | `หมูสุริยันทองคำ` | `Legendary` | 5★ | `75` | `8,000` coins | 24K brushed gold coat, polished gold hooves, soft glossy coral-rose snout (`#EC7488`, nostrils `#8F344A`) & black eyes, 3D 9-ray sunburst halo behind/between ears (`Head`), multi-layered ivory-white wings with raised gold feather borders & spiral wing-root scrolls (`Spine`/`Chest`), Tier-5 **Solar Aura VFX** (`P019_SunLight`, body/halo corona, solar embers & glints), `19,382` tris, Studio `Size: 2.3712 × 3.7836 × 3.9845` studs |
 
 ---
 
@@ -40,17 +40,22 @@ To eliminate cold-start overhead on remaining Phase 5 Legendary Pigs and future 
 
 ---
 
-## Modified Studio Scripts
+## Modified Studio Scripts & Tier-Calibrated Solar Aura VFX (`v521`)
 1. `ReplicatedStorage.Shared.Config.PigBreedRegistry` — Added `P019` row (`GoldenSunPig`, `Golden Sun Pig`, `หมูสุริยันทองคำ`, `Legendary`, `5★`, `BasePower = 75`, `"Shop / Breeding"`), `modelRefs.P019 = "P019"`, `animProfiles.P019 = "StandardPigLegacy"`, and `isObtainable` (`id == "P019"`).
 2. `ReplicatedStorage.Shared.Config.PigEconomyConfig` — Added `P019 = 8000` to `PigPrices`.
 3. `ServerScriptService.Pigs.PigBreedingService` — Updated `TIER_POOLS.Legendary` and `TIER_POOLS.Secret` to `{"P019"}`.
+4. `ReplicatedStorage.Shared.Modules.ImportedPigSkin` — Added `bindTemplateAura` / `stepTemplateAura` so template-attached `P019_*` Solar Aura VFX obey `Workspace:GetAttribute("PigSpecialEffects")` (`PerformanceModeClient` + `PigPortrait3D.stripRuntimeJunk` compatible).
+5. **Tier-5 Solar Aura VFX** on `ServerStorage.AssetTemplates.Pigs.Legendary.P019` (calibrated cleanly between `Epic P015` [0 VFX] and `Special P021` [4 Neon orbital rings + ground sigil + 36/s particles], leaving clear headroom for `Special`/`Secret`/`Limited`):
+   - `...Spine.SolarBodyAttachment`: `P019_SunLight` (`PointLight`, `#FFBA38`, `Brightness=1.85`, `Range=9.5`, `Shadows=false`) + `P019_BodyCorona` (soft gold→amber nimbus behind body).
+   - `...GoldenSunPig_Mesh`: `P019_SolarEmbers` (surface-emitted rising gold→orange solar embers, `Rate=18`) + `P019_BodySparks` (`Rate=5.5`).
+   - `...Head.SunHaloAttachment`: `P019_HaloCorona` (rotating warm solar corona behind the 9-ray crown) + `P019_HaloSunRing` + `P019_HaloGlints`.
 
 ---
 
 ## Playtest Verification
-- **Live World Spawn & Scale Parity** (`assets/pigs/references/concepts/P019_GoldenSunPig_Roblox_Playtest.jpg`): Verified `P019` side-by-side next to `P002` and `P015` on the Community Plaza with exact 1:1 body scale & ground parity, warm 24K brushed gold PBR metallic reflections, polished gold hooves, glossy ruby snout, 9-ray sunburst halo, ivory-gold wings with spiral wing-root scroll, `01_Idle` looping animation, and `0` game script errors.
-- **`น้องหมูของฉัน` (`My Pigs` / `PigPortrait3D`) True-Color UI** (`assets/pigs/references/concepts/P019_GoldenSunPig_MyPigs_Verified.jpg`): Verified `ReplicatedStorage.Shared.PigPreviews.P019` auto-generated cleanly (`previewCount = 23`, `PortraitUseTextureID = true`) and `PigPortrait3D.Mount` renders the gold Legendary card `♀ Golden Sun Pig • หมูสุริยันทองคำ (★★★★★)` in vivid true colors with 3D sunburst halo & wings intact.
-- **Saved to Roblox Cloud**: **`version 499`** (`Edit` workspace clean, `0` temporary preview objects left behind).
+- **Live World Spawn, Solar Aura Tier Comparison & v2 Coral-Rose Snout** (`assets/pigs/references/concepts/P019_GoldenSunPig_SolarAura_Playtest.jpg` & `P019_GoldenSunPig_Roblox_Playtest.jpg`): Verified `P019` side-by-side between `P015` (`Epic`, 0 VFX) and `P021` (`Special`, multi-ring Neon aura) on the Community Plaza with exact 1:1 body scale & ground parity, luminous living-sun halo corona & warm golden sunlight pool, softer coral-rose snout (baked mean sRGB `231, 111, 131`, nostrils `143, 52, 74`), `01_Idle` looping animation, and `0` game script errors.
+- **`น้องหมูของฉัน` (`My Pigs` / `PigPortrait3D`) True-Color UI** (`assets/pigs/references/concepts/P019_GoldenSunPig_MyPigs_Verified.jpg`): Verified `ReplicatedStorage.Shared.PigPreviews.P019` (`TextureID = rbxassetid://131325233058792`, `PortraitUseTextureID = true`) and `PigPortrait3D.Mount` render the gold Legendary card `Golden Sun Pig • หมูสุริยันทองคำ (★★★★★)` in vivid true colors with the softer coral-rose snout, 3D halo & wings intact, and `0` particle/light artifacts.
+- **Saved to Roblox Cloud**: **`version 521`** (`Edit` workspace clean, `0` temporary preview objects left behind).
 
 ---
 
