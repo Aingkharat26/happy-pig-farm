@@ -304,12 +304,13 @@ local function spawnItem()
 	beam.Attachment1 = a1
 	beam.Color = ColorSequence.new(Color3.fromRGB(255, 214, 90))
 	beam.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.15),
+		NumberSequenceKeypoint.new(0, 0.3),
+		NumberSequenceKeypoint.new(0.6, 0.75),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	beam.LightEmission = 1
-	beam.Width0 = 1.6
-	beam.Width1 = 0.4
+	beam.Width0 = 0.9
+	beam.Width1 = 0.15
 	beam.FaceCamera = true
 	beam.Parent = hb
 	local light = Instance.new("PointLight")

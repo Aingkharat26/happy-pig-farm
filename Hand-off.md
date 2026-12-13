@@ -1,5 +1,21 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — อีเว้นท์ซานต้า: เอฟเฟคลากเลื่อนติดตัว + สวยขึ้น, หิมะตกหนัก (Studio TeamCreate v511, ยังไม่ publish)
+- **สาเหตุเอฟเฟคห่าง**: Attachment ของ Trail/ประกายถูกตั้ง `WorldPosition` ก่อน parent เลยไปอยู่ห่างลากเลื่อน ~67 studs
+- **สิ่งที่เปลี่ยน**
+  - `ReplicatedStorage.EventAssets.SantaSleigh`: ลบ TrailA/TrailB/DustA/GoldTrail เดิม แล้วใส่ใหม่ (ทุกชิ้นมี attribute `XmasFX`)
+    - `RunnerTrail-1/1`: ริบบิ้นทองจากท้ายแท่นเลื่อนทั้งสองข้าง
+    - `MagicTrail`: แถบแสงกว้างทอง-ชมพู-ฟ้าด้านหลัง
+    - `Stardust`: ประกายดาวหมุน 80/วิ
+    - `Glitter`: ประกายรอบตัวลากเลื่อน
+    - `HoofSparks` + `DeerTrail`: ประกายและริบบิ้นทองที่เท้ากวาง
+    - ตะเกียงสว่างขึ้น (Range 24)
+  - `ChristmasEventClient`: หิมะตามกล้อง 2 ชั้น (ไกล 450/วิ บนพื้นที่ 220x220, ใกล้ 140/วิ) เกล็ดขาวนุ่ม; emitter หิมะเดิมในฉาก Rate 250
+    - เดิมหิมะอยู่ที่จุด (0,0,0) ไม่ตามกล้อง
+  - `ChristmasEventServer`: ลำแสงของดรอปบางลง (Width 0.9→0.15) และโปร่งขึ้น ไม่บังจอเวลายืนใกล้
+- **สำรองไว้**: git commit `f2a3c94` / TeamCreate v510 (ก่อนแก้)
+- **ทดสอบแล้ว (Play)**: ภาพ `renders/roblox/07_Sleigh_Trail_Sparkles.jpg` (หางแสงติดท้ายแท่นเลื่อน), `08_Plaza_HeavySnow.jpg` (หิมะหนักที่ลาน); ไม่มี script error
+
 ## 2026-12-13 — อีเว้นท์ซานต้า: การ์ดเวลาบนสุดกลางจอ + เดินชนเก็บของ (Studio TeamCreate v510, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
   - `StarterPlayerScripts.ChristmasEventClient`: การ์ดเวลาอยู่ชิดขอบบนสุดกลางจอ (`IgnoreGuiInset = true`, y = 6) และวาดทับ HUD/แผงเควสต์ของเกม (`DisplayOrder = 50`); แบนเนอร์เตือนย้ายมาที่ y = 108

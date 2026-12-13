@@ -261,6 +261,35 @@ local function makeAurora(): BasePart
 	return p
 end
 
+-- Heavy snowfall during the event: a big emitter slab that follows the camera (falls from 45 studs above it)
+-- plus a closer layer of larger flakes. Rates are set in enterNight / leaveNight.
+local SNOW_RATE = { Snow = 450, SnowNear = 140 }
+local function snowLayer(p: BasePart, name: string, size: NumberSequence, speed: NumberRange, life: NumberRange)
+	local e = Instance.new("ParticleEmitter")
+	e.Name = name
+	e.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	e.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+	e.LightEmission = 0.6
+	e.LightInfluence = 0
+	e.Size = size
+	e.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.08, 0.05),
+		NumberSequenceKeypoint.new(0.85, 0.1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	e.Lifetime = life
+	e.Speed = speed
+	e.SpreadAngle = Vector2.new(18, 18)
+	e.EmissionDirection = Enum.NormalId.Bottom
+	e.Acceleration = Vector3.new(2.5, 0, 1)
+	e.Rotation = NumberRange.new(0, 360)
+	e.RotSpeed = NumberRange.new(-40, 40)
+	e.Rate = 0
+	e.Parent = p
+	CollectionService:AddTag(e, "SantaLocalSnow")
+end
+
 local function makeSnow(): BasePart
 	local p = Instance.new("Part")
 	p.Name = "SantaSnowfall"
@@ -269,23 +298,43 @@ local function makeSnow(): BasePart
 	p.CanQuery = false
 	p.CanTouch = false
 	p.Transparency = 1
-	p.Size = Vector3.new(120, 1, 120)
-	local e = Instance.new("ParticleEmitter")
-	e.Name = "Snow"
-	e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	e.Color = ColorSequence.new(Color3.new(1, 1, 1))
-	e.LightEmission = 0.4
-	e.Size = NumberSequence.new(0.35)
-	e.Lifetime = NumberRange.new(6, 9)
-	e.Speed = NumberRange.new(6, 10)
-	e.SpreadAngle = Vector2.new(15, 15)
-	e.EmissionDirection = Enum.NormalId.Bottom
-	e.Acceleration = Vector3.new(1.5, 0, 0.5)
-	e.Rate = 0
-	e.Parent = p
+	p.Size = Vector3.new(220, 1, 220)
+	snowLayer(p, "Snow", NumberSequence.new(0.45), NumberRange.new(9, 13), NumberRange.new(4, 6))
+	local near = Instance.new("Part")
+	near.Name = "SantaSnowNear"
+	near.Anchored = true
+	near.CanCollide = false
+	near.CanQuery = false
+	near.CanTouch = false
+	near.Transparency = 1
+	near.Size = Vector3.new(70, 1, 70)
+	snowLayer(near, "SnowNear", NumberSequence.new(0.5), NumberRange.new(6, 9), NumberRange.new(3, 5))
+	near.Parent = p
 	p.Parent = Workspace.CurrentCamera
-	CollectionService:AddTag(e, "SantaLocalSnow")
 	return p
+end
+
+RunService.RenderStepped:Connect(function()
+	local p = snowPart
+	if p and p.Parent then
+		local c = Workspace.CurrentCamera.CFrame.Position
+		p.CFrame = CFrame.new(c + Vector3.new(0, 45, 0))
+		local near = p:FindFirstChild("SantaSnowNear") :: BasePart?
+		if near then
+			near.CFrame = CFrame.new(c + Vector3.new(0, 28, 0))
+		end
+	end
+end)
+
+local function setSnowRate(p: BasePart?, on: boolean)
+	if not p then
+		return
+	end
+	for _, e in p:GetDescendants() do
+		if e:IsA("ParticleEmitter") then
+			e.Rate = if on then (SNOW_RATE[e.Name] or 0) else 0
+		end
+	end
 end
 
 -- The game's DayNightService (server) writes Lighting ~10x per second, so a plain tween would be undone.
@@ -356,7 +405,7 @@ local function enterNight()
 	TweenService:Create(nightBlend, atmoTweenInfo, { Value = 1 }):Play()
 	for _, e in snowEmitters() do
 		saved.snow[e] = e.Rate
-		e.Rate = 120
+		e.Rate = 250
 	end
 	for _, part in CollectionService:GetTagged("ChristmasLight") do
 		if part:IsA("BasePart") then
@@ -372,8 +421,7 @@ local function enterNight()
 	end
 	auroraPart = makeAurora()
 	snowPart = makeSnow()
-	local e = snowPart:FindFirstChild("Snow") :: ParticleEmitter
-	e.Rate = 120
+	setSnowRate(snowPart, true)
 end
 
 local function leaveNight()
@@ -400,8 +448,7 @@ local function leaveNight()
 		end
 	end
 	if snowPart then
-		local e = snowPart:FindFirstChild("Snow") :: ParticleEmitter
-		e.Rate = 0
+		setSnowRate(snowPart, false)
 		local sp = snowPart
 		snowPart = nil
 		task.delay(9, function()
