@@ -1,5 +1,19 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — โพชั่นเร่งโต Lv.1–4 ตามสเปกเจ้าของ (Studio TeamCreate v554, ยังไม่ publish)
+รายละเอียด: [docs/HANDOFF_GROW_POTIONS_2026-12-13.md](docs/HANDOFF_GROW_POTIONS_2026-12-13.md)
+
+- **ค่าที่มีอยู่แล้วตรงสเปก** (ไม่ต้องแก้ตัวเลข): Lv.1 I004 −5 นาที 100 Coin, Lv.2 I007 −20 นาที 220 Coin, Lv.3 I008 −1 ชม. 380 Coin, Lv.4 I009 โตทันที 99 R$ (dev product 3739719274 ราคาจริง 99 R$)
+- **สิ่งที่แก้**
+  - `FarmUpgradeAndFactoryService` (GrowthPotion): หมูโตเต็มวัยแล้ว → ตอบ `AlreadyAdult` และไม่หักโพชั่น; หักโพชั่นไม่สำเร็จ → `NoPotion`
+  - `RobuxShopService` ProcessReceipt: จำ `PurchaseId` ไว้ใน `Economy.Receipts` (ล่าสุด 100 ใบ) ใบเสร็จซ้ำไม่ให้ของซ้ำ
+  - `PigInformationText`: ข้อความ `AlreadyAdult` (ไทย/อังกฤษ)
+  - `ItemRegistry`: คำอธิบาย Lv.1–3 เป็น "ลดเวลาโตของน้องหมู 5 นาที / 20 นาที / 1 ชั่วโมง"
+- **สำรองไว้**: `ServerStorage.Backups.GrowPotions_2026-12-13` (FarmUpgradeAndFactoryService, RobuxShopService, ItemRegistry)
+- **ทดสอบแล้ว (Play)**: ซื้อ Lv.1/2/3 ด้วย Coin ได้ (หักเหรียญ 100/220/380); หมู P001 (โต 480 วิ) 42 วิ → Lv.1 → 347 วิ (Juvenile) → Lv.2 → 480 วิ Adult (ไม่เกินเพดาน); Lv.3 กับหมูที่โตแล้ว → AlreadyAdult โพชั่นไม่หาย; ไม่มี script error
+- **ยังไม่ได้ทดสอบจริง**: Lv.3 ลด 3600 วิ บนหมูที่ยังไม่โต (ฟาร์มเต็ม เกิดหมูใหม่ไม่ได้) และ Lv.4 โตทันที — ใช้โค้ดเส้นเดียวกับที่ผ่าน/ไม่ได้แก้; การซื้อ Robux จริงทดสอบใน Studio ไม่ได้
+- **ข้อสังเกต**: แพ็ค Lv.4 ×3 (I014) / ×5 (I015) ใน config เขียน 249/389 R$ แต่ dev product จริงบน Roblox ตั้งไว้ 179/285 R$ — ป้ายราคาในร้านไม่ตรงกับที่เก็บเงินจริง ต้องเลือกว่าจะใช้ราคาไหน
+
 ## 2026-12-13 — ตรวจระบบเศรษฐกิจ + เพลเทส (อ่านอย่างเดียว ไม่ได้แก้เกม)
 - **สิ่งที่เปลี่ยน**: ไม่มี (ไม่ได้แก้สคริปต์ ไม่ได้ Save/Publish)
 - **รายงานเต็ม**: `docs/HANDOFF_ECONOMY_AUDIT_2026-12-13.md`
