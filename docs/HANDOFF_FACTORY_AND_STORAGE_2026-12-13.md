@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **572**
+- **TeamCreate Saved Version:** **574**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -30,3 +30,9 @@
   - `PigStorageAction`: `"List"` ส่งข้อมูล `StorageCapacity`, `NextStorageCost`, `NextStorageCapacity`, `MaxStorageCapacity` และเพิ่ม action `"ExpandStorage"` ตัดเหรียญผ่าน `EconomyService.RemoveCoins`
 - **`StarterPlayer.StarterPlayerScripts.UI.GameHUD`:** แสดงจำนวน `คลังเก็บหมู (X/Y)` บนแท็บและกล่องสรุป พร้อมปุ่ม **ขยายคลัง (+5 ช่อง • ราคา)** ในแท็บคลังเก็บหมู
 - **`ReplicatedStorage.Shared.Config.Localization`:** เพิ่ม key `StorageFull` และ `LimitedNotAllowed` (TH/EN)
+
+## 4. แก้ไขบั๊กคลังเก็บหมู & ปรับปรุง HUD/Settings (Version 574)
+- **`ServerScriptService.Services.PigService`:** แก้ `Config.StorageUpgrades` → `Market.StorageUpgrades` ใน `getStorageTierInfo` (บรรทัด 368) และ `ExpandStorage` (บรรทัด 982) แก้อาการ `attempt to get length of a nil value`
+- **`StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI`:** นำปุ่มไอคอน `กรอกโค้ด` ออกจากแถบ HUD ด้านซ้าย เลื่อน `จดหมาย` มาที่ตำแหน่ง `x=0` และผูก `HudLeftCollapsed` ให้เลื่อนซ่อนตามแถบหลัก
+- **`StarterPlayer.StarterPlayerScripts.UI.GameHUD`:** เพิ่มส่วน **กรอกโค้ดรับของรางวัล (Redeem Code)** ไว้ล่างสุดของหน้าต่างตั้งค่า (`openSettings()`) เรียก `Remotes.RewardsAction:InvokeServer("RedeemCode", ...)`
+- **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`:** นำปุ่ม `ออร์เดอร์` (`OrdersTile`) ออกจาก HUD (ผู้เล่นกดดูจากบอร์ดในพลาซ่าผ่าน `NPCOrderBoardPrompt` แทน) และเพิ่มขอบตัวอักษรสีขาว (`UIStroke` `Thickness = 2.6`, `Contextual`) ให้ปุ่ม `ล็อกอิน` (`LoginTile`) ตรงกับไอคอนอื่น ๆ
