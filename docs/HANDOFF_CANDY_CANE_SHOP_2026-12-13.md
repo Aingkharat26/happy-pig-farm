@@ -72,3 +72,11 @@
   1. `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`: เพิ่ม procedural idle animation (ขยับหายใจ/โยกตัวเบาๆ + ไม้เท้าลูกกวาดขยับตาม) และ approach animation (หันตัวรับและกระโดดทักทายเมื่อผู้เล่นเดินเข้าใกล้ `< 13 studs`) ให้ `MerryTheElf`
   2. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`openUpgradeModal` → แท็บ `ขยายฟาร์ม`): เพิ่มการ์ด **🎄 สกินซุ้มประตูหน้าฟาร์ม** แสดงรูป `ChristmasFarmArch`, สถานะปลดล็อก, และปุ่ม **สวมใส่สกิน / ถอดสกินออก**
   3. `StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`: เชื่อม `LoginOrdersRow` (`ล็อกอิน` และ `ออร์เดอร์`) กับ `player:GetAttributeChangedSignal("HudLeftCollapsed")` และ `ViewportSize` ให้เลื่อนซ่อน/แสดงพร้อมแถบเมนูซ้ายใน `GameHUD`
+
+---
+
+## 8. แก้จุดหมุนแอนิเมชันของ MerryTheElf ให้อยู่ติดพื้น (TeamCreate Version 570)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **570**)
+- **แก้ไข `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`:**
+  - คำนวณจุด `GroundPos` (กึ่งกลางใต้เท้าจาก `GetBoundingBox()`) และ `Offset` จาก `BasePivot` เพื่อหมุนแกน `Y` รอบจุดใต้เท้าโดยตรง และให้ `bob >= 0` เสมอ ทำให้ Merry the Elf ยืนติดพื้นและหมุนตัวรับผู้เล่นอยู่กับที่ ไม่ลอยหรือหมุนเหวี่ยงรอบจุดอื่น
