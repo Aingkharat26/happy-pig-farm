@@ -1,9 +1,10 @@
 # Hand-off: Legendary Pigs `P020` (`CelestialAngelPig`) — 3D S-Curved Angel Wings, 2K PBR + Metallic & Roblox Studio Integration (2026-12-13)
 
 ## Status
-- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`PlaceId: 117448148254928`, `UniverseId: 10780225925`, Studio `Edit` workspace clean, saved to Roblox Cloud **`version 526`**).
-- **Open Cloud Asset (`creator.userId = "124810140"`, v2, Approved & Active)**:
+- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`PlaceId: 117448148254928`, `UniverseId: 10780225925`, Studio `Edit` workspace clean, saved to Roblox Cloud **`version 529`**).
+- **Open Cloud Assets (`creator.userId = "124810140"`, v2, Approved & Active)**:
   - `P020` **Celestial Angel Pig (`หมูนางฟ้าสวรรค์`)** *(v2 S-curved Angel Wings + Cool-Heavenly Aura VFX)*: Model `114354834930703` *(v1 `104755569660834` superseded)* | `MeshId`: `rbxassetid://91270797824766` | `ColorMap` / `TextureID`: `rbxassetid://107060054444708` | `NormalMap`: `rbxassetid://133184332102939` | `RoughnessMap`: `rbxassetid://80420597322103` | `MetalnessMap`: `rbxassetid://113061109368985` *(distinct & non-empty)*
+  - Custom Feather Particle Texture (`assets/pigs/CelestialAngelPig/textures/T_AngelFeather_Particle.png`): Image Asset ID `137728789953381` (`rbxassetid://137728789953381`, Approved & Active)
 - **Studio Template**: Installed at `ServerStorage.AssetTemplates.Pigs.Legendary.P020` with 1:1 `P002` / `P019` parity:
   - Uniform `Scale = 3.05`, `Size = 3.4460 × 3.2940 × 3.9845` studs (`Size.Z = 3.9845` studs exact 1:1 parity), `MinY = 0.0000`, `RootBoneWorldY = 0.0000`.
   - Single unified skinned `MeshPart` (`CelestialAngelPig_Mesh`, `24` bones, `AnimSaves`: `01_Idle` `Loop=true`, `02_Walk` `Loop=true`, `06_HappyJump` `Loop=false`).
@@ -29,26 +30,26 @@
   - **Pose Clearance**: `0` overlaps across animated frames.
   - **Vertex Color (`COLOR_0`) & ORM Verification**: Binary `.glb` JSON confirmed **`COLOR_0: ABSENT`** + packed ORM `metallicRoughnessTexture` present.
 - **Asset Folder**:
-  - `assets/pigs/CelestialAngelPig/` (`scripts/build_celestial_angel_pig.py`, `textures/` 2K 5-map PBR incl. `Metallic`, `renders/`, `exports/CelestialAngelPig_RobloxClips.json`)
+  - `assets/pigs/CelestialAngelPig/` (`scripts/build_celestial_angel_pig.py`, `textures/` 2K 5-map PBR incl. `Metallic` + `T_AngelFeather_Particle.png`, `renders/`, `exports/CelestialAngelPig_RobloxClips.json`)
 
 ---
 
-## Modified Studio Scripts & Cool-Heavenly Celestial Angel Aura VFX (`v526`)
+## Modified Studio Scripts & Cool-Heavenly Celestial Angel Aura VFX (`v529`)
 1. `ReplicatedStorage.Shared.Config.PigBreedRegistry` — Added `P020` row (`CelestialAngelPig`, `Celestial Angel Pig`, `หมูนางฟ้าสวรรค์`, `Legendary`, `5★`, `BasePower = 78`, `"Shop / Breeding"`), `modelRefs.P020`, `animProfiles.P020 = "StandardPigLegacy"`, and removed legacy `P020` `FixedGender = "Female"` / `FemaleOnly = true` overrides so `P020` rolls Male/Female and breeds normally.
 2. `ReplicatedStorage.Shared.Config.PigEconomyConfig` — Added `P020 = 9000`.
 3. `ServerScriptService.Pigs.PigBreedingService` — `TIER_POOLS.Legendary` auto-includes `P020` via `Registry.OrderedIds`.
 4. `ReplicatedStorage.Shared.Modules.ImportedPigSkin` — Updated `bindTemplateAura` to match `^P019_` or `^P020_`.
 5. **Cool-Heavenly Celestial Angel Aura VFX (`P020_*`)** on `ServerStorage.AssetTemplates.Pigs.Legendary.P020` (distinct from `P019`'s warm amber solar aura):
-   - `Head.AngelHaloAttachment`: `P020_HaloStars`, `P020_HeavenlyGlow`.
+   - `Head.AngelHaloAttachment`: `P020_HaloStars` (tuned to `Rate = 2.5`, max `Size = 0.18`), `P020_HeavenlyGlow`.
    - `Spine.AngelBodyAttachment`: `P020_AngelLight` (`#EBF4FF`, `Brightness = 1.45`), `P020_WingMist`.
-   - `CelestialAngelPig_Mesh`: `P020_FeatherDrift` (slow downward/outward drift), `P020_CelestialSparkles`.
+   - `CelestialAngelPig_Mesh`: `P020_FeatherDrift` using custom feather texture `rbxassetid://137728789953381` (`LightEmission = 0.25`, `Size = 0.05 -> 0.36 -> 0.40 -> 0`, `Rate = 7`, gentle downward drift + rotation); `P020_CelestialSparkles` removed from body mesh.
 
 ---
 
 ## Playtest Verification
-- **Live World Spawn & Visual Parity**: Verified `P020` side-by-side with `P002` & `P019` on `CircularStonePlaza` (1:1 body scale & ground parity, cool-heavenly aura distinct from `P019` solar aura).
+- **Live World Spawn & Visual Parity**: Verified `P020` side-by-side with `P002` & `P019` on `CircularStonePlaza` (1:1 body scale & ground parity, cool-heavenly aura distinct from `P019` solar aura, real drifting angel feathers visible via `rbxassetid://137728789953381`, `0` script errors).
 - **Grant, Claim & Portrait UI**: Granted & claimed via `AdminPanelAction` / `MailAction`; verified **น้องหมูของฉัน** true-color 3D portrait (`PortraitUseTextureID = true`) with **`0` script errors**.
-- **Saved to Roblox Cloud**: **`version 526`** (`Edit` workspace clean).
+- **Saved to Roblox Cloud**: **`version 529`** (`Edit` workspace clean).
 
 ---
 
