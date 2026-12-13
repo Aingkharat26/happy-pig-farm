@@ -1,0 +1,552 @@
+{
+ "objects": {
+  "Tree_Base": {
+   "tris": 848,
+   "dims": [
+    11.78,
+    11.77,
+    4.42
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "Tree_Foliage": {
+   "tris": 6112,
+   "dims": [
+    16.7,
+    16.96,
+    25.0
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "Tree_Ribbon": {
+   "tris": 4988,
+   "dims": [
+    14.34,
+    13.89,
+    21.62
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "Tree_PigOrnaments": {
+   "tris": 6752,
+   "dims": [
+    12.99,
+    12.31,
+    19.59
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "Tree_Ornaments": {
+   "tris": 13208,
+   "dims": [
+    14.03,
+    14.91,
+    22.49
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "LightBulb_Warm": {
+   "tris": 1984,
+   "dims": [
+    13.74,
+    13.58,
+    21.18
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "LightBulb_Red": {
+   "tris": 704,
+   "dims": [
+    12.57,
+    13.54,
+    21.88
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "LightBulb_Green": {
+   "tris": 640,
+   "dims": [
+    12.01,
+    10.24,
+    18.38
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "LightBulb_Blue": {
+   "tris": 640,
+   "dims": [
+    13.19,
+    12.75,
+    19.38
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "StarTopper": {
+   "tris": 48,
+   "dims": [
+    4.37,
+    1.5,
+    4.9
+   ],
+   "group": "ChristmasTreeModel"
+  },
+  "Trapdoor_Seg1": {
+   "tris": 84,
+   "dims": [
+    7.25,
+    5.85,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg2": {
+   "tris": 84,
+   "dims": [
+    5.85,
+    7.25,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg3": {
+   "tris": 84,
+   "dims": [
+    5.85,
+    7.25,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg4": {
+   "tris": 84,
+   "dims": [
+    7.25,
+    5.85,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg5": {
+   "tris": 84,
+   "dims": [
+    7.25,
+    5.85,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg6": {
+   "tris": 84,
+   "dims": [
+    5.85,
+    7.25,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg7": {
+   "tris": 84,
+   "dims": [
+    5.85,
+    7.25,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Seg8": {
+   "tris": 84,
+   "dims": [
+    7.25,
+    5.85,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Center": {
+   "tris": 92,
+   "dims": [
+    3.14,
+    3.14,
+    0.55
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Trapdoor_Pit": {
+   "tris": 636,
+   "dims": [
+    16.6,
+    16.6,
+    0.23
+   ],
+   "group": "TrapdoorRing"
+  },
+  "Gift_01": {
+   "tris": 352,
+   "dims": [
+    2.14,
+    2.16,
+    3.43
+   ],
+   "group": "EventProps"
+  },
+  "Gift_02": {
+   "tris": 352,
+   "dims": [
+    3.08,
+    1.92,
+    3.49
+   ],
+   "group": "EventProps"
+  },
+  "Gift_03": {
+   "tris": 352,
+   "dims": [
+    2.48,
+    2.51,
+    2.7
+   ],
+   "group": "EventProps"
+  },
+  "Gift_04": {
+   "tris": 352,
+   "dims": [
+    2.75,
+    2.87,
+    3.4
+   ],
+   "group": "EventProps"
+  },
+  "Gift_05": {
+   "tris": 352,
+   "dims": [
+    2.32,
+    2.34,
+    2.37
+   ],
+   "group": "EventProps"
+  },
+  "Gift_06": {
+   "tris": 352,
+   "dims": [
+    2.79,
+    2.59,
+    2.83
+   ],
+   "group": "EventProps"
+  },
+  "Gift_07": {
+   "tris": 352,
+   "dims": [
+    2.68,
+    2.83,
+    2.17
+   ],
+   "group": "EventProps"
+  },
+  "Gift_08": {
+   "tris": 352,
+   "dims": [
+    3.4,
+    3.06,
+    2.92
+   ],
+   "group": "EventProps"
+  },
+  "Gift_09": {
+   "tris": 352,
+   "dims": [
+    1.77,
+    1.91,
+    2.78
+   ],
+   "group": "EventProps"
+  },
+  "Gift_10": {
+   "tris": 352,
+   "dims": [
+    1.69,
+    2.43,
+    2.4
+   ],
+   "group": "EventProps"
+  },
+  "PigFigure_1": {
+   "tris": 964,
+   "dims": [
+    1.79,
+    1.74,
+    2.24
+   ],
+   "group": "EventProps"
+  },
+  "PigFigure_2": {
+   "tris": 964,
+   "dims": [
+    1.76,
+    1.76,
+    2.24
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_01": {
+   "tris": 672,
+   "dims": [
+    6.32,
+    8.94,
+    2.4
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_02": {
+   "tris": 672,
+   "dims": [
+    9.5,
+    7.21,
+    2.24
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_03": {
+   "tris": 672,
+   "dims": [
+    8.55,
+    6.32,
+    2.29
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_04": {
+   "tris": 672,
+   "dims": [
+    6.56,
+    8.84,
+    1.88
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_05": {
+   "tris": 672,
+   "dims": [
+    7.04,
+    8.9,
+    2.1
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_06": {
+   "tris": 672,
+   "dims": [
+    9.95,
+    6.93,
+    2.28
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_07": {
+   "tris": 672,
+   "dims": [
+    7.76,
+    7.09,
+    2.34
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_08": {
+   "tris": 672,
+   "dims": [
+    6.78,
+    8.33,
+    2.33
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_09": {
+   "tris": 420,
+   "dims": [
+    7.18,
+    7.18,
+    0.64
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_10": {
+   "tris": 420,
+   "dims": [
+    7.18,
+    7.18,
+    0.64
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_11": {
+   "tris": 420,
+   "dims": [
+    7.18,
+    7.18,
+    0.64
+   ],
+   "group": "EventProps"
+  },
+  "SnowPile_12": {
+   "tris": 420,
+   "dims": [
+    7.18,
+    7.18,
+    0.64
+   ],
+   "group": "EventProps"
+  },
+  "BenchGarland": {
+   "tris": 2592,
+   "dims": [
+    7.31,
+    0.98,
+    1.59
+   ],
+   "group": "EventProps"
+  },
+  "BenchGarland_Lights": {
+   "tris": 648,
+   "dims": [
+    5.93,
+    0.51,
+    1.15
+   ],
+   "group": "EventProps"
+  }
+ },
+ "ornaments": {
+  "bauble": 22,
+  "cane": 8,
+  "ginger": 6,
+  "pig": 8
+ },
+ "tris_per_group": {
+  "ChristmasTreeModel": 35924,
+  "TrapdoorRing": 1400,
+  "EventProps": 15744
+ },
+ "gifts": [
+  {
+   "name": "Gift_01",
+   "pos": [
+    9.02,
+    -2.25
+   ],
+   "size": [
+    1.97,
+    2.0,
+    2.83
+   ]
+  },
+  {
+   "name": "Gift_02",
+   "pos": [
+    10.1,
+    1.42
+   ],
+   "size": [
+    2.97,
+    1.71,
+    2.89
+   ]
+  },
+  {
+   "name": "Gift_03",
+   "pos": [
+    3.43,
+    10.56
+   ],
+   "size": [
+    1.98,
+    1.92,
+    2.1
+   ]
+  },
+  {
+   "name": "Gift_04",
+   "pos": [
+    -0.65,
+    9.28
+   ],
+   "size": [
+    2.44,
+    2.27,
+    2.8
+   ]
+  },
+  {
+   "name": "Gift_05",
+   "pos": [
+    -3.82,
+    9.46
+   ],
+   "size": [
+    2.18,
+    2.16,
+    1.77
+   ]
+  },
+  {
+   "name": "Gift_06",
+   "pos": [
+    -10.43,
+    3.8
+   ],
+   "size": [
+    2.28,
+    1.92,
+    2.23
+   ]
+  },
+  {
+   "name": "Gift_07",
+   "pos": [
+    -9.25,
+    -0.97
+   ],
+   "size": [
+    2.46,
+    2.62,
+    1.57
+   ]
+  },
+  {
+   "name": "Gift_08",
+   "pos": [
+    -9.32,
+    -4.15
+   ],
+   "size": [
+    2.98,
+    2.55,
+    2.32
+   ]
+  },
+  {
+   "name": "Gift_09",
+   "pos": [
+    -1.54,
+    -10.99
+   ],
+   "size": [
+    1.87,
+    1.73,
+    2.18
+   ]
+  },
+  {
+   "name": "Gift_10",
+   "pos": [
+    2.25,
+    -9.02
+   ],
+   "size": [
+    2.38,
+    1.61,
+    1.8
+   ]
+  }
+ ],
+ "bulbs": 62
+}

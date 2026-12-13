@@ -1,5 +1,19 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ลานกลาง: น้ำพุ ↔ ต้นคริสต์มาส (Studio TeamCreate v515, ยังไม่ publish)
+- **สิ่งที่ทำ**:
+  - โมเดลใหม่จาก Blender: ต้นคริสต์มาสสูง 32 studs, ฝาวงแหวนหิน 8 ชิ้น, ของขวัญ 10, หมู 2, กองหิมะ 12, พวงม้านั่ง 4 ชุด
+  - ระบบเปลี่ยนน้ำพุเป็นต้นไม้ 4 ขั้น (ต้นไม้ขึ้นราว 5.8 วิ / กลับเป็นน้ำพุ 5.0 วิ) มี VFX 4 แบบและ SFX 5 เสียง
+  - ผูกกับอีเว้นท์ซานต้า 30 นาที: ต้นไม้ขึ้นเมื่อ Warning/Active/Cleanup และกลับเป็นน้ำพุเมื่อ Waiting
+- **ตำแหน่ง**: `Workspace.PlazaEventSystem`, `RS.Events.PlazaTransformEvent`, `RS.VFX/SFX.PlazaTransition`, `SSS.PlazaTransformServer`(+`PlazaTransformService`), `SPS.PlazaTransformClient`
+  - repo: `src/Server/Events/PlazaTransform*.luau`, `src/Client/Events/PlazaTransformClient.client.luau`, `assets/christmas/06_PlazaTransform/`
+- **Asset ID**: tree 92874280695801 · ring 93732217605318 · props 135925111574057 · scripts 85777124907797
+- **สำรอง**: ไม่ได้แก้ของเดิมใน Edit (น้ำพุยังอยู่ที่เดิม อ้างผ่าน ObjectValue); โน้ตกับ raw import อยู่ที่ `ServerStorage.Backups.PlazaTransformInstall_2026-12-13`; ก่อนหน้านี้คือ v511 / git 736f942
+- **ทดสอบแล้ว**: Play ไป-กลับหลายรอบ ไม่มี error, ตำแหน่งและสเกลไม่เพี้ยน, ดันผู้เล่นออกไป 16 studs, collision ถูกต้อง, ภาพ 01–05
+- **ทดสอบเอง**: ติ๊ก `TestChristmasMode` ที่ `PlazaTransformServer` ตอน Play หรือพิมพ์ `/plaza on|off` (แอดมิน)
+- **ค้าง**: owner publish เอง; วิดีโอจาก video_capture ออกมาดำ เลยมีแค่ภาพนิ่ง
+- รายละเอียดเต็มและ setup checklist อยู่ที่ `docs/HANDOFF_PLAZA_TRANSFORM_2026-12-13.md`
+
 ## 2026-12-13 — อีเว้นท์ซานต้า: เอฟเฟคลากเลื่อนติดตัว + สวยขึ้น, หิมะตกหนัก (Studio TeamCreate v511, ยังไม่ publish)
 - **สาเหตุเอฟเฟคห่าง**: Attachment ของ Trail/ประกายถูกตั้ง `WorldPosition` ก่อน parent เลยไปอยู่ห่างลากเลื่อน ~67 studs
 - **สิ่งที่เปลี่ยน**
