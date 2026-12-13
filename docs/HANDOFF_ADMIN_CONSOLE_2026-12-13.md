@@ -77,6 +77,13 @@ Place: "[BETA TEST] Raise a Piggy!" (placeId 117448148254928) — แก้ใ�
 - ปุ่มที่ยังปิด (หัวข้อ 4) — รอ owner สั่งว่าจะทำระบบไหนต่อ
 - publish
 
+## 10. อัปเดต: รายการไอเทมอัตโนมัติ (AdminAutoItemList)
+- `AdminConsoleUI`: `isAdminItem(it)` = มีใน ItemRegistry และไม่ใช่ `Legacy` / `Removed` / `Hidden`; `adminItemIds(filter)` ใช้ทั้งตารางไอเทม และปุ่ม Give All Food (`Category == "Food"`); ปุ่ม Growth Potion Lv.3 (I008) / Gene Potion (I012) จะเป็นสีเทาเองถ้าไอเทมนั้นถูกตั้ง Legacy
+- `ItemRegistry`: I001, I005 → `Legacy=true`
+- `RewardsAndAdminService` GiveItem ปฏิเสธไอเทม Legacy/Removed/Hidden
+- สำรอง: `ServerStorage.Backups.AdminAutoItemList_2026-12-13`
+- ทดสอบ: ไอเทมทดสอบ I099 ชั่วคราวขึ้นเองแล้วลบออก (ภาพ renders 11-13)
+
 ## 9. วิธีทำต่อ
 - เปลี่ยนเวลานับถอยหลัง: `REBOOT_SECONDS` ใน AdminConsoleUI (server รับ 5–60); เวลารอในเซิร์ฟพัก: `HOLD_SECONDS` ใน AdminServerOpsService
 - เปิด FORCE SAVE: ใน AdminConsoleUI เปลี่ยน `disable(saveBtn, ...)`/`disable(r2, ...)` เป็น onClick → action ใหม่ใน RewardsAndAdminService ที่เรียก `PigDataStore.SaveAll()`

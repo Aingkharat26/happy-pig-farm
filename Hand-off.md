@@ -1,5 +1,17 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — หน้าแอดมิน: รายการไอเทมอัตโนมัติ + เอา I001 / I005 ออก (Studio TeamCreate, ยังไม่ publish)
+ทุกจุดมี comment `[AdminAutoItemList 2026-12-13]` — รายละเอียดใน `docs/HANDOFF_ADMIN_CONSOLE_2026-12-13.md` หัวข้อ 10
+- **กติกาอัตโนมัติ**: หน้าแอดมิน (แท็บ Economy & Items + ปุ่ม Give All Food) สร้างรายการจาก `ReplicatedStorage.Shared.Config.ItemRegistry` ตอนเปิดเกม — ไอเทมทุกตัวในตารางขึ้นเอง **ยกเว้น** ที่มี `Legacy=true` / `Removed=true` / `Hidden=true`; `ForSale=false` อย่างเดียวยังโชว์ (เช่น I013 น้ำยารีสเตตัส ที่ใช้เป็นรางวัล). เรียงตามหมวด Food → Consumable → Boost → Bundle → Prank แล้วตาม ID
+- **ItemRegistry**: เพิ่ม `Legacy=true` ให้ I001 Basic Pig Feed และ I005 Lucky Breed Charm (+ comment อธิบายด้านบน) — ไม่ได้ลบ entry (ของเก่าในกระเป๋าผู้เล่นยังอ่านได้)
+- **Server** `RewardsAndAdminService` GiveItem: ปฏิเสธไอเทม Legacy/Removed/Hidden ("I001 ถูกลบออกจากเกมแล้ว ให้ไม่ได้")
+- **สายพันธุ์หมู**: ใช้ `PigBreedRegistry.OrderedIds` อยู่แล้ว (อัตโนมัติ, สายที่ลบแล้วไม่อยู่ใน registry) — ไม่ต้องแก้
+- **รายการตอนนี้ (22)**: I016-I025 (อาหาร 10), I002, I004, I007, I008, I009, I010, I011, I012, I013, I014, I015, I003
+- **สำรองไว้**: `ServerStorage.Backups.AdminAutoItemList_2026-12-13` (ItemRegistry, RewardsAndAdminService, AdminConsoleUI)
+- **ทดสอบแล้ว (Studio Play)**: รายการไม่มี I001/I005 ✓; GiveItem I001/I005 → ถูกปฏิเสธ ✓; GiveItem I017 → ส่งจดหมายได้ ✓; เพิ่มไอเทมทดสอบ I099 ชั่วคราวใน ItemRegistry → ขึ้นในหน้าแอดมินเอง ✓ แล้วลบออก → หายไป ✓; ไม่มี error ใหม่ — ภาพ `assets/ui/admin_console/renders/11-13`
+- **วิธีทำต่อ**: เพิ่มไอเทมใหม่ = เพิ่มใน ItemRegistry อย่างเดียว; จะเลิกใช้ไอเทม = ใส่ `Legacy=true` (หายจากหน้าแอดมิน + server ไม่ให้)
+- **ยังค้าง**: กระเป๋า/GameHUD ยังมีลิสต์ hardcode ของตัวเอง (`allOrder` มี I001) — ไม่ได้แตะ; publish
+
 ## 2026-12-13 — Admin Console ใหม่ (ADMIN CONTROL PANEL) + ระบบ Broadcast / Reboot Server (Studio TeamCreate, ยังไม่ publish)
 รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_CONSOLE_2026-12-13.md` • โค้ดที่แก้ในสคริปต์ที่ repo ไม่เก็บทั้งไฟล์: `docs/PATCHES_ADMIN_CONSOLE_2026-12-13.md`
 - **หน้าแอดมินใหม่** `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` (`src/Client/UI/AdminConsoleUI.client.lua`) ตาม mockup: กรอบไม้ + ริบบิ้นทอง, 6 แท็บ (Players / Pig Spawner / Economy & Items / Event Controls / Server Settings / Command Logs), footer สถานะเซิร์ฟ (อ่าน `ServerSlots.StatusText`), F2 หรือ `/admin`; หน้าเก่าปิดด้วย `USE_LEGACY_ADMIN_PANEL = false` ใน RewardsAndAdminUI

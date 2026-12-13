@@ -23,6 +23,31 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BreedRegistry = require(Shared.Config.PigBreedRegistry)
 local ItemRegistry = require(Shared.Config.ItemRegistry)
 
+-- [AdminAutoItemList 2026-12-13] item lists are built from ItemRegistry at runtime:
+-- every entry shows up automatically, except Legacy / Removed / Hidden = true (e.g. I001, I005).
+-- ForSale=false alone still shows (reward-only items such as I013).
+local ITEM_CATEGORY_ORDER: { [string]: number } = { Food = 1, Consumable = 2, Boost = 3, Bundle = 4, Prank = 5 }
+local function isAdminItem(it: any): boolean
+	return type(it) == "table" and it.Legacy ~= true and it.Removed ~= true and it.Hidden ~= true
+end
+local function adminItemIds(filter: ((any) -> boolean)?): { string }
+	local ids = {}
+	for id, it in pairs(ItemRegistry) do
+		if type(id) == "string" and isAdminItem(it) and (filter == nil or filter(it)) then
+			table.insert(ids, id)
+		end
+	end
+	table.sort(ids, function(a, b)
+		local ca = ITEM_CATEGORY_ORDER[tostring(ItemRegistry[a].Category)] or 99
+		local cb = ITEM_CATEGORY_ORDER[tostring(ItemRegistry[b].Category)] or 99
+		if ca ~= cb then
+			return ca < cb
+		end
+		return a < b
+	end)
+	return ids
+end
+
 local rAdmin = Remotes:WaitForChild("AdminPanelAction", 15) :: RemoteFunction?
 local rOpenAdmin = Remotes:WaitForChild("OpenAdminPanel", 15) :: RemoteEvent?
 
@@ -1494,6 +1519,12 @@ pageBuilders.Players = function(pg: Frame)
 	local pGrowth = button(qs, "Give Growth Potion Lv.3", 14, 152, 160, 28, COL.Wood, { textSize = 14, font = Enum.Font.GothamBold })
 	local pGene = button(qs, "Give Gene Potion", 180, 152, 130, 28, COL.Wood, { textSize = 14, font = Enum.Font.GothamBold })
 	local pFood = button(qs, "Give All Food", 316, 152, 130, 28, COL.Wood, { textSize = 14, font = Enum.Font.GothamBold })
+	if not isAdminItem(ItemRegistry.I008) then
+		disable(pGrowth, "I008 ถูกลบออกจากเกมแล้ว")
+	end
+	if not isAdminItem(ItemRegistry.I012) then
+		disable(pGene, "I012 ถูกลบออกจากเกมแล้ว")
+	end
 	onClick(pGrowth, function()
 		invoke("GiveItem", "I008", qsQty)
 	end)
@@ -1501,13 +1532,9 @@ pageBuilders.Players = function(pg: Frame)
 		invoke("GiveItem", "I012", qsQty)
 	end)
 	onClick(pFood, function()
-		local ids = { "I001" }
-		for id, it in pairs(ItemRegistry) do
-			if type(it) == "table" and it.Category == "Food" then
-				table.insert(ids, id)
-			end
-		end
-		table.sort(ids)
+		local ids = adminItemIds(function(it)
+			return it.Category == "Food"
+		end)
 		local okCount = 0
 		for _, id in ipairs(ids) do
 			local ok = invoke("GiveItem", id, qsQty, true)
@@ -1905,13 +1932,7 @@ pageBuilders.Economy = function(pg: Frame)
 		CellPadding = UDim2.fromOffset(8, 8),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, list)
-	local itemIds: { string } = {}
-	for id, it in pairs(ItemRegistry) do
-		if type(it) == "table" and type(id) == "string" then
-			table.insert(itemIds, id)
-		end
-	end
-	table.sort(itemIds)
+	local itemIds: { string } = adminItemIds()
 	renderItems = function()
 		for q, b in pairs(qtyBtns) do
 			setBtnColor(b, if q == itemQty then COL.Yellow else COL.Wood)

@@ -101,4 +101,15 @@ local USE_LEGACY_ADMIN_PANEL = false
     if not USE_LEGACY_ADMIN_PANEL then return end
 ```
 
+## 5) [AdminAutoItemList 2026-12-13]
+`ReplicatedStorage.Shared.Config.ItemRegistry` — comment ด้านบน `return table.freeze({` + `Legacy=true` ใน I001 (`Price=20, ForSale=false, Legacy=true, Units=40,`) และ I005 (`Price=250, ForSale=false, Legacy=true, Icon=...`)
+
+`RewardsAndAdminService` ใน `GiveItem` ต่อจาก `if not item then return false, "Invalid" end`:
+```lua
+            -- [AdminAutoItemList 2026-12-13] ไอเทมที่เลิกใช้แล้ว (Legacy/Removed/Hidden) ให้ไม่ได้
+            if type(item) ~= "table" or item.Legacy == true or item.Removed == true or item.Hidden == true then
+                return false, ("%s ถูกลบออกจากเกมแล้ว ให้ไม่ได้"):format(tostring(param))
+            end
+```
+
 ## 4) `ServerScriptService.Services.PlayerService` — อยู่ใน repo แล้ว (`src/Server/Services/PlayerService.lua`, บล็อก `[AdminReboot 2026-12-13]` ใน `addPlayer`)
