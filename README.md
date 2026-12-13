@@ -34,6 +34,7 @@ happy-pig-farm/
 │   ├── HANDOFF_LEGENDARY_PIGS_P024_2026-12-13.md # Legendary Pig P024 RainbowNebulaPig (v2 halo-free 3D nebula mane, 2K PBR+Metallic, Bigger Rainbow Nebula Aura, Studio v572 — Legendary 4/4 Complete)
 │   ├── HANDOFF_BATCH1_COMMON_PIGS_2026-12-13.md  # Batch 1 Common Pigs P026–P029 (BlueMistPig, HoneyCreamPig, CocoaSpotPig, ApricotStripePig, Studio v582)
 │   ├── HANDOFF_BATCH2_UNCOMMON_2026-12-13.md    # Batch 2 Uncommon Pigs U006–U009 (CloverMeadowPig, ButtercupPig, PebbleGrayPig, CinnamonToastPig, Studio v585)
+│   ├── HANDOFF_BATCH3_RARE_2026-12-13.md        # Batch 3 Rare Pigs R005–R008 (PumpkinHarvestPig, SunflowerFieldPig, AcornSquirrelPig, BlueberryMuffinPig, Studio v589)
 │   ├── HANDOFF_PIG_ID_MIGRATION_2026-12-13.md    # Per-Rarity Pig ID Prefix Migration (C/U/R/E/L/SC/SP/LM) + LegacyIdMap DataStore migration
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
@@ -85,6 +86,10 @@ happy-pig-farm/
 │   │   ├── ButtercupPig/                    # U007 Buttercup Pig (Uncommon, Batch 2)
 │   │   ├── PebbleGrayPig/                   # U008 Pebble Gray Pig (Uncommon, Batch 2)
 │   │   ├── CinnamonToastPig/                # U009 Cinnamon Toast Pig (Uncommon, Batch 2)
+│   │   ├── PumpkinHarvestPig/               # R005 Pumpkin Harvest Pig (Rare, Batch 3)
+│   │   ├── SunflowerFieldPig/               # R006 Sunflower Field Pig (Rare, Batch 3)
+│   │   ├── AcornSquirrelPig/                # R007 Acorn Squirrel Pig (Rare, Batch 3)
+│   │   ├── BlueberryMuffinPig/              # R008 Blueberry Muffin Pig (Rare, Batch 3)
 │   │   └── references/
 │   │       └── NormalPig/                   # Stylized cute 3D Normal Pig Blender ortho refs (Front/Side/Top/Bottom/Back/3-4)
 │   └── ui/                                  # Loading logo, HUD icons, biome/level cards & modal assets
