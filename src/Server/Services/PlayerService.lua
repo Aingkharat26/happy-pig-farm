@@ -270,6 +270,12 @@ local function addPlayer(player: Player)
         return
     end
 
+    -- [AdminReboot 2026-12-13] server reboot in progress, or this is the reboot holding (reserved) server:
+    -- load no farm / save data; AdminServerOpsService moves the player to a fresh server.
+    if ReplicatedStorage:GetAttribute("AdminRebootLock") == true or (game.PrivateServerId ~= "" and game.PrivateServerOwnerId == 0) then
+        return
+    end
+
     -- [AdminSlots 2026-12-13] Slot guard runs before a farm plot or any save data is loaded.
     local isAdmin = AdminConfig.Apply(player)
     if player.Parent ~= Players or sessions[player] then

@@ -1,5 +1,17 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — Admin Console ใหม่ (ADMIN CONTROL PANEL) + ระบบ Broadcast / Reboot Server (Studio TeamCreate, ยังไม่ publish)
+รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_CONSOLE_2026-12-13.md` • โค้ดที่แก้ในสคริปต์ที่ repo ไม่เก็บทั้งไฟล์: `docs/PATCHES_ADMIN_CONSOLE_2026-12-13.md`
+- **หน้าแอดมินใหม่** `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` (`src/Client/UI/AdminConsoleUI.client.lua`) ตาม mockup: กรอบไม้ + ริบบิ้นทอง, 6 แท็บ (Players / Pig Spawner / Economy & Items / Event Controls / Server Settings / Command Logs), footer สถานะเซิร์ฟ (อ่าน `ServerSlots.StatusText`), F2 หรือ `/admin`; หน้าเก่าปิดด้วย `USE_LEGACY_ADMIN_PANEL = false` ใน RewardsAndAdminUI
+- **ไอคอน 19 รูป** อัปโหลดแล้ว (ตาราง asset ID ใน handoff doc), ต้นฉบับ + mockup + ภาพทดสอบ: `assets/ui/admin_console/`
+- **ต่อปุ่มกับระบบเดิม** ผ่าน `Remotes.AdminPanelAction`; action ใหม่ที่เรียกระบบเดิม: `GiveCandyCanes`, `PlazaGet/PlazaSet`, `SantaEventSchedule`
+- **ระบบใหม่ (owner สั่ง)**: `ServerScriptService.Services.AdminServerOpsService` (`src/Server/Services/AdminServerOpsService.lua`) — `Broadcast` (กรองข้อความ, 200 ตัว, 1 ครั้ง/5 วิ, แบนเนอร์ทุกคน + แชทระบบ, ติ๊กส่งทุกเซิร์ฟผ่าน MessagingService) และ `RebootServer` (หน้ายืนยัน → นับถอยหลัง 10 วิ → `PigDataStore.SaveAll()` → soft shutdown ผ่านเซิร์ฟพัก reserved → กลับเซิร์ฟใหม่; ล็อกคนเข้าใหม่; Studio ข้ามการย้ายเซิร์ฟ); แบนเนอร์ผู้เล่น `UI.AdminAnnouncementUI` (`src/Client/UI/AdminAnnouncementUI.client.lua`); `PlayerService.addPlayer` ไม่โหลดฟาร์มระหว่างรีบูต
+- **ยังปิดไว้ (ยังไม่มีระบบ)**: TP TO, BRING, KICK, BAN, FREEZE, Gems, Set Level, สวิตช์ Christmas Event (แสดงสถานะ), Server Boosters, FORCE SAVE ALL DATA
+- **สำรองไว้**: `ServerStorage.Backups.AdminConsoleRedesign_2026-12-13`, `ServerStorage.Backups.AdminBroadcastReboot_2026-12-13`
+- **ทดสอบแล้ว (Studio Play)**: ทุกแท็บเปิดได้ ไม่มี error ใหม่; คำสั่งเดิมทำงานผ่านหน้าใหม่; Broadcast (แบนเนอร์, กันส่งถี่, ยาวเกิน, ว่าง, ทุกเซิร์ฟ publish ได้); Reboot (ยืนยัน → นับถอยหลัง → เซฟ 1/1 → "Studio: skipped teleport" → ปลดล็อก)
+- **ยังค้าง**: เทส Reboot/Broadcast ทุกเซิร์ฟ/JOIN บนเซิร์ฟจริงหลัง publish; ปุ่มที่ยังปิดรอ owner ตัดสินใจ; publish
+- ⚠ เซิร์ฟ reserved ทุกตัวถูกถือเป็นเซิร์ฟพักรีบูต (ตอนนี้เกมไม่ได้ใช้ reserved ที่อื่น)
+
 ## 2026-12-13 — Admin Slots: ผู้เล่น 6 + ช่องแอดมิน 2 (Max 8) + แอดมินตามไปเซิร์ฟเวอร์ผู้เล่น (Studio TeamCreate, ยังไม่ publish)
 ทุกจุดมี comment `[AdminSlots 2026-12-13]` — รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_SLOTS_2026-12-13.md`
 - **ขนาดเซิร์ฟเวอร์จริง** (Open Cloud): `serverSize = 8` ✓ ไม่ได้แก้; Server Fill Custom 6 ตั้งใน Creator Dashboard (API ไม่แสดง)
