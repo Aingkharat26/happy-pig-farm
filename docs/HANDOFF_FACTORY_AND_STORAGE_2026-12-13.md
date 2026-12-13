@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **589**
+- **TeamCreate Saved Version:** **603**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -68,3 +68,9 @@
   - ปรับ `targetOrbMax = bodyMax * 1.60` และคำนวณ `minClearScale = (bodyDiagXZ * 1.04) / minOrbHoriz` (clamp `[0.84, 1.0]`, ได้ `kOrb = 0.859`) ทำให้วงแหวนทุกวงอยู่ห่างนอกจมูก/แก้ม/ลำตัว/มงกุฎ (`>= +0.41` studs ขึ้นไป) ไม่มีจุดมุดลำตัวเลย ส่วน `AuraGround` คง `kGround = 0.566` ใต้เท้า
   - เพิ่ม Attribute `PortraitHasOuterAura`, `PortraitCoreSpanXZ`, `PortraitCoreBottomY` เพื่อให้ฐาน `ShowPedestal = true` (`pedRadius = 2.61`) มีขนาดปกติเท่าตัวอื่น และใช้ `roundedBounds` สำหรับโมเดลออร่าใน `computeExactFitDistance` (`d = 13.37` บนฐาน / `14.23` ในตู้กระจก)
 - **ผลตรวจ Playtest QA (`p021-aura-qa`):** ตรวจสอบทั้งคณิตศาสตร์ระยะห่างและภาพ Playtest จริงแล้ว วงแหวนโอบรอบตัวหมูด้านนอกสวยงาม ไม่มุดตัวหมู และไม่มี Lua Error
+
+## 9. เปลี่ยนรูปพื้นหลัง & โลโก้หน้า Loading Screen (Version 603)
+- **Assets ใหม่ (แปลงเป็น PNG และทำความสะอาดขอบโปร่งใส):**
+  - พื้นหลัง: [loading_bg_christmas_v2.png](../assets/ui/loading/loading_bg_christmas_v2.png) → `rbxassetid://121079830963804` (`1024×576`)
+  - โลโก้: [logo_christmas_v2.png](../assets/ui/loading/logo_christmas_v2.png) → `rbxassetid://130620569684857` (`904×838`, ลบจุดฝุ่นโปร่งใสที่ขอบออกทั้งหมดแล้ว)
+- **`ReplicatedFirst.LoadingScreen`:** อัปเดต `HERO_ART_ID` และ `LOGO_ART_ID` พร้อมปรับ `logoImg.Rotation = 0` ให้โลโก้ "Raise a PIGGY! CHRISTMAS EVENT" ตั้งตรงสวยงาม
