@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **578**
+- **TeamCreate Saved Version:** **580**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -44,3 +44,13 @@
   - ป้าย Rarity (`RarityPill`) แบบไล่สีตามระดับความแรร์ + ขอบทอง/สีประจำระดับ + ไฮไลต์เงา + ดาว `★` และขอบตัวอักษร
   - ชื่อหมู + เลข `No. XXX` จัดชิดซ้าย และการ์ดรายละเอียดครีม (`DetailCard`) แสดงข้อมูลจริงแบบ `RichText` ครบทั้ง `ที่มี/พลัง/Gen`, `ระดับ`, `มูลค่าพื้นฐาน` (`EconomyConfig.PigPrices`), `จุดเด่น` (รวมเวลาโต & ตัวคูณโรงงาน / ความสามารถพิเศษเฉพาะตัว), `เอฟเฟกต์พิเศษ`, และ `วิธีหา`
   - ปุ่มล่าง 3 ปุ่ม (`สูตรลับหมู` เขียว, `ดูออร่า FX` ฟ้า/ทอง, `ถูกใจ` ครีม/ชมพู) ปรับเป็นปุ่ม 3 มิติเงางามพร้อมไอคอนตรงตามดีไซน์ใหม่
+
+## 6. แก้ปัญหาโมเดลหมูโดนตัดขอบใน `ViewportFrame` ทุกสายพันธุ์ (Version 580)
+- **สาเหตุ:** เดิม `PigPortrait3D.Mount` คำนวณระยะกล้องด้วย `maxDim * fillFactor * aspectBoost` โดยไม่คำนึงถึงค่า `FieldOfView`, `Pitch` และมุมลึกของ Bounding Box ด้านหน้า ร่วมกับกรอบ `ViewportFrame` ของ `GlassShowcase` ที่เล็กเกินไป (`0.68 × 0.50`, `FillFactor = 1.38`) ทำให้เท้า หัว ยอดต้นไม้/มงกุฎ/หนวด/ปีกของหมูถูกตัดที่ขอบกรอบ
+- **`ReplicatedStorage.Shared.Modules.PigPortrait3D`:**
+  - เพิ่ม `computeExactFitDistance` คำนวณระยะกล้องพอดีเฟรมจากมุม AABB ทั้ง 8 มุม ตลอด 16 มุมหมุนรอบแกน (`SpinSafe = true`) โดยอิง `FOV`, `Pitch`, `targetY`, และสัดส่วน `AbsoluteSize` จริง
+  - รองรับ `Occupancy`, `SpinSafe`, `RotateSpeed` (`RunService.RenderStepped`), และคืนค่า `math.max(safeDist, legacyDist)` พร้อม `viewport.Destroying` cleanup — ช่วยป้องกันการตัดขอบทุกจุดที่เรียก `PigPortrait3D` ทั้งเกม (รวมทั้งการ์ดร้านค้า/กระเป๋า/สมุดหมู)
+- **`StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`openPigdex`):**
+  - ขยาย `GlassShowcase` `ViewportFrame` เป็น `Position = (0.08, 0.14)`, `Size = (0.84, 0.67)` (ยังคงอยู่ด้านหลัง `GlassFrontOverlay` `ZIndex = 27`) ใช้ `Occupancy = 0.86`, `SpinSafe = true` ให้หมูทุกสายพันธุ์ยืนเต็มตัวเหนือแท่นภายในตู้กระจก
+  - ปรับ `artBox` ของการ์ดสมุดหมูฝั่งซ้ายเป็น `Position = (0.5, 0.195)`, `Size = (0.84, 0.51)`
+- **ผลตรวจ Playtest QA (`portrait-qa`):** ผ่านทั้ง `P001` และ `P012` (`HoneybeePig` ที่มียอดหนวดและปีก) แสดงเต็มตัวไม่โดนตัดขอบ และ Console ฝั่ง Client/Server ไม่มี Lua Error
