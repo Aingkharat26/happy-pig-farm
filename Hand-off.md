@@ -1,5 +1,28 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ขยายคลังเก็บหมู: ขึ้นราคาเหรียญ Lv.4-6 + ซื้อด้วย Robux ได้ทุกขั้น (Studio TeamCreate, ยังไม่ publish)
+ทุกจุดมี comment `[StorageUpgrade 2026-12-13]`
+
+| ขั้น | ช่อง | เหรียญ (เดิม → ใหม่) | Robux | เหรียญต่อ 1 R$ |
+|---|---|---|---|---|
+| Lv.2 | 10 | 2,500 (เท่าเดิม) | 25 R$ | 100 |
+| Lv.3 | 15 | 10,000 (เท่าเดิม) | 49 R$ | ~204 |
+| Lv.4 | 20 | 35,000 → **50,000** | 99 R$ | ~505 |
+| Lv.5 | 25 | 100,000 → **200,000** | 199 R$ | ~1,005 |
+| Lv.6 | 30 | 250,000 → **600,000** | 399 R$ | ~1,504 |
+
+- **เหตุผลราคา Robux**: ในเกมยังไม่มีแพ็คเหรียญ (แท็บ COINS ในร้าน Robux ขึ้น "เร็วๆ นี้") จึงไม่มีอัตราเหรียญ/R$ ให้เทียบ → ใช้ราคามาตรฐาน Roblox (25/49/99/199/399) ให้ขั้นสูงได้เหรียญต่อ R$ มากขึ้น (คนเล่นนานเงินในเกมมากกว่า) และ 99 R$ เท่ากับโพชั่น Lv.4 ที่มีอยู่แล้ว
+- **สิ่งที่เปลี่ยน**
+  - `ReplicatedStorage.Shared.Config.PigEconomyConfig` → `src/Shared/Config/PigEconomyConfig.lua`: ราคาเหรียญใหม่ + `RobuxPrice` / `DevProductId` ต่อขั้น (ID รวมอยู่ในตารางนี้ที่เดียว)
+  - `ServerScriptService.Services.RobuxShopService` → `src/Server/Services/RobuxShopService.lua`: ใน `ProcessReceipt` ตัวเดิม (ไม่มีตัวที่ 2) เพิ่มสินค้าคลัง — กันใบเสร็จซ้ำด้วย `Economy.Receipts` แบบเดียวกับโพชั่น Lv.4, ให้เฉพาะ "ขั้นถัดไป" เท่านั้น; ถ้าซื้อซ้อน/ไม่ใช่ขั้นถัดไป คืนเหรียญเท่าราคาเหรียญของขั้นนั้น (ไม่ให้เสีย Robux ฟรี), เซฟ `Economy.StorageLevel` + attribute `StorageCapacity`
+  - `ServerScriptService.Services.LeaderboardService` (+ `src/`): บอร์ดรายสัปดาห์ "มูลค่าฟาร์ม" **ไม่นับหมูในคลัง** แล้ว; `LeaderboardConfig` แก้คำอธิบาย
+  - `StarterPlayer...UI.GameHUD` (repo ไม่ได้เก็บทั้งไฟล์): แท็บคลังเก็บหมู มีปุ่มเหรียญ `ExpandStorage` + ปุ่มใหม่ `ExpandStorageRobux` ("99 R$") ข้างกัน, อ่านราคาจาก config; กดแล้ว `PromptProductPurchase` ถ้า ID ยังเป็น 0 ขึ้น toast "กำลังเตรียมเปิดขาย"; ซื้อสำเร็จ (attribute StorageCapacity เปลี่ยน) ขึ้น toast + รีเฟรชแท็บ
+- **asset / product ID**: Developer Product ยัง**ไม่ได้สร้าง** (DevProductId = 0 ทุกขั้น) — สร้างแล้วลบไม่ได้ จึงรอ owner ยืนยัน
+- **สำรองไว้**: `ServerStorage.Backups.StorageUpgrade_2026-12-13` (PigEconomyConfig, PigService, RobuxShopService, LeaderboardService, GameHUD)
+- **ทดสอบแล้ว (Studio Play)**: ซื้อด้วยเหรียญ Lv3→4→5→6 หักจริง 50,000 / 200,000 / 600,000, ครั้งที่ 4 → MaxLevel; มูลค่าฟาร์ม 726,660 → เก็บหมู 1 ตัวเข้าคลังเหลือ 723,780 → นำออกกลับเป็น 726,660; หน้าคลังแสดง "ขยายคลัง (20) • 50,000" + "99 R$" กดแล้วขึ้น toast เตรียมเปิดขาย; console ไม่มี error ใหม่
+- **ยังค้าง**: สร้าง Developer Product 5 ตัว (Storage Lv.2-Lv.6 ราคา 25/49/99/199/399) แล้วใส่ ID ใน `PigEconomyConfig.StorageUpgrades[n].DevProductId`; ทางซื้อ Robux จริงยังไม่ได้เทส (ต้องมี ID ก่อน แล้วใช้ test purchase ใน Studio); publish
+- **วิธีทำต่อ**: Creator Dashboard → เกม → Monetization → Developer Products → Create 5 ตัวตามตาราง → ใส่ ID → Play ใน Studio กดปุ่ม R$ (Studio เป็นการซื้อทดสอบ ไม่เสีย Robux) → เช็คขั้นขึ้น + ใบเสร็จซ้ำไม่ให้ซ้ำ
+
 ## 2026-12-13 — 3 ระบบใหม่: ล็อกอิน 7 วัน / ลีดเดอร์บอร์ดรายสัปดาห์ / บอร์ดออร์เดอร์ NPC (Studio TeamCreate, ยังไม่ publish)
 ทุกจุดใน Studio มี comment `[NewSystems 2026-12-13]` (ค้นด้วย script_grep `NewSystems 2026`) — ไม่แตะสูตรโรงงาน, ไม่แตะราคาโพชั่น/ยีน/อาหาร
 

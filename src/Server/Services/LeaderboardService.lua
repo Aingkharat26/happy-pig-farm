@@ -269,7 +269,9 @@ function LeaderboardService.ComputeWeeklyScores(player: Player): { [string]: num
     local pigValue = 0
     if records then
         for _, pig in records do
-            pigValue += pigSaleValue(pig)
+            if not pig.InStorage then -- [StorageUpgrade 2026-12-13] pigs in storage do not count toward farm value
+                pigValue += pigSaleValue(pig)
+            end
         end
     end
     local farmLevel = math.max(1, math.floor(tonumber(player:GetAttribute("FarmLevel")) or 1))

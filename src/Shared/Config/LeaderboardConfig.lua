@@ -63,8 +63,8 @@ local WeeklyCategories: { any } = {
         Icon = "rbxassetid://128362991878915",
         TitleTH = "มูลค่าฟาร์ม",
         TitleEN = "Farm Value",
-        DescTH = "มูลค่าขายหมูทุกตัวที่ตลาด + เหรียญที่ใช้อัปเกรดฟาร์ม/โรงงาน (รีเซ็ตทุกวันจันทร์)",
-        DescEN = "Market value of all your pigs + coins spent on farm/factory upgrades (resets Monday).",
+        DescTH = "มูลค่าขายหมูทุกตัวในฟาร์ม (ไม่นับในคลัง) + เหรียญที่ใช้อัปเกรดฟาร์ม/โรงงาน (รีเซ็ตทุกวันจันทร์)",
+        DescEN = "Market value of the pigs on your farm (not storage) + coins spent on farm/factory upgrades (resets Monday).",
         Accent = Color3.fromRGB(58, 168, 98),
     }),
     table.freeze({
