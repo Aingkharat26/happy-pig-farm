@@ -1,5 +1,41 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — 3 ระบบใหม่: ล็อกอิน 7 วัน / ลีดเดอร์บอร์ดรายสัปดาห์ / บอร์ดออร์เดอร์ NPC (Studio TeamCreate, ยังไม่ publish)
+ทุกจุดใน Studio มี comment `[NewSystems 2026-12-13]` (ค้นด้วย script_grep `NewSystems 2026`) — ไม่แตะสูตรโรงงาน, ไม่แตะราคาโพชั่น/ยีน/อาหาร
+
+- **สิ่งที่เปลี่ยน / ไฟล์**
+  - ใหม่ `ReplicatedStorage.Shared.Config.NewSystemsConfig` → `src/Shared/Config/NewSystemsConfig.lua` (รางวัลล็อกอิน + ค่าออร์เดอร์ทั้งหมด ปรับตรงนี้ที่เดียว)
+  - ใหม่ `ServerScriptService.Services.DailyLoginService` → `src/Server/Services/DailyLoginService.lua` (remote `DailyLoginAction` Get/Claim)
+  - ใหม่ `ServerScriptService.Services.NPCOrderService` → `src/Server/Services/NPCOrderService.lua` (remote `NPCOrderAction` Get/Deliver/RefreshAll)
+  - ใหม่ `StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI` → `src/Client/UI/NewSystemsUI.client.lua` (ปุ่ม HUD "ล็อกอิน" + "ออร์เดอร์" ใต้แถวปุ่มซ้าย, popup ล็อกอินตอนเข้าเกม 8 วิ ถ้ายังไม่รับ, หน้าต่าง 7 ช่อง, หน้าต่างออร์เดอร์ 3 ช่อง + เลือกหมู)
+  - แก้ `ServerScriptService.Services.LeaderboardService` → `src/Server/Services/LeaderboardService.lua` (บอร์ดรายสัปดาห์ 3 หมวด, รางวัลทางจดหมาย, บอร์ดในลานกลาง)
+  - แก้ `ReplicatedStorage.Shared.Config.LeaderboardConfig` → `src/Shared/Config/LeaderboardConfig.lua` (WeeklyCategories, WeeklyRewards, WeeklyMaxEntries=50)
+  - แก้ `ServerScriptService.Main` → `src/Server/Main.server.lua` (Start DailyLoginService + NPCOrderService)
+  - แก้เป็นบล็อกเล็ก (โค้ดอยู่ใน `docs/PATCHES_NEW_SYSTEMS_2026-12-13.md`): `PigDataStore` (Economy.LoginStreak/Weekly/WeeklyRewardWeek/NPCOrders, `Store.Now/DayKey/WeekKey/Weekly`; **`Store.Daily` เปลี่ยนเป็นตัดวันเที่ยงคืนไทย** แทน UTC), `PigService.GrantAdultPig`, `FarmService` (ไลก์ +1 รายสัปดาห์), `FarmUpgradeAndFactoryService` (เหรียญโรงงานรายสัปดาห์ — สูตรเดิม), `GameHUD` (แถบแท็บรายสัปดาห์แถวที่ 2 + ป้ายรีเซ็ต/รางวัล + prompt บอร์ดลานกลาง)
+- **กติกา**
+  - ล็อกอิน: ตัดวัน 00:00 ไทย, ขาด 1 วันเริ่มวันที่ 1 ใหม่, ครบ 7 วนกลับวันที่ 1. D1 300 / D2 500 / D3 500 + I004×2 / D4 800 / D5 1,000 + I010×1 / D6 1,500 / D7 3,000 + I008×1 + หมู Rare โตแล้วสุ่ม (P011-P014) — ฟาร์มเต็มเข้าโกดัง, เพิ่มไม่ได้ส่งจดหมาย; ไอเทมเกิน stack ส่งจดหมาย
+  - รายสัปดาห์: มูลค่าฟาร์ม (ราคาขายตลาดของหมูทุกตัว + เหรียญที่ใช้อัปเกรดฟาร์ม/โรงงาน), เหรียญโรงงานสัปดาห์นี้, ไลก์ฟาร์มสัปดาห์นี้. รีเซ็ตจันทร์ 00:00 ไทย. OrderedDataStore `Weekly_FarmValue_v1_W<week>` / `Weekly_FactoryCoins_v1_W<week>` / `Weekly_FarmLikes_v1_W<week>` (+`_Launch` ถ้า LaunchReset เปิด). HUD top 50 + อันดับตัวเอง, บอร์ดลานกลาง top 10. รางวัลสัปดาห์ก่อนส่งจดหมายตอนเข้าเกมครั้งแรก: ที่ 1 = 20,000 / 2-3 = 10,000 / 4-10 = 5,000 / 11-50 = 1,500 ต่อบอร์ด
+  - ออร์เดอร์: 3 ช่อง, หมู Common/Uncommon (ระบุสายพันธุ์ หรือ "ตัวไหนก็ได้" 35%), 35-50 kg ทีละ 5. จ่ายเป็น**ไอเทมเท่านั้น** มูลค่า (ราคาร้าน) ≈ ราคาหมู × 3.0 × (kg/30)^1.5 จาก I004/I007/I008/I010/I011/I020-I023 ไม่เกิน 3 ชนิด (ไม่มีเหรียญ/CandyCane/Lv4/Robux). หมูต้องโตแล้ว, ไม่อยู่โกดัง/สำรวจ/ผสมพันธุ์, เลี้ยงมา ≥ 10 นาที, น้ำหนัก ≥ ที่สั่ง; ลบหมูแบบเดียวกับโรงงาน. ส่งแล้วช่องรอ 20 นาที, รีเฟรชทั้งหมดฟรีทุก 20 นาที, สูงสุด 15 ออร์เดอร์/วัน
+- **ตำแหน่งในเกม**: `CommunityPlaza.WeeklyLeaderboardBoard` (-17, 3.46, -12) หันเข้ากลางลาน, prompt `WeeklyBoardPrompt` เปิดแท็บรายสัปดาห์; `CommunityPlaza.NPCOrderBoard` (12, 3.46, 3) ข้างลิลลี่, prompt `NPCOrderBoardPrompt`; ปุ่ม HUD `NewSystemsUI.LoginOrdersRow` (16, 0.42+230)
+- **asset ID ที่ใช้** (ของเดิมในเกม): ล็อกอิน GameIcons.Daily 85614797465693, ออร์เดอร์ GameIcons.QuestScroll 97009565482712, รายสัปดาห์ 128362991878915 (ฟาร์ม) / 100206500686583 (โรงงาน) / 93480935521391 (ไลก์)
+- **สำรองไว้**: `ServerStorage.Backups.NewSystems_2026-12-13` (PigDataStore, PigService, LeaderboardService, LeaderboardConfig, FarmService, FarmUpgradeAndFactoryService, GameHUD, Main — ปิด Disabled)
+- **ทดสอบแล้ว (Studio Play, ข้อมูลในหน่วยความจำ)**
+  - ล็อกอิน: popup ขึ้น; D1-D7 ได้ 300/500/500/800/1,000/1,500/3,000 ครบ, I004 +2, I010 +1, I008 +1, D7 ได้ P014 เข้าฟาร์ม (Adult 30 kg); ฟาร์มเต็ม 7/7 → P013 เข้าโกดัง; รับซ้ำ → AlreadyClaimed; วันที่ 8 วนเป็นวันที่ 1; ขาดวัน → เริ่มใหม่
+  - รายสัปดาห์: ส่งหมูเข้าโรงงาน payout 4,273 → นับ FactoryCoins 4,273; HUD แท็บ "รายสัปดาห์ ยอดโรงงาน" อันดับ #1 คะแนน 4,273; บอร์ดลานกลางขึ้นชื่อ + footer นับถอยหลังวันจันทร์ถูก; รางวัลสัปดาห์ก่อน (ที่ 1 โรงงาน + ที่ 3 ไลก์) → จดหมาย 30,000 เหรียญ ข้อความถูก, รับซ้ำไม่ได้
+  - ออร์เดอร์ตัวอย่าง: P001 40kg → I004×4 + I010×1 + I020×1 (มูลค่า 920) • Uncommon ตัวไหนก็ได้ 40kg → I007×1 + I010×2 + I020×5 (1,920) • P001 50kg → I008×1 + I022×1 (1,130) • P008 40kg → I004×3 + I007×7 + I020×2 (2,280) • P002 40kg → I007×2 + I010×1 + I011×2 (1,940)
+  - ส่งหมู: หมูในโกดัง → InStorage, ผิดพันธุ์ → WrongBreed, 30kg → TooLight; หมู 42.5kg เลี้ยง 11 นาที → สำเร็จ ได้ไอเทมครบ หมูหาย; ช่องรอ 20 นาทีแล้วมีออร์เดอร์ใหม่; รีเฟรชซ้ำ → Cooldown; ครบ 15 → DailyCap; ข้ามวัน Done รีเซ็ต
+  - UI: เปิดหน้าออร์เดอร์ 3 การ์ด + รางวัล + มูลค่า + นับถอยหลังได้; console ไม่มี error ใหม่
+- **หมายเหตุ OrderedDataStore**: Studio มีสิทธิ์ API จึงเคยเขียนคะแนนทดสอบลง store จริงของสัปดาห์ W2971 (ฟาร์ม 698,040 / โรงงาน 4,273 / ไลก์ 0 ของบัญชีทดสอบ) — ลบออกแล้วด้วย RemoveAsync (store ใหม่ ยังไม่มีผู้เล่นอื่น) และแก้ให้ **Studio ใช้บอร์ดในหน่วยความจำเสมอ** (`getWeeklyStore` คืน nil เมื่อ isStudio) ในเกมจริงใช้ store ปกติ
+- **ยังค้าง**
+  - ยังไม่ publish (owner ต้อง publish เอง)
+  - ไลก์รายสัปดาห์ยังไม่ได้กดทดสอบจริง (ClickDetector ยิงจากสคริปต์ไม่ได้) — โค้ดต่อจากจุดที่บวก FarmLikes เดิม
+  - TooNew ยังไม่ได้แยกเทสเดี่ยว ๆ
+  - รางวัลรายสัปดาห์ให้เฉพาะ "สัปดาห์ก่อนหน้า" ล่าสุด ถ้าหายไปหลายสัปดาห์จะไม่ได้ย้อนหลัง
+  - บอร์ดลานกลางแสดง 10 อันดับ, HUD แสดง 50
+  - `src/Client/UI/GameHUD.client.lua` ใน repo เก่ากว่า Studio — ส่วน weekly ของ GameHUD อยู่ใน docs/PATCHES_NEW_SYSTEMS_2026-12-13.md
+  - การปรับราคาโพชั่น/ยีน/อาหาร ยังรอ owner ยืนยัน (ไม่ได้แก้)
+- **วิธีทำต่อ**: ปรับตัวเลขที่ `NewSystemsConfig` (รางวัลล็อกอิน, ValueMult, kg, cooldown, DailyCap, ItemPool) และ `LeaderboardConfig.WeeklyRewards`; ทดสอบใน Studio ใช้ `PigDataStore.TestTimeOffset` (เฉพาะ Studio) เลื่อนวัน/สัปดาห์ และ `LeaderboardService._WeeklyMemory(week, catId)` ใส่คะแนนจำลอง
+
 ## 2026-12-13 — ป้ายราคาแพ็คโพชั่น Lv.4 ให้ตรงกับที่ Roblox เก็บจริง (Studio TeamCreate v555, ยังไม่ publish)
 เจ้าของเลือก "179 / 285 R$ (ตามที่เก็บจริง)" → แก้แค่ป้ายใน config ไม่แตะ dev product และราคา Coin
 
