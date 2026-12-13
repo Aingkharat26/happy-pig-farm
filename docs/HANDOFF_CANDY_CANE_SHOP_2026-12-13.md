@@ -33,3 +33,22 @@
 ## 4. Blender & QA Verification
 - `tools/build_christmas_farm_arch.py`: `qa_check(profile="roblox")` **`pass: True` (0 errors, 0 warnings)**, saved `assets/farm/christmas_farm_arch/ChristmasFarmArch.blend` + `.fbx` + render `assets/farm/christmas_farm_arch/renders/christmas_farm_arch.png`.
 - Verified `MerryTheElf` facing direction in Studio (`faceX > rootX` -> facing `+X` out into Plaza).
+
+---
+
+## 5. แก้ไข Error `NPCAnimationController` และใส่ Texture ให้โมเดล FBX (TeamCreate Version 565)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **565**)
+- **แก้ไข `StarterPlayer.StarterPlayerScripts.Controllers.NPCAnimationController`:**
+  - เพิ่ม `local faceFolder = model:FindFirstChild("Face"); if not faceFolder then continue end` เพื่อไม่ให้ error `Face is not a valid member of Model "...MerryTheElf"`
+- **Bake Diffuse Texture จาก Blender & ใส่สี/Texture ใน Studio:**
+  - **ChristmasFarmArch** (`ReplicatedStorage.Shared.Assets.FarmSkins.ChristmasFarmArch`): กำหนด `MeshPart.Color` และ `Material` (`Wood`, `Grass`, `Neon`, `Snow`, `SmoothPlastic`) ให้ครบทั้ง 5 ชิ้นส่วน
+  - **MerryTheElf** (`Elf_Hair`, `Elf_Collar`): กำหนด `MeshPart.Color` โดยตรง
+  - **MerryTheElf & Props (Multi-material MeshParts):** Bake `512x512` Diffuse PNG จาก UVs ใน Blender (`CYCLES` GPU) และอัปโหลดใส่ `MeshPart.TextureID`:
+    - `Elf_Hat` → `rbxassetid://128267026699542`
+    - `Elf_Tunic_Arms` → `rbxassetid://115964307490844`
+    - `Elf_Belt` → `rbxassetid://106606751957316`
+    - `Elf_Legs_Boots` → `rbxassetid://83010982164346`
+    - `Elf_FaceDetails` → `rbxassetid://108414098020499`
+    - `Prop_CandyCane` → `rbxassetid://103372788346662`
+    - `Prop_GiftSack` → `rbxassetid://120045775531748`
