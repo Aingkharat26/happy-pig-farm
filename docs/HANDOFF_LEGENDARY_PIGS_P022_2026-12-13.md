@@ -1,7 +1,7 @@
 # Hand-off: Legendary Pigs `P022` (`MagmaDragonPig`) — 3D Dragon Horns & Wings, Demonic Red Eyes, 2K PBR + Metallic & Roblox Studio Integration (2026-12-13)
 
 ## Status
-- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`PlaceId: 117448148254928`, `UniverseId: 10780225925`, Studio `Edit` workspace clean, saved to Roblox Cloud **`version 537`**).
+- **Roblox Place / Studio**: `[BETA TEST] HAPPY PIG FARM` (`PlaceId: 117448148254928`, `UniverseId: 10780225925`, Studio `Edit` workspace clean, saved to Roblox Cloud **`version 539`**).
 - **Open Cloud Assets (`creator.userId = "124810140"`, v2 Demonic Red Eyes, Approved & Active)**:
   - `P022` **Magma Dragon Pig (`หมูมังกรแมกมา`)** *(v2 Demonic Glowing Red Eyes + Tier-5 Magma Dragon Aura VFX)*: Model `122961224610815` *(v1 `103710679655525` superseded)* | `ColorMap` / `TextureID`: `rbxassetid://84146086420487` | `NormalMap`: `rbxassetid://127140947333800` | `RoughnessMap`: `rbxassetid://79095284975125` | `MetalnessMap`: `rbxassetid://112879417026300` *(distinct & non-empty)*
 - **Studio Template**: Installed at `ServerStorage.AssetTemplates.Pigs.Legendary.P022` with 1:1 `P002` / `P019` / `P020` parity:
@@ -39,24 +39,27 @@
 
 ---
 
-## Modified Studio Scripts & Tier-5 Magma Dragon Aura VFX (`v537`)
+## Modified Studio Scripts & Tier-5 Magma Dragon Aura VFX (`v539`)
 1. `ReplicatedStorage.Shared.Config.PigBreedRegistry` — Added `P022` row (`MagmaDragonPig`, `Magma Dragon Pig`, `หมูมังกรแมกมา`, `Legendary`, `5★`, `BasePower = 80`, `"Shop / Breeding"`), `modelRefs.P022 = "P022"`, `animProfiles.P022 = "StandardPigLegacy"`, `isObtainable`.
 2. `ReplicatedStorage.Shared.Config.PigEconomyConfig` — Added `P022 = 10000` to `PigPrices`.
 3. `ServerScriptService.Pigs.PigBreedingService` — `TIER_POOLS.Legendary` auto-includes `P022` via `Registry.OrderedIds`.
 4. `ReplicatedStorage.Shared.Modules.ImportedPigSkin` — Updated `bindTemplateAura` to match `^P019_`, `^P020_`, or `^P022_`.
 5. **Tier-5 Magma Dragon Aura VFX (`P022_*`)** on `ServerStorage.AssetTemplates.Pigs.Legendary.P022` (distinct from `P019` solar embers and `P020` heavenly feathers):
+   - `Head.P022_EyeAuraL` & `Head.P022_EyeAuraR` (anchored to left/right demonic eye centers on `Head` bone):
+     - `P022_EyeFlameL` / `P022_EyeFlameR` (`ParticleEmitter`, fiery gold -> crimson-orange wisps drifting up/back, `LightEmission = 1.0`, `Rate = 18`, `Lifetime = 0.28..0.45`).
+     - `P022_EyeGlowL` / `P022_EyeGlowR` (`ParticleEmitter`, `LockedToPart = true`, tight fiery crimson-orange eye glow halo, `LightEmission = 1.0`, `Rate = 5`).
    - `Spine.MagmaDragonAuraAttachment`:
-     - `P022_MagmaLight` (`PointLight`, warm lava orange `RGB(255, 85, 16)`, `Range = 10`, `Brightness = 1.6`, `Shadows = false`).
-     - `P022_VolcanicAsh` (`ParticleEmitter`, dark obsidian/charcoal ash & smoky embers, `LightEmission = 0.25`, `Rate = 8`, `Lifetime = 1.4..2.2`).
+     - `P022_MagmaLight` (`PointLight`, molten lava orange `RGB(255, 78, 12)`, `Range = 11`, `Brightness = 1.85`, `Shadows = false`).
+     - `P022_MagmaEmberSmoke` (`ParticleEmitter`, glowing magma heat-embers cooling into dark volcanic smoke wisps, `LightEmission = 0.55`, `Rate = 10`, `Lifetime = 1.2..1.9`).
    - `MagmaDragonPig_Mesh`:
-     - `P022_LavaCinders` (`ParticleEmitter`, `EmissionDirection = Top`, `Shape = Box`, `ShapeInOut = Outward`, fiery yellow-orange-red cinders rising from cracks/wings, `LightEmission = 0.9`, `Rate = 12`, `Lifetime = 0.8..1.4`).
+     - `P022_MagmaDroplets` (`ParticleEmitter`, `EmissionDirection = Top`, `Shape = Box`, `ShapeInOut = Outward`, molten lava droplets arcing with gravity `Acceleration = (0, -3.2, 0)` from incandescent yellow-white -> magma orange -> dark crusted red, `LightEmission = 0.85`, `Rate = 15`, `Lifetime = 0.65..1.15`).
 
 ---
 
 ## Playtest Verification
 - **Live World Spawn & Visual Parity**: Verified `P022` side-by-side with `P002`, `P019`, and `P020` on `CircularStonePlaza` (1:1 body scale & ground parity, demonic glowing red vertical-slit eyes clearly visible against dark charcoal face, distinct Tier-5 Magma Dragon Aura VFX, `0` script errors).
 - **Grant, Claim & Portrait UI**: Granted & claimed `P022` via `AdminPanelAction` / `MailAction`; verified **น้องหมูของฉัน** true-color 3D portrait (`PortraitUseTextureID = true`) shows demonic red eyes and magma details with **`0` script errors**.
-- **Saved to Roblox Cloud**: **`version 537`** (`Edit` workspace & `ServerStorage` clean).
+- **Saved to Roblox Cloud**: **`version 539`** (`Edit` workspace & `ServerStorage` clean).
 
 ---
 
