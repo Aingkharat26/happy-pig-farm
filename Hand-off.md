@@ -1,5 +1,17 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — Admin Slots: ผู้เล่น 6 + ช่องแอดมิน 2 (Max 8) + แอดมินตามไปเซิร์ฟเวอร์ผู้เล่น (Studio TeamCreate, ยังไม่ publish)
+ทุกจุดมี comment `[AdminSlots 2026-12-13]` — รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_SLOTS_2026-12-13.md`
+- **ขนาดเซิร์ฟเวอร์จริง** (Open Cloud): `serverSize = 8` ✓ ไม่ได้แก้; Server Fill Custom 6 ตั้งใน Creator Dashboard (API ไม่แสดง)
+- **รวมไฟล์ซ้ำ**: เดิมมีรายชื่อแอดมิน + `isAdmin()` ซ้ำ 2 ที่ (`AdminCommandService`, `RewardsAndAdminService`) → ย้ายไปที่เดียว `ServerStorage.Modules.AdminConfig` (`src/ServerStorage/Modules/AdminConfig.lua`): `NORMAL_PLAYER_CAP=6`, `MAX_SERVER_SLOTS=8`, `ADMIN_USER_IDS`, `GROUP_ID/MIN_STAFF_RANK`, `IsAdmin()`, `Apply()` (ตั้ง attribute `IsAdmin`) — แอดมินเดิมยังเป็นแอดมินเหมือนเดิม, Studio = แอดมินเหมือนเดิม
+- **Slot guard** รวมใน `ServerScriptService.Services.PlayerService` (ที่เดิมเตะคนที่ 7) ไม่สร้าง SlotGuard แยก: ผู้เล่นทั่วไปคนที่ 7+ หรือไม่มีแปลงว่าง → TeleportAsync ไปเซิร์ฟอื่น (Studio/ล้มเหลว → Kick "Server is full (6/6)..."); แอดมินเข้าคนที่ 7/8 ได้ ถ้าแปลงเต็มเป็น AdminSpectator (ไม่มีฟาร์ม ไม่โหลดเซฟ)
+- **ใหม่** `ServerScriptService.Services.AdminJoinService` (`src/Server/Services/AdminJoinService.lua`): JoinPlayerServer + ติดตาม AFK (`LastActiveAt`) + 8/8 MessagingService `AdminMakeRoom_RaiseAPiggy` (เตะคน AFK นานสุด 1 คน แล้ว retry 1 ครั้ง)
+- **สำหรับ GUI**: footer อ่าน `ReplicatedStorage.ServerSlots.StatusText` (+ NormalPlayers/AdminPlayers/TotalPlayers/NormalCap/MaxSlots); ปุ่ม Join → `Remotes.AdminPanelAction:InvokeServer("JoinPlayerServer", nil, "<Username/UserId>")` คืน `ok, message, {Status, Message, TargetUserId?, PlaceId?, JobId?}` — ไม่ได้แตะ `RewardsAndAdminUI`
+- **สำรองไว้**: `ServerStorage.Backups.AdminSlots_2026-12-13` (PlayerService, RewardsAndAdminService, AdminCommandService)
+- **ทดสอบแล้ว (Studio Play)**: ไม่มี error ใหม่; owner IsAdmin=true; StatusText "Players: 1/8 (1 Admin)"; DecideSlot ครบทุกกรณี (คนที่ 7 → Redirect, cap=0 → Redirect, แอดมินไม่มีแปลง → Spectate); JoinPlayerServer: ชื่อผิด → NotFound, กดซ้ำ → RateLimited, ตัวเอง → Invalid
+- **ยังค้าง**: เทเลพอร์ต/redirect/make-room/AdminSpectator ต้องเทสบนเซิร์ฟจริงหลัง publish; GUI ปุ่ม Join + footer (เธรด Admin Console); publish
+- **วิธีทำต่อ**: เพิ่มแอดมินแก้แค่ `AdminConfig.ADMIN_USER_IDS`; ถ้าย้อนกลับ ให้ copy สคริปต์จาก Backups กลับ แล้วลบ `AdminConfig`/`AdminJoinService`
+
 ## 2026-12-13 — สร้าง Developer Product ขยายคลัง 5 ตัว + ใส่ ID แล้ว (Studio, ยังไม่ publish)
 owner กด "สร้างเลย" + เปิดสิทธิ์ developer-product:read/write ใน Assistant MCP Permissions → สร้างผ่าน Open Cloud (universe 10780225925) เช็คก่อนแล้วว่าไม่มีชื่อซ้ำ
 
