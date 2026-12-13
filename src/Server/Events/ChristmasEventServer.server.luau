@@ -28,6 +28,7 @@ local Workspace = game:GetService("Workspace")
 
 local SantaEventControl = require(ServerScriptService.Services.SantaEventControl)
 local EconomyService = require(ServerScriptService.Services.EconomyService)
+local PigDataStore = require(ServerScriptService.Data.PigDataStore) -- [EconomyBalance 2026-12-13] โควตาต่อรอบเซฟลงข้อมูลผู้เล่น
 
 local CONFIG = {
 	Period = 30 * 60,
@@ -136,9 +137,24 @@ local function leaderstat(player: Player): IntValue
 	return v :: IntValue
 end
 
+-- [EconomyBalance 2026-12-13] รอบอีเวนต์แบบเดียวกันทุกเซิร์ฟ (ช่อง 30 นาที) -> ย้ายเซิร์ฟในรอบเดียวกันไม่ได้โควตาใหม่
+local function roundKey(): number
+	return math.floor(eventStartsAt / CONFIG.Period)
+end
+
+local function savedQuota(player: Player): any
+	local economy = PigDataStore.Economy(player)
+	if not economy then return nil end
+	if type(economy.SantaQuota) ~= "table" then economy.SantaQuota = {} end
+	return economy.SantaQuota
+end
+
 local function collectedCount(player: Player): number
 	local c = claims[player.UserId]
-	return if c and c.id == eventId then c.count else 0
+	local mem = if c and c.id == eventId then c.count else 0
+	local q = savedQuota(player)
+	local saved = if q and q.Round == roundKey() then (tonumber(q.Count) or 0) else 0
+	return math.max(mem, saved)
 end
 
 local function syncCount(player: Player)
@@ -201,11 +217,13 @@ local function claim(player: Player, item: Model)
 	if not hitbox or (root.Position - hitbox.Position).Magnitude > CONFIG.ClaimDistance then
 		return
 	end
+	local have = collectedCount(player)
 	local c = claims[player.UserId]
 	if not c or c.id ~= eventId then
-		c = { id = eventId, count = 0 }
+		c = { id = eventId, count = have }
 		claims[player.UserId] = c
 	end
+	c.count = math.max(c.count, have)
 	if c.count >= CONFIG.Quota then
 		return
 	end
@@ -215,6 +233,11 @@ local function claim(player: Player, item: Model)
 	end
 	item:SetAttribute("Claimed", true)
 	c.count += 1
+	local q = savedQuota(player)
+	if q then
+		q.Round = roundKey()
+		q.Count = c.count
+	end
 	leaderstat(player)
 	syncCount(player)
 	local pos = hitbox.Position

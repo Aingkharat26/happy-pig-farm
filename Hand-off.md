@@ -1,5 +1,37 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — ปรับเศรษฐกิจตามที่ owner เลือก (Studio TeamCreate, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน** (ทุกจุดมี comment `[EconomyBalance 2026-12-13]`):
+  - `ReplicatedStorage.Shared.Config.PigEconomyConfig`: ฟาร์ม L2 25,000 → **8,000**, โรงงาน L2 20,000 → **6,000** (L3+ เดิม; UI อ่านราคาจาก server `NextCost` ไม่มีเลขฝังใน UI)
+  - `ReplicatedStorage.Shared.Config.AdventureConfig`: CooldownSeconds 15 → **300**, เพิ่ม `DailyLimit = 40`, Stage 4 RewardCoins 750 → **400**
+  - `ServerScriptService.Services.AdventureService`: นับรอบ/วัน (UTC) ใน `PigDataStore.Daily`, ครบ 40 → error `AdventureDailyLimit`; หมูในโกดังไม่แสดงใน GetData และ Battle ตอบ `InStorage`
+  - `ReplicatedStorage.Shared.Config.PigConfig`: เพิ่ม `AI.SleighShowCooldown = 90-120` วิ (P025 เท่านั้น; P023/P030 ยัง 45-75)
+  - `ServerScriptService.Pigs.PigAI` (`src/Server/Pigs/PigAI.lua`): ใช้ SleighShowCooldown กับ SleighShow
+  - `ServerScriptService.Services.SleighCoinService`: เหรียญ 100-500 → **30-120** (สัดส่วน 65/25/10% เดิม: 30-57 / 58-88 / 89-120), 7 → **3 เหรียญ/โชว์** (DROP_INTERVAL 1.2 → 3.0 + MAX_DROPS_PER_SHOW=3) ≈ 5-6k/ชม./ตัว
+  - `ServerScriptService.Data.PigDataStore`: เพิ่มใน Economy (เซฟเก่าเริ่มค่าว่าง) `RedeemedCodes`, `Daily {Day, AdventureRuns, SocialCoins, Playtime}`, `SantaQuota {Round, Count}` + ฟังก์ชัน `Store.Daily(player)` (รีเซ็ตเมื่อเปลี่ยนวัน UTC)
+  - `ServerScriptService.Services.RewardsAndAdminService`: โค้ดที่ใช้แล้วเซฟถาวร, รางวัลออนไลน์ที่รับแล้วเซฟต่อวัน UTC (เวลาออนไลน์ยังนับต่อเซิร์ฟเหมือนเดิม) → ย้ายเซิร์ฟรับซ้ำไม่ได้
+  - `ServerScriptService.ChristmasEventServer` (`src/Server/Events/ChristmasEventServer.server.luau`): โควตา 20 ชิ้น/รอบ เซฟเป็น `{Round = floor(eventStartsAt/1800), Count}` → ย้ายเซิร์ฟในรอบเดียวกันไม่ได้โควตาใหม่
+  - `ServerScriptService.Services.SocialService`: เพดานเหรียญจาก ช่วยให้อาหาร/รักษา/เชียร์ รวม **1,500/วัน** (UTC, เซฟใน Daily) เกินแล้วยังกดได้แต่ได้ 0 และตอบ `Capped`
+  - `ReplicatedStorage.Shared.Config.Localization`: เพิ่ม `AdventureDailyLimit`, `InStorage`, `SocialDailyCapReached`
+  - `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (`src/Client/UI/GameHUD.client.lua`): toast ครบ 40 รอบ / ครบเพดานช่วยเพื่อน
+- **ยกเลิกโดย owner**: เปลี่ยนสูตรโรงงาน (×1.25 / rarity) — ไม่ได้แตะ `FarmUpgradeAndFactoryService`
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.EconomyBalance_2026-12-13` (สคริปต์เดิม 12 ตัวที่แก้)
+- **ทดสอบแล้ว** (เพลเทส Studio, ข้อมูลใน memory):
+  - ราคา config: Farm L2 8000, Factory L2 6000, L3 150000/120000
+  - Adventure: Stage 4 +400 ✔, กดซ้ำ `Cooldown:300` ✔, หมูโกดัง → `InStorage` ✔, GetData แสดง 6 ตัว (เดิม 13 รวมโกดัง), ตั้ง runs=40 → `AdventureDailyLimit` ✔, runs อยู่ครบหลัง Store.Close/Open
+  - โค้ด WELCOME/HAPPYPIG: ครั้งแรก +500/+1000, ครั้งสอง `CodeAlreadyUsed` ✔, หลัง Close/Open ยังจำ ✔
+  - ออนไลน์ 1 นาที: +200 แล้ว `ClaimedLbl` ✔, เซฟเป็น `Playtime={1}` หลัง Close/Open ✔
+  - Santa: เก็บ 11 ชิ้น = 16 CC, เซฟ `SantaQuota = 998420:11` ตรงกับรอบปัจจุบัน ✔
+  - P025: 1 โชว์ = 3 เหรียญ (79, 51, 55 = 185) ✔
+  - Console: ไม่มี error สคริปต์ (มีแค่ TexturePack warning เดิม)
+  - **ยังไม่ได้เพลเทส Social cap** (ต้องมีผู้เล่น 2 คน) — ตรวจจากโค้ดแล้ว
+- **สิ่งที่ยังค้าง**:
+  - ราคายา/ยีน/อาหาร (งานเพิ่ม) ยังไม่ได้แก้ — รอ owner ยืนยันตัวเลขเอง (ข้อเสนอใน `docs/HANDOFF_ECONOMY_AUDIT_2026-12-13.md`)
+  - ลูป Legendary + ยาเร่งโต + โรงงาน ยังได้กำไร เพราะยกเลิกการแก้สูตรโรงงาน
+  - ร้านแลก CandyCanes
+  - owner ต้อง publish เอง
+- **วิธีทำต่อ**: ถ้าจะย้อน ให้คัดลอก Source จาก `ServerStorage.Backups.EconomyBalance_2026-12-13` กลับ; เทส Social cap ด้วย Studio Test 2 Players
+
 ## 2026-12-13 — โพชั่นเร่งโต Lv.1–4 ตามสเปกเจ้าของ (Studio TeamCreate v554, ยังไม่ publish)
 รายละเอียด: [docs/HANDOFF_GROW_POTIONS_2026-12-13.md](docs/HANDOFF_GROW_POTIONS_2026-12-13.md)
 

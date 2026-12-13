@@ -98,7 +98,8 @@ local function playAction(brain: Brain, action: string, duration: number, now: n
     brain.Action,brain.ActionUntil=action, now+duration
     brain.ActionStart,brain.ShowRunTarget=now,nil
     if action == "AeroJetShow" or action == "SleighShow" or action == "TigerShow" then
-        brain.NextAeroJet = brain.ActionUntil + brain.Random:NextNumber(A.AeroJetCooldown.Min, A.AeroJetCooldown.Max)
+        local cd = if action == "SleighShow" and A.SleighShowCooldown then A.SleighShowCooldown else A.AeroJetCooldown -- [EconomyBalance 2026-12-13]
+        brain.NextAeroJet = brain.ActionUntil + brain.Random:NextNumber(cd.Min, cd.Max)
     end
     brain.Model:SetAttribute("PigActionStart",timestamp)
     brain.Model:SetAttribute("PigActionEnd",timestamp+duration)

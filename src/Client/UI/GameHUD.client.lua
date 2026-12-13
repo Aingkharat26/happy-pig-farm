@@ -3772,6 +3772,8 @@ openAdventure = function()
             local err = tostring(res or "Unavailable")
             if string.sub(err, 1, 9) == "Cooldown:" then
                 showToast(TF("BattleCooldown", tonumber(string.sub(err, 10)) or 5), C.Wood)
+            elseif err == "AdventureDailyLimit" then -- [EconomyBalance 2026-12-13]
+                showToast(TF("AdventureDailyLimit", 40), C.Wood)
             else
                 showToast(T(err), C.Coral)
             end
@@ -6985,7 +6987,9 @@ local function doSocialAction(action: string)
     if not visitingTargetUserId or not rSocial then return end
     local cok, sok, res = pcall(function() return rSocial:InvokeServer(action, visitingTargetUserId) end)
     if cok and sok and res then
-        if action == "HelpFeed" then
+        if res.Capped then -- [EconomyBalance 2026-12-13] ครบเพดานเหรียญช่วยเพื่อนรายวัน
+            showToast(TF("SocialDailyCapReached", res.DailyCap or 1500), C.Wood)
+        elseif action == "HelpFeed" then
             showToast(TF("SocialHelpFeedOk", res.TargetName, res.Reward), C.Green)
         elseif action == "HelpCure" then
             showToast(TF("SocialHelpCureOk", res.TargetName, res.Reward), C.Green)
