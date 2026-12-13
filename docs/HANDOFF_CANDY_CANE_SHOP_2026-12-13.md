@@ -52,3 +52,13 @@
     - `Elf_FaceDetails` → `rbxassetid://108414098020499`
     - `Prop_CandyCane` → `rbxassetid://103372788346662`
     - `Prop_GiftSack` → `rbxassetid://120045775531748`
+
+---
+
+## 6. เจนรูปการ์ดใหม่เต็มกรอบสำหรับ Slot 5 & Slot 6 (TeamCreate Version 568)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **568**)
+- **รูปภาพประกอบการ์ดใหม่ (`464×252` RGBA มุมมนตรงสัดส่วนกรอบเส้นประ):**
+  - `assets/ui/icon_christmas_farm_arch.png` → `rbxassetid://117667353433160` (Slot 5: ซุ้มประตูฟาร์มคริสต์มาส)
+  - `assets/ui/icon_sleigh_pig_p025.png` → `rbxassetid://140497757083588` (Slot 6: หมูรถเลื่อนคริสต์มาส P025 แทน `ViewportFrame` เดิม)
+- **แก้ไข `StarterPlayer.StarterPlayerScripts.UI.CandyCaneShopUI`:** อัปเดต Asset IDs ใหม่ทั้ง 2 ช่อง และปรับระยะ `Preview_N` ให้อยู่ภายในกรอบเส้นประพอดี
