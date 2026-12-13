@@ -1,5 +1,16 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — Server Size 50 → 6
+- เปลี่ยนผ่าน Open Cloud: `PATCH /cloud/v2/universes/10780225925/places/117448148254928?updateMask=serverSize` `{"serverSize":6}`
+  - ตอบกลับ 200, serverSize = 6
+  - มีผลทันทีกับเซิร์ฟใหม่ ไม่ต้อง publish
+  - เซิร์ฟที่เปิดอยู่แล้วยังใช้ค่าเดิมจนกว่าจะปิด
+- เหตุผล: แมพมีแปลงฟาร์ม 6 แปลง (`World...FarmPlots` มี 6 ลูก)
+  - `PlayerService` เตะผู้เล่นคนที่ 7 ด้วยข้อความ "Server is full. All farm plots are occupied."
+  - ตอนนี้ Roblox จะไม่ส่งคนที่ 7 เข้าเซิร์ฟที่เต็มแล้ว
+- ไม่ได้แก้สคริปต์; ตรวจแล้วไม่พบโค้ดที่ต้องการผู้เล่นเกิน 6 คน (`FarmRegistry.FirstAvailable` ใช้แปลงที่ว่าง)
+- ย้อนกลับ: `PATCH` เดิมด้วย `{"serverSize":50}` หรือ Studio > Game Settings > Places > Server Size
+
 ## 2026-12-13 — โหมดประหยัดแบต / ลดเอฟเฟกต์ ลดได้จริง + จำค่าการตั้งค่า (Studio TeamCreate v517, ยังไม่ publish)
 - **ปัญหาเดิม**:
   - ปุ่มนี้ลดแค่ Rate ของอนุภาคที่มีอยู่ตอนกด (อนุภาคที่โหลดหรือสร้างทีหลังไม่ลด)
