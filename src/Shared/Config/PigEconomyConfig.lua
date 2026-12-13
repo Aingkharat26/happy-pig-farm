@@ -23,13 +23,13 @@ return table.freeze({
   [5]=table.freeze({Level=5, Cost=2000000, BonusPct=15, ProcessSeconds=5,  MaxSlots=6}),
  }),
  -- [StorageUpgrade 2026-12-13] Lv4-6 coin prices raised; every level can also be bought with Robux (next level only).
- -- DevProductId = 0 -> Robux button shows "coming soon" until the Developer Product is created and its ID is put here.
+ -- DevProductId = Developer Products "Storage Lv.2".."Storage Lv.6" (universe 10780225925, created 2026-12-13).
  StorageUpgrades=table.freeze({
   [1]=table.freeze({Level=1, Capacity=5,  Cost=0}),
-  [2]=table.freeze({Level=2, Capacity=10, Cost=2500,   RobuxPrice=25,  DevProductId=0}),
-  [3]=table.freeze({Level=3, Capacity=15, Cost=10000,  RobuxPrice=49,  DevProductId=0}),
-  [4]=table.freeze({Level=4, Capacity=20, Cost=50000,  RobuxPrice=99,  DevProductId=0}),
-  [5]=table.freeze({Level=5, Capacity=25, Cost=200000, RobuxPrice=199, DevProductId=0}),
-  [6]=table.freeze({Level=6, Capacity=30, Cost=600000, RobuxPrice=399, DevProductId=0}),
+  [2]=table.freeze({Level=2, Capacity=10, Cost=2500,   RobuxPrice=25,  DevProductId=3744976613}),
+  [3]=table.freeze({Level=3, Capacity=15, Cost=10000,  RobuxPrice=49,  DevProductId=3744976741}),
+  [4]=table.freeze({Level=4, Capacity=20, Cost=50000,  RobuxPrice=99,  DevProductId=3744976754}),
+  [5]=table.freeze({Level=5, Capacity=25, Cost=200000, RobuxPrice=199, DevProductId=3744976762}),
+  [6]=table.freeze({Level=6, Capacity=30, Cost=600000, RobuxPrice=399, DevProductId=3744976774}),
  }),
 })

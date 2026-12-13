@@ -1,5 +1,21 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-13 — สร้าง Developer Product ขยายคลัง 5 ตัว + ใส่ ID แล้ว (Studio, ยังไม่ publish)
+owner กด "สร้างเลย" + เปิดสิทธิ์ developer-product:read/write ใน Assistant MCP Permissions → สร้างผ่าน Open Cloud (universe 10780225925) เช็คก่อนแล้วว่าไม่มีชื่อซ้ำ
+
+| สินค้า | ราคา | Product ID |
+|---|---|---|
+| Storage Lv.2 (10 ช่อง) | 25 R$ | 3744976613 |
+| Storage Lv.3 (15 ช่อง) | 49 R$ | 3744976741 |
+| Storage Lv.4 (20 ช่อง) | 99 R$ | 3744976754 |
+| Storage Lv.5 (25 ช่อง) | 199 R$ | 3744976762 |
+| Storage Lv.6 (30 ช่อง) | 399 R$ | 3744976774 |
+
+- ทั้ง 5 ตัว isForSale=true, ราคาคงที่ (ไม่เปิด managed pricing), ไอคอนเป็นค่าเริ่มต้นของ Roblox (เปลี่ยนได้ใน Creator Dashboard) — Developer Product ลบไม่ได้ ปิดขายได้อย่างเดียว
+- ใส่ ID ที่ `ReplicatedStorage.Shared.Config.PigEconomyConfig.StorageUpgrades[n].DevProductId` (+ `src/Shared/Config/PigEconomyConfig.lua`)
+- **ทดสอบ (Studio Play)**: เรียกโค้ด ProcessReceipt จริง (โคลนโมดูลชั่วคราว แล้วลบทิ้ง) ด้วยใบเสร็จจำลอง — ซื้อ Lv.2 ที่ Lv.1 → ขั้น 2 / ช่อง 10 ✓; ใบเสร็จเดิมส่งซ้ำ → ไม่ให้ซ้ำ ✓; ซื้อ Lv.2 อีกใบ (ไม่ใช่ขั้นถัดไป) → คืน 2,500 เหรียญ ✓; ซื้อ Lv.4 ตอนอยู่ Lv.2 → ไม่ข้ามขั้น คืน 50,000 เหรียญ ✓; ซื้อ Lv.3 → ขั้น 3 / 15 ช่อง ✓; product ไม่รู้จัก → NotProcessedYet ✓; console ไม่มี error ใหม่
+- **ยังค้าง**: หน้าต่างซื้อจริงของ Roblox (PromptProductPurchase) เปิดจาก MCP ไม่ขึ้นใน Studio — ให้ owner ลองกดปุ่ม R$ ในแท็บคลังเองใน Studio Play (ซื้อทดสอบฟรี); publish
+
 ## 2026-12-13 — ขยายคลังเก็บหมู: ขึ้นราคาเหรียญ Lv.4-6 + ซื้อด้วย Robux ได้ทุกขั้น (Studio TeamCreate, ยังไม่ publish)
 ทุกจุดมี comment `[StorageUpgrade 2026-12-13]`
 
