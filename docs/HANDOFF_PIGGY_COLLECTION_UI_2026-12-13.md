@@ -60,3 +60,25 @@
   - `icon_aura_fx.png` → `rbxassetid://106610908795508`
   - `icon_lock.png` → `rbxassetid://114885705637208`
   - `icon_gift_box.png` → `rbxassetid://82313713906019`
+
+---
+
+## 6. อัปเดต Milestone Icons, Showcase Pedestal และกติกาวิธีหาหมู (TeamCreate Version 548)
+
+- **Place ID:** `117448148254928` (`TeamCreate` Saved Version **548**)
+- **ไฟล์ใหม่ที่เพิ่มเข้า Repo:**
+  - `assets/ui/icons/milestone_25.png` → `rbxassetid://91183444531371`
+  - `assets/ui/icons/milestone_50.png` → `rbxassetid://137491671968747`
+  - `assets/ui/icons/milestone_75.png` → `rbxassetid://97547041243325`
+  - `assets/ui/icons/milestone_100.png` → `rbxassetid://73665605737765`
+  - `assets/ui/icons/milestone_chest_red.png`, `milestone_chest_purple.png`, `milestone_trophy_gold.png` (ไอคอนสำรองแบบไม่มีตัวเลข)
+  - `assets/ui/piggy_showcase_pedestal_bg.png` → `rbxassetid://123049407615390`
+- **การแก้ไขใน Studio (`Edit`):**
+  1. `StarterPlayer.StarterPlayerScripts.UI.GameHUD`:
+     - ลบ `MilestoneChestsOverlay` ตัวเก่า (`rbxassetid://70537737416448`) และวางไอคอน Milestone แยก 4 ชิ้น (`Milestone25`, `Milestone50`, `Milestone75`, `Milestone100`) พร้อม `UIAspectRatioConstraint`
+     - แก้แท็บ `UNCOMMON (5)` (`TextWrapped = false` และปรับความกว้างแท็บ `0.120`) ไม่ให้ตัดขึ้น 2 บรรทัด
+     - ปรับช่องโชว์หมูฝั่งขวา (`GlassShowcase`) ใช้ฉากแท่นโชว์ใหม่ `rbxassetid://123049407615390` พร้อมขอบสีตาม Rarity, เอฟเฟกต์ Aura Glow ตอนกดซูมโชว์, และปรับ `ViewportFrame` (`FillFactor = 1.24`, `FOV = 28`, `Pitch = 0.22`) ให้หมูยืนพอดีบนแท่น
+     - เพิ่มการแปลข้อความ `ObtainMethod` ใน `DetailInfo` (TH/EN)
+  2. `ReplicatedStorage.Shared.Config.PigBreedRegistry`:
+     - ปรับ `ObtainMethod` ของหมูระดับ `Uncommon`, `Rare`, `Epic`, `Legendary`, `Special` (และ `Secret`) ให้เป็น `"Breeding"` เท่านั้น
+     - ปรับ `ObtainMethod` ของหมูระดับ `Limited` (`P023`, `P025`, `P030`) เป็น `"Event / Activities"` (แสดงเป็น `อีเว้นท์ / กิจกรรมต่างๆ` ในภาษาไทย)
