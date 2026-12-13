@@ -108,7 +108,10 @@ Root (non-deform, 0,0,0)
 ## 6. Roblox Studio & Open Cloud Integration Contract
 
 - **Place / Universe**: `[BETA TEST] HAPPY PIG FARM` | `PlaceId = 117448148254928` | `UniverseId = 10780225925` | `creator.userId = "124810140"`.
-- **Template Path**: `ServerStorage.AssetTemplates.Pigs.<Tier>.<BreedId>` (e.g. `Legendary.P019`).
+- **Template Path**: `ServerStorage.AssetTemplates.Pigs.<Tier>.<BreedId>` (e.g. `Common.C006`, `Legendary.L001`, `Special.SP001`, `Limited.LM001`).
+- **Per-Rarity Pig ID Prefix Standard (8 Tiers)**:
+  - `Common` → `C001+`, `Uncommon` → `U001+`, `Rare` → `R001+`, `Epic` → `E001+`, `Legendary` → `L001+`, `Secret` → `SC001+`, `Special` → `SP001+`, `Limited` → `LM001+`.
+  - Always assign the next unused ID in that rarity's prefix; legacy `P001`–`P030` saves auto-migrate via `PigBreedRegistry.ResolveId(id)`.
 - **Exact Template Hierarchy**:
   - `Model` (`<BreedId>`): `PrimaryPart = RootPart`
     - `RootPart` (`Part`)

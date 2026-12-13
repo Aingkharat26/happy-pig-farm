@@ -33,6 +33,7 @@ happy-pig-farm/
 │   ├── HANDOFF_LEGENDARY_PIGS_P022_2026-12-13.md # Legendary Pig P022 MagmaDragonPig (3D horns/wings, demonic red eyes, 2K PBR+Metallic, Magma & Eye Flame Aura, Studio v539)
 │   ├── HANDOFF_LEGENDARY_PIGS_P024_2026-12-13.md # Legendary Pig P024 RainbowNebulaPig (v2 halo-free 3D nebula mane, 2K PBR+Metallic, Bigger Rainbow Nebula Aura, Studio v572 — Legendary 4/4 Complete)
 │   ├── HANDOFF_BATCH1_COMMON_PIGS_2026-12-13.md  # Batch 1 Common Pigs P026–P029 (BlueMistPig, HoneyCreamPig, CocoaSpotPig, ApricotStripePig, Studio v582)
+│   ├── HANDOFF_PIG_ID_MIGRATION_2026-12-13.md    # Per-Rarity Pig ID Prefix Migration (C/U/R/E/L/SC/SP/LM) + LegacyIdMap DataStore migration
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
 │   └── HappyHog_Game_Study.md
