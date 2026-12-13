@@ -2,7 +2,7 @@
 
 ## 1. Roblox Studio & TeamCreate Status
 - **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
-- **TeamCreate Saved Version:** **584**
+- **TeamCreate Saved Version:** **589**
 
 ## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
 - **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
@@ -61,3 +61,10 @@
   - แยกชิ้นส่วนออร่าภายนอกออกจาก `coreParts` (คง `P021_Glow` ไว้ใน `coreParts`) และคำนวณศูนย์กลาง/ขนาดตัวจาก `coreParts`
   - ย่อกลุ่ม `PortraitOrbitalAura` (`Model:ScaleTo` ≈ `0.537`) และ `PortraitGroundAura` (`≈ 0.566` รอบจุดกึ่งกลางเท้า) พร้อมโคลนและแยก `Aura_*` `Bone` เพื่อไม่ให้ MeshPart ที่มี Bone บิดเบี้ยว ส่งผลให้ระยะกล้อง `P021` ลดลงเหลือ `11.55` (ใกล้เคียง `P012 = 10.73`, `P020 = 10.91`) และตัวหมูโตเท่าตัวอื่นทั้งในการ์ดและใน `GlassShowcase`
 - **ผลตรวจ Playtest QA (`p021-qa`):** ผ่านทั้งด้าน Skinning, ขนาดตัวหมูเท่าตัวอื่น, วงแหวนออร่าโอบพอดีในตู้กระจกไม่ล้นขอบ และไม่มี Lua Error
+
+## 8. แก้วงแหวนออร่า `P021` ไม่ให้มุดเข้าตัวหมู (Version 589)
+- **สาเหตุ:** การย่อ `PortraitOrbitalAura` ลงเหลือ `kOrb = 0.537` ทำให้รัศมีของ `AuraGlass` (`1.49`) และ `AuraLav` (`1.83`) เล็กกว่าจมูกและลำตัวหมู (`2.16..2.30`) จนวงแหวนตัดผ่านหน้าและตัวหมู
+- **`ReplicatedStorage.Shared.Modules.PigPortrait3D`:**
+  - ปรับ `targetOrbMax = bodyMax * 1.60` และคำนวณ `minClearScale = (bodyDiagXZ * 1.04) / minOrbHoriz` (clamp `[0.84, 1.0]`, ได้ `kOrb = 0.859`) ทำให้วงแหวนทุกวงอยู่ห่างนอกจมูก/แก้ม/ลำตัว/มงกุฎ (`>= +0.41` studs ขึ้นไป) ไม่มีจุดมุดลำตัวเลย ส่วน `AuraGround` คง `kGround = 0.566` ใต้เท้า
+  - เพิ่ม Attribute `PortraitHasOuterAura`, `PortraitCoreSpanXZ`, `PortraitCoreBottomY` เพื่อให้ฐาน `ShowPedestal = true` (`pedRadius = 2.61`) มีขนาดปกติเท่าตัวอื่น และใช้ `roundedBounds` สำหรับโมเดลออร่าใน `computeExactFitDistance` (`d = 13.37` บนฐาน / `14.23` ในตู้กระจก)
+- **ผลตรวจ Playtest QA (`p021-aura-qa`):** ตรวจสอบทั้งคณิตศาสตร์ระยะห่างและภาพ Playtest จริงแล้ว วงแหวนโอบรอบตัวหมูด้านนอกสวยงาม ไม่มุดตัวหมู และไม่มี Lua Error
