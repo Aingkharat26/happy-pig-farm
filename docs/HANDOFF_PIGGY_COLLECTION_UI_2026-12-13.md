@@ -25,5 +25,5 @@
 
 ## 4. ผลตรวจสอบ (QA)
 - ตรวจสอบ `t_ui_piggy_collection.png` (`1024x518`) แล้ว: ลบข้อความ placeholder สะอาดหมดจด ขอบกรอบและตู้กระจกคมชัด
-- ตรวจสอบโค้ด `GameHUD` (`openPigdex`, `closePigdexModal`, `Shared`, `borderStroke`, `PigdexQuery`) เรียบร้อย และ `Play` boot ไม่มี Error ใน `get_console_output`
+- แก้ไขบัค `attempt to index nil with 'Visible'` ใน `GameHUD` (`refreshTexts` บรรทัด 7385) ที่อ้างอิง `robuxWoodFrame` นอกบล็อก `do ... end` เป็น `activeModal == "RobuxShop"`
 - บันทึก Place ขึ้น Roblox Cloud แล้ว
