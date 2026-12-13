@@ -5063,6 +5063,21 @@ end
 local bagCategory = "All"
 local bagSelectedId = "I001"
 local bagUsePickerOpen = false
+-- Short, human-friendly item blurbs { EN, TH }
+local BAG_SHORT_DESC: { [string]: { string } } = {
+    I001 = { "Refills your food trough (+40 units).", "ใช้เติมรางอาหารหมู (+40 หน่วย)" },
+    I002 = { "Cures sick or poisoned pigs right away.", "รักษาหมูป่วยหรือหมูติดพิษให้หายทันที" },
+    I003 = { "Prank a friend's pig to lower its weight & price.", "แกล้งหมูฟาร์มเพื่อน ลดน้ำหนักและราคาขาย" },
+    I004 = { "Speeds up pig growth by 5 min.", "ช่วยให้หมูโตเร็วขึ้น 5 นาที" },
+    I005 = { "Legacy breeding charm.", "เครื่องรางผสมพันธุ์แบบเก่า" },
+    I007 = { "Speeds up pig growth by 20 min.", "ช่วยให้หมูโตเร็วขึ้น 20 นาที" },
+    I008 = { "Speeds up pig growth by 1 hr.", "ช่วยให้หมูโตเร็วขึ้น 1 ชั่วโมง" },
+    I009 = { "Grows a pig to Adult right away.", "ทำให้หมูโตเต็มวัยทันที" },
+    I010 = { "Use when breeding for a 45% mutation chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 45%" },
+    I011 = { "Use when breeding for a 70% mutation chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 70%" },
+    I012 = { "Use when breeding for 92% mutation & Legendary chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 92% และลุ้นระดับตำนาน" },
+    I013 = { "Rerolls a pig's stats.", "สุ่มค่าพลังของหมูใหม่" },
+}
 
 local function openInventory()
     local isEn = lang() == "en"
@@ -5086,7 +5101,7 @@ local function openInventory()
     end
 
     local itemMeta = {
-        I001 = { icon = ICONS.Wheat, cat = "Care",  tagTH = "ดูแล",   tagEN = "Care",   col = Color3.fromRGB(232, 162, 46) },
+        I001 = { icon = ICONS.Wheat, cat = "Food",  tagTH = "อาหาร",  tagEN = "Food",   col = Color3.fromRGB(232, 162, 46) },
         I002 = { icon = ICONS.Medicine, cat = "Care",  tagTH = "รักษา",  tagEN = "Cure",   col = Color3.fromRGB(224, 72, 86) },
         I004 = { icon = ICONS.Sparkles, cat = "Care",  tagTH = "เร่งโต 1", tagEN = "Grow 1", col = Color3.fromRGB(74, 196, 102) },
         I007 = { icon = ICONS.Sparkles, cat = "Care",  tagTH = "เร่งโต 2", tagEN = "Grow 2", col = Color3.fromRGB(46, 188, 206) },
@@ -5100,12 +5115,12 @@ local function openInventory()
         I006 = { icon = ICONS.RedeemCode, cat = "Boost", tagTH = "กาชา",   tagEN = "Gacha",  col = Color3.fromRGB(64, 134, 234) },
         I003 = { icon = ICONS.PrankMask, cat = "Prank", tagTH = "ป่วน",   tagEN = "Prank",  col = Color3.fromRGB(162, 72, 214) },
     }
-    -- [Feeding 2026-12-08] ถุงอาหารหมู 10 ชนิด (I016-I025) ในกระเป๋า หมวด "ดูแล"
+    -- [Feeding 2026-12-08] ถุงอาหารหมู 10 ชนิด (I016-I025) ในกระเป๋า หมวด "อาหาร"
     local FOOD_BAG_IDS = { "I016", "I017", "I018", "I019", "I020", "I021", "I022", "I023", "I024", "I025" }
     for _, fid in ipairs(FOOD_BAG_IDS) do
         local fspec = ItemRegistry[fid]
         if fspec then
-            itemMeta[fid] = { icon = fspec.Icon or ICONS.Wheat, cat = "Care", tagTH = "อาหาร", tagEN = "Food", col = fspec.Accent or Color3.fromRGB(232, 162, 46) }
+            itemMeta[fid] = { icon = fspec.Icon or ICONS.Wheat, cat = "Food", tagTH = "อาหาร", tagEN = "Food", col = fspec.Accent or Color3.fromRGB(232, 162, 46) }
         end
     end
     local allOrder = { "I001", "I016", "I017", "I018", "I019", "I020", "I021", "I022", "I023", "I024", "I025", "I002", "I004", "I007", "I008", "I009", "I010", "I011", "I012", "I013" }
@@ -5116,7 +5131,7 @@ local function openInventory()
     for matId in pairs(MaterialRegistry) do
         totalMaterials += tonumber(materials[matId]) or 0
     end
-    local catOwned = { All = 0, Care = 0, Boost = 0, Prank = 0, Materials = totalMaterials }
+    local catOwned = { All = 0, Food = 0, Care = 0, Boost = 0, Prank = 0, Materials = totalMaterials }
     for _, id in ipairs(allOrder) do
         local cnt = tonumber(items[id]) or 0
         local meta = itemMeta[id]
@@ -5175,7 +5190,8 @@ local function openInventory()
     -- 2. Segmented Category Tabs (Fixed SortOrder = LayoutOrder!)
     local categories = {
         { id = "All",       th = "ทั้งหมด",   en = "All" },
-        { id = "Care",      th = "ดูแล",     en = "Care" },
+        { id = "Food",      th = "อาหาร",     en = "Food" },
+        { id = "Care",      th = "ยา / ดูแล", en = "Medicine" },
         { id = "Boost",     th = "บูสต์",    en = "Boost" },
         { id = "Materials", th = "วัตถุดิบ", en = "Materials" },
     }
@@ -5206,7 +5222,7 @@ local function openInventory()
     for idx, cat in ipairs(categories) do
         local isAct = (bagCategory == cat.id)
         local cCount = catOwned[cat.id] or 0
-        local tb = makeBtn(tabWrap, "Tab_" .. cat.id, UDim2.new(0.25, -4, 1, 0),
+        local tb = makeBtn(tabWrap, "Tab_" .. cat.id, UDim2.new(1 / #categories, -4, 1, 0),
             if isAct then Color3.fromRGB(255, 208, 72) else Color3.fromRGB(246, 228, 196), 16)
         tb.LayoutOrder = idx
         tb.TextColor3 = Color3.fromRGB(68, 34, 16)
@@ -5223,13 +5239,16 @@ local function openInventory()
 
     if bagCategory == "Materials" then
         local matOrder = { "M001", "M004", "M002", "M005", "M003", "M006" }
-        for idx, matId in ipairs(matOrder) do
+        local shownMats = 0
+        for _, matId in ipairs(matOrder) do
             local spec = MaterialRegistry[matId]
             if not spec then continue end
             local qty = tonumber(materials[matId]) or 0
-            local mRow = makeCard(70, if qty > 0 then C.White else Color3.fromRGB(238, 228, 210))
-            mRow.LayoutOrder = 2 + idx
-            stroke(mRow, if qty > 0 then spec.Accent else C.Parchment, if qty > 0 then 2 else 1.4)
+            if qty <= 0 then continue end
+            shownMats += 1
+            local mRow = makeCard(70, C.White)
+            mRow.LayoutOrder = 2 + shownMats
+            stroke(mRow, spec.Accent, 2)
 
             makeIcon(mRow, if type(spec.Icon) == "string" and spec.Icon ~= "" then spec.Icon else ICONS.HerbLeaf, 40, UDim2.new(0, 14, 0.5, 0))
 
@@ -5241,9 +5260,15 @@ local function openInventory()
             mDesc.Text = if isEn then spec.Desc else spec.DescTH
             fitText(mDesc, 11, 15)
 
-            local qtyLbl = makeLbl(mRow, "Qty", UDim2.new(1, -98, 0, 0), UDim2.fromOffset(84, 70), 20, true, if qty > 0 then spec.Accent else C.WoodLight)
+            local qtyLbl = makeLbl(mRow, "Qty", UDim2.new(1, -98, 0, 0), UDim2.fromOffset(84, 70), 20, true, spec.Accent)
             qtyLbl.Text = "×" .. tostring(qty)
             qtyLbl.TextXAlignment = Enum.TextXAlignment.Right
+        end
+        if shownMats == 0 then
+            local emptyLbl = makeLbl(modalBody, "EmptyMats", UDim2.new(), UDim2.new(1, 0, 0, 200), 20, true, C.WoodLight)
+            emptyLbl.LayoutOrder = 3
+            emptyLbl.TextXAlignment = Enum.TextXAlignment.Center
+            emptyLbl.Text = if isEn then "You don't have any materials yet." else "ยังไม่มีวัตถุดิบในกระเป๋า"
         end
         return
     end
@@ -5252,7 +5277,8 @@ local function openInventory()
     local filtered = {}
     for _, id in ipairs(allOrder) do
         local meta = itemMeta[id]
-        if ItemRegistry[id] and meta and (bagCategory == "All" or meta.cat == bagCategory) then
+        local owned = (tonumber(items[id]) or 0) > 0 or (id == "I001" and looseFeed > 0)
+        if owned and ItemRegistry[id] and meta and (bagCategory == "All" or meta.cat == bagCategory) then
             table.insert(filtered, id)
         end
     end
@@ -5294,6 +5320,13 @@ local function openInventory()
     gLayout.CellPadding = UDim2.fromOffset(10, 10)
     gLayout.SortOrder = Enum.SortOrder.LayoutOrder
     gLayout.Parent = gridWrap
+
+    if #filtered == 0 then
+        gLayout:Destroy()
+        local emptyLbl = makeLbl(gridWrap, "Empty", UDim2.new(), UDim2.new(1, 0, 0, 200), 20, true, C.WoodLight)
+        emptyLbl.TextXAlignment = Enum.TextXAlignment.Center
+        emptyLbl.Text = if isEn then "Your bag is empty.\nBuy items in the shop!" else "กระเป๋าว่างเปล่า\nไปซื้อของในร้านค้ากันเถอะ!"
+    end
 
     for idx, id in ipairs(filtered) do
         local spec = ItemRegistry[id]
@@ -5409,7 +5442,7 @@ local function openInventory()
     -- 4. Rich Selected Item Inspector & Direct-Use Card
     local selSpec = ItemRegistry[bagSelectedId]
     local selMeta = itemMeta[bagSelectedId]
-    if selSpec and selMeta then
+    if #filtered > 0 and selSpec and selMeta then
         local selCount = tonumber(items[bagSelectedId]) or 0
         local selHas = selCount > 0 or (bagSelectedId == "I001" and looseFeed > 0)
         local extraStr = if bagSelectedId == "I001" and looseFeed > 0
@@ -5473,7 +5506,17 @@ local function openInventory()
         fitText(priceChip, 12, 15)
 
         local sDesc = makeLbl(infoCard, "SD", UDim2.fromOffset(114, 72), UDim2.new(1, -304, 0, 50), 15, false, C.WoodLight)
-        sDesc.Text = if isEn then (selSpec.Desc or "") else (selSpec.DescTH or "")
+        local short = BAG_SHORT_DESC[bagSelectedId]
+        if short then
+            sDesc.Text = if isEn then short[1] else short[2]
+        elseif selMeta.tagEN == "Food" and selSpec.WeightGainKg then
+            local kg = tostring(selSpec.WeightGainKg)
+            sDesc.Text = if isEn then ("Pig food (+%s kg per pig)"):format(kg) else ("อาหารหมู เพิ่มน้ำหนัก +%s กก./ตัว"):format(kg)
+        elseif selMeta.tagEN == "Food" then
+            sDesc.Text = if isEn then "Pig food. Feed it to a hungry pig." else "อาหารหมู ให้หมูที่หิว"
+        else
+            sDesc.Text = if isEn then (selSpec.Desc or "") else (selSpec.DescTH or "")
+        end
         fitText(sDesc, 12, 16)
 
         local actBtn = makeBtn(infoCard, "UseSel", UDim2.fromOffset(172, 52), if selHas then C.Green else C.Blue, 16)
