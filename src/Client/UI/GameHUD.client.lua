@@ -5797,6 +5797,8 @@ local userSettings = {
     lightingFX = true,
     shadows = true,
     lowDetail = false,
+    limitedPigSfx = true, -- [LimitedPigSfx 2026-12-13]
+    limitedPigSfxVolume = 0.6,
     cameraFOV = 70,
     showBadges = true,
 }
@@ -5806,6 +5808,7 @@ local SETTINGS_KEYS = {
     bgmEnabled = "boolean", bgmVolume = "number", bgmMode = "string", ambienceEnabled = "boolean",
     ambienceVolume = "number", sfxEnabled = "boolean", sfxVolume = "number", lightingFX = "boolean",
     shadows = "boolean", lowDetail = "boolean", cameraFOV = "number", showBadges = "boolean",
+    limitedPigSfx = "boolean", limitedPigSfxVolume = "number",
 }
 local settingsHadSave = false
 local settingsAutoChecked = false
@@ -5903,6 +5906,9 @@ local function applyAudioSettings()
 
     player:SetAttribute("SettingSFXEnabled", userSettings.sfxEnabled)
     player:SetAttribute("SettingSFXVolume", userSettings.sfxVolume)
+    -- Limited pig show sounds (PigShowFX reads these local Workspace attributes)
+    workspace:SetAttribute("PigShowSounds", userSettings.limitedPigSfx and userSettings.limitedPigSfxVolume > 0)
+    workspace:SetAttribute("PigShowSfxVolume", userSettings.limitedPigSfxVolume)
     queueSaveSettings()
 end
 
@@ -6300,6 +6306,11 @@ local function openSettings()
         userSettings.sfxVolume = vol
         applyAudioSettings()
     end)
+    makeVolumeRow(6, if isEn then "Limited Pig Sound FX" else "เสียงเอฟเฟกต์หมู Limited (หุ่นยนต์/เลื่อน/เสือ)", function() return userSettings.limitedPigSfx end, function() return userSettings.limitedPigSfxVolume end, function(en, vol)
+        userSettings.limitedPigSfx = en
+        userSettings.limitedPigSfxVolume = vol
+        applyAudioSettings()
+    end)
 
     -- 2. GRAPHICS SECTION
     makeSectionHeader(10, if isEn then "Graphics & Performance" else "กราฟิกและประสิทธิภาพ", ICONS.Sparkles)
@@ -6400,6 +6411,8 @@ local function openSettings()
         userSettings.lightingFX = true
         userSettings.shadows = true
         userSettings.lowDetail = false
+        userSettings.limitedPigSfx = true
+        userSettings.limitedPigSfxVolume = 0.6
         userSettings.cameraFOV = 70
         userSettings.showBadges = true
         applyAudioSettings()

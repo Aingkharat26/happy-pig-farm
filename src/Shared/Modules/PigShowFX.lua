@@ -24,6 +24,11 @@ end
 local function sfxOn(): boolean
 	return Workspace:GetAttribute("PigShowSounds") ~= false
 end
+-- per-player volume from Settings (GameHUD sets Workspace.PigShowSfxVolume locally, 0..1)
+local function userVol(): number
+	local v = Workspace:GetAttribute("PigShowSfxVolume")
+	return if type(v) == "number" then math.clamp(v, 0, 1) else 1
+end
 local function nseq(a: number, b: number, mid: number?): NumberSequence
 	if mid then
 		return NumberSequence.new({NumberSequenceKeypoint.new(0, a), NumberSequenceKeypoint.new(0.35, mid), NumberSequenceKeypoint.new(1, b)})
@@ -249,7 +254,7 @@ local function playOneShot(skin: any, st: any, key: string, ev: any)
 		if not s.IsPlaying then snd = s break end
 		if s.TimePosition > snd.TimePosition then snd = s end -- ทุกตัวกำลังเล่น: ใช้ตัวที่เล่นมานานสุด
 	end
-	snd.Volume = (ev.Volume or def.Volume or 0.5) * Config.MasterVolume
+	snd.Volume = (ev.Volume or def.Volume or 0.5) * Config.MasterVolume * userVol()
 	snd.PlaybackSpeed = ev.Speed or def.Speed or 1
 	snd.TimePosition = def.StartAt or 0
 	snd:Play()
@@ -376,7 +381,7 @@ function ShowFX.Step(skin: any, dt: number)
 			local fade = lp.Fade or 2
 			L.vol += (tv - L.vol) * math.min(1, dt * fade)
 			if tv == 0 and L.vol < 0.01 then L.vol = 0 end
-			L.snd.Volume = L.vol * (L.def.Volume or 0.5) * Config.MasterVolume
+			L.snd.Volume = L.vol * (L.def.Volume or 0.5) * Config.MasterVolume * userVol()
 			local ts = if target then (target.Speed or 1) * (L.def.Speed or 1) else L.snd.PlaybackSpeed
 			L.snd.PlaybackSpeed += (ts - L.snd.PlaybackSpeed) * math.min(1, dt * 3)
 			if L.vol > 0 and not L.snd.IsPlaying then

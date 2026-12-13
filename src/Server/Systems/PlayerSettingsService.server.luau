@@ -63,6 +63,8 @@ local RULES: { [string]: Rule } = {
 	cameraFOV = { kind = "number", min = 40, max = 100 },
 	showBadges = { kind = "boolean" },
 	autoChecked = { kind = "boolean" },
+	limitedPigSfx = { kind = "boolean" },
+	limitedPigSfxVolume = { kind = "number", min = 0, max = 1 },
 }
 
 local function sanitize(input: any): { [string]: any }?
