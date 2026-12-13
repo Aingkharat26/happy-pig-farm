@@ -11,7 +11,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 TOOLS_DIR = os.path.join(REPO_ROOT, "tools")
@@ -35,11 +35,6 @@ def _surface_z(body_bvh, x, y, default_z=0.85):
         return hit.z
     loc, _nrm, _idx, _dist = body_bvh.find_nearest(Vector((x, y, default_z)))
     return loc.z if loc is not None else default_z
-
-
-def _cubic_bezier(p0, p1, p2, p3, t):
-    u = 1.0 - t
-    return (u ** 3) * p0 + 3.0 * (u ** 2) * t * p1 + 3.0 * u * (t ** 2) * p2 + (t ** 3) * p3
 
 
 def _eval_frames(pts):
@@ -171,11 +166,9 @@ def build_nebula_mane(body_bvh, pig_col):
     the neck dip, and gracefully upturned cosmic flame-wave magenta tips matching Panel D.
     Strictly respects |X| <= 0.085 in ear clearance zone Y in [-0.46, -0.17] so animated
     ears (|X| >= 0.0864 across Idle/Walk/HappyHop) never clip.
-    Returns `(mane_objects, crown_crest_top_z_at_anchor)`.
+    Returns `mane_objects`.
     """
     mane_obs = []
-    anchor_y = -0.220
-    anchor_crest_top_z = 1.045
 
     # --- Lock 1: Main Central Nebula Wave (billowy cyan crown -> high flowing neck crest -> upturned magenta curl) ---
     # Notice `rz` expands gracefully over the neck dip (Y=-0.12..+0.08) so the top silhouette flows in one silky S-curve!
@@ -202,8 +195,6 @@ def build_nebula_mane(body_bvh, pig_col):
     for y, x_sway, rx, rz, emb, gt in main_spec:
         zs = _surface_z(body_bvh, x_sway, y, default_z=0.84)
         z_cen = zs + rz * 0.94 - emb
-        if abs(y - anchor_y) < 0.005:
-            anchor_crest_top_z = z_cen + rz * 1.06
         main_stations.append((Vector((x_sway, y, z_cen)), rx, rz, 0.0, gt))
     mane_obs.append(_build_wave_lock_object("Mane_Main", main_stations, segs=16, crest_pinch=0.18, pig_col=pig_col))
 
@@ -269,143 +260,7 @@ def build_nebula_mane(body_bvh, pig_col):
         fore_st.append((Vector((0.0, y, z_cen)), rx, rz, 0.0, gt))
     mane_obs.append(_build_wave_lock_object("Mane_Forelock", fore_st, segs=14, crest_pinch=0.10, pig_col=pig_col))
 
-    return mane_obs, anchor_crest_top_z
-
-
-# ---------------------------------------------------------------------------
-# Sculpt 3D Nebula Halo Ring + Thin Anchoring Stalk (0 Floating Islands)
-# ---------------------------------------------------------------------------
-def build_nebula_halo(anchor_crest_top_z, pig_col):
-    """Build smooth 3D Nebula Halo Torus + slender curved stalk embedded 4-5mm into mane crest.
-
-    Both torus and stalk live in one clean manifold mesh object with disjoint UV regions
-    and Head = 1.0 rigid rigging. Torus overlaps stalk AND stalk embeds 5mm into the crown
-    mane crest (Head = 1.0) -> 0 floating islands and 0 animated separation/clipping.
-    """
-    halo_center = Vector((0.0, -0.305, 1.124))
-    rx_maj, ry_maj = 0.172, 0.158
-    r_hor, r_ver = 0.0225, 0.0185
-    tilt_x = math.radians(-4.5)  # Subtle graceful Panel D floating tilt
-    rot_m = Matrix.Rotation(tilt_x, 3, "X")
-
-    n_maj, n_min = 44, 14
-    bm = bmesh.new()
-    uv_layer = bm.loops.layers.uv.new("UVMap")
-
-    # 1. Smooth Halo Torus Ring (UV V in [0.02, 0.74])
-    torus_rings = []
-    torus_grads = {}
-    for i in range(n_maj):
-        theta = 2.0 * math.pi * i / n_maj
-        ct, st = math.cos(theta), math.sin(theta)
-        # Centerline point in local ring frame (theta=0 is +X, pi/2 is +Y rear, -pi/2 is -Y front)
-        p_loc = Vector((rx_maj * ct, ry_maj * st, 0.0))
-        rad_dir = Vector((ct, st, 0.0)).normalized()
-        up_dir = Vector((0.0, 0.0, 1.0))
-
-        # Smooth lavender <-> aqua gradient around the halo ring
-        grad_t = 0.5 + 0.5 * math.sin(theta - 0.6)
-        ring = []
-        for j in range(n_min):
-            phi = 2.0 * math.pi * j / n_min
-            cp, sp = math.cos(phi), math.sin(phi)
-            off = rad_dir * (r_hor * cp) + up_dir * (r_ver * sp)
-            w_pt = halo_center + rot_m @ (p_loc + off)
-            v = bm.verts.new(w_pt)
-            ring.append(v)
-            torus_grads[v] = grad_t
-        torus_rings.append(ring)
-
-    for i in range(n_maj):
-        inext = (i + 1) % n_maj
-        u0 = 0.02 + 0.96 * (i / n_maj)
-        u1 = 0.02 + 0.96 * ((i + 1) / n_maj)
-        for j in range(n_min):
-            jnext = (j + 1) % n_min
-            v0 = 0.02 + 0.72 * (j / n_min)
-            v1 = 0.02 + 0.72 * ((j + 1) / n_min)
-            f = bm.faces.new((
-                torus_rings[i][j],
-                torus_rings[inext][j],
-                torus_rings[inext][jnext],
-                torus_rings[i][jnext],
-            ))
-            f.smooth = True
-            for loop, uv in zip(f.loops, ((u0, v0), (u1, v0), (u1, v1), (u0, v1))):
-                loop[uv_layer].uv = uv
-
-    # 2. Thin Curved Anchor Stalk (UV V in [0.78, 0.98], disjoint from torus!)
-    # Connects rear halo centerline (embedded inside torus tube) down 5mm inside mane crest
-    rear_halo_center = halo_center + rot_m @ Vector((0.0, ry_maj, 0.0))
-    p_bot = Vector((0.0, -0.220, anchor_crest_top_z - 0.005))  # 5mm inside crown mane crest
-    p_top = Vector((0.0, rear_halo_center.y, rear_halo_center.z - 0.001))  # centered inside rear halo tube
-    p_c1 = Vector((0.0, -0.212, p_bot.z + 0.030))
-    p_c2 = Vector((0.0, rear_halo_center.y - 0.008, p_top.z - 0.026))
-
-    n_srings = 10
-    s_segs = 10
-    stalk_pts = [_cubic_bezier(p_bot, p_c1, p_c2, p_top, k / (n_srings - 1)) for k in range(n_srings)]
-    s_frames = _eval_frames(stalk_pts)
-    s_rings = []
-    for k, (pt, (_tan, right, up)) in enumerate(zip(stalk_pts, s_frames)):
-        tk = k / (n_srings - 1)
-        # Delicate slender nebula tether (5.5mm waist, 7.2mm root/top)
-        rad = 0.0072 - 0.0017 * math.sin(tk * math.pi)
-        ring = []
-        for j in range(s_segs):
-            ang = 2.0 * math.pi * j / s_segs
-            v = bm.verts.new(pt + (right * math.cos(ang) + up * math.sin(ang)) * rad)
-            ring.append(v)
-            torus_grads[v] = 0.12 + 0.38 * tk  # aqua-cyan at mane crest -> pastel lavender at halo
-        s_rings.append(ring)
-
-    cap_bot = bm.verts.new(p_bot - Vector((0.0, 0.0, 0.003)))
-    cap_top = bm.verts.new(p_top + Vector((0.0, 0.0, 0.003)))
-    torus_grads[cap_bot] = 0.15
-    torus_grads[cap_top] = 0.50
-
-    sv0, sv1 = 0.80, 0.96
-    for k in range(n_srings - 1):
-        va = sv0 + (sv1 - sv0) * (k / (n_srings - 1))
-        vb = sv0 + (sv1 - sv0) * ((k + 1) / (n_srings - 1))
-        for j in range(s_segs):
-            jn = (j + 1) % s_segs
-            u0 = 0.02 + 0.96 * (j / s_segs)
-            u1 = 0.02 + 0.96 * ((j + 1) / s_segs)
-            f = bm.faces.new((s_rings[k][j], s_rings[k][jn], s_rings[k + 1][jn], s_rings[k + 1][j]))
-            f.smooth = True
-            for loop, uv in zip(f.loops, ((u0, va), (u1, va), (u1, vb), (u0, vb))):
-                loop[uv_layer].uv = uv
-
-    for j in range(s_segs):
-        jn = (j + 1) % s_segs
-        u0 = 0.02 + 0.96 * (j / s_segs)
-        u1 = 0.02 + 0.96 * ((j + 1) / s_segs)
-        um = 0.5 * (u0 + u1)
-        fb = bm.faces.new((cap_bot, s_rings[0][jn], s_rings[0][j]))
-        fb.smooth = True
-        for loop, uv in zip(fb.loops, ((um, 0.775), (u1, sv0), (u0, sv0))):
-            loop[uv_layer].uv = uv
-        ft = bm.faces.new((cap_top, s_rings[-1][j], s_rings[-1][jn]))
-        ft.smooth = True
-        for loop, uv in zip(ft.loops, ((um, 0.985), (u0, sv1), (u1, sv1))):
-            loop[uv_layer].uv = uv
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.verts.index_update()
-    grad_list = [float(torus_grads.get(v, 0.5)) for v in bm.verts]
-
-    me = bpy.data.meshes.new("NebulaHalo")
-    bm.to_mesh(me)
-    bm.free()
-    me.update()
-
-    ob = bpy.data.objects.new("NebulaHalo", me)
-    if pig_col is not None:
-        pig_col.objects.link(ob)
-    ob["_grad_list"] = grad_list
-    ob["_prop_kind"] = "halo"
-    return ob
+    return mane_obs
 
 
 # ---------------------------------------------------------------------------
@@ -817,20 +672,6 @@ def build_lookdev_material(ob):
                            mane_col_1, pc.srgb_to_linear("#FFFFFF"), loc=(400, -1440))
 
     # -----------------------------------------------------------------------
-    # 7. 3D Nebula Halo Ring & Anchor Stalk (Iridescent Lavender-Aqua Pearl)
-    # -----------------------------------------------------------------------
-    ramp_halo = _make_ramp(nodes, [
-        (0.00, "#94F5FF"),  # Soft glowing aqua-cyan
-        (0.30, "#C7A6FF"),  # Luminous pastel lavender
-        (0.62, "#EBC4FF"),  # Pearlescent lilac-pink
-        (0.85, "#B6B8FF"),  # Periwinkle-lavender
-        (1.00, "#A6F4FF"),  # Pastel aqua shimmer
-    ], loc=(-180, -1820), interp="B_SPLINE")
-    links.new(att_pd.outputs["Alpha"], ramp_halo.inputs["Fac"])
-    halo_col = pc.mix_rgba(nodes, links, pc.mul_math(nodes, links, mane_sheen, 0.30, loc=(60, -1820)),
-                           ramp_halo.outputs["Color"], pc.srgb_to_linear("#F6F0FF"), loc=(260, -1820))
-
-    # -----------------------------------------------------------------------
     # Composite All Regions Cleanly via Disjoint Mask Chain
     # -----------------------------------------------------------------------
     col = body_col_final
@@ -839,7 +680,6 @@ def build_lookdev_material(ob):
     col = pc.mix_rgba(nodes, links, att_im.outputs["Alpha"], col, tail_col, loc=(1140, 220))
     col = pc.mix_rgba(nodes, links, sep_pd.outputs["Red"], col, eye_col, loc=(1220, 120))
     col = pc.mix_rgba(nodes, links, sep_pd.outputs["Green"], col, mane_col, loc=(1300, 40))
-    col = pc.mix_rgba(nodes, links, sep_pd.outputs["Blue"], col, halo_col, loc=(1360, -40))
     links.new(col, bsdf.inputs["Base Color"])
 
     rgh = body_rgh_final
@@ -848,7 +688,6 @@ def build_lookdev_material(ob):
     rgh = _mix_float(nodes, links, att_im.outputs["Alpha"], rgh, 0.19, loc=(1100, -240))
     rgh = _mix_float(nodes, links, sep_pd.outputs["Red"], rgh, 0.04, loc=(1180, -240))
     rgh = _mix_float(nodes, links, sep_pd.outputs["Green"], rgh, 0.21, loc=(1260, -240))
-    rgh = _mix_float(nodes, links, sep_pd.outputs["Blue"], rgh, 0.15, loc=(1340, -240))
     links.new(rgh, bsdf.inputs["Roughness"])
 
     met = body_met_final
@@ -857,7 +696,6 @@ def build_lookdev_material(ob):
     met = _mix_float(nodes, links, att_im.outputs["Alpha"], met, 0.22, loc=(1100, -420))
     met = _mix_float(nodes, links, sep_pd.outputs["Red"], met, 0.02, loc=(1180, -420))
     met = _mix_float(nodes, links, sep_pd.outputs["Green"], met, 0.24, loc=(1260, -420))
-    met = _mix_float(nodes, links, sep_pd.outputs["Blue"], met, 0.34, loc=(1340, -420))
     links.new(met, bsdf.inputs["Metallic"])
 
     # Subtle Normal / Bump (silky wave-flow on mane + micro pearl polish on body)
@@ -871,9 +709,8 @@ def build_lookdev_material(ob):
                         pc.mul_math(nodes, links, micro_n.outputs["Fac"], 0.15, loc=(960, -680)),
                         mane_wave_n.outputs["Fac"], loc=(1120, -660))
     bump_str = _mix_float(nodes, links, sep_pd.outputs["Green"], 0.015, 0.075, loc=(1120, -760))
-    # Keep eyes and halo mirror-smooth (0 bump)
-    bump_str = _mix_float(nodes, links, pc.max_math(nodes, links, sep_pd.outputs["Red"], sep_pd.outputs["Blue"], loc=(1120, -840)),
-                          bump_str, 0.0, loc=(1260, -760))
+    # Keep eyes mirror-smooth (0 bump)
+    bump_str = _mix_float(nodes, links, sep_pd.outputs["Red"], bump_str, 0.0, loc=(1260, -760))
     bump = nodes.new("ShaderNodeBump")
     bump.location = (1320, -640)
     bump.inputs["Distance"].default_value = 0.008
@@ -907,10 +744,9 @@ def main():
     base_vert_count = len(ob.data.vertices)
     base_poly_count = len(ob.data.polygons)
 
-    # 2. Sculpt 3D Nebula Mane + 3D Nebula Halo Ring (with thin crown-mane anchor stalk)
-    mane_obs, anchor_crest_top_z = build_nebula_mane(body_bvh, pig_col)
-    halo_ob = build_nebula_halo(anchor_crest_top_z, pig_col)
-    prop_obs = mane_obs + [halo_ob]
+    # 2. Sculpt 3D Nebula Mane (halo ring & stalk removed per user request)
+    mane_obs = build_nebula_mane(body_bvh, pig_col)
+    prop_obs = list(mane_obs)
 
     # 3. Rig Props cleanly (0 Root weight!)
     mane_bones = pc.TORSO_BONES | {"Head"}
@@ -925,7 +761,6 @@ def main():
             max_inf=4,
             fallback_bone="Head",
         )
-    pc.assign_rigid_bone_weights(halo_ob, "Head")
 
     # Paint per-part IslandMask & PropData BEFORE joining so Blender preserves exact mapping
     paint_base_mask_attributes(ob, parts)
