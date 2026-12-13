@@ -8,8 +8,19 @@
 - **`assets/ui/t_ui_piggy_collection.png` (`1024x518`):**
   - Roblox Asset ID: **`rbxassetid://120004817657147`**
   - ล้างข้อความ placeholder (`-- / --`, `No. ---`, `Name:`, `Equip` ฯลฯ) ออกจากภาพต้นแบบ โดยคงกรอบไม้, ป้ายหัว `PIGGY COLLECTION`, แถบหีบ Milestone 25%–100%, ช่อง Search/Sort, ตู้กระจกโชว์หมู, และปุ่มปิด `X` ไว้อย่างคมชัด
+- **`assets/ui/t_ui_collection_milestones.png` (`328x36`):**
+  - Roblox Asset ID: **`rbxassetid://70537737416448`**
+  - ชั้นไอคอนหีบ Milestone `25%`, `50%`, `75%`, `100%` แบบพื้นหลังโปร่งใสสำหรับวางซ้อนเหนือแถบเกจสีทอง (`ZIndex = 25`)
 
-## 3. สรุปการแก้ไข UI (`StarterPlayer.StarterPlayerScripts.UI.GameHUD` → `openPigdex`)
+## 3. สรุปการแก้ไข UI (`StarterPlayer.StarterPlayerScripts.UI.GameHUD`, `PigMarketUI`, `RewardsAndAdminUI`)
+1. **แถบความคืบหน้า & Milestone Overlay (`GameHUD`):**
+   - วาง `MilestoneChestsOverlay` (`rbxassetid://70537737416448`) ที่ `ZIndex = 25` เหนือแถบเกจสีทอง (`ZIndex = 23`) พร้อมไล่สี `UIGradient` ให้แถบสีทองไหลลอดใต้หีบได้อย่างสวยงาม
+2. **จัดลำดับแท็บระดับตามภาพต้นแบบ (`ALL` → `COMMON` → `UNCOMMON` → `RARE` → `EPIC` → `LEGEND` → `SPECIAL` → `SECRET` → `LIMITED`):**
+   - ตั้งค่า `tabLay.SortOrder = Enum.SortOrder.LayoutOrder` และ `tb.LayoutOrder = tabIdx` เพื่อไม่ให้เรียงตามตัวอักษร พร้อมป้าย `RARITY (n)` และ `UIGradient` ตามรูปที่ 2
+3. **ทำให้ฉากหลังสีเทาดำของทุก GUI โปร่งใสทั้งหมด (`BackgroundTransparency = 1`):**
+   - `GameHUD`: `modalBackdrop`, `pigColBackdrop`, `robuxBackdrop`
+   - `RewardsAndAdminUI`: `rewBackdrop`, `mailBackdrop`
+   - `PigMarketUI`: `backdrop`
 เมื่อกดปุ่ม **`สมุดหมู`** (`navButtons.Pigdex`) จะเปิดหน้าต่าง **`PiggyCollectionFrame`** แสดงข้อมูลจริงครบทุกส่วน:
 1. **แถบความคืบหน้า & Milestone:**
    - แสดง `COLLECTION: X / Y UNLOCKED (Z%)` พร้อมแถบพลังสีทอง และปุ่มรับรางวัล Milestone (`🎁 Claim Milestone Reward`) เชื่อมต่อ `PigdexQuery:InvokeServer("ClaimMilestone", ...)`
