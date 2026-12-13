@@ -1,0 +1,32 @@
+# Hand-off Log — Factory Processing Balance, Limited Block & Pig Storage Expansion (5→30) — 2026-12-13
+
+## 1. Roblox Studio & TeamCreate Status
+- **Place ID:** `117448148254928` (`[BETA TEST] Raise a Piggy!`)
+- **TeamCreate Saved Version:** **572**
+
+## 2. สรุปการตรวจสอบราคาแปรรูปหมู & การบล็อกระดับ `Limited`
+- **สูตรคำนวณแปรรูป (`computeFactoryPayout` ใน `FarmUpgradeAndFactoryService`):**
+  `base * 1.25 * rarityMult * weightMult * (1 + factoryBonusPct/100)`
+- **ราคาอ้างอิงตามระดับ (ที่น้ำหนักเป้าหมาย & โรงงาน Lv.1):**
+  - `Common` (`P001`, `P003`–`P006`, base `200–300`, `×1.00`): **250 – 375 เหรียญ**
+  - `Uncommon` (`P002`, `P007`–`P010`, base `450–550`, `×1.35`): **759 – 928 เหรียญ**
+  - `Rare` (`P011`–`P014`, base `1,200–1,600`, `×1.85`): **2,775 – 3,700 เหรียญ**
+  - `Epic` (`P015`–`P018`, base `3,500–4,500`, `×2.60`): **11,375 – 14,625 เหรียญ**
+  - `Legendary` (`P019`, `P020`, `P022`, base `8,000–10,000`, `×3.80`): **38,000 – 47,500 เหรียญ**
+  - `Special` (`P021`, เดิมตกหล่นไม่มีใน `PigPrices` ทำให้ได้แค่ `5,520` ต่ำกว่า Epic!): **เพิ่ม `P021 = 18,000` (`×4.60`) → 103,500 เหรียญ** (สูงกว่า Legendary อย่างเหมาะสม)
+  - `Limited` (`P023`, `P025`, `P030`): **บล็อกไม่ให้นำไปแปรรูปแล้ว** ทั้งฝั่ง List และฝั่ง Process (`LimitedNotAllowed`)
+
+## 3. ระบบจำกัดคลังเก็บหมู (เริ่มต้น 5 ตัว → ขยายได้ถึง 30 ตัวด้วยเหรียญปกติ)
+- **`ReplicatedStorage.Shared.Config.PigEconomyConfig` (`StorageUpgrades`):**
+  - Lv.1: `5` ตัว (`0` เหรียญ)
+  - Lv.2: `10` ตัว (`2,500` เหรียญ)
+  - Lv.3: `15` ตัว (`10,000` เหรียญ)
+  - Lv.4: `20` ตัว (`35,000` เหรียญ)
+  - Lv.5: `25` ตัว (`100,000` เหรียญ)
+  - Lv.6: `30` ตัว (`250,000` เหรียญ)
+- **`ServerScriptService.Data.PigDataStore`:** บันทึก `economy.StorageLevel` (`1..6`, default `1`) และ sync `player:SetAttribute("StorageCapacity", cap)`
+- **`ServerScriptService.Services.PigService`:**
+  - `StorePig`: ตรวจสอบจำนวนหมูในคลังไม่ให้เกิน `StorageCapacity` (คืน `"StorageFull"` เมื่อเต็ม)
+  - `PigStorageAction`: `"List"` ส่งข้อมูล `StorageCapacity`, `NextStorageCost`, `NextStorageCapacity`, `MaxStorageCapacity` และเพิ่ม action `"ExpandStorage"` ตัดเหรียญผ่าน `EconomyService.RemoveCoins`
+- **`StarterPlayer.StarterPlayerScripts.UI.GameHUD`:** แสดงจำนวน `คลังเก็บหมู (X/Y)` บนแท็บและกล่องสรุป พร้อมปุ่ม **ขยายคลัง (+5 ช่อง • ราคา)** ในแท็บคลังเก็บหมู
+- **`ReplicatedStorage.Shared.Config.Localization`:** เพิ่ม key `StorageFull` และ `LimitedNotAllowed` (TH/EN)
