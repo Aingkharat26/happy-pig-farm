@@ -1,5 +1,29 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — แก้ asset ID 5 (ไม่พบ) ตอน Publish
+- **อาการ**: กด Alt+P (Publish) แล้วขึ้นปัญหา asset ชื่อ "5" / Resource ID 5 / ประเภทไม่ทราบ / ไม่พบ
+  - Output ของ Studio ขึ้น `Failed to upload TexturePack ... Referenced Asset 5 is NOT found`
+- **ต้นเหตุ**: โมเดลทดสอบเก่า `ServerStorage._P025_Probe` (Sleigh Pig P025 รุ่นแรกที่ import มาจาก package)
+  - SurfaceAppearance 3 อันตั้ง `EmissiveMaskContent = rbxassetid://5` (ค่า placeholder ที่ไม่มีอยู่จริง)
+  - Studio จึงสร้าง TexturePack ไม่ได้และแจ้งปัญหาตอน Publish
+  - ไม่มีสคริปต์ไหนอ้าง `_P025_Probe` และไม่ใช่ตัวหมูที่ใช้ในเกม (ตัวจริงอยู่ที่ `AssetTemplates.Pigs.Limited.LM002` ใช้ emissive `rbxassetid://116418715002378` ปกติดี)
+- **สิ่งที่เปลี่ยน** (Studio, ยังไม่ publish)
+  - `ServerStorage._P025_Probe.P025_FX_Rings.SurfaceAppearance.EmissiveMaskContent`: `rbxassetid://5` → ว่าง
+  - `ServerStorage._P025_Probe.P025_PigForm.SurfaceAppearance.EmissiveMaskContent`: `rbxassetid://5` → ว่าง
+  - `ServerStorage._P025_Probe.P025_SleighForm.SurfaceAppearance.EmissiveMaskContent`: `rbxassetid://5` → ว่าง
+  - ไม่ได้ใส่ id ของ LM002 แทน เพราะ texture ของ probe ต่างจากตัวจริง (ColorMap คนละอัน) mask อาจไม่ตรง UV
+- **ตำแหน่งในเกม**: ServerStorage เท่านั้น (ไม่อยู่ใน Workspace, ผู้เล่นไม่เห็น)
+- **asset ID**: 5 (ไม่มีอยู่จริง) — ตัวจริงของ P025 = 116418715002378
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.AssetId5Fix_2026-12-14` → `<ชื่อ>_SurfaceAppearance_orig` 3 อัน
+  - ค่าเดิมเก็บใน attribute `OldEmissiveMaskContent = "rbxassetid://5"` และ `OriginalPath`
+  - ตัว property ใน backup ถูกล้างด้วย ไม่งั้น Publish จะเจอ id 5 จาก backup อีก
+- **สิ่งที่ทดสอบแล้ว**
+  - สแกน property asset ทุกตัว (Image/Texture/MeshId/SoundId/AnimationId/SurfaceAppearance maps/Sky/Shirt/Pants/Font ฯลฯ) ของ 315,002 instance + attribute: ก่อนแก้เจอ 3 จุด หลังแก้ 0 จุด
+  - grep สคริปต์ทั้งหมดหา `rbxassetid://5`, `id=5`, `LoadAsset(5)`, `Id = 5`: เจอแค่ `RewardsConfig` `[5] = { Id = 5 ... }` ซึ่งเป็นลำดับรางวัล ไม่ใช่ asset
+- **สิ่งที่ค้าง**: owner กด Alt+P อีกครั้งเพื่อยืนยันว่ารายการ "5" หายแล้ว
+  - ถ้าไม่ต้องใช้แล้ว ลบ `ServerStorage._P025_Probe` ทิ้งได้ (ไม่มีสคริปต์อ้างถึง)
+- **วิธีทำต่อ / ย้อนกลับ**: ถ้าจะคืนค่าเดิม ให้ใส่ค่า attribute `OldEmissiveMaskContent` ของ backup กลับเข้า property ตาม `OriginalPath` (แต่จะกลับมาเจอปัญหาตอน Publish)
+
 ## 2026-12-15 — หน้า "น้องหมู" และ "กระเป๋า" ใหญ่เกินจอมือถือ (Studio TeamCreate v651, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "หน้า น้องหมูในโทรสับมันใหญ่เกินทำให้เห็นได้ไม่ครบ กระเป๋าด้วยใหญ่เกินไป")
   - **ต้นเหตุ**: หน้าต่างกลาง (Modal) ที่ใช้ร่วมกันตั้งขนาดเป็น 92%x84% ของจอ แต่การ์ดข้างในออกแบบมาสำหรับจอ PC
