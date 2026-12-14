@@ -61,3 +61,11 @@
 - **Playtest Verification:**
   - 1st `Redeem("Pig_P025")` succeeded (`GrantedPig`), 2nd `Redeem("Pig_P025")` rejected (`AlreadyRedeemed`), `GetState.RedeemedItems.Pig_P025 == true`.
   - Visually verified disabled `แลกแล้ว` state in `CandyCaneExchangeShopGui` with 0 Lua errors.
+
+---
+
+## Follow-up: Removed `CommunityQuestBoard` ("VILLAGE QUESTS / Community notice board")
+- **TeamCreate Saved Version:** **631** (`placeId: 117448148254928`)
+- **Changes Made:**
+  - `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza`: Deleted `CommunityQuestBoard` and 2 `NoticeBoardPost` parts (`3` parts removed).
+  - `ServerScriptService.Services.NPCService`: Removed `CommunityQuestBoard` and `NoticeBoardPost` generation from `NPCService.Build(plaza)` so it is not recreated.
