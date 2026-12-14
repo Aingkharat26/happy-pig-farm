@@ -28,3 +28,17 @@
 ## QA / Playtest Verification
 - Verified `ItemRegistry` breakdown in Client Playtest: `Food/Food=11`, `Medicine/Medicine=11`, `Prank/Prank=1`, `Boost/Boost=1`.
 - Opened `กระเป๋าของฉัน` (`Bag`) in Playtest: confirmed all 5 tabs (`ทั้งหมด (27)`, `อาหาร (5)`, `ยา (14)`, `แกล้งเพื่อน (8)`, `วัตถุดิบ (83)`) display accurate counts with 0 Lua errors.
+
+---
+
+## Follow-up: Complete Removal of `I001` (Basic Pig Feed / อาหารหมูพื้นฐาน)
+- **TeamCreate Saved Version:** **610** (`placeId: 117448148254928`)
+- **Changes Made:**
+  - `ReplicatedStorage.Shared.Config.ItemRegistry`: Removed `I001` completely.
+  - `ServerScriptService.Data.PigDataStore`: `economy.Items` automatically drops `I001` on load for all players (`EconomyItems[itemId] == nil`), and reset `economy.LooseFeed = 0` (removed `EconomyItems.I001.Units` dependency).
+  - `ServerScriptService.Services.EconomyService`: Guarded `ConsumeFeed` and set `GrantFeed` developer action to return `false, "Removed"`.
+  - `ReplicatedStorage.Shared.Config.PigCareConfig`: Removed `LegacyItemIds = {"I001"}` from `RiceBran`.
+  - `ReplicatedStorage.Shared.Config.AdventureConfig`: Replaced Stage 1 `DropItemId = "I001"` with `"I016"` (Rice Bran / รำข้าว).
+  - `ReplicatedStorage.Shared.Config.RewardsConfig`: Replaced `I001` in `WELCOME` redeem code and 5-minute Playtime reward with `I016` (Rice Bran / รำข้าว).
+  - `StarterPlayer.StarterPlayerScripts.UI.GameHUD`, `PigMarketUI`, `RewardsAndAdminUI`: Removed all `I001` references and `LooseFeed` display.
+- **Playtest Verification:** Confirmed `ItemRegistry.I001 == nil`, `snap.Items.I001 == nil`, `LooseFeed == 0`, 0 Lua errors.
