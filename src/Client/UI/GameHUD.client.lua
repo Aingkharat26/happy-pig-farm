@@ -5186,7 +5186,7 @@ local function openInventory()
     fitText(shopJump, 12, 16)
     shopJump.Activated:Connect(function()
         closeModal()
-        if rSocial then pcall(function() rSocial:InvokeServer("TeleportPlaza") end) end
+        if rSocial then pcall(function() rSocial:InvokeServer("TeleportFoodShop") end) end
     end)
 
     -- 2. Segmented Category Tabs (Fixed SortOrder = LayoutOrder!)
@@ -5546,7 +5546,7 @@ local function openInventory()
                 actBtn.Text = if isEn then "Buy at Shop" else "ซื้อที่ร้านลิลี่"
                 actBtn.Activated:Connect(function()
                     closeModal()
-                    if rSocial then pcall(function() rSocial:InvokeServer("TeleportPlaza") end) end
+                    if rSocial then pcall(function() rSocial:InvokeServer("TeleportFoodShop") end) end
                 end)
             end
         elseif bagSelectedId == "I002" then
