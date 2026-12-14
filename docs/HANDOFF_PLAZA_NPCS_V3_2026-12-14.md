@@ -1,41 +1,32 @@
-# Hand-off Log — Plaza Chibi NPCs v3 (1/6: Lily Complete) (2026-12-14)
+# Hand-off Log — Plaza R15 Roblox Avatar NPCs (2026-12-14)
 
 ## 1. Roblox Studio & Repo Status
 - **Place**: `[BETA TEST] Raise a Piggy!` (Place ID: `117448148254928`, Universe ID: `10780225925`)
 - **Branch**: `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
-- **Blender**: `5.3.0` (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`, RTX 5060 Ti OPTIX)
+- **NPC Container**: `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.VillageNPCs`
 
 ---
 
-## 2. Concept Art Sheets Generated (`assets/characters/concepts/`)
-- `assets/characters/plaza_npcs_map_concept.jpg` — Plaza overview map with all 6 NPCs & pigs
-- `assets/characters/concepts/01_Lily_Turnaround.jpg`
-- `assets/characters/concepts/02_Pippa_Turnaround.jpg`
-- `assets/characters/concepts/03_MayorHogwood_Turnaround.jpg`
-- `assets/characters/concepts/04_MrCelebration_Turnaround.jpg`
-- `assets/characters/concepts/05_FarmerBen_Turnaround.jpg`
+## 2. Summary of Changes
+Generated 5 brand-new stylized **Roblox R15 Avatar NPCs** (`pipelineName="npc"`, `dynamicHead=true`) via Roblox Studio's native `generate_avatar` pipeline, positioned them cleanly **behind their respective Plaza stalls**, transferred all `ProximityPrompt` / `BillboardGui` / custom attributes from the old NPCs, anchored `HumanoidRootPart`, and removed the old duplicate models. (`MerryTheElf` was left untouched per user instruction.)
+
+| NPC Name (`VillageNPCs`) | Role / Stall | Roblox Asset ID | Position `(X, Y, Z)` | Preview |
+|---|---|---|---|---|
+| `Lily` | Food & Item Shop (behind `VillageMarket`) | `rbxassetid://87038420692164` | `(14.58, 6.50, -9.73)` | `assets/characters/plaza_previews/01_Lily_BehindStall.jpg` |
+| `PigShop` (`Pippa`) | Pig Shop (behind `BakeryBooth`) | `rbxassetid://97577637607945` | `(-35.29, 6.51, 35.80)` | `assets/characters/plaza_previews/02_Pippa_BehindStall.jpg` |
+| `MayorHogwood` | Village Mayor (behind `SupplyBooth`) | `rbxassetid://81044859784773` | `(-35.29, 6.50, -9.73)` | `assets/characters/plaza_previews/03_MayorHogwood_BehindStall.jpg` |
+| `MrCelebration` | Festival Host (behind `FestivalBooth`) | `rbxassetid://95247048550683` | `(15.91, 6.50, 37.01)` | `assets/characters/plaza_previews/04_MrCelebration_BehindStall.jpg` |
+| `FarmerBen` | Guide / Tutorial (`PlazaSpawn`) | `rbxassetid://94888170672797` | `(-18.50, 6.50, 25.50)` | `assets/characters/plaza_previews/05_FarmerBen.jpg` |
 
 ---
 
-## 3. Completed 3D Character: **Lily** (`Lily_v3` — Food & Item Shopkeeper)
-- **Local Binaries (gitignored)**:
-  - `assets/characters/Lily_v3/Lily.blend` (`3,177,118` B, 15 packed PBR textures)
-  - `assets/characters/Lily_v3/Lily.glb` (`3,746,668` B, `COLOR_0: ABSENT`, 15 embedded textures, skinning + 3 animations)
-- **Synced Repo Files (`assets/characters/Lily_v3/`)**:
-  - `scripts/build_lily.py`
-  - `textures/` (15 PBR PNGs)
-  - `renders/Lily_Turnaround.png`, `renders/Lily_Hands5Fingers.png`, `renders/Lily_AnimPreview.png`
-- **Geometry & Rig Metrics**:
-  - Height: `1.214 m` (`Z = 0.0000`), Total: `35,236` tris across 10 meshes (max mesh `Lily_Hair`: `10,308` tris `< 20,000` Roblox limit).
-  - Armature: `47` bones (`46` deform bones exported to `.glb`), **20 dedicated finger bones** (5 L + 5 R × 2 segments), QUATERNION rotations, 0 scale keys.
-  - Animations (30 FPS Slotted Actions + muted NLA): `Idle` (60f), `Wave` (48f), `HappyBounce` (48f).
-- **QA & Visual Audit (`qa-verifier`: PASS)**:
-  - `qa_check.py --profile game`: `pass: true`, `0` errors (`unweighted_verts=0`, `verts_over_4_influences=0`, `zfighting=0`, `floating=0`).
-  - `qa_check.py --profile roblox`: `pass: true`, `0` errors (`boundary_edges=0`, `ngons=0`).
-  - `.glb` round-trip verified: 10 meshes, 46 deform bones, 20 finger bones, 3 actions, 15 images.
+## 3. Cleanup & Verification
+- Removed earlier Blender procedural `assets/characters/Lily_v3/` per user request.
+- Verified all 5 new R15 NPCs are parented under `CommunityPlaza.VillageNPCs` with their original names so `NPCConfig`, `PigService`, and `NPCInteractionController` remain wired.
+- Captured in-Studio visual verification screenshots for all 5 NPCs under `assets/characters/plaza_previews/`.
 
 ---
 
 ## 4. Pending Next Steps
-- Awaiting user review of **Lily** (`Lily_v3`).
-- Next characters queued one-by-one on approval: **Pippa** (P1), **Mayor Hogwood** (P2), **Mr. Celebration** (P2), **Farmer Ben** (P3), **Merry the Elf** (P3).
+- Press **Save / Publish to Roblox** (`Alt + P`) in Roblox Studio to save the updated Plaza NPCs to the cloud place.
+- Push branch `DrNeet-DEV` via **Fork**.
