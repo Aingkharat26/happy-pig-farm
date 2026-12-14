@@ -98,6 +98,9 @@ local function validateRarity(rarityInput: any, label: string): string
 		warn(("[BreedingLogic] %s ไม่ใช่ string (%s) -> fallback เป็น '%s'"):format(label, typeof(rarityInput), DEFAULT_RARITY))
 		return DEFAULT_RARITY
 	end
+	if rarityInput == "Legendary" then
+		rarityInput = "Legend" -- PigBreedRegistry ใช้ "Legendary" ส่วนตารางนี้ใช้ "Legend"
+	end
 	if rarityInput == "Limited" then
 		warn(("[BreedingLogic] %s เป็น 'Limited' ซึ่งห้ามใช้ในระบบสุ่มผสมพันธุ์ -> fallback เป็น '%s'"):format(label, DEFAULT_RARITY))
 		return DEFAULT_RARITY
@@ -126,7 +129,9 @@ local function validatePotionLevel(levelInput: any): number
 end
 
 -- คำนวณตัวคูณโชคและตารางน้ำหนักสุ่มใหม่ตามสูตร 5 ขั้นตอน
-local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLevel: any, hasLuckyPass: any): ({ [string]: number }, number)
+-- availableTiers (ไม่บังคับ): set ของระดับที่มีหมูให้สุ่มจริง เช่น { Common = true, ..., Special = true }
+-- ระดับที่ไม่อยู่ใน set (เช่น Secret ที่ยังไม่มีหมู) จะได้น้ำหนัก 0 และไม่ถูกนับในเปอร์เซ็นต์
+local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLevel: any, hasLuckyPass: any, availableTiers: any): ({ [string]: number }, number, number)
 	local p1 = validateRarity(parent1Rarity, "parent1Rarity")
 	local p2 = validateRarity(parent2Rarity, "parent2Rarity")
 	local pLevel = validatePotionLevel(potionLevel)
@@ -154,11 +159,14 @@ local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLeve
 	for _, rarityName in ipairs(RARITY_ORDER) do
 		local baseW = BASE_WEIGHTS[rarityName]
 		local finalW = if BOOSTED_RARITIES[rarityName] then (baseW * luckMultiplier) else baseW
+		if type(availableTiers) == "table" and availableTiers[rarityName] ~= true and rarityName ~= DEFAULT_RARITY then
+			finalW = 0
+		end
 		weights[rarityName] = finalW
 		totalWeight += finalW
 	end
 
-	return weights, totalWeight
+	return weights, totalWeight, luckMultiplier
 end
 
 -- ============================================================================
@@ -170,16 +178,17 @@ function BreedingLogic.RollPigRarity(
 	parent1Rarity: string,
 	parent2Rarity: string,
 	potionLevel: number?,
-	hasLuckyPass: boolean?
+	hasLuckyPass: boolean?,
+	availableTiers: { [string]: boolean }?
 ): string
-	local weights, totalWeight = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass)
+	local weights, totalWeight = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass, availableTiers)
 
 	-- ขั้นที่ 6: Weighted Random สุ่มหาระดับลูกหมู 1 ตัว
 	local roll = rng:NextNumber() * totalWeight
 	local cumulative = 0
 	for _, rarityName in ipairs(RARITY_ORDER) do
 		cumulative += weights[rarityName]
-		if roll <= cumulative then
+		if weights[rarityName] > 0 and roll <= cumulative then
 			return rarityName
 		end
 	end
@@ -192,9 +201,10 @@ function BreedingLogic.GetChances(
 	parent1Rarity: string,
 	parent2Rarity: string,
 	potionLevel: number?,
-	hasLuckyPass: boolean?
-): { [string]: number }
-	local weights, totalWeight = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass)
+	hasLuckyPass: boolean?,
+	availableTiers: { [string]: boolean }?
+): ({ [string]: number }, number)
+	local weights, totalWeight, luckMultiplier = computeWeights(parent1Rarity, parent2Rarity, potionLevel or 0, hasLuckyPass, availableTiers)
 	local chances: { [string]: number } = {}
 
 	for _, rarityName in ipairs(RARITY_ORDER) do
@@ -203,7 +213,7 @@ function BreedingLogic.GetChances(
 		chances[rarityName] = math.floor(pct * 100 + 0.5) / 100
 	end
 
-	return chances
+	return chances, luckMultiplier
 end
 
 -- 3) คืนค่าข้อมูลน้ำยายีน (Name, LuckPercentText, Description) สำหรับแสดงใน Shop และ Tooltip
@@ -216,5 +226,48 @@ function BreedingLogic.GetPotionInfo(potionLevel: number?): { Name: string, Luck
 		Description = info.Description,
 	}
 end
+
+-- 4) แปลงชื่อระดับระหว่าง PigBreedRegistry ("Legendary") กับตารางนี้ ("Legend")
+function BreedingLogic.ToLogicRarity(registryRarity: string?): string
+	if registryRarity == "Legendary" then
+		return "Legend"
+	end
+	return registryRarity or DEFAULT_RARITY
+end
+
+function BreedingLogic.ToRegistryRarity(logicRarity: string?): string
+	if logicRarity == "Legend" then
+		return "Legendary"
+	end
+	return logicRarity or DEFAULT_RARITY
+end
+
+-- 5) set ของระดับที่มีหมูผสมได้จริงใน PigBreedRegistry (ไม่รวม Limited) — ใช้ร่วมกันทั้ง Server และ UI ให้ตัวเลขตรงกัน
+function BreedingLogic.IsBreedablePig(breed: any): boolean
+	return type(breed) == "table"
+		and breed.IsProductionEnabled ~= false
+		and breed.IsObtainable ~= false
+		and breed.BreedingEnabled ~= false
+		and type(breed.Rarity) == "string"
+		and breed.Rarity ~= "Limited"
+end
+
+function BreedingLogic.BuildAvailableTiers(registry: any): { [string]: boolean }
+	local tiers: { [string]: boolean } = {}
+	if type(registry) == "table" and type(registry.ById) == "table" then
+		for _, breed in registry.ById do
+			if BreedingLogic.IsBreedablePig(breed) then
+				local logicName = BreedingLogic.ToLogicRarity(breed.Rarity)
+				if BASE_WEIGHTS[logicName] ~= nil then
+					tiers[logicName] = true
+				end
+			end
+		end
+	end
+	tiers[DEFAULT_RARITY] = true
+	return tiers
+end
+
+BreedingLogic.RARITY_ORDER = table.freeze(table.clone(RARITY_ORDER))
 
 return BreedingLogic

@@ -1,5 +1,51 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — ระบบผสมพันธุ์ตามสเปค Gene Score (Studio TeamCreate v634, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน** (owner ส่ง `breeding_and_gene_system_spec.md`)
+  - ระดับลูกหมูมาจาก `BreedingLogic.RollPigRarity` อย่างเดียว ตามสเปค:
+    - base weight: C65 / U24 / R8 / E2.3 / Legend0.5 / Special0.15 / Secret0.05
+    - คะแนนยีนพ่อแม่เฉลี่ย + ขวดยีน +15 / +35 / +70
+    - Luck = 1 + คะแนน/50, Lucky Pass x1.5, เพดาน 10
+  - ได้ระดับแล้วจึงสุ่มสายพันธุ์ในระดับนั้น ไม่รวม Limited
+  - ระดับที่ยังไม่มีหมู (Secret) ได้น้ำหนัก 0 จึงไม่ตกไปเป็นระดับอื่น
+  - **ลบออก:**
+    - โบนัสอีเวนต์ FEST_WINTER_FROST
+    - เครื่องราง I005 (ไม่ถูกหักแล้ว)
+    - โอกาสกลายพันธุ์ 24% / 45% / 70% / 92%
+    - การเลื่อนขั้น
+    - การสืบสายพันธุ์พ่อแม่ 50/50
+  - หน้าผสมพันธุ์แสดง "โชค ×N" และ % ทุกระดับ โดยเรียก `BreedingLogic.GetChances` ด้วยค่าเดียวกับ server
+  - คำอธิบายขวดยีน I010–I012 เปลี่ยนเป็น +15 / +35 / +70 คะแนนยีน
+  - **อัตราก่อน/หลัง (Legendary ต่อตัว):**
+
+    | คู่ | ก่อน | หลัง |
+    | --- | --- | --- |
+    | Common + Common + ยีน Lv.3 | ~50.6% | 1.04% |
+    | Legendary + Common | ~68% | 0.87% |
+
+- **ตำแหน่งในเกม**
+  - `ServerScriptService.Pigs.PigBreedingService` → repo `src/Server/Pigs/PigBreedingService.lua` (ใหม่)
+  - `ReplicatedStorage.Shared.Modules.BreedingLogic` → repo `src/Shared/Modules/BreedingLogic.lua`
+  - `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`: patch อยู่ใน doc
+  - `ReplicatedStorage.Shared.Config.ItemRegistry` (Desc I010–I012)
+  - `StarterPlayerScripts.UI.GameHUD` (desc I010–I012)
+- **asset ID**: ไม่มี
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.BreedingSpec_2026-12-14` (PigBreedingService, BreedingLogic, PigInspectController, ItemRegistry, GameHUD)
+- **สิ่งที่ทดสอบแล้ว**
+  - สุ่ม 10,000 ครั้งต่อกรณีได้ตรงกับ `GetChances`
+  - ตัวอย่างในสเปคได้ค่าตรงทุกตัว
+  - Play mode: เรียก `ResolveOffspring` จริง 3,000 ครั้ง ได้ Legendary 0.93% ไม่มี error
+  - UI โหลดได้
+  - รายละเอียดอยู่ใน `docs/HANDOFF_BREEDING_SPEC_2026-12-14.md`
+- **สิ่งที่ยังค้าง**
+  - ยังไม่ได้กดผสมจริงผ่าน UI (จะได้ไม่แตะเซฟจริง)
+  - ยังไม่มี gamepass Lucky Pass (ใช้ attribute `HasLuckyPass` บน Player)
+  - ยังไม่ publish
+- **วิธีทำต่อ**
+  - ปรับตัวเลขใน BreedingLogic ที่เดียว
+  - เพิ่มหมู Secret แล้วระบบจะสุ่ม Secret ได้เอง
+  - ย้อนกลับด้วย Backups
+
 ## 2026-12-14 — แก้กล่องเปลี่ยนชื่อหมูที่อ่านไม่ออก (Studio TeamCreate v629, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "แก้ตรงเปลี่ยนชื่อหมูด้วยเป็นสีดำอ่านไม่ออกเลย")
   - **สาเหตุ**: ช่องพิมพ์ชื่อมีพื้นกรมท่าเข้ม (38,48,78) แต่ตัวอักษรเป็นน้ำตาลเข้ม จึงมองไม่เห็นชื่อที่พิมพ์ บนมือถือ Journal ยังถูกย่อเหลือประมาณ 0.52 ทำให้กล่องเหลือ 191x87 px และตัวอักษรสูงแค่ 9 px

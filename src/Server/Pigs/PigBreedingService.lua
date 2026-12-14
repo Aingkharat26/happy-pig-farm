@@ -1,0 +1,321 @@
+local Shared=game:GetService("ReplicatedStorage").Shared
+local Http=game:GetService("HttpService")
+local Config=require(Shared.Config.PigBreedingConfig)
+local Market=require(Shared.Config.PigEconomyConfig)
+local Registry=require(Shared.Config.PigBreedRegistry)
+local PigStats=require(Shared.Modules.PigStats)
+local Store=require(script.Parent.Parent.Data.PigDataStore)
+local Economy=require(script.Parent.Parent.Services.EconomyService)
+local TelemetryService=require(script.Parent.Parent.Services.TelemetryService)
+local ItemRegistry=require(Shared.Config.ItemRegistry)
+local BreedingLogic=require(Shared.Modules.BreedingLogic)
+local random=Random.new()
+local Breeding={}
+
+local function finite(value)
+ return type(value)=="number" and value==value and math.abs(value)<math.huge
+end
+
+function Breeding.Available(player)
+ local records,pregnancies=Store.List(player),Store.Pregnancies(player)
+ if not records or not pregnancies then return 0 end
+ local slots=player:GetAttribute("FarmCapacity") or Market.FarmCapacity
+ for _,data in records do
+  if not data.InStorage then slots-=1 end
+ end
+ for _,entry in pregnancies do
+  if entry.Status=="Pregnant" then
+   local mother=records[entry.MotherId]
+   if mother and not mother.InStorage then
+    slots-=entry.Reserved
+   end
+  end
+ end
+ return math.max(0,slots)
+end
+
+function Breeding.ReservedSlotsForMother(player, pigId)
+ local pregnancies=Store.Pregnancies(player)
+ local data=Store.Get(player, pigId)
+ if not pregnancies or not data or not data.PregnancyId then return 0 end
+ local entry=pregnancies[data.PregnancyId]
+ if entry and entry.Status=="Pregnant" and entry.MotherId==pigId then
+  return entry.Reserved or 0
+ end
+ return 0
+end
+
+function Breeding.Reason(data)
+ if not data then return "BreedOwner" end
+ if data.InStorage then return "BreedStorage" end
+ if data.ExpeditionId or data.State=="Expedition" then return "OnExpedition" end
+ local breed=Registry.ById[data.BreedId]
+ if not breed or not breed.IsProductionEnabled or breed.BreedingEnabled==false then return "BreedUnavailable" end
+ if data.PregnancyId then return "BreedReserved" end
+ if (data.BreedingCooldownRemaining or 0)>0 then return "BreedCooldown" end
+ local g=data.GrowthState
+ if not g or g.Stage~="Adult" or not g.IsMature then return "BreedAdult" end
+ if data.Gender~="Male" and data.Gender~="Female" then return "BreedSex" end
+ if (data.Health or 0)<Config.Minimum.Health then return "BreedHealth" end
+ if (data.Hunger or 0)<Config.Minimum.Hunger or (data.Thirst or 0)<Config.Minimum.Thirst
+    or (data.Cleanliness or 0)<Config.Minimum.Cleanliness or (data.Happiness or 0)<Config.Minimum.Happiness then
+  return "BreedCare"
+ end
+ return nil
+end
+
+function Breeding.PairReason(a,b)
+ if a==b then return "BreedSamePig" end
+ local blocked=Breeding.Reason(a) or Breeding.Reason(b)
+ if blocked then return blocked end
+ if a.Gender==b.Gender then return "BreedSex" end
+ return nil
+end
+
+local TIER_ORDER = {"Common","Uncommon","Rare","Epic","Special","Legendary","Secret"}
+
+local function normRarity(r: string): string
+    return if r == "Legend" then "Legendary" else r
+end
+
+-- Auto-build breeding pools from PigBreedRegistry (includes every non-Limited pig automatically)
+local TIER_POOLS: {[string]: {string}} = {}
+for _, tierName in ipairs(TIER_ORDER) do
+    TIER_POOLS[tierName] = {}
+end
+for _, id in ipairs(Registry.OrderedIds) do
+    local breed = Registry.ById[id]
+    local r = if breed and type(breed.Rarity) == "string" then normRarity(breed.Rarity) else ""
+    if breed
+        and breed.IsProductionEnabled ~= false
+        and breed.IsObtainable ~= false
+        and breed.BreedingEnabled ~= false
+        and r ~= "Limited"
+        and TIER_POOLS[r] then
+        table.insert(TIER_POOLS[r], id)
+    end
+end
+
+local function pickPoolForTier(targetTier: string): {string}
+    local direct = TIER_POOLS[targetTier]
+    if direct and #direct > 0 then
+        return direct
+    end
+    local idx = table.find(TIER_ORDER, targetTier) or 2
+    for i = idx, 1, -1 do
+        local p = TIER_POOLS[TIER_ORDER[i]]
+        if p and #p > 0 then
+            return p
+        end
+    end
+    return {"C001"}
+end
+-- Gene Score spec (2026-12-14): offspring rarity comes ONLY from BreedingLogic.RollPigRarity.
+-- Tiers with no breedable pig (e.g. Secret) get weight 0 there, so they are never rolled.
+local AVAILABLE_TIERS = BreedingLogic.BuildAvailableTiers(Registry)
+local function logicRank(registryRarity)
+    return table.find(BreedingLogic.RARITY_ORDER, BreedingLogic.ToLogicRarity(registryRarity)) or 1
+end
+
+-- All outcome inputs are server-owned and resolved only on a committed pregnancy.
+function Breeding.ResolveOffspring(father,mother,geneTier,hasLuckyPass)
+ local entry
+ local breedSource = "Inherited"
+ local recipeId: string? = nil
+ local fBreed = Registry.ById[father.BreedId]
+ local mBreed = Registry.ById[mother.BreedId]
+
+ local secretRecipe = if Config.FindSecretRecipe then Config.FindSecretRecipe(father.BreedId, mother.BreedId, geneTier) else nil
+ if secretRecipe then
+  local rChance = if geneTier and geneTier > 0 then secretRecipe.GeneChance else secretRecipe.BaseChance
+  if random:NextNumber() < rChance then
+   entry = secretRecipe.ResultBreedId
+   recipeId = secretRecipe.Id
+   breedSource = "SecretRecipe"
+  end
+ end
+
+ if not entry then
+  -- Gene Score spec: rarity = weighted roll from both parents' gene scores + potion + Lucky Pass.
+  local fRarity = if fBreed then fBreed.Rarity else "Common"
+  local mRarity = if mBreed then mBreed.Rarity else "Common"
+  local potionLevel = if type(geneTier) == "number" then math.clamp(math.floor(geneTier), 0, 3) else 0
+  local rolled = BreedingLogic.RollPigRarity(
+   BreedingLogic.ToLogicRarity(fRarity), BreedingLogic.ToLogicRarity(mRarity),
+   potionLevel, hasLuckyPass == true, AVAILABLE_TIERS
+  )
+  local tier = BreedingLogic.ToRegistryRarity(rolled)
+  local pool = pickPoolForTier(tier)
+  entry = pool[random:NextInteger(1, #pool)]
+  breedSource = if logicRank(tier) > math.max(logicRank(fRarity), logicRank(mRarity)) then "TierMutation" else "Inherited"
+ end
+
+ if not Registry.ById[entry] then
+  entry = "C001"
+ end
+ local function generation(v) return if finite(v) then math.max(0,math.floor(v)) else 0 end
+ local offspringBreed = Registry.ById[entry]
+ local nextGen = math.max(generation(father.Generation),generation(mother.Generation))+1
+ local childStats, childPotential, genetics = PigStats.InheritFromParents(
+  father, mother, offspringBreed.Rarity, geneTier, nextGen, random
+ )
+ genetics.BreedSource = breedSource
+ if recipeId then
+  genetics.RecipeId = recipeId
+ end
+
+ return {
+  Id=Http:GenerateGUID(false),BreedId=entry,
+  Gender=if offspringBreed and offspringBreed.FixedGender then offspringBreed.FixedGender elseif random:NextNumber()<Config.MaleProbability then "Male" else "Female",
+  Generation=nextGen,
+  Stats=childStats,
+  Potential=childPotential,
+  Genetics=genetics,
+ }
+end
+
+function Breeding.Begin(player,a,b,sequence,geneItemId)
+ if type(sequence)~="number" then return false,"Invalid" end
+ local geneSpec = if type(geneItemId) == "string" and geneItemId ~= "" then ItemRegistry[geneItemId] else nil
+ if type(geneItemId) == "string" and geneItemId ~= "" then
+  if not geneSpec or not geneSpec.GeneTier then return false,"InvalidGene" end
+  if not Economy.HasItem(player, geneItemId, 1) then return false,"NoGeneVial" end
+ end
+ local blocked=Breeding.PairReason(a,b)
+ if blocked then return false,blocked end
+ if Store.Get(player,a.Id)~=a or Store.Get(player,b.Id)~=b then return false,"BreedOwner" end
+ if Breeding.Available(player)<Config.OffspringCount then return false,"FarmFull" end
+ local pregnancies=Store.Pregnancies(player)
+ if not pregnancies then return false,"Unavailable" end
+ return Economy.Transaction(player,sequence,"Breeding", -Config.Fee,function()
+  local father=if a.Gender=="Male" then a else b
+  local mother=if a.Gender=="Female" then a else b
+  local id=Http:GenerateGUID(false)
+  -- Lucky Pass: no game pass exists yet; a future pass only has to set this player attribute.
+  local hasLuckyPass = player:GetAttribute("HasLuckyPass") == true
+  local geneTier = if geneSpec then geneSpec.GeneTier else nil
+  if geneSpec and geneItemId then
+   if not Economy.RemoveItem(player, geneItemId, 1) then
+    return false,"NoGeneVial"
+   end
+  end
+  local outcome=Breeding.ResolveOffspring(father,mother,geneTier,hasLuckyPass)
+  local breed=Registry.ById[outcome.BreedId]
+  if not breed or not breed.IsProductionEnabled then return false,"BreedUnavailable" end
+  local children={outcome}
+  for i=2,Config.OffspringCount do children[i]=Breeding.ResolveOffspring(father,mother,geneTier,hasLuckyPass) end
+  pregnancies[id]={
+   Id=id,Status="Pregnant",MotherId=mother.Id,FatherId=father.Id,
+   MotherBreedId=mother.BreedId,FatherBreedId=father.BreedId,
+   MotherName=mother.Name,FatherName=father.Name,
+   Remaining=Config.Duration,Duration=Config.Duration,Reserved=#children,Children=children,
+   Sequence=sequence,
+  }
+  father.PregnancyId,mother.PregnancyId=id,id
+  return true,id
+ end)
+end
+
+function Breeding.PendingBirth(player,data)
+ local pregnancies=Store.Pregnancies(player)
+ return data.BirthPregnancyId~=nil and pregnancies~=nil and pregnancies[data.BirthPregnancyId]~=nil
+end
+
+function Breeding.Status(player,data)
+ local pregnancies=Store.Pregnancies(player)
+ local row=pregnancies and data.PregnancyId and pregnancies[data.PregnancyId]
+ local isMother=row~=nil and row.MotherId==data.Id and row.Status=="Pregnant"
+ return {
+  Pregnant=isMother,Reserved=data.PregnancyId~=nil,
+  Remaining=if isMother then math.max(0,math.ceil(row.Remaining)) else 0,
+  Duration=if isMother then row.Duration else Config.Duration,
+  FatherName=if isMother then row.FatherName else nil,
+  Cooldown=math.ceil(data.BreedingCooldownRemaining or 0),Reason=Breeding.Reason(data),
+ }
+end
+
+function Breeding.Publish(player,data,model)
+ local s=Breeding.Status(player,data)
+ local attrs={IsPregnant=s.Pregnant,BreedingReserved=s.Reserved,PregnancyRemaining=s.Remaining,
+  PregnancyDuration=s.Duration,PregnancyFather=s.FatherName or "",BreedingCooldown=s.Cooldown,BreedingReason=s.Reason or "BreedEligible"}
+ for k,v in attrs do if model:GetAttribute(k)~=v then model:SetAttribute(k,v) end end
+end
+
+local function grant(player,row,records)
+ local first,second=records[row.FatherId],records[row.MotherId]
+ if not first or not second or first.PregnancyId~=row.Id or second.PregnancyId~=row.Id then return false end
+ local born={}
+ for i,child in row.Children do
+  local breed=Registry.ById[child.BreedId]
+  if not breed or not breed.IsProductionEnabled then return false end
+  local old=records[child.Id]
+  if old and old.BirthPregnancyId~=row.Id then return false end
+  if not old then
+   local data=Store.Create(player.UserId,breed.Species,breed.DisplayName,child.Id)
+   data.Gender,data.Generation,data.AcquisitionMethod=child.Gender,child.Generation,"Breeding"
+   data.ParentAId,data.ParentBId=row.FatherId,row.MotherId
+   data.FatherBreedId,data.MotherBreedId=row.FatherBreedId,row.MotherBreedId
+   data.FatherName,data.MotherName=row.FatherName,row.MotherName
+   data.BirthPregnancyId=row.Id
+   if type(child.Potential)=="number" then
+    data.Potential=math.clamp(math.floor(child.Potential+0.5),1,5)
+   end
+   if type(child.Stats)=="table" then
+    data.Stats=PigStats.Normalize(child.Stats,breed.Rarity,data.Potential)
+   end
+   if type(child.Genetics)=="table" then
+    data.Genetics=table.clone(child.Genetics)
+   end
+   data.State=PigStats.ComputeState(data)
+   born[i]=data
+  end
+ end
+ for _,data in born do
+  if not Store.Insert(player,data) then return false end
+  TelemetryService.RecordBreedBorn(player, data.Genetics and data.Genetics.BreedSource, data.Genetics and data.Genetics.MutationTag)
+ end
+ row.Status,row.Reserved="PendingSpawn",0
+ for _,parent in {first,second} do
+  parent.PregnancyId=nil
+  parent.BreedingCooldownRemaining=Config.Cooldown
+  parent.LastBirthTimestamp=os.time()
+ end
+ return true
+end
+
+-- One synchronous ownership commit precedes world spawning. Failed world spawns retry existing IDs.
+function Breeding.Step(player,elapsed,spawnChild,notify)
+ local pregnancies,records=Store.Pregnancies(player),Store.List(player)
+ if not pregnancies or not records or not finite(elapsed) or elapsed<0 then return end
+ for _,data in records do
+  if not data.InStorage and (data.BreedingCooldownRemaining or 0)>0 then
+   data.BreedingCooldownRemaining=math.max(0,data.BreedingCooldownRemaining-elapsed)
+  end
+ end
+ for id,row in pregnancies do
+  if row.Status=="Pregnant" then
+   local mother=records[row.MotherId]
+   if mother and mother.InStorage then
+    continue
+   end
+   row.Remaining=math.max(0,row.Remaining-elapsed)
+   if row.Remaining==0 then grant(player,row,records) end
+  end
+  if row.Status=="PendingSpawn" and (not row.RetryAt or row.RetryAt<=os.clock()) then
+   local done=true
+   for _,child in row.Children do
+    local data=records[child.Id]
+    local ok,model=pcall(spawnChild,child.Id)
+    if not ok or not model or not data then done=false end
+   end
+   if done then
+    pregnancies[id]=nil
+    for _,child in row.Children do notify(player,child) end
+   else
+    row.RetryAt=os.clock()+Config.SpawnRetry
+   end
+  end
+ end
+end
+
+return Breeding

@@ -5075,9 +5075,9 @@ local BAG_SHORT_DESC: { [string]: { string } } = {
     I007 = { "Speeds up pig growth by 20 min.", "ช่วยให้หมูโตเร็วขึ้น 20 นาที" },
     I008 = { "Speeds up pig growth by 1 hr.", "ช่วยให้หมูโตเร็วขึ้น 1 ชั่วโมง" },
     I009 = { "Grows a pig to Adult right away.", "ทำให้หมูโตเต็มวัยทันที" },
-    I010 = { "Use when breeding for a 45% mutation chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 45%" },
-    I011 = { "Use when breeding for a 70% mutation chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 70%" },
-    I012 = { "Use when breeding for 92% mutation & Legendary chance.", "ใช้ตอนผสมพันธุ์ เพิ่มโอกาสกลายพันธุ์ 92% และลุ้นระดับตำนาน" },
+    I010 = { "Use when breeding: +15 Gene Score (Rare–Secret luck x1.3).", "ใช้ตอนผสมพันธุ์ เพิ่มคะแนนยีน +15 (โชค Rare–Secret x1.3)" },
+    I011 = { "Use when breeding: +35 Gene Score (Rare–Secret luck x1.7).", "ใช้ตอนผสมพันธุ์ เพิ่มคะแนนยีน +35 (โชค Rare–Secret x1.7)" },
+    I012 = { "Use when breeding: +70 Gene Score (Rare–Secret luck x2.4).", "ใช้ตอนผสมพันธุ์ เพิ่มคะแนนยีน +70 (โชค Rare–Secret x2.4)" },
     I013 = { "Rerolls a pig's stats.", "สุ่มค่าพลังของหมูใหม่" },
 }
 
