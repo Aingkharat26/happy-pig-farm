@@ -1,7 +1,8 @@
 return table.freeze({
-    Decay=table.freeze({Hunger=10,Thirst=12,Cleanliness=3.5,Happiness=3}),
+    Decay=table.freeze({Hunger=10,Thirst=12,Cleanliness=3.5,Happiness=1}), -- [HappinessTuning 2026-12-14] Happiness 3 -> 1 ต่อนาที (ลดช้าลง 3 เท่า)
     Threshold=table.freeze({Hunger=78,Thirst=76,Cleanliness=55,Happiness=50}),
-    Critical=15, PetGain=10, PetCooldown=60, Tick=.25, DecayInterval=2,
+    Critical=15, PetGain=25, PetCooldown=60, -- [HappinessTuning 2026-12-14] ลูบหัว PetGain 10 -> 25
+    Tick=.25, DecayInterval=2,
     InteractionDistance=14, QueueTimeout=48, RetryDelay=2.5, StudioMultiplier=60,
     Food=table.freeze({Capacity=100,Refill=45,Units=10,Gain=25,Stat="Hunger",Action="Eating",Part="FoodCompartment"}),
     Water=table.freeze({Capacity=100,Refill=50,Units=10,Gain=30,Stat="Thirst",Action="Drinking",Part="DrinkingWaterCompartment"}),
