@@ -1136,6 +1136,36 @@ stroke(modalInner, Color3.fromRGB(142, 86, 44), 2.2)
 local modalScale = Instance.new("UIScale")
 modalScale.Scale = 1
 modalScale.Parent = modal
+
+-- [MobilePanels 2026-12-14] On short (phone) screens the shared modal (My Pigs, Bag, shops...) kept its
+-- desktop-sized cards but got only ~170px of body height, so the content was cut off. When the screen is
+-- too short, the modal is laid out at a fixed logical size (same card layout as desktop) and shrunk with
+-- modalScale to fit the area under the top bar. Large screens (PC/tablet) keep fitK = 1 (unchanged).
+local MODAL_MIN_LOGICAL_H = 400
+local MODAL_MIN_LOGICAL_W = 640
+local modalFitK = 1
+local function fitModalToScreen()
+    local sz = screen.AbsoluteSize
+    if sz.X < 2 or sz.Y < 2 then return end
+    local availW = sz.X * 0.94
+    local availH = sz.Y * 0.92
+    local k = math.min(1, availH / MODAL_MIN_LOGICAL_H, availW / MODAL_MIN_LOGICAL_W)
+    k = math.max(k, 0.5)
+    modalFitK = k
+    if k < 0.999 then
+        modal.Position = UDim2.fromScale(0.5, 0.5)
+        modal.Size = UDim2.fromOffset(math.floor(math.min(860, availW / k)), math.floor(math.min(610, availH / k)))
+    else
+        modal.Position = UDim2.fromScale(0.5, 0.52)
+        modal.Size = UDim2.new(0.92, 0, 0.84, 0)
+    end
+    if modal.Visible then
+        modalScale.Scale = k
+    end
+end
+fitModalToScreen()
+screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitModalToScreen)
+
 modal:GetPropertyChangedSignal("Visible"):Connect(function()
     local vis = modal.Visible
     modalBackdrop.Visible = vis
@@ -1146,8 +1176,9 @@ modal:GetPropertyChangedSignal("Visible"):Connect(function()
     leftToggleWrap.Visible = not vis
     rightToggleWrap.Visible = not vis
     if vis then
-        modalScale.Scale = 0.88
-        TweenService:Create(modalScale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+        fitModalToScreen()
+        modalScale.Scale = 0.88 * modalFitK
+        TweenService:Create(modalScale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = modalFitK }):Play()
     end
 end)
 
