@@ -1,7 +1,11 @@
 --[[
     ChristmasEventServer (Script, ServerScriptService) — Santa sleigh event, server side. 2026-12-13
 
-    Phases: Waiting -> Warning (last 60 s before a start) -> Active (default 180 s) -> Cleanup (120 s) -> Waiting
+    Phases: Waiting -> Warning (last 60 s before a start) -> Active (default 180 s) -> Cleanup (60 s) -> Waiting
+    Cleanup: uncollected drops can still be picked up for 60 s after the event ends (timeout or admin stop),
+    then every remaining drop is removed. A new round that starts earlier clears them at its own start.
+    Drop area: Workspace.EventSpawnZone (attributes Radius, MaxGroundY). 2026-12-14: zone/MaxGroundY moved with
+    the raised+rotated CommunityPlaza (ground 3.5 -> 10.77); with the old MaxGroundY=6 every spot was "too high".
     Automatic start every 30 minutes, aligned to workspace:GetServerTimeNow() (xx:00 and xx:30 UTC).
     Admin start/stop: ServerScriptService.Services.SantaEventControl (/santaevent, admin panel F2) fires
     ServerStorage.SantaEventSignals.StartRequested(duration, by) / StopRequested(reason); the scheduled start
@@ -17,7 +21,10 @@
       EventStateChanged:FireAllClients(state, {eventStartsAt, phaseEndsAt, quota, eventId, nextStart})
       ItemCollectedVFX:FireClient(player, position, reward)
     Reward: CandyCanes, saved in player data via EconomyService.AddCandyCanes (PigDataStore Economy.CandyCanes).
-    leaderstats.CandyCanes mirrors the player attribute CandyCanes. script.RewardGranted:Fire(player, amount) after paying.
+    script.RewardGranted:Fire(player, amount) after paying.
+    Player list: leaderstats.Money mirrors the player attribute Coins (set by PigDataStore/EconomyService; read-only
+    mirror, never written back). [LeaderstatsMoney 2026-12-14] replaced the old leaderstats.CandyCanes column;
+    candy canes still live in the player attribute CandyCanes (HUD / Candy Cane shop read that).
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -34,7 +41,7 @@ local CONFIG = {
 	Period = 30 * 60,
 	WarningTime = 60,
 	ActiveTime = 180,
-	CleanupTime = 120,
+	CleanupTime = 60, -- [SantaDropFix 2026-12-14] owner: remove leftover boxes 1 minute after the event ends
 	SpawnInterval = 2.5,
 	MaxItems = 80,
 	Quota = 20,
@@ -123,15 +130,19 @@ local function leaderstat(player: Player): IntValue
 		ls.Name = "leaderstats"
 		ls.Parent = player
 	end
-	local v = ls:FindFirstChild("CandyCanes")
+	local old = ls:FindFirstChild("CandyCanes")
+	if old then
+		old:Destroy()
+	end
+	local v = ls:FindFirstChild("Money")
 	if not v then
 		v = Instance.new("IntValue")
-		v.Name = "CandyCanes"
-		v.Value = tonumber(player:GetAttribute("CandyCanes")) or 0
+		v.Name = "Money"
+		v.Value = tonumber(player:GetAttribute("Coins")) or 0
 		v.Parent = ls
 		local iv = v :: IntValue
-		player:GetAttributeChangedSignal("CandyCanes"):Connect(function()
-			iv.Value = tonumber(player:GetAttribute("CandyCanes")) or 0
+		player:GetAttributeChangedSignal("Coins"):Connect(function()
+			iv.Value = tonumber(player:GetAttribute("Coins")) or 0
 		end)
 	end
 	return v :: IntValue
@@ -288,6 +299,7 @@ local function groundPoint(): Vector3?
 	return nil
 end
 
+local missWarned = 0
 local function spawnItem()
 	if itemCount >= CONFIG.MaxItems then
 		return
@@ -298,6 +310,10 @@ local function spawnItem()
 	end
 	local pos = groundPoint()
 	if not pos then
+		if os.clock() - missWarned > 30 then
+			missWarned = os.clock()
+			warn("[ChristmasEvent] no valid drop spot in EventSpawnZone (check its position / MaxGroundY vs the ground height)")
+		end
 		return
 	end
 	local item = templates[math.random(1, #templates)]:Clone() :: Model
@@ -350,7 +366,6 @@ local function spawnItem()
 	light.Range = 10
 	light.Brightness = 2
 	light.Parent = hb
-
 	hb.Parent = item
 	item:SetAttribute("SpawnedAt", now())
 	item.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
@@ -360,7 +375,6 @@ local function spawnItem()
 	itemCount += 1
 
 	-- walk-over pickup only (no E prompt, owner request 2026-12-13)
-
 	hb.Touched:Connect(function(hit)
 		local player = Players:GetPlayerFromCharacter(hit.Parent)
 		if player then

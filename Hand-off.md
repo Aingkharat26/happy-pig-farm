@@ -1,5 +1,34 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — Santa event กล่องไม่ดรอป + ลบกล่องหลังจบ 60 วิ + คอลัมน์ player list เป็น Money (Studio TeamCreate, ยังไม่ publish)
+- **สาเหตุกล่องไม่ดรอป**
+  - `ChristmasEventServer.groundPoint()` สุ่มจุดใน `Workspace.EventSpawnZone` แล้วทิ้งจุดที่พื้นสูงกว่า attribute `MaxGroundY` (= 6)
+  - พื้นลาน/หมู่บ้านถูกยกจาก Y 3.5 → 10.77 (ลาน CommunityPlaza ถูกย้าย+หมุน 26° วันนี้) ทุกจุดจึง "สูงเกิน" → ไม่ดรอปเลย (สุ่ม 300 จุด: ผ่าน 0)
+- **สิ่งที่เปลี่ยน**
+  - `Workspace.EventSpawnZone`: ย้ายด้วย transform เดียวกับลาน → ศูนย์กลาง `(-29.78, 12.09, 32.65)`, `MaxGroundY` 6 → **13.27** (Radius 36 เท่าเดิม) สุ่ม 300 จุดผ่าน 246
+  - `Workspace.SleighWaypoints`: เลื่อน XZ ตามศูนย์ลานใหม่ (+1.17, +15.69) ความสูงเท่าเดิม ให้เลื่อนบินวนรอบลานใหม่
+  - `ServerScriptService.ChristmasEventServer`
+    - `CleanupTime` 120 → **60** วินาที: หลังอีเวนต์จบ (หมดเวลาหรือแอดมินสั่งหยุด) ยังเก็บได้อีก 60 วิ แล้วกล่องที่เหลือถูกลบหมด; ถ้ารอบใหม่เริ่มก่อนครบ จะล้างกล่องเก่าตอนเริ่มรอบ และไม่ลบกล่องของรอบใหม่
+    - warn `[ChristmasEvent] no valid drop spot ...` (ทุก 30 วิ) ถ้าหาจุดดรอปไม่ได้ กันพังเงียบอีก
+    - **player list**: `leaderstats.CandyCanes` → `leaderstats.Money` ที่ mirror attribute `Coins` (เงินจริงจาก PigDataStore/EconomyService, อ่านอย่างเดียว) ลบคอลัมน์ CandyCanes เดิมทิ้ง; Candy Cane ยังอยู่ที่ attribute `CandyCanes` (HUD/ร้าน Candy Cane อ่านจาก attribute ไม่ได้อ่าน leaderstats)
+- **ตำแหน่งในเกม**: `ServerScriptService.ChristmasEventServer` → repo `src/Server/Events/ChristmasEventServer.server.luau` (hash ตรงกับ Studio; repo เดิมมีบรรทัดว่างเกิน 2 บรรทัด แก้ให้ตรงแล้ว)
+- **asset ID**: ไม่มี
+- **สิ่งที่สำรองไว้**
+  - `ServerStorage.Backups.SantaDropFix_2026-12-14` (EventSpawnZone, SleighWaypoints, ChristmasEventServer ก่อนแก้)
+  - `ServerStorage.Backups.LeaderstatsMoney_2026-12-14` (ChristmasEventServer ก่อนเปลี่ยนเป็น Money)
+- **สิ่งที่ทดสอบแล้ว** (Play ใน Studio)
+  - `SantaEventControl.StartNow`: 12 วิได้กล่อง 5 อัน วางบนพื้นลาน (hitbox Y 13.77 = พื้น 10.77 + 3) มีลำแสง (ภาพ `docs/screenshots/santa_drops_fix_2026-12-14.jpg`)
+  - เดินชนกล่อง: Candy Cane 10 → 11, เก็บแล้ว 0 → 1, กล่องหายไป
+  - หมดเวลา: เข้า Cleanup (เหลือ 59.8 วิ), +30 วิ ยังมี 16 กล่อง, +61.5 วิ เป็น Waiting และกล่องเหลือ 0
+  - แอดมินสั่งหยุด: เข้า Cleanup 60 วิเหมือนกัน; เริ่มรอบใหม่ก่อนครบ → กล่องรอบใหม่ไม่ถูกลบ (+66 วิ ยังมี 24 กล่อง)
+  - Money: `leaderstats.Money` = 1,607,909 ตรงกับ HUD; AddCoins +25 → 1,607,934, RemoveCoins → กลับ 1,607,909; Candy Cane +1 ยังทำงาน, ไม่มี leaderstats.CandyCanes แล้ว (ภาพ player list ถ่ายไม่ได้เพราะ screen capture ไม่รวม CoreGui)
+  - ไม่มี warn/error ใหม่
+  - ภาพโหมดน้ำพุ (Merry ซ่อน, น้ำพุกลับมา): `docs/screenshots/plaza_elf_event_2026-12-14_off.jpg`
+- **สิ่งที่ยังค้าง**: ยังไม่ publish
+- **วิธีทำต่อ**
+  - ถ้าย้ายพื้น/ลานอีก ต้องย้าย `EventSpawnZone` และปรับ `MaxGroundY` (= ความสูงพื้น + ~2.5) ด้วย ดู warn ใน Output
+  - ปรับเวลาล้างกล่องชั่วคราว: ตั้ง attribute `CleanupTime` (วินาที) บนสคริปต์ ChristmasEventServer
+
 ## 2026-12-14 — NPC Merry the Elf (ร้านแลก Candy Cane) มาพร้อมต้นคริสต์มาสลานกลาง (Studio TeamCreate, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
   - Merry โผล่พร้อมต้นคริสต์มาสตอนลานเปลี่ยนเป็นโหมดคริสต์มาส (pop-in ขยายตัวแบบ Back + ประกาย PopSparkle/StarBurst + เสียงกระดิ่ง ที่วินาที 5.5 ของแอนิเมชัน) และหายไปก่อนอย่างอื่นตอนกลับเป็นน้ำพุ (ย่อหาย 0.35 วิ)
