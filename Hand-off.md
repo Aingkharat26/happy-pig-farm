@@ -1,5 +1,18 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — แก้บัค "นั่งค้างอะไรไม่รู้" ที่ทางเข้าฟาร์ม (ใต้ป้าย VIP) (Studio TeamCreate, ยังไม่ publish)
+- **ต้นเหตุ**: ที่นั่งล่องหน `BenchSeat` (Seat, Transparency 1) ของม้านั่งลานกลาง `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.Decorations.StylizedBenches.PlazaBench_1..4` ถูก "ลาก" ไปที่จุดเกิดฟาร์ม: ผู้เล่นนั่งม้านั่ง → กดปุ่ม "ฟาร์มฉัน"/ไปลานกลาง/ไปร้าน/เยี่ยมฟาร์มเพื่อน → `ServerScriptService.Services.SocialService` `teleportPlayerTo()` (บรรทัด 93-98 เดิม) เรียก `char:PivotTo()` ขณะยังนั่ง → SeatWeld พาที่นั่ง (Anchored) ย้ายไปด้วย → Seat ล่องหนไปค้างอยู่หน้าประตูฟาร์ม (ใต้ป้าย VIP) และคนที่เดินผ่านก็ถูกนั่งลงบน "อากาศ". จำลองบัคได้ใน Play: นั่ง PlazaBench_2 → TeleportHome → BenchSeat ย้ายจาก (0.6, 5.0, 2.1) ไป (-102.4, 5.9, -47.5) = หน้าประตู Farm 1. ไม่มีสคริปต์ไหนสั่ง `Humanoid.Sit = true` และใน Workspace มี Seat แค่ 4 ตัวนี้ (ไม่มี Seat จากรถเลื่อน/ซานต้า/หมู)
+- **สิ่งที่เปลี่ยน**:
+  - `ServerScriptService.Services.SocialService` → `teleportPlayerTo()` ลุกจากที่นั่งก่อน (Sit=false + ลบ SeatWeld + รอ 0.25 วิ ให้ client เห็น) แล้วค่อย PivotTo → `src/Server/Services/SocialService.lua` (ไฟล์ใหม่ใน repo, ทั้งไฟล์)
+  - ใหม่ `ServerScriptService.World.SeatHomeGuard` (Script) → จำตำแหน่งบ้านของ Seat ที่ Anchored ทุกตัว ถ้าถูกย้ายเกิน 0.5 stud จะให้คนนั่งลุก + ย้าย Seat กลับ (warn `[SeatHomeGuard]` ใน Output) → `src/Server/Systems/SeatHomeGuard.server.luau`
+  - ใหม่ `StarterPlayer.StarterPlayerScripts.SeatHomeGuardClient` (LocalScript, ไม่ใช่ UI) → กันกรณี client teleport เอง (เช่นปุ่ม "ไปหา" หมูใน GameHUD บรรทัด ~6021 ที่ `char:PivotTo` ฝั่ง client — ไม่ได้แก้ GameHUD เพราะอีก session กำลังแก้ UI) → `src/Client/Systems/SeatHomeGuardClient.client.luau`
+  - ม้านั่ง 4 ตัวยังนั่งได้ตามปกติ (ไม่ได้ปิด Seat)
+- **asset ID**: ไม่มี
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.SitBugFix_2026-12-14` (SocialService ก่อนแก้ + โมเดล StylizedBenches)
+- **สิ่งที่ทดสอบแล้ว** (Studio Play): นั่งม้านั่งแล้ว TeleportHome / TeleportPlaza / TeleportPigShop → ลุกยืน (Running), ไปถึงที่หมาย, Seat อยู่ที่เดิมครบ 4 ตัว; นั่งแล้ว client `PivotTo` ไปฟาร์ม → ลุกยืน, Seat อยู่ที่เดิม; ฝั่ง server ย้าย Seat ไปหน้าฟาร์มเอง → guard ดึงกลับภายใน 1 วิ; เดินผ่านประตู Farm 1 และ Farm 2 (ใต้ป้าย VIP) → ไม่นั่ง; Output ไม่มี error ใหม่ (มีแค่ TexturePack upload เดิมของ Studio)
+- **สิ่งที่ยังค้าง**: publish (owner ทำเอง). เซิร์ฟเวอร์จริงที่รันอยู่ตอนนี้อาจมี Seat ค้างหน้าฟาร์มอยู่แล้ว → หายเมื่อ publish แล้วเซิร์ฟเวอร์ใหม่เปิด
+- **วิธีทำต่อ / ย้อนกลับ**: ย้อน = copy `SocialService` จาก Backups กลับ แล้วลบ `SeatHomeGuard` + `SeatHomeGuardClient`. ถ้าเพิ่ม Seat ที่ตั้งใจให้ขยับได้ (รถ/ยานพาหนะ) ให้ Anchored = false — guard ดูแค่ Seat ที่ Anchored
+
 ## 2026-12-14 — หมูกินอาหารแล้วความสุขเพิ่ม ตามระดับอาหาร (Studio TeamCreate v615, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "เพิ่มระบบกินข้าวแล้วเพิ่มค่าความสุขหมู ค่าความสุขที่เพิ่มขึ้นจะแตกต่างกันตามระดับอาหาร"): เดิมทุกอาหาร +4 ความสุขเท่ากัน → ตอนนี้แต่ละอาหารให้ความสุขต่างกัน (เพิ่มตอนหมูกินเสร็จ 1 มื้อ, สูงสุด 100)
 
