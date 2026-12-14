@@ -119,7 +119,8 @@ end
 local screen = Instance.new("ScreenGui")
 screen.Name = "GiftShopUI"
 screen.ResetOnSpawn = false
-screen.IgnoreGuiInset = true
+-- [MobileLayout 2026-12-14] false = panel stays below the Roblox top-bar buttons on phones
+screen.IgnoreGuiInset = false
 screen.DisplayOrder = 60
 screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 screen.Enabled = false
@@ -159,12 +160,19 @@ local function fitScale()
 	local cam = workspace.CurrentCamera
 	if not cam then return end
 	local vp = cam.ViewportSize
-	uiScale.Scale = math.clamp(math.min((vp.X - 28) / PANEL_W, (vp.Y - 28) / PANEL_H), 0.42, 1.25)
+	-- fit inside the area under the top bar (screen.AbsoluteSize excludes the inset)
+	local area = screen.AbsoluteSize
+	if area.X < 10 or area.Y < 10 then
+		area = Vector2.new(vp.X, vp.Y - game:GetService("GuiService"):GetGuiInset().Y)
+	end
+	uiScale.Scale = math.clamp(math.min((area.X - 24) / PANEL_W, (area.Y - 16) / PANEL_H), 0.3, 1.25)
 end
 fitScale()
 if workspace.CurrentCamera then
 	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitScale)
 end
+screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitScale)
+screen:GetPropertyChangedSignal("Enabled"):Connect(fitScale)
 
 -- Close button (transparent hit area over painted red X)
 local closeBtn = Instance.new("TextButton")

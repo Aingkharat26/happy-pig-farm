@@ -1,5 +1,19 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — จัด UI ฝั่งมือถือ: ไอคอนไม่ซ้อน GUI / ไม่ชนปุ่มกระโดด-จอยสติ๊ก (Studio TeamCreate v620, ยังไม่ publish)
+- **ต้นเหตุ (ที่ซ้อนกัน)**: การ์ดเวลาซานต้าทับป้ายสอนเล่น Farmer Ben (ทุกจอ) และทับทุกหน้าต่างเพราะ DisplayOrder 50; ป้ายสอนเล่นทับเมนูซ้าย+แถบเหรียญบนมือถือ; แถวปุ่มขวาล่าง (อันดับ/กระเป๋า/น้องหมู/เพื่อน) อยู่ใต้ปุ่มกระโดด; ปุ่ม ⚙ + แถวจดหมาย/ล็อกอิน อยู่ในจอยสติ๊ก; เปิดร้าน/ถาดอาหาร/จดหมาย ฯลฯ แล้วไอคอน HUD ยังโผล่ทับหน้าต่าง; ถาดอาหาร/Gift/Candy/Admin console/จดหมาย/บทสนทนา NPC ล้นจอหรือไปอยู่ใต้ปุ่ม Roblox มุมซ้ายบน; VisitBar ทับปุ่มขวาล่าง
+- **สิ่งที่เปลี่ยน**:
+  - `StarterPlayerScripts.UI.GameHUD` → บนจอสัมผัส ⚙ ย้ายขึ้นแถบ top bar ข้างปุ่ม Roblox, แถวปุ่มขวาล่างอยู่ซ้ายของปุ่มกระโดด, เมนูซ้ายย่อให้จบเหนือจอยสติ๊ก (แท็บเล็ตยกขึ้น), re-layout ตาม viewport/ปุ่มกระโดด/TopbarInset — desktop เหมือนเดิม → `src/Client/UI/GameHUD.client.lua`
+  - `ChristmasEventClient` → DisplayOrder 21 (อยู่ใต้หน้าต่าง), ย่อการ์ดบนมือถือ, banner อยู่ใต้การ์ด → `src/Client/Events/ChristmasEventClient.client.luau` (ทั้งไฟล์)
+  - ใหม่ `StarterPlayerScripts.UI.HudLayoutGuard` → วางป้ายสอนเล่นใต้การ์ดเวลา/ระหว่างเมนูซ้ายกับแถบเหรียญ; **เปิดหน้าต่างไหนก็ซ่อนไอคอน HUD+การ์ดเวลา แล้วคืนเมื่อปิด**; จัด VisitBar → `src/Client/UI/HudLayoutGuard.client.lua`
+  - `PigCareHUD` (ถาดอาหาร), `GiftShopUI`, `AdminConsoleUI`, `CandyCaneShopUI`, `RewardsAndAdminUI` (MinSize จดหมาย/แอดมิน), `Controllers.NPCInteractionController` (บทสนทนา) → fit พื้นที่ใต้ top bar (3 ตัวหลังยังไม่มีใน repo: patch อยู่ใน doc)
+  - รายละเอียดเต็ม + ตาราง: `docs/HANDOFF_MOBILE_LAYOUT_2026-12-14.md`
+- **asset ID**: ไม่มีใหม่
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.MobileLayout_2026-12-14` (StarterPlayerScripts ทั้งหมด + StarterGui)
+- **สิ่งที่ทดสอบแล้ว** (Play + Device Simulator, ตรวจสี่เหลี่ยมจริงทุกชิ้น + JumpButton/Thumbstick + เปิดหน้าต่าง 12 อัน): iPhone 7 667x375, iPhone 14 844x390, Galaxy A06 800x360, iPad 1024x768, 1334x750, Desktop 1621x653 → HUD ซ้อน 0, หน้าต่างล้น 0; เปิด/ปิดหน้าต่างแล้ว HUD ซ่อน/คืนถูก; Output ไม่มี error ใหม่. ภาพ: `assets/ui/mobile_layout_2026-12-14/` (before_01..04, after_01..09)
+- **สิ่งที่ยังค้าง**: publish (owner); ลองเปิดถาดอาหารจริงบนมือถือ; toast ชั่วคราวกลางบนยังอาจขึ้นทับการ์ดเวลาไม่กี่วินาที; หน้าต่างใหญ่บนมือถือถูกย่อ ตัวหนังสือเล็ก (ถ้าต้องการใหญ่ต้องทำ layout มือถือแยก)
+- **วิธีทำต่อ / ย้อนกลับ**: ย้อน = ลบ `UI.HudLayoutGuard` + copy สคริปต์จาก Backups กลับ. เพิ่มหน้าต่างที่ต้องซ่อน HUD → เพิ่มใน `PANELS`/`PANEL_GUIS` ของ HudLayoutGuard; เพิ่มไอคอน HUD → `CHROME`
+
 ## 2026-12-14 — แก้บัค "นั่งค้างอะไรไม่รู้" ที่ทางเข้าฟาร์ม (ใต้ป้าย VIP) (Studio TeamCreate, ยังไม่ publish)
 - **ต้นเหตุ**: ที่นั่งล่องหน `BenchSeat` (Seat, Transparency 1) ของม้านั่งลานกลาง `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.Decorations.StylizedBenches.PlazaBench_1..4` ถูก "ลาก" ไปที่จุดเกิดฟาร์ม: ผู้เล่นนั่งม้านั่ง → กดปุ่ม "ฟาร์มฉัน"/ไปลานกลาง/ไปร้าน/เยี่ยมฟาร์มเพื่อน → `ServerScriptService.Services.SocialService` `teleportPlayerTo()` (บรรทัด 93-98 เดิม) เรียก `char:PivotTo()` ขณะยังนั่ง → SeatWeld พาที่นั่ง (Anchored) ย้ายไปด้วย → Seat ล่องหนไปค้างอยู่หน้าประตูฟาร์ม (ใต้ป้าย VIP) และคนที่เดินผ่านก็ถูกนั่งลงบน "อากาศ". จำลองบัคได้ใน Play: นั่ง PlazaBench_2 → TeleportHome → BenchSeat ย้ายจาก (0.6, 5.0, 2.1) ไป (-102.4, 5.9, -47.5) = หน้าประตู Farm 1. ไม่มีสคริปต์ไหนสั่ง `Humanoid.Sit = true` และใน Workspace มี Seat แค่ 4 ตัวนี้ (ไม่มี Seat จากรถเลื่อน/ซานต้า/หมู)
 - **สิ่งที่เปลี่ยน**:

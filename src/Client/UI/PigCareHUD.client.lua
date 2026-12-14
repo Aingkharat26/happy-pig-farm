@@ -709,7 +709,7 @@ local panel = Instance.new("Frame")
 panel.Name = "Trough"
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 panel.Size = UDim2.fromOffset(720, 540)
-panel.Position = UDim2.fromScale(0.5, 0.52)
+panel.Position = UDim2.fromScale(0.5, 0.5)
 panel.BackgroundColor3 = C(255, 246, 224)
 panel.BackgroundTransparency = 0
 panel.Active = true
@@ -733,8 +733,15 @@ local function updatePanelScale()
     if not cam then return end
     local vp = cam.ViewportSize
     if vp.X < 40 or vp.Y < 40 then return end
-    panelScale.Scale = math.clamp(math.min((vp.X - 24) / 720, (vp.Y - 36) / 540), 0.55, 1)
+    -- [MobileLayout 2026-12-14] fit the area UNDER the top bar (screen.AbsoluteSize excludes the inset);
+    -- the old vp.Y-based fit let the food trough run under the top bar / off the bottom on phones.
+    local area = screen.AbsoluteSize
+    if area.X < 40 or area.Y < 40 then
+        area = Vector2.new(vp.X, vp.Y - game:GetService("GuiService"):GetGuiInset().Y)
+    end
+    panelScale.Scale = math.clamp(math.min((area.X - 24) / 720, (area.Y - 16) / 540), 0.4, 1)
 end
+screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(updatePanelScale)
 local camConn: RBXScriptConnection? = nil
 local function watchCam()
     if camConn then camConn:Disconnect() end

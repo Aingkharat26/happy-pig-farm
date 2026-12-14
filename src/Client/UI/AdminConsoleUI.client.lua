@@ -277,7 +277,10 @@ local fitScale = make("UIScale", {}, canvas)
 local function refit()
 	local cam = Workspace.CurrentCamera
 	local vp = if cam then cam.ViewportSize else Vector2.new(1280, 720)
-	fitScale.Scale = math.max(0.2, math.min(vp.X * 0.97 / 1280, vp.Y * 0.97 / 720))
+	-- [MobileLayout 2026-12-14] keep the console below the Roblox top bar (inset) on every device
+	local inset = game:GetService("GuiService"):GetGuiInset().Y
+	fitScale.Scale = math.max(0.2, math.min(vp.X * 0.97 / 1280, (vp.Y - inset) * 0.97 / 720))
+	canvas.Position = UDim2.new(0.5, 0, 0.5, math.floor(inset / 2))
 end
 refit()
 local function hookCamera()

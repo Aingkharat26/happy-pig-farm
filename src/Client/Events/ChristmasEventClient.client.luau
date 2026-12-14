@@ -65,91 +65,167 @@ local function playSound(name: string, volume: number?)
 end
 
 -- ================================================================== UI
+local BANNER_IMAGE = "rbxassetid://70854152402978"
+local SANTA_ICON_IMAGE = "rbxassetid://77446970502865"
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "ChristmasEventUI"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true -- card sits at the very top centre, beside the Roblox top bar buttons
-gui.DisplayOrder = 50 -- drawn above the game's HUD/quest panels
+-- [MobileLayout 2026-12-14] 21 = just under the HUD (22) and every shop/modal window (22+),
+-- so the timer card no longer paints on top of open panels.
+gui.DisplayOrder = 21
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
 
-local card = Instance.new("TextButton")
+local card = Instance.new("ImageButton")
 card.Name = "TimerCard"
 card.AutoButtonColor = false
-card.Text = ""
 card.AnchorPoint = Vector2.new(0.5, 0)
 card.Position = UDim2.new(0.5, 0, 0, 6)
-card.Size = UDim2.fromOffset(250, 92)
-card.BackgroundColor3 = Color3.fromRGB(150, 22, 34)
-card.BackgroundTransparency = 0.08
+card.Size = UDim2.fromOffset(296, 104)
+card.BackgroundTransparency = 1
+card.Image = BANNER_IMAGE
+card.ScaleType = Enum.ScaleType.Stretch
 card.Parent = gui
-Instance.new("UICorner", card).CornerRadius = UDim.new(0, 14)
-local stroke = Instance.new("UIStroke", card)
-stroke.Color = Color3.fromRGB(255, 214, 90)
-stroke.Thickness = 2.5
-local grad = Instance.new("UIGradient", card)
-grad.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(190, 190, 190))
-grad.Rotation = 90
+
+-- [MobileLayout 2026-12-14] shrink the card on phones so it fits between the top-bar
+-- buttons and the coin/candy pills; re-evaluated whenever the viewport changes.
+local cardScale = Instance.new("UIScale")
+cardScale.Parent = card
+local function fitCard()
+	local cam = Workspace.CurrentCamera
+	if not cam then return end
+	local vp = cam.ViewportSize
+	local s = 1
+	if vp.Y < 560 then
+		s = math.clamp(vp.Y / 540, 0.62, 0.8)
+	end
+	-- never wider than 34% of the screen (leaves room for pills on the right / buttons on the left)
+	s = math.min(s, (vp.X * 0.34) / 296)
+	cardScale.Scale = math.max(s, 0.5)
+end
+fitCard()
+if Workspace.CurrentCamera then
+	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitCard)
+end
+
+local activeTint = Instance.new("Frame")
+activeTint.Name = "ActiveTint"
+activeTint.AnchorPoint = Vector2.new(0.5, 0.5)
+activeTint.Position = UDim2.fromScale(0.5, 0.53)
+activeTint.Size = UDim2.new(1, -24, 1, -24)
+activeTint.BackgroundColor3 = Color3.fromRGB(22, 108, 56)
+activeTint.BackgroundTransparency = 1
+activeTint.BorderSizePixel = 0
+activeTint.ZIndex = 1
+activeTint.Parent = card
+Instance.new("UICorner", activeTint).CornerRadius = UDim.new(0, 12)
+
+local santaIcon = Instance.new("ImageLabel")
+santaIcon.Name = "SantaIcon"
+santaIcon.BackgroundTransparency = 1
+santaIcon.AnchorPoint = Vector2.new(0, 0.5)
+santaIcon.Position = UDim2.new(0, 15, 0.52, 0)
+santaIcon.Size = UDim2.fromOffset(72, 72)
+santaIcon.Image = SANTA_ICON_IMAGE
+santaIcon.ScaleType = Enum.ScaleType.Fit
+santaIcon.ZIndex = 3
+santaIcon.Parent = card
 
 local function mkLabel(name: string, y: number, h: number, color: Color3, font: Enum.Font): TextLabel
 	local t = Instance.new("TextLabel")
 	t.Name = name
 	t.BackgroundTransparency = 1
-	t.Position = UDim2.new(0, 10, 0, y)
-	t.Size = UDim2.new(1, -20, 0, h)
+	t.Position = UDim2.new(0, 88, 0, y)
+	t.Size = UDim2.new(1, -104, 0, h)
 	t.Font = font
 	t.TextScaled = true
 	t.TextColor3 = color
 	t.Text = ""
+	t.ZIndex = 3
 	t.Parent = card
 	local s = Instance.new("UIStroke", t)
-	s.Thickness = 1.2
-	s.Color = Color3.fromRGB(80, 10, 16)
+	s.Thickness = 1.6
+	s.Color = Color3.fromRGB(72, 12, 16)
 	return t
 end
-local title = mkLabel("Title", 6, 20, Color3.fromRGB(255, 240, 210), Enum.Font.FredokaOne)
-title.Text = "🎅 อีเว้นท์รถลากซานต้า"
-local big = mkLabel("Count", 26, 40, Color3.fromRGB(255, 214, 90), Enum.Font.FredokaOne)
-local sub = mkLabel("Sub", 68, 18, Color3.fromRGB(255, 240, 210), Enum.Font.GothamBold)
+local title = mkLabel("Title", 13, 19, Color3.fromRGB(255, 245, 220), Enum.Font.FredokaOne)
+title.Text = "อีเว้นท์รถลากซานต้า"
+local big = mkLabel("Count", 32, 38, Color3.fromRGB(255, 222, 92), Enum.Font.FredokaOne)
+local sub = mkLabel("Sub", 71, 17, Color3.fromRGB(255, 238, 206), Enum.Font.GothamBold)
 
 local collapsed = false
 card.Activated:Connect(function()
 	collapsed = not collapsed
 	TweenService:Create(card, TweenInfo.new(0.25, Enum.EasingStyle.Quad), {
-		Size = collapsed and UDim2.fromOffset(170, 30) or UDim2.fromOffset(250, 92),
+		Size = if collapsed then UDim2.fromOffset(176, 52) else UDim2.fromOffset(296, 104),
 	}):Play()
+	TweenService:Create(santaIcon, TweenInfo.new(0.25, Enum.EasingStyle.Quad), {
+		Size = if collapsed then UDim2.fromOffset(34, 34) else UDim2.fromOffset(72, 72),
+		Position = if collapsed then UDim2.new(0, 12, 0.52, 0) else UDim2.new(0, 15, 0.52, 0),
+	}):Play()
+	if collapsed then
+		title.AnchorPoint = Vector2.new(0, 0.5)
+		title.Position = UDim2.new(0, 48, 0.52, 0)
+		title.Size = UDim2.new(1, -60, 0, 24)
+	else
+		title.AnchorPoint = Vector2.new(0, 0)
+		title.Position = UDim2.new(0, 88, 0, 13)
+		title.Size = UDim2.new(1, -104, 0, 19)
+	end
 	big.Visible = not collapsed
 	sub.Visible = not collapsed
 end)
 
-local banner = Instance.new("TextLabel")
+local banner = Instance.new("ImageLabel")
 banner.Name = "WarningBanner"
 banner.AnchorPoint = Vector2.new(0.5, 0)
-banner.Position = UDim2.new(0.5, 0, 0, 108)
-banner.Size = UDim2.fromOffset(520, 46)
-banner.BackgroundColor3 = Color3.fromRGB(24, 60, 40)
-banner.BackgroundTransparency = 0.1
-banner.TextColor3 = Color3.fromRGB(255, 240, 210)
-banner.Font = Enum.Font.FredokaOne
-banner.TextScaled = true
+banner.Position = UDim2.new(0.5, 0, 0, 114)
+banner.Size = UDim2.fromOffset(520, 58)
+banner.BackgroundTransparency = 1
+banner.Image = BANNER_IMAGE
+banner.ScaleType = Enum.ScaleType.Stretch
 banner.Visible = false
 banner.Parent = gui
-Instance.new("UICorner", banner).CornerRadius = UDim.new(0, 12)
-local bs = Instance.new("UIStroke", banner)
-bs.Color = Color3.fromRGB(255, 214, 90)
-bs.Thickness = 2
-Instance.new("UIPadding", banner).PaddingLeft = UDim.new(0, 12)
+local bannerScale = Instance.new("UIScale")
+bannerScale.Parent = banner
+-- keep the warning banner directly under the (scaled) timer card and inside the screen width
+local function fitBanner()
+	local cam = Workspace.CurrentCamera
+	if not cam then return end
+	local vp = cam.ViewportSize
+	bannerScale.Scale = math.clamp(math.min(1, (vp.X - 40) / 520, cardScale.Scale + 0.1), 0.5, 1)
+	banner.Position = UDim2.new(0.5, 0, 0, 6 + math.ceil(104 * cardScale.Scale) + 4)
+end
+fitBanner()
+cardScale:GetPropertyChangedSignal("Scale"):Connect(fitBanner)
+
+local bannerText = Instance.new("TextLabel")
+bannerText.Name = "BannerText"
+bannerText.BackgroundTransparency = 1
+bannerText.Position = UDim2.fromOffset(26, 10)
+bannerText.Size = UDim2.new(1, -52, 1, -18)
+bannerText.TextColor3 = Color3.fromRGB(255, 242, 212)
+bannerText.Font = Enum.Font.FredokaOne
+bannerText.TextScaled = true
+bannerText.Text = ""
+bannerText.Parent = banner
+local bannerStroke = Instance.new("UIStroke", bannerText)
+bannerStroke.Thickness = 1.6
+bannerStroke.Color = Color3.fromRGB(72, 12, 16)
 
 local function showBanner(text: string, seconds: number)
-	banner.Text = text
+	bannerText.Text = text
 	banner.Visible = true
-	banner.TextTransparency = 0
-	banner.BackgroundTransparency = 0.1
+	banner.ImageTransparency = 0
+	bannerText.TextTransparency = 0
 	task.delay(seconds, function()
-		if banner.Text == text then
-			TweenService:Create(banner, TweenInfo.new(0.6), { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
+		if bannerText.Text == text then
+			TweenService:Create(banner, TweenInfo.new(0.6), { ImageTransparency = 1 }):Play()
+			TweenService:Create(bannerText, TweenInfo.new(0.6), { TextTransparency = 1 }):Play()
 			task.delay(0.6, function()
-				if banner.Text == text then
+				if bannerText.Text == text then
 					banner.Visible = false
 				end
 			end)
@@ -164,7 +240,8 @@ local function updateCard()
 		local got = player:GetAttribute("SantaEvent_Collected") or 0
 		big.Text = fmt(current.phaseEndsAt - t)
 		sub.Text = ("เก็บแล้ว %d/%d · เวลาที่เหลือ"):format(got, current.quota)
-		card.BackgroundColor3 = Color3.fromRGB(26, 110, 60)
+		activeTint.BackgroundTransparency = 0.28
+		card.ImageColor3 = Color3.fromRGB(245, 255, 245)
 	else
 		local nextStart = ReplicatedStorage:GetAttribute("SantaEvent_NextStart")
 		if typeof(nextStart) == "number" and nextStart > t then
@@ -174,15 +251,15 @@ local function updateCard()
 			big.Text = "--:--"
 			sub.Text = ("ทุก %d นาที"):format(PERIOD_MIN)
 		end
-		card.BackgroundColor3 = if st == "Warning" then Color3.fromRGB(196, 120, 20) else Color3.fromRGB(150, 22, 34)
+		activeTint.BackgroundTransparency = 1
+		card.ImageColor3 = if st == "Warning" then Color3.fromRGB(255, 238, 198) else Color3.fromRGB(255, 255, 255)
 	end
 	if collapsed then
-		title.Text = "🎅 " .. big.Text
+		title.Text = big.Text
 	else
-		title.Text = "🎅 อีเว้นท์รถลากซานต้า"
+		title.Text = "อีเว้นท์รถลากซานต้า"
 	end
 end
-
 -- ================================================================== atmosphere (night + aurora + snow + lights)
 local saved: any = nil
 local auroraPart: BasePart? = nil

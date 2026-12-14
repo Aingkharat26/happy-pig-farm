@@ -6872,11 +6872,48 @@ local brScale = Instance.new("UIScale"); brScale.Parent = bottomRight
 local leftToggleScale = Instance.new("UIScale"); leftToggleScale.Parent = leftToggleWrap
 local rightToggleScale = Instance.new("UIScale"); rightToggleScale.Parent = rightToggleWrap
 
+-- [MobileLayout 2026-12-14] touch-safe zones: keep HUD icons clear of the Roblox jump button,
+-- the thumbstick and the top bar on phones/tablets (re-evaluated on viewport / touch-control changes).
+local function getTouchZones(vp: Vector2)
+    local touch = UserInputService.TouchEnabled
+    local hudH = screen.AbsoluteSize.Y
+    if hudH <= 0 then hudH = vp.Y - game:GetService("GuiService"):GetGuiInset().Y end
+    local small = math.min(vp.X, vp.Y) <= 500
+    -- defaults match Roblox's TouchGui layout (small: 70px jump at -95/-90, large: 120px at -170/-210)
+    local jumpRight = if small then 95 else 170
+    local jumpTop = hudH - (if small then 90 else 210)
+    local thumbTop = hudH - (if small then 96 else 190)
+    local pg = player:FindFirstChild("PlayerGui")
+    local tg = pg and pg:FindFirstChild("TouchGui")
+    if tg and tg:IsA("ScreenGui") and tg.Enabled then
+        local jb = tg:FindFirstChild("JumpButton", true)
+        if jb and jb:IsA("GuiObject") and jb.AbsoluteSize.X > 0 then
+            jumpRight = math.max(0, math.floor(screen.AbsoluteSize.X - jb.AbsolutePosition.X))
+            jumpTop = jb.AbsolutePosition.Y
+        end
+        local ts = tg:FindFirstChild("ThumbstickStart", true) or tg:FindFirstChild("ThumbstickFrame", true)
+        if ts and ts:IsA("GuiObject") and ts.AbsoluteSize.Y > 0 and ts.AbsolutePosition.Y > hudH * 0.4 then
+            thumbTop = math.min(thumbTop, ts.AbsolutePosition.Y)
+        end
+    end
+    return touch, jumpRight, jumpTop, thumbTop, small
+end
+
 local function applyHUDLayout(animate: boolean?)
     local cam = workspace.CurrentCamera
     if not cam then return end
     local vp = cam.ViewportSize
     local compact = vp.Y >= 100 and vp.Y < 560
+    local touch, jumpRight, _jumpTop, thumbTop = getTouchZones(vp)
+    local GuiServiceL = game:GetService("GuiService")
+    local tb = GuiServiceL.TopbarInset
+    -- settings button: on touch it lives in the free top-bar strip (bottom-left is the thumbstick)
+    local function placeSettingsTouch()
+        local barH = math.max(tb.Height, 36)
+        setScale.Scale = math.clamp((barH - 12) / 54, 0.55, 0.85)
+        settingsWrap.AnchorPoint = Vector2.new(0, 0.5)
+        settingsWrap.Position = UDim2.new(0, math.max(tb.Min.X, 120) + 6, 0, -math.floor(GuiServiceL:GetGuiInset().Y / 2))
+    end
 
     local leftPos: UDim2
     local leftTogglePos: UDim2
@@ -6886,6 +6923,10 @@ local function applyHUDLayout(animate: boolean?)
 
     if compact then
         local s = math.clamp(vp.Y / 580, 0.64, 0.84)
+        if touch then
+            -- left column (icon grid 266 + codes/login rows 84) must end above the thumbstick
+            s = math.clamp(math.min(s, (thumbTop - 18) / 350), 0.5, 0.84)
+        end
         local ts = math.min(0.92, s + 0.08)
         leftScale.Scale = s
         leftPanel.AnchorPoint = Vector2.new(0, 0)
@@ -6898,37 +6939,57 @@ local function applyHUDLayout(animate: boolean?)
         rightScale.Scale = math.min(0.86, s + 0.08)
         rightPos = if rightCollapsed then UDim2.new(1, 260, 0, 10) else UDim2.new(1, -12, 0, 10)
 
+        -- touch: bottom-right icon row sits LEFT of the jump button instead of under it
+        local brRight = if touch then jumpRight + 8 else 12
         brScale.Scale = s
-        brPos = if rightCollapsed then UDim2.new(1, 380, 1, -10) else UDim2.new(1, -12, 1, -10)
+        brPos = if rightCollapsed then UDim2.new(1, 380, 1, -10) else UDim2.new(1, -brRight, 1, -10)
 
         rightToggleScale.Scale = s
         local brMidY = -(10 + math.floor(41 * s))
-        local brLeftX = -(12 + math.floor(342 * s) + 8)
-        rightTogglePos = if rightCollapsed then UDim2.new(1, -12, 1, brMidY) else UDim2.new(1, brLeftX, 1, brMidY)
+        local brLeftX = -(brRight + math.floor(342 * s) + 8)
+        rightTogglePos = if rightCollapsed then UDim2.new(1, -brRight, 1, brMidY) else UDim2.new(1, brLeftX, 1, brMidY)
 
-        setScale.Scale = math.min(0.90, s + 0.06)
-        settingsWrap.AnchorPoint = Vector2.new(0, 1)
-        settingsWrap.Position = UDim2.new(0, 10, 1, -10)
+        if touch then
+            placeSettingsTouch()
+        else
+            setScale.Scale = math.min(0.90, s + 0.06)
+            settingsWrap.AnchorPoint = Vector2.new(0, 1)
+            settingsWrap.Position = UDim2.new(0, 10, 1, -10)
+        end
     else
+        -- touch tablets: lift the left column (grid + codes/login rows end at 0.42H+222) above the thumbstick
+        local dy = 0
+        if touch then
+            local hudH = screen.AbsoluteSize.Y
+            local midY = 0.42 * hudH
+            dy = math.min(0, (thumbTop - 10) - (midY + 222))
+            dy = math.max(dy, 10 - (midY - 132))
+            dy = math.floor(dy)
+        end
         leftScale.Scale = 1
         leftPanel.AnchorPoint = Vector2.new(0, 0.5)
-        leftPos = if leftCollapsed then UDim2.new(0, -210, 0.42, 0) else UDim2.new(0, 16, 0.42, 0)
+        leftPos = if leftCollapsed then UDim2.new(0, -210, 0.42, dy) else UDim2.new(0, 16, 0.42, dy)
 
         leftToggleScale.Scale = 1
-        leftTogglePos = if leftCollapsed then UDim2.new(0, 8, 0.42, 44) else UDim2.new(0, 190, 0.42, 44)
+        leftTogglePos = if leftCollapsed then UDim2.new(0, 8, 0.42, 44 + dy) else UDim2.new(0, 190, 0.42, 44 + dy)
 
         rightScale.Scale = 1
         rightPos = if rightCollapsed then UDim2.new(1, 260, 0, 14) else UDim2.new(1, -18, 0, 14)
 
+        local brRight = if touch then jumpRight + 10 else 18
         brScale.Scale = 1
-        brPos = if rightCollapsed then UDim2.new(1, 380, 1, -18) else UDim2.new(1, -18, 1, -18)
+        brPos = if rightCollapsed then UDim2.new(1, 380, 1, -18) else UDim2.new(1, -brRight, 1, -18)
 
         rightToggleScale.Scale = 1
-        rightTogglePos = if rightCollapsed then UDim2.new(1, -18, 1, -59) else UDim2.new(1, -370, 1, -59)
+        rightTogglePos = if rightCollapsed then UDim2.new(1, -brRight, 1, -59) else UDim2.new(1, -(brRight + 352), 1, -59)
 
-        setScale.Scale = 1
-        settingsWrap.AnchorPoint = Vector2.new(0, 1)
-        settingsWrap.Position = UDim2.new(0, 16, 1, -18)
+        if touch then
+            placeSettingsTouch()
+        else
+            setScale.Scale = 1
+            settingsWrap.AnchorPoint = Vector2.new(0, 1)
+            settingsWrap.Position = UDim2.new(0, 16, 1, -18)
+        end
     end
 
     leftToggleArrow.Text = if leftCollapsed then "▶" else "◀"
@@ -6973,6 +7034,28 @@ task.defer(function()
             applyHUDLayout(false)
         end)
     end
+    -- [MobileLayout 2026-12-14] re-layout when Roblox's touch controls appear / move
+    local pg = player:WaitForChild("PlayerGui")
+    local pending = false
+    local function relayoutSoon()
+        if pending then return end
+        pending = true
+        task.delay(0.15, function()
+            pending = false
+            applyHUDLayout(false)
+        end)
+    end
+    local function hookJump(jb: Instance)
+        if (jb.Name == "JumpButton" or jb.Name == "ThumbstickStart") and jb:IsA("GuiObject") then
+            jb:GetPropertyChangedSignal("AbsolutePosition"):Connect(relayoutSoon)
+            jb:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayoutSoon)
+            relayoutSoon()
+        end
+    end
+    for _, d in ipairs(pg:GetDescendants()) do hookJump(d) end
+    pg.DescendantAdded:Connect(hookJump)
+    game:GetService("GuiService"):GetPropertyChangedSignal("TopbarInset"):Connect(relayoutSoon)
+    UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(relayoutSoon)
 end)
 
 modalClose.Activated:Connect(closeModal)
