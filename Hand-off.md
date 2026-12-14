@@ -1,5 +1,32 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — หมูกินอาหารแล้วความสุขเพิ่ม ตามระดับอาหาร (Studio TeamCreate v615, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน** (owner สั่ง "เพิ่มระบบกินข้าวแล้วเพิ่มค่าความสุขหมู ค่าความสุขที่เพิ่มขึ้นจะแตกต่างกันตามระดับอาหาร"): เดิมทุกอาหาร +4 ความสุขเท่ากัน → ตอนนี้แต่ละอาหารให้ความสุขต่างกัน (เพิ่มตอนหมูกินเสร็จ 1 มื้อ, สูงสุด 100)
+
+| ระดับ | อาหาร | ItemId | +kg | +ความสุข |
+|---|---|---|---|---|
+| 1 | รำข้าว RiceBran | I016 | 0.5 | **3** |
+| 2 | ผักกาดสด FreshCabbage | I017 | 1.0 | **5** |
+| 3 | ข้าวโพดหวาน SweetCorn | I018 | 2.0 | **7** |
+| 4 | แครอทกรอบ CrunchyCarrot | I019 | 3.5 | **9** |
+| 5 | ฟักทองหวาน SweetPumpkin | I020 | 5.5 | **12** |
+| 6 | แอปเปิลแดง RedApple | I021 | 8.5 | **15** |
+| 7 | มันเทศอบ BakedSweetPotato | I022 | 13.0 | **18** |
+| 8 | อาหารเม็ดพรีเมียม PremiumPellets | I023 | 20.0 | **22** |
+| 9 | เห็ดทรัฟเฟิล BlackTruffle | I024 | 32.0 | **26** |
+| 10 | แอปเปิลทองคำ GoldenApple | I025 | 50.0 | **30** |
+
+- **ตำแหน่งในเกม** (ทุกจุดมี comment `[FoodHappiness 2026-12-14]`):
+  - `ReplicatedStorage.Shared.Config.PigCareConfig` → `FoodMenu[x].Happiness` (ปรับตัวเลขที่นี่ที่เดียว) — FeedTiers เก่าไม่ได้แตะ → `src/Shared/Config/PigCareConfig.lua` (ไฟล์ใหม่ใน repo)
+  - `ServerScriptService.Pigs.FeedingManager` → `serve()` ใช้ `Food.Happiness` (ไม่มีค่า → `Config.HappinessGain = 4`); ป้ายลอยเหนือหัวมี 2 บรรทัด "+X.XX kg" (เขียว) + "+N ความสุข" (ชมพู); `s.Log` เก็บ HappyBefore/HappyAfter → `src/Server/Feeding/FeedingManager.lua`
+  - `ServerScriptService.Pigs.PigCareService` → ทางเก่า (`grantPourBonusToFarmPigs`, legacy trough feed) ใช้ `(tier.Happiness or 0)` กัน nil. ทั้งสองทางนี้**ไม่ถูกเรียกแล้ว** (pour bonus ถูกตัดตั้งแต่ 2026-12-08, `prioritize()` ไม่คืน "Food") → ความสุขไม่ถูกบวกซ้ำ → `src/Server/Pigs/PigCareService.lua`
+  - `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD` → การ์ดอาหาร 10 ใบมีป้ายชมพู "+N ความสุข" ใต้ป้าย "+kg" (EN: "+N Happy") → `src/Client/UI/PigCareHUD.client.lua`
+- **asset ID**: ไม่มีใหม่
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.FoodHappiness_2026-12-14` (FeedingManager, PigCareService, PigCareConfig, PigCareHUD ก่อนแก้)
+- **สิ่งที่ทดสอบแล้ว** (Studio Play, Farm 1, หมู 6 ตัว, ตั้ง Hunger 20 / Happiness 40 ก่อนเท): RiceBran → ทุกตัว +3 (≈39.5 → 42.5) Done 6/6; GoldenApple → ทุกตัว +30 (≈39.6 → 69.6) Done 6/6; RedApple → ป้ายลอย "+8.50 kg / +15 ความสุข", attribute Happiness บนโมเดล 40 → 54 (หัก decay ปกติระหว่างเดินมากิน); HUD การ์ด 10 ใบแสดง +3…+30 ถูกต้อง; ไม่มี script error ใน Output
+- **สิ่งที่ยังค้าง**: publish (owner ทำเอง); ยังไม่ได้ดูภาพการ์ดด้วยตา (เช็คจากขนาด/ข้อความ UI แล้ว)
+- **วิธีทำต่อ**: ปรับค่าความสุขที่ `PigCareConfig.FoodMenu[x].Happiness`; ย้อนกลับ = copy สคริปต์จาก Backups กลับ. รายละเอียด: `docs/HANDOFF_FOOD_HAPPINESS_2026-12-14.md`
+
 ## 2026-12-14 — ปรับราคา Robux แพ็คโพชั่นให้ตรงป้ายในร้าน (Open Cloud + Studio TeamCreate, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "แก้ราคา Robux ให้ตรงป้าย"): ป้ายการ์ดในร้าน (`ItemRegistry.RobuxPrice`) = 179 / 285 R$ แต่ราคาจริงบน Dashboard = 249 / 389 R$ → ปรับราคาจริงลงให้ตรงป้าย (ป้าย/ItemRegistry ไม่ได้แก้)
 

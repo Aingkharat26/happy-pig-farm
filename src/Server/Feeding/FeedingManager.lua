@@ -56,8 +56,8 @@ local Config = {
 	-- ตัวคูณน้ำหนักตามความหายาก: gain = kg ของอาหาร × multiplier
 	-- (ในเกมใช้ชื่อ "Legendary" — ใส่ "Legend" ไว้ด้วยตามสเปก)
 	RarityMultiplier = {
-		Common = 1.0, Uncommon = 1.1, Rare = 1.25, Epic = 1.5,
-		Legendary = 2.0, Legend = 2.0, Special = 2.5, Secret = 3.0, Limited = 3.0,
+		Common = 1.0, Uncommon = 1.0, Rare = 1.0, Epic = 1.0,
+		Legendary = 1.0, Legend = 1.0, Special = 1.0, Secret = 1.0, Limited = 1.0,
 	},
 	DefaultRarityMultiplier = 1.0,
 
@@ -65,7 +65,8 @@ local Config = {
 	FoodOrder = CareConfig.FoodOrder,
 
 	HungerGain = 100,                    -- กิน 1 มื้อ ความอิ่ม (Hunger) +100 (เต็ม)
-	HappinessGain = 4,                   -- ความสุขเพิ่มเล็กน้อยต่อมื้อ
+	MaxHungerToEat = 50,                 -- ถ้าความอิ่ม/ความหิว > 50% จะไม่มากินและไม่นับรวมตอนเทอาหาร
+	HappinessGain = 4,                   -- [FoodHappiness 2026-12-14] ค่าสำรอง: ใช้เมื่ออาหารไม่มีช่อง Happiness ใน FoodMenu (ปกติใช้ FoodMenu[x].Happiness ตามระดับอาหาร)
 
 	EatMaxSeconds = 4.5,                 -- กินนานสุด (คลิป Eat = 3.2 วิ) เกินนี้บังคับจบ
 	SeekTimeout = 20,                    -- หมูตัวแรกต้องเดินถึงจุดกินภายใน (วิ) ไม่งั้นข้าม
@@ -89,6 +90,7 @@ local Config = {
 	BillboardRise = 3.2,
 	BillboardSeconds = 1.9,
 	BillboardColor = Color3.fromRGB(120, 255, 140),
+	HappinessBillboardColor = Color3.fromRGB(255, 136, 196), -- [FoodHappiness 2026-12-14] สีบรรทัด +N ความสุข
 
 	RequiredCountRefresh = 1.0,          -- อัปเดต Attribute FeedRequiredBags บนผู้เล่นทุก (วิ)
 	Debug = false,
@@ -190,11 +192,22 @@ local function penPigs(player, farmId)
 	return list
 end
 
--- N = จำนวนหมูในคอกของผู้เล่น (= จำนวนถุงที่ต้องใช้ต่อครั้ง)
+local function hungryPenPigs(player, farmId)
+	local list = {}
+	for _, pig in penPigs(player, farmId) do
+		local hunger = (pig.Data and pig.Data.Hunger) or 0
+		if hunger <= Config.MaxHungerToEat then
+			table.insert(list, pig)
+		end
+	end
+	return list
+end
+
+-- N = จำนวนหมูในคอกที่หิว (ความอิ่ม <= 50%) (= จำนวนถุงที่ต้องใช้ต่อครั้ง)
 function FeedingManager.GetRequiredFoodCount(player)
 	if not player then return 0 end
 	local farmId = player:GetAttribute("FarmId")
-	return #penPigs(player, farmId)
+	return #hungryPenPigs(player, farmId)
 end
 
 local function rarityMultiplier(pig)
@@ -292,14 +305,16 @@ end
 -- =====================================================================
 -- ป้าย +X.XX kg ลอยขึ้นเหนือหัวหมู
 -- =====================================================================
-local function showGainBillboard(model, gain)
+local function showGainBillboard(model, gain, happy)
 	local root = model.PrimaryPart
 	if not root then return end
 	local ext = model:GetExtentsSize()
 	local start = V(0, ext.Y * 0.55 + 1.0, 0)
 	local bill = Instance.new("BillboardGui")
 	bill.Name = "FeedWeightGain"
-	bill.Size = UDim2.fromOffset(160, 46)
+	-- [FoodHappiness 2026-12-14] มีบรรทัดที่ 2 (+N ความสุข) → ป้ายสูงขึ้น ป้าย kg อยู่ครึ่งบนเหมือนเดิม
+	local hasHappy = type(happy) == "number" and happy > 0
+	bill.Size = UDim2.fromOffset(160, if hasHappy then 76 else 46)
 	bill.AlwaysOnTop = true
 	bill.LightInfluence = 0
 	bill.MaxDistance = 90
@@ -307,7 +322,7 @@ local function showGainBillboard(model, gain)
 	bill.Adornee = root
 	local label = Instance.new("TextLabel")
 	label.Name = "Gain"
-	label.Size = UDim2.fromScale(1, 1)
+	label.Size = if hasHappy then UDim2.fromScale(1, 46 / 76) else UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.FredokaOne
 	label.TextScaled = true
@@ -318,6 +333,24 @@ local function showGainBillboard(model, gain)
 	stroke.Color = Color3.fromRGB(16, 40, 20)
 	stroke.Thickness = 2.2
 	stroke.Parent = label
+	local hLabel, hStroke
+	if hasHappy then
+		-- [FoodHappiness 2026-12-14] บรรทัดความสุข สีชมพู
+		hLabel = Instance.new("TextLabel")
+		hLabel.Name = "Happy"
+		hLabel.Position = UDim2.fromScale(0, 46 / 76)
+		hLabel.Size = UDim2.fromScale(1, 30 / 76)
+		hLabel.BackgroundTransparency = 1
+		hLabel.Font = Enum.Font.FredokaOne
+		hLabel.TextScaled = true
+		hLabel.TextColor3 = Config.HappinessBillboardColor
+		hLabel.Text = string.format("+%d ความสุข", happy)
+		hLabel.Parent = bill
+		hStroke = Instance.new("UIStroke")
+		hStroke.Color = Color3.fromRGB(70, 16, 44)
+		hStroke.Thickness = 2
+		hStroke.Parent = hLabel
+	end
 	bill.Parent = model
 	local t = Config.BillboardSeconds
 	TweenService:Create(bill, TweenInfo.new(t, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -326,6 +359,10 @@ local function showGainBillboard(model, gain)
 	local fade = TweenInfo.new(t * 0.45, Enum.EasingStyle.Linear, Enum.EasingDirection.In, 0, false, t * 0.55)
 	TweenService:Create(label, fade, { TextTransparency = 1 }):Play()
 	TweenService:Create(stroke, fade, { Transparency = 1 }):Play()
+	if hLabel then
+		TweenService:Create(hLabel, fade, { TextTransparency = 1 }):Play()
+		TweenService:Create(hStroke, fade, { Transparency = 1 }):Play()
+	end
 	Debris:AddItem(bill, t + 0.25)
 end
 
@@ -388,17 +425,20 @@ local function serve(s, entry)
 	entry.Done = true
 	local pig = entry.Pig
 	local data, model = pig.Data, pig.Brain.Model
-	local mult = rarityMultiplier(pig)
-	local gain = math.round(s.Food.WeightGainKg * mult * 100) / 100
+	local mult = 1.0
+	local gain = math.round(s.Food.WeightGainKg * 100) / 100
 	local before = data.CurrentWeight or 0
 	Progression.AddFeedWeightBonus(data, model, gain, 0)
 	data.Hunger = math.clamp((data.Hunger or 0) + Config.HungerGain, 0, 100)
-	data.Happiness = math.clamp((data.Happiness or 80) + Config.HappinessGain, 0, 100)
+	-- [FoodHappiness 2026-12-14] ความสุขเพิ่มตามระดับอาหาร (FoodMenu[x].Happiness) — ไม่มีค่า → ใช้ Config.HappinessGain
+	local happy = tonumber(s.Food.Happiness) or Config.HappinessGain
+	local happyBefore = data.Happiness or 80
+	data.Happiness = math.clamp(happyBefore + happy, 0, 100)
 	if hooks.Publish then hooks.Publish(pig) end
-	showGainBillboard(model, gain)
+	showGainBillboard(model, gain, happy)
 	model:SetAttribute("LastFeedFoodId", s.Food.Id)
 	s.Served += 1
-	table.insert(s.Log, { PigId = data.Id, Rarity = data.Rarity, Mult = mult, Gain = gain, Before = before, After = data.CurrentWeight })
+	table.insert(s.Log, { PigId = data.Id, Rarity = data.Rarity, Mult = mult, Gain = gain, Before = before, After = data.CurrentWeight, Happy = happy, HappyBefore = happyBefore, HappyAfter = data.Happiness })
 	log("serve", data.Id, data.Rarity, gain, before, "->", data.CurrentWeight)
 	release(pig, true)
 	consume(s)
@@ -407,9 +447,8 @@ end
 finish = function(s, reason)
 	if not s.Active then return end
 	s.Active = false
-	-- คืนหมูที่ยังค้างในคิว
-	if s.Current and not s.Current.Done then release(s.Current.Pig, false) end
-	for _, e in s.Queue do
+	-- คืนหมูที่ยังค้างอยู่
+	for _, e in s.Entries do
 		if not e.Done then release(e.Pig, false) end
 	end
 	-- อาหารที่เหลือ (timeout / ผู้เล่นออก) คืนเป็นถุง
@@ -437,9 +476,11 @@ function FeedingManager.FeedTrough(player, troughModel, foodType)
 	-- ล็อก: ระหว่างหมูกำลังกิน ห้ามเทเพิ่ม
 	if sessions[farmId] then return false, "FeedingBusy" end
 	if not activeRef then return false, "Wait" end
-	local pigs = penPigs(player, farmId)
+	local allPigs = penPigs(player, farmId)
+	if #allPigs == 0 then return false, "NoPigs" end
+	local pigs = hungryPenPigs(player, farmId)
 	local n = #pigs
-	if n == 0 then return false, "NoPigs" end
+	if n == 0 then return false, "AllPigsFull" end
 	local have = FeedingManager.GetOwnedFoodCount(player, food)
 	if have < n then return false, ("NotEnoughFood:%s:%d:%d"):format(food.Id, have, n) end
 	if not takeFood(player, food, n) then return false, ("NotEnoughFood:%s:%d:%d"):format(food.Id, have, n) end
@@ -457,22 +498,22 @@ function FeedingManager.FeedTrough(player, troughModel, foodType)
 	end)
 	local s = {
 		Active = true, FarmId = farmId, Station = station, Player = player, Food = food,
-		Total = n, Remaining = n, Served = 0, Skipped = 0, Queue = {}, Current = nil, Log = {},
-		StartedAt = now, Deadline = now + Config.SessionBaseTimeout + Config.SessionPerPigTimeout * n,
+		Total = n, Remaining = n, Served = 0, Skipped = 0, Entries = {}, Log = {},
+		StartedAt = now, Deadline = now + Config.SessionBaseTimeout + Config.SeekTimeout + Config.EatMaxSeconds,
 	}
 	sessions[farmId] = s
 	for _, pig in pigs do
-		local entry = { Pig = pig, State = "Waiting", NextMove = 0, NextTry = 0, Done = false }
+		local entry = { Pig = pig, State = "Seeking", Since = now, NextTry = 0, Done = false }
 		queued[pig] = entry
 		local brain = pig.Brain
 		brain.FeedHold = true
-		-- [P025 fix 2026-12-09] ยกเลิกโชว์แปลงร่างที่กำลังเล่นอยู่ (Sleigh/AeroJet/Tiger) → client พากลับเป็นร่างหมูเอง
+		-- [LM002 fix 2026-12-09] ยกเลิกโชว์แปลงร่างที่กำลังเล่นอยู่ (Sleigh/AeroJet/Tiger) → client พากลับเป็นร่างหมูเอง
 		if brain.Action or brain.PendingAction then AI.CancelAction(brain, now) end
 		AI.CancelCare(brain, now)          -- ยกเลิกการเดินไปกินน้ำที่ค้างอยู่ (PigCareService จะ detach ticket เอง)
 		AI.WakeForCare(brain, now)
-		brain.Model:SetAttribute("FeedQueueState", "Waiting")
+		brain.Model:SetAttribute("FeedQueueState", "Seeking")
 		brain.Model:SetAttribute("CareState", "FeedQueue")
-		table.insert(s.Queue, entry)
+		table.insert(s.Entries, entry)
 	end
 	setStationAttrs(s)
 	log("start", player.Name, farmId, food.Id, n)
@@ -483,25 +524,7 @@ end
 -- อัปเดตทุก tick (เรียกจาก PigCareService.Step)
 -- =====================================================================
 local function stepSession(s, now)
-	-- 1) ตัดหมูที่หายไป (ขาย/เก็บ/ออกจากเกม) หรือไปอาบน้ำ
-	for i = #s.Queue, 1, -1 do
-		local e = s.Queue[i]
-		if e.Done then
-			table.remove(s.Queue, i)
-		elseif e.Removed or not alive(e.Pig) or e.Pig.Brain.ShowerReserved then
-			table.remove(s.Queue, i)
-			skip(s, e, "Gone")
-			if not s.Active then return end
-		end
-	end
-	local cur = s.Current
-	if cur and not cur.Done and (cur.Removed or not alive(cur.Pig) or cur.Pig.Brain.ShowerReserved) then
-		s.Current = nil
-		skip(s, cur, "Gone")
-		if not s.Active then return end
-	end
-
-	-- 2) กันรางค้างตลอดกาล
+	-- 1) กันรางค้างตลอดกาล
 	if now >= s.Deadline then
 		finish(s, "Timeout")
 		return
@@ -510,65 +533,50 @@ local function stepSession(s, now)
 	local spots = spotsFor(s.Station)
 	if not spots then finish(s, "NoSpots"); return end
 
-	-- 3) หมูตัวหน้าสุดเดินไปจุดกิน
-	if (not s.Current or s.Current.Done) and #s.Queue > 0 then
-		local e = table.remove(s.Queue, 1)
-		e.State, e.Since, e.NextTry = "Seeking", now, 0
-		s.Current = e
-		e.Pig.Brain.Model:SetAttribute("FeedQueueState", "Seeking")
-	end
-	cur = s.Current
-	if cur and not cur.Done then
-		local brain = cur.Pig.Brain
-		if cur.State == "Seeking" then
-			if brain.Action == "Eating" then
-				cur.State, cur.EatStart = "Eating", now
-				brain.Model:SetAttribute("FeedQueueState", "Eating")
-				brain.Model:SetAttribute("CareState", "Eating")
-			elseif (brain.Action or brain.PendingAction) and not brain.CareRoute then
-				-- [P025 fix 2026-12-09] มี action อื่นค้าง (เช่นโชว์) → ยกเลิกแล้วค่อยเดินไปกิน
-				AI.CancelAction(brain, now)
-			elseif now - cur.Since > Config.SeekTimeout then
-				s.Current = nil
-				skip(s, cur, "SeekTimeout")
-				if not s.Active then return end
-			elseif not brain.CareRoute and now >= cur.NextTry then
-				cur.NextTry = now + Config.SeekRetryInterval
-				if brain.State == "Sleeping" or brain.State == "LyingDown" then
-					AI.WakeForCare(brain, now)
-				elseif not brain.Action and not brain.PendingAction and brain.State ~= "WakingUp" then
-					local goal, face = eatGoal(cur.Pig, spots)
-					AI.SeekCare(brain, "Eating", goal, face, now)
+	-- 2) หมูทุกตัวเดินไปกินที่รางพร้อมกัน (ซ้อนกันได้เฉพาะตอนกินข้าว)
+	for i = #s.Entries, 1, -1 do
+		local e = s.Entries[i]
+		if e.Done then
+			table.remove(s.Entries, i)
+		elseif e.Removed or not alive(e.Pig) or e.Pig.Brain.ShowerReserved then
+			table.remove(s.Entries, i)
+			skip(s, e, "Gone")
+			if not s.Active then return end
+		else
+			local brain = e.Pig.Brain
+			brain.FeedHold = true
+			if e.State == "Seeking" then
+				if brain.Action == "Eating" then
+					e.State, e.EatStart = "Eating", now
+					brain.Model:SetAttribute("FeedQueueState", "Eating")
+					brain.Model:SetAttribute("CareState", "Eating")
+				elseif (brain.Action or brain.PendingAction) and not brain.CareRoute then
+					AI.CancelAction(brain, now)
+				elseif now - e.Since > Config.SeekTimeout then
+					table.remove(s.Entries, i)
+					skip(s, e, "SeekTimeout")
+					if not s.Active then return end
+				elseif not brain.CareRoute and now >= e.NextTry then
+					e.NextTry = now + Config.SeekRetryInterval
+					if brain.State == "Sleeping" or brain.State == "LyingDown" then
+						AI.WakeForCare(brain, now)
+					elseif not brain.Action and not brain.PendingAction and brain.State ~= "WakingUp" then
+						local goal, face = eatGoal(e.Pig, spots)
+						AI.SeekCare(brain, "Eating", goal, face, now)
+					end
+				end
+			elseif e.State == "Eating" then
+				if brain.Action ~= "Eating" or now - e.EatStart >= Config.EatMaxSeconds then
+					if brain.Action == "Eating" then AI.CancelAction(brain, now) end
+					table.remove(s.Entries, i)
+					serve(s, e)
+					if not s.Active then return end
 				end
 			end
-		elseif cur.State == "Eating" then
-			-- กินจนจบคลิป Eat (ก้มหัว ~3 วิ) หรือเกินเวลา → นับว่ากินแล้ว
-			if brain.Action ~= "Eating" or now - cur.EatStart >= Config.EatMaxSeconds then
-				if brain.Action == "Eating" then AI.CancelAction(brain, now) end
-				s.Current = nil
-				serve(s, cur)
-				if not s.Active then return end
-			end
 		end
 	end
 
-	-- 4) หมูที่เหลือยืนรอเป็นแถวที่ QueueSpot
-	for index, e in s.Queue do
-		local brain = e.Pig.Brain
-		brain.FeedHold = true
-		if now < e.NextMove then continue end
-		e.NextMove = now + Config.WaitMoveInterval
-		if brain.State == "Sleeping" or brain.State == "LyingDown" then
-			AI.WakeForCare(brain, now)
-		elseif not brain.CareRoute and not brain.Action and not brain.PendingAction and brain.State ~= "WakingUp" then
-			local goal, face = waitGoal(e.Pig, spots, index)
-			if flat(brain.Root.Position, goal) > Config.WaitArriveRadius then
-				AI.SeekCare(brain, "FeedQueueWait", goal, face, now)
-			end
-		end
-	end
-
-	if s.Active and not s.Current and #s.Queue == 0 then
+	if s.Active and #s.Entries == 0 then
 		finish(s, "Empty")
 	end
 end
@@ -633,10 +641,10 @@ function FeedingManager.GetSession(farmId)
 	local s = sessions[farmId]
 	if not s then return nil end
 	local order = {}
-	if s.Current then table.insert(order, s.Current.Pig.Data.Id) end
-	for _, e in s.Queue do table.insert(order, e.Pig.Data.Id) end
+	for _, e in s.Entries do table.insert(order, e.Pig.Data.Id) end
+	local first = s.Entries[1]
 	return { FoodId = s.Food.Id, Total = s.Total, Remaining = s.Remaining, Served = s.Served, Skipped = s.Skipped,
-		Current = s.Current and s.Current.Pig.Data.Id, CurrentState = s.Current and s.Current.State, Order = order, Log = s.Log }
+		Current = first and first.Pig.Data.Id, CurrentState = first and first.State, Order = order, Log = s.Log }
 end
 
 -- =====================================================================
@@ -663,3 +671,4 @@ function FeedingManager.RegisterNewPig(pigModel)
 end
 
 return FeedingManager
+

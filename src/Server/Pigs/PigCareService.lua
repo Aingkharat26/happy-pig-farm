@@ -203,16 +203,17 @@ end
 
 local function grantPourBonusToFarmPigs(farmId, tier)
     if not activePigsRef or not tier then return end
-    local instantBonus = math.round((tier.WeightBonus * 0.35) * 10) / 10
+    -- [FoodHappiness 2026-12-14] nil-safe เมื่อ tier เป็นอาหาร FoodMenu (ไม่มี WeightBonus/GrowthBoost) — ฟังก์ชันนี้ไม่ถูกเรียกแล้ว (ความสุขจากอาหารอยู่ที่ FeedingManager.serve)
+    local instantBonus = math.round(((tier.WeightBonus or 0) * 0.35) * 10) / 10
     for _, pig in activePigsRef do
         if pig.FarmId == farmId and pig.Data and pig.Brain and pig.Brain.Model and pig.Brain.Model.Parent then
-            pig.Data.Happiness = normalized((pig.Data.Happiness or 80) + math.ceil(tier.Happiness * 0.5))
+            pig.Data.Happiness = normalized((pig.Data.Happiness or 80) + math.ceil((tier.Happiness or 0) * 0.5))
             -- Slightly nudge appetite if full so the player sees pigs joyfully trot over to munch the fresh meal!
             if (pig.Data.Hunger or 100) >= 95 then
                 pig.Data.Hunger = 88
             end
             if instantBonus > 0 then
-                Progression.AddFeedWeightBonus(pig.Data, pig.Brain.Model, instantBonus, math.floor(tier.GrowthBoost * 0.35))
+                Progression.AddFeedWeightBonus(pig.Data, pig.Brain.Model, instantBonus, math.floor((tier.GrowthBoost or 0) * 0.35))
             end
             publish(pig)
         end
@@ -335,6 +336,7 @@ function Care.Start()
         end
         local openPrompt = Instance.new("ProximityPrompt")
         openPrompt.Name = "OpenTroughUI"
+        openPrompt:SetAttribute("FarmId", id)
         openPrompt.ActionText = "ให้อาหาร / เติมน้ำ"
         openPrompt.ObjectText = "รางอาหารและน้ำ"
         openPrompt.MaxActivationDistance = Config.InteractionDistance + 4
@@ -465,8 +467,9 @@ function Care.Step(active,now)
                         if ticket.Kind=="Food" then
                             local tierId = tostring(station.Model:GetAttribute("FeedTier") or "Standard")
                             local tier = Config.FeedTiers[tierId] or Config.FeedTiers.Standard
-                            pig.Data.Happiness = normalized((pig.Data.Happiness or 80) + tier.Happiness)
-                            Progression.AddFeedWeightBonus(pig.Data, brain.Model, tier.WeightBonus, tier.GrowthBoost)
+                            -- [FoodHappiness 2026-12-14] nil-safe (ทางเก่า ไม่ถูกใช้แล้วเพราะ prioritize() ไม่คืน "Food")
+                            pig.Data.Happiness = normalized((pig.Data.Happiness or 80) + (tier.Happiness or 0))
+                            Progression.AddFeedWeightBonus(pig.Data, brain.Model, tier.WeightBonus or 0, tier.GrowthBoost or 0)
                         end
                         publish(pig)
                         ticket.Consumed=true
@@ -543,7 +546,7 @@ function Care.Pet(pig,now)
     if pig.Brain.ShowerReserved then return false,"CareBusy" end
     if Feeding.IsQueued(pig) then return false,"CareBusy" end -- [Feeding fix 2026-12-09] ไม่ให้ลูบ/โชว์ระหว่างเข้าคิวกิน
     local petBreedId = pig.Data.BreedId or pig.Brain.Model:GetAttribute("BreedId")
-    local isAero = (petBreedId == "P023" or petBreedId == "P030")
+    local isAero = (petBreedId == "LM001" or petBreedId == "LM003")
     local canReward = now-(petted[pig] or -math.huge) >= Config.PetCooldown
     if not isAero and not canReward then return false,"PetCooldown" end
     if not isAero and (pig.Brain.State=="Sleeping" or pig.Brain.State=="LyingDown" or pig.Brain.State=="WakingUp") then
@@ -565,7 +568,7 @@ function Care.Pet(pig,now)
         publish(pig)
     end
     pig.Brain.Model:SetAttribute("PetReactionAt",workspace:GetServerTimeNow())
-    return true, if petBreedId == "P030" then (if queued then "TigerShowQueued" else "TigerShowStarted") elseif isAero then (if queued then "AeroJetQueued" else "AeroJetStarted") else "PetSuccess"
+    return true, if petBreedId == "LM003" then (if queued then "TigerShowQueued" else "TigerShowStarted") elseif isAero then (if queued then "AeroJetQueued" else "AeroJetStarted") else "PetSuccess"
 end
 
 function Care.Developer(farm,command,value,pig,now)

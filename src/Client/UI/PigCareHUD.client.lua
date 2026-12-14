@@ -4,6 +4,7 @@ local Collection = game:GetService("CollectionService")
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 local UserInputService = game:GetService("UserInputService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 
 local player = Players.LocalPlayer
 local shared = Replicated.Shared
@@ -19,6 +20,33 @@ local pourFxEvent = remotes:WaitForChild("PigTroughPourFX") :: RemoteEvent
 local openUiEvent = remotes:WaitForChild("PigTroughOpenUI") :: RemoteEvent
 
 local gui = player:WaitForChild("PlayerGui")
+
+local function isOtherFarmPrompt(prompt: ProximityPrompt): boolean
+    local pFarmId = prompt:GetAttribute("FarmId")
+    if pFarmId == nil then return false end
+    local myFarmId = player:GetAttribute("FarmId")
+    return myFarmId == nil or pFarmId ~= myFarmId
+end
+
+ProximityPromptService.PromptShown:Connect(function(prompt)
+    if isOtherFarmPrompt(prompt) then
+        prompt.Enabled = false
+    end
+end)
+
+local function syncFarmPromptVisibility()
+    for _, inst in ipairs(workspace:GetDescendants()) do
+        if inst:IsA("ProximityPrompt") and inst:GetAttribute("FarmId") ~= nil then
+            if isOtherFarmPrompt(inst) then
+                inst.Enabled = false
+            elseif inst.Name == "OpenTroughUI" then
+                inst.Enabled = true
+            end
+        end
+    end
+end
+player:GetAttributeChangedSignal("FarmId"):Connect(syncFarmPromptVisibility)
+task.defer(syncFarmPromptVisibility)
 local C = Color3.fromRGB
 local V, CF = Vector3.new, CFrame.new
 
@@ -962,9 +990,25 @@ for idx, id in ipairs(FOOD_ORDER) do
     corner(badge, 7)
     addStroke(badge, C(96, 52, 18), 1.3)
 
+    -- [FoodHappiness 2026-12-14] ป้าย +N ความสุข (ใต้ป้าย +kg)
+    local hBadge = Instance.new("TextLabel")
+    hBadge.Name = "HappyBadge"
+    hBadge.Position = UDim2.new(1, -86, 0, 38)
+    hBadge.Size = UDim2.fromOffset(76, 20)
+    hBadge.BackgroundColor3 = C(255, 226, 240)
+    hBadge.Font = Enum.Font.FredokaOne
+    hBadge.TextSize = 13
+    hBadge.TextColor3 = C(214, 56, 132)
+    hBadge.Text = ("+%d ความสุข"):format(tonumber(tier.Happiness) or 0)
+    hBadge.Visible = (tonumber(tier.Happiness) or 0) > 0
+    hBadge.Parent = cardBtn
+    corner(hBadge, 6)
+    addStroke(hBadge, C(236, 132, 182), 1.2, Enum.ApplyStrokeMode.Border)
+    fitText(hBadge, 10, 13)
+
     local dLbl = Instance.new("TextLabel")
     dLbl.Position = UDim2.fromOffset(80, 38)
-    dLbl.Size = UDim2.new(1, -90, 0, 22)
+    dLbl.Size = UDim2.new(1, -172, 0, 22)
     dLbl.BackgroundTransparency = 1
     dLbl.Font = Enum.Font.GothamBold
     dLbl.TextSize = 15
@@ -986,7 +1030,7 @@ for idx, id in ipairs(FOOD_ORDER) do
     pLbl.Parent = cardBtn
     fitText(pLbl, 12, 15)
 
-    tierCards[id] = { Btn = cardBtn, Stroke = st, Title = tLbl, Desc = dLbl, Badge = badge, Price = pLbl }
+    tierCards[id] = { Btn = cardBtn, Stroke = st, Title = tLbl, Desc = dLbl, Badge = badge, Price = pLbl, Happy = hBadge }
     cardBtn.Activated:Connect(function()
         selectedTier = id
         updateTierSelection()
@@ -1293,6 +1337,8 @@ local function formatFeedback(raw: string): string
         return L("หมูกำลังกินอยู่ รอให้กินเสร็จก่อนนะ!", "Pigs are still eating, wait until they finish!")
     elseif raw == "NoPigs" then
         return L("ยังไม่มีหมูในคอก", "No pigs in your pen")
+    elseif raw == "AllPigsFull" then
+        return L("น้องหมูทุกตัวยังอิ่มอยู่ (ความอิ่ม > 50%)", "All pigs are still full (> 50%)")
     elseif raw == "InvalidFood" then
         return L("ไม่รู้จักอาหารชนิดนี้", "Unknown food")
     elseif raw == "WaterFull" then
@@ -1408,6 +1454,10 @@ task.spawn(function()
                     c.Desc.Text = L(("มี %d ถุง"):format(own), ("Own %d bags"):format(own))
                     c.Desc.TextColor3 = if own >= need and need > 0 then C(36, 148, 68) else C(196, 62, 62)
                     c.Price.Text = L(("%s เหรียญ/ถุง"):format(tostring(t.Price or t.Cost or 0)), ("%s coins/bag"):format(tostring(t.Price or t.Cost or 0)))
+                    if c.Happy then -- [FoodHappiness 2026-12-14]
+                        local hp = tonumber(t.Happiness) or 0
+                        c.Happy.Text = L(("+%d ความสุข"):format(hp), ("+%d Happy"):format(hp))
+                    end
                 end
             end
 
