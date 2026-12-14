@@ -1,5 +1,33 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — แก้ต้นคริสต์มาสลานกลางไม่อยู่ตรงกลาง + แอนิเมชันแปลงร่างหาย (Studio TeamCreate, ยังไม่ publish)
+- **สาเหตุ**
+  - ลาน `CommunityPlaza` ทั้งชุดถูกย้ายและหมุนไปแล้ว (ศูนย์กลางเดิม `(-10.36, 3.5, 13.03)` → ใหม่ `(-9.18, 10.77, 28.73)`, สูงขึ้น 7.27 studs, หมุน 26°) แต่ `Workspace.PlazaEventSystem` อยู่นอกโฟลเดอร์ลานเลยไม่ได้ย้ายตาม
+  - ผล: ต้นไม้ไปโผล่ทางซ้ายบนของลาน; ส่วนวงกลมสว่างตรงกลางคือ `PlazaCoreRing` ของลานที่ว่างอยู่ (น้ำพุถูกซ่อนตอนโหมดคริสต์มาส)
+  - "แอนิเมชันหาย": ฝาประตูกล (TrapdoorRing), วงแสงทอง, vortex, น้ำกระเซ็น ทุกอย่างอิง `CenterPoint` ซึ่งจมอยู่ใต้พื้นลาน 7 studs เลยมองไม่เห็น; ของขวัญ/พวงม้านั่งก็อยู่ใต้พื้น
+- **สิ่งที่เปลี่ยน**
+  - ย้าย `Workspace.PlazaEventSystem` ทั้งก้อนด้วย transform เดียวกับลาน (เลื่อน + หมุน -26° รอบศูนย์กลาง) และอัปเดต attribute `HomePivot` ทั้ง 18 ตัว (ต้นไม้, TrapdoorRing, Gifts, BenchGarlands) ให้ตรงตำแหน่งใหม่
+  - พวงม้านั่ง 4 ชุดกลับมาอยู่บนพนักพิงม้านั่ง (ห่าง pivot ม้านั่ง 0.83 studs)
+  - `Gift_07` หมุนออกไป 48° รอบศูนย์กลาง เพราะทับ NPC MerryTheElf (ระยะห่างตอนนี้ ≥ 4.27 studs)
+  - `PlazaTransformService.Init` เพิ่ม warn ถ้า `CenterPoint` ห่างจากน้ำพุเกิน 1 stud (กันเกิดซ้ำตอนย้ายลาน)
+- **ตำแหน่งในเกม**
+  - `Workspace.PlazaEventSystem` (CenterPoint ใหม่ `(-9.18, 10.77, 28.73)` = กลางลาน/ตำแหน่งน้ำพุ)
+  - `ServerScriptService.PlazaTransformServer.PlazaTransformService` → repo `src/Server/Events/PlazaTransformService.luau`
+- **asset ID**: ไม่มี (ไม่ได้อัปโหลดอะไรใหม่)
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.PlazaTreeFix_2026-12-14` (`PlazaEventSystem` ก่อนย้าย + `PlazaTransformService_original`)
+- **สิ่งที่ทดสอบแล้ว** (Play ใน Studio)
+  - Server: เริ่มเกมเป็นโหมดน้ำพุ ต้นไม้ถูกเก็บไว้ใต้ดินที่ X/Z กลางลาน
+  - `TestChristmasMode` = true: น้ำพุจม → ฝาประตูกลเปิดกลางลาน → ต้นไม้หมุนขึ้นมา → ไฟ/ดาว/ของขวัญ/พวงม้านั่งโผล่ ครบทุกขั้น; ย้อนกลับ (ต้นไม้จม/น้ำพุขึ้น) ก็เล่นปกติ
+  - NPC ในลาน (Lily, FarmerBen, MayorHogwood, MrCelebration, PigShop) เล่น idle animation ทั้งฝั่ง server/client; ตัวผู้เล่นมี Animate ปกติ; MerryTheElf เป็นโมเดลนิ่งตั้งแต่แรก (ไม่มี Humanoid/Animator)
+  - ไม่มี warn/error ใหม่ (มีแต่ TexturePack upload error เดิม)
+  - ภาพ: `docs/screenshots/plaza_tree_fix_2026-12-14_top.jpg`, `..._trapdoor.jpg`, `..._tree_up.jpg`
+- **สิ่งที่ยังค้าง**
+  - ยังไม่ publish
+  - ถ้าสั่ง TestChristmasMode ในช่วง ~5 วินาทีแรกของเกม ระบบจะกลับเป็นน้ำพุเมื่อ Santa event ตั้งสถานะ `Waiting` (เป็นพฤติกรรมเดิม: สถานะ Santa ชนะ)
+- **วิธีทำต่อ**
+  - ถ้าย้าย/หมุนลานอีก ให้ย้าย `Workspace.PlazaEventSystem` ด้วย transform เดียวกัน และคูณ transform เข้ากับ attribute `HomePivot` ทุกตัว (ดู Output: `[PlazaTransform] CenterPoint is X studs from the fountain`)
+  - ย้อนกลับ: ลบ `Workspace.PlazaEventSystem` แล้วย้ายตัวใน Backups กลับมาที่ Workspace
+
 ## 2026-12-14 — ระบบผสมพันธุ์ตามสเปค Gene Score (Studio TeamCreate v634, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner ส่ง `breeding_and_gene_system_spec.md`)
   - ระดับลูกหมูมาจาก `BreedingLogic.RollPigRarity` อย่างเดียว ตามสเปค:

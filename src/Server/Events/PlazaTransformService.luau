@@ -346,6 +346,16 @@ function Service.Init()
 	local f = refs.fountain
 	if f then
 		homeOf(f, "PlazaHomePivot")
+		-- 2026-12-14: the plaza was moved/rotated once without PlazaEventSystem, leaving the tree and all
+		-- transition FX off-centre and under the paving. Warn loudly if the centre and fountain drift apart.
+		local center = refs.center
+		if center then
+			local fp = (f:GetAttribute("PlazaHomePivot") :: CFrame).Position
+			local d = Vector3.new(fp.X - center.Position.X, 0, fp.Z - center.Position.Z).Magnitude
+			if d > 1 then
+				warn(("[PlazaTransform] CenterPoint is %.1f studs from the fountain - move Workspace.PlazaEventSystem with the plaza (and its HomePivot attributes)"):format(d))
+			end
+		end
 		for _, d in f:GetDescendants() do
 			if d:IsA("BasePart") then
 				if d:GetAttribute("PlazaOrigCollide") == nil then
