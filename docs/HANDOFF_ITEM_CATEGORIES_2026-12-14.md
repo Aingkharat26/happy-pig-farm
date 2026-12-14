@@ -42,3 +42,10 @@
   - `ReplicatedStorage.Shared.Config.RewardsConfig`: Replaced `I001` in `WELCOME` redeem code and 5-minute Playtime reward with `I016` (Rice Bran / รำข้าว).
   - `StarterPlayer.StarterPlayerScripts.UI.GameHUD`, `PigMarketUI`, `RewardsAndAdminUI`: Removed all `I001` references and `LooseFeed` display.
 - **Playtest Verification:** Confirmed `ItemRegistry.I001 == nil`, `snap.Items.I001 == nil`, `LooseFeed == 0`, 0 Lua errors.
+
+---
+
+## Follow-up: Auto-Breeding Pool Verification & Rarity Normalization
+- **TeamCreate Saved Version:** **621** (`placeId: 117448148254928`)
+- **Verified:** `PigBreedRegistry` (`rows`) automatically sets `BreedingEnabled = (rarity ~= "Limited")`, and `ServerScriptService.Pigs.PigBreedingService` automatically populates `TIER_POOLS` from `Registry.OrderedIds` for every non-Limited pig (`39/39` included, `3/3` Limited excluded).
+- **Hardening (`PigBreedingService`):** Added `normRarity()` so both `"Legend"` and `"Legendary"` map cleanly into `TIER_POOLS["Legendary"]` whenever new pigs are added to `PigBreedRegistry`.
