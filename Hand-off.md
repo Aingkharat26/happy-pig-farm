@@ -1,5 +1,43 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-15 — ระบบโตออฟไลน์ (หมูโต / ตั้งท้อง / คูลดาวน์ นับเวลาตอนออฟไลน์) (Studio TeamCreate, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน** (owner สั่ง "เพิ่มระบบโตออฟไลน์ หมูตั้งท้องแล้วออก เข้ามาใหม่ก็นับเวลาที่ออฟไลน์ไปด้วย")
+  - **เซฟเวลา**: ทุกครั้งที่เซฟ (autosave 45 วิ / ออกเกม / BindToClose / Admin SaveAll) เขียน `Economy.LastOnlineAt = os.time()`
+  - **ตอนเข้าเกม** (`PigDataStore.Open`, ก่อน spawn หมู): offline = clamp(now − LastOnlineAt, 0, 48 ชม.) แล้วใส่ผลครั้งเดียว
+    - **โต**: `GrowthState.EffectiveGrowthSeconds += offline × Rate` (สูตรเดียวกับตอนออนไลน์ `Progression.Rate` คิดจากค่าอิ่ม/น้ำ/สะอาด/ความสุขที่เซฟไว้, VIP ×1.5) เปลี่ยนร่าง Baby→Juvenile→Adult เองหลัง spawn ด้วยระบบเดิม (`Growth.RequestAutomatic`) มีเอฟเฟกต์โตเหมือนเดิม
+    - หมูที่หิวหรือกระหาย ≤ 15 (Critical) ไม่โต เหมือนกฎออนไลน์
+    - **ตั้งท้อง**: `Pregnancy.Remaining −= offline`; ถ้าครบ 0 → breeding tick แรกหลังฟาร์มโหลดจะคลอดและ spawn ลูกหมูเอง (`Breeding.Step` เดิม) + ป้ายคลอดเดิม
+    - **คูลดาวน์ผสมพันธุ์** (`BreedingCooldownRemaining`) ลดตามเวลาออฟไลน์
+    - หมูในโกดัง (InStorage) และหมูออกสำรวจ **ไม่นับ** (เหมือนออนไลน์)
+    - **ค่าหิว/กระหาย/สะอาด/สุขภาพ ไม่ลดตอนออฟไลน์** (เลือกแบบ "ข้ามการลด") → หมูไม่ตาย/ไม่ป่วยเพราะผู้เล่นไม่อยู่ (ระบบ care เดิมนับจาก `CareTime` ตอน spawn อยู่แล้ว ไม่ต้องแก้)
+  - **กันนับซ้ำ**: ใช้ LastOnlineAt ครั้งเดียวตอน Open แล้วลบออกจาก session, เซฟถัดไปเขียนเวลาปัจจุบันทับ → rejoin/ย้ายเซิร์ฟไม่นับซ้ำ; ถ้าเซิร์ฟล่มก่อนเซฟ ข้อมูลหมูก็ไม่ถูกเซฟเหมือนกัน จึงไม่ซ้ำ
+  - เซฟเก่าที่ไม่มี LastOnlineAt → ไม่ได้เวลาออฟไลน์รอบแรก (เริ่มนับตั้งแต่เซฟครั้งถัดไป)
+  - **ป้ายแจ้งเตือน** (ใหม่ `OfflineProgressToast`): หลังผ่านหน้า Loading แสดง 7 วิ "🐷 ระหว่างที่คุณไม่อยู่ (2 ชม. 0 นาที) — หมูโตขึ้น X ตัว • คลอดลูก Y ตัว" (+ "(นับสูงสุด 48 ชม.)" ถ้าโดน cap), ไทย/อังกฤษตามภาษา, ธีม Cozy Valley (ครีม + ขอบไม้) ตาม GEMINI.md; ออฟไลน์ < 60 วิไม่แจ้ง
+- **ตำแหน่งในเกม**
+  - `ServerScriptService.Data.PigDataStore` — `applyOffline()`, `Store.TakeOfflineSummary()`, ใน `save()` และ `Store.Open()`, RemoteFunction ใน `Store.Start()` (comment `[OfflineProgress 2026-12-15]`)
+  - `ReplicatedStorage.Shared.Config.PigGrowthConfig` — `OfflineMaxSeconds = 48*3600`, `OfflineMinNotifySeconds = 60`
+  - `ReplicatedStorage.Remotes.OfflineProgressSummary` (RemoteFunction, server สร้างตอนรัน, คืนค่าได้ครั้งเดียว)
+  - `StarterPlayer.StarterPlayerScripts.UI.OfflineProgressToast` (LocalScript ใหม่)
+  - repo: `src/Server/Data/PigDataStore.lua` (ใหม่), `src/Shared/Config/PigGrowthConfig.lua` (ใหม่), `src/Client/UI/OfflineProgressToast.client.lua` (ใหม่)
+  - ไม่ได้แก้ PigService / PigBreedingService / PigCareService / PigProgression
+- **asset ID**: ไม่มี
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.OfflineProgress_2026-12-15` → `PigDataStore`, `PigGrowthConfig` (ก่อนแก้)
+- **สิ่งที่ทดสอบแล้ว** (Studio Play, เซฟแบบ memory, จำลอง rejoin = PigService.RemovePlayer → Store.Close → เลื่อนเวลา `Store.TestTimeOffset` → Store.Open → LoadOwnedPigs)
+  - ออฟไลน์ 2 ชม.: OfflineSeconds = 7200; หมู Baby C008 (0 วิ) → Adult ในเกม; ท้อง Remaining 600 → 0 แล้วคลอดลูก 2 ตัว (R007, C007) spawn ในฟาร์ม (โมเดล 4 → 6); คูลดาวน์ 1000 → 0; พ่อแม่ได้คูลดาวน์ใหม่ตามปกติ
+  - rejoin ซ้ำทันที: OfflineSeconds = 0 (ไม่นับซ้ำ)
+  - ออฟไลน์ +100 ชม.: OfflineSeconds = 172800 (cap 48 ชม.), ป้ายขึ้น "(นับสูงสุด 48 ชม.)"
+  - หมูในโกดังไม่เปลี่ยน; หมูที่หิว 0 ไม่โต; ค่า care/สุขภาพไม่ลดตอนออฟไลน์
+  - ป้ายรอจนหน้า Loading ปิดก่อนค่อยโชว์ (เช็คด้วย screen_capture); Output ไม่มี error
+  - สคริปต์ทดสอบชั่วคราว `_OfflineTest` ลบออกแล้ว; ข้อมูลทดสอบเป็น memory ของ Studio ไม่กระทบ DataStore จริง
+- **สิ่งที่ค้าง**
+  - owner publish place เอง (ยังไม่ได้ publish)
+  - หลัง publish: ทดสอบจริง 1 รอบ — ออกเกมตอนหมูตั้งท้อง/ยังเด็ก แล้วกลับเข้ามาหลังเวลาผ่านไป
+  - ผู้เล่นเดิมได้เวลาออฟไลน์ครั้งแรกหลังมีเซฟที่มี LastOnlineAt แล้ว (ต้องเข้าเกมเวอร์ชันใหม่ 1 ครั้งก่อน)
+  - ลูกหมูที่คลอดตอนออฟไลน์เริ่มโตจากตอนเข้าเกม (ไม่ได้นับเวลาที่เหลือหลังคลอด) — ถ้าอยากให้นับต่อ บอกได้
+- **วิธีทำต่อ / ย้อนกลับ**
+  - ปรับ cap: แก้ `OfflineMaxSeconds` ใน PigGrowthConfig
+  - ย้อนกลับ: คัดลอก Source จาก `ServerStorage.Backups.OfflineProgress_2026-12-15` กลับ แล้วลบ `OfflineProgressToast` (field LastOnlineAt ที่ค้างในเซฟไม่มีผลกับโค้ดเก่า)
+
 ## 2026-12-14 — แก้ asset ID 5 (ไม่พบ) ตอน Publish
 - **อาการ**: กด Alt+P (Publish) แล้วขึ้นปัญหา asset ชื่อ "5" / Resource ID 5 / ประเภทไม่ทราบ / ไม่พบ
   - Output ของ Studio ขึ้น `Failed to upload TexturePack ... Referenced Asset 5 is NOT found`
