@@ -1,5 +1,20 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — ปรับราคา Robux แพ็คโพชั่นให้ตรงป้ายในร้าน (Open Cloud + Studio TeamCreate, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน** (owner สั่ง "แก้ราคา Robux ให้ตรงป้าย"): ป้ายการ์ดในร้าน (`ItemRegistry.RobuxPrice`) = 179 / 285 R$ แต่ราคาจริงบน Dashboard = 249 / 389 R$ → ปรับราคาจริงลงให้ตรงป้าย (ป้าย/ItemRegistry ไม่ได้แก้)
+
+| Developer Product | ID | เดิม | ใหม่ |
+|---|---|---|---|
+| Potions 3 (โพชั่น Lv.4 แพ็ค 3 ขวด) | 3741585737 | 249 R$ (managed pricing + regional) | **179 R$** ราคาคงที่ |
+| Potion 5 (โพชั่น Lv.4 แพ็ค 5 ขวด) | 3741586043 | 389 R$ (managed pricing + regional) | **285 R$** ราคาคงที่ |
+| Gift: Growth Potion 3-Pack | 3745028484 | 249 R$ | **179 R$** |
+| Gift: Growth Potion 5-Pack | 3745028490 | 389 R$ | **285 R$** |
+
+- ทำผ่าน Open Cloud `PATCH /developer-products/v2/universes/10780225925/developer-products/<id>` (price + `isManagedPricingEnabled=false` สำหรับ 2 ตัวเดิม) — ตรวจกลับด้วย GET แล้ว ราคาตรงทั้ง 4 ตัว, managed pricing ปิด, regional pricing ไม่ได้เปิดแล้ว
+- **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.GiftConfig` ค่า `Price` (ราคาสำรองตอนแสดงผล) ของ Potion3Pack/Potion5Pack → 179/285 (+ `src/Shared/Config/GiftConfig.lua`)
+- **สำรองไว้**: ไม่ต้อง (แก้แค่ตัวเลข 2 บรรทัด) — ราคาเดิมอยู่ในตารางนี้ ถ้าจะย้อนก็ PATCH กลับ
+- **ยังค้าง**: ถ้าอยากได้ regional pricing (ราคาตามประเทศ) อีก ต้องเปิด managed pricing ใน Creator Dashboard ซึ่ง Roblox จะปรับราคาเองได้ (อาจไม่ตรงป้ายอีก); publish
+
 ## 2026-12-13 — ระบบส่งของขวัญด้วย Robux (Gift Game Pass / ไอเทม Robux ให้ผู้เล่นอื่น → เข้าจดหมายผู้รับ) (Studio TeamCreate, ยังไม่ publish)
 - **อัปเดต 2026-12-14 (owner สั่ง)**: ลบปุ่มยาว "🎁 ส่งของขวัญให้เพื่อน" ที่ขอบล่างร้าน Robux ออก (รก) และย้ายปุ่มกล่องของขวัญ 🎁 จากมุมซ้ายบนการ์ดมาไว้ต่อท้ายปุ่มราคา R$ สีเขียว (เช่น "99 R$ 🎁") ทุกการ์ดที่ส่งเป็นของขวัญได้. ทดสอบ Studio Play: ไม่มีปุ่มยาวแล้ว, ปุ่ม 🎁 อยู่ข้างปุ่มราคาทั้งแท็บ Game Passes และ Potions, กดแล้วหน้าต่างของขวัญเปิดพร้อมเลือกของชิ้นนั้นไว้, ไม่มี error. ไม่ได้เปลี่ยนระบบฝั่งเซิร์ฟ
 ทุกจุดมี comment `[GiftSystem 2026-12-13]` • โค้ดที่แก้ในสคริปต์ที่ repo ไม่เก็บทั้งไฟล์: `docs/PATCHES_GIFT_SYSTEM_2026-12-13.md`
@@ -10,8 +25,8 @@
 |---|---|---|---|
 | Gift: VIP Pass | flag VIPFarmPass (หมูโต 1.5×) | 299 R$ | 3745028340 |
 | Gift: Growth Potion Lv.4 | I009 ×1 | 99 R$ | 3745028476 |
-| Gift: Growth Potion 3-Pack | I009 ×3 | 249 R$ | 3745028484 |
-| Gift: Growth Potion 5-Pack | I009 ×5 | 389 R$ | 3745028490 |
+| Gift: Growth Potion 3-Pack | I009 ×3 | ~~249~~ 179 R$ (2026-12-14) | 3745028484 |
+| Gift: Growth Potion 5-Pack | I009 ×5 | ~~389~~ 285 R$ (2026-12-14) | 3745028490 |
 | Gift: Prank Poison Vial | I003 ×1 | 5 R$ | 3745028496 |
 
   - Game Pass ในเกมมีตัวเดียว (VIP 2110463343); Developer Product เดิม 9 ตัว. **ไม่เปิดให้ส่ง Storage Lv.2-6** (เป็นการอัปเกรดทีละขั้นของแต่ละคน)

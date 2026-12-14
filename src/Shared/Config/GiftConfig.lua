@@ -36,13 +36,13 @@ GiftConfig.Gifts = {
 		ItemId = "I009", Quantity = 1, SourceItemId = "I009", Order = 2,
 	},
 	Potion3Pack = {
-		Key = "Potion3Pack", Kind = "Item", ProductId = 3745028484, Price = 249,
+		Key = "Potion3Pack", Kind = "Item", ProductId = 3745028484, Price = 179, -- [2026-12-14] matches shop label
 		NameTH = "โพชั่นเร่งโต Lv.4 (แพ็ค 3 ขวด)", NameEN = "Growth Potion Lv.4 (3-Pack)",
 		Icon = "rbxassetid://81351868588986",
 		ItemId = "I009", Quantity = 3, SourceItemId = "I014", Order = 3,
 	},
 	Potion5Pack = {
-		Key = "Potion5Pack", Kind = "Item", ProductId = 3745028490, Price = 389,
+		Key = "Potion5Pack", Kind = "Item", ProductId = 3745028490, Price = 285, -- [2026-12-14] matches shop label
 		NameTH = "โพชั่นเร่งโต Lv.4 (แพ็ค 5 ขวด)", NameEN = "Growth Potion Lv.4 (5-Pack)",
 		Icon = "rbxassetid://132935852543104",
 		ItemId = "I009", Quantity = 5, SourceItemId = "I015", Order = 4,
