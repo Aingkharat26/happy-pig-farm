@@ -180,8 +180,8 @@ in_rake_head = (x > 0.202) & (z > 0.488) & (z < 0.582) & (y > 0.050) & (y < 0.24
 in_rake_front_stem = (vis == 1) & (x > 0.155) & (x <= 0.208) & (z > 0.492) & (z < 0.565) & (y > 0.040) & (front_rgb[:, 0] < 0.62) & (front_rgb[:, 1] < 0.46) & ~in_map
 in_rake = in_rake_head | in_rake_front_stem
 
-# Backpack body (strictly excluding map & rake!):
-bp_all = (y > 0.068) & (z > 0.345) & (z < 0.628) & (x > -0.200) & (x < 0.195) & ~in_map & ~in_rake
+# Backpack body (strictly excluding map & rake! Goes down to z=0.312 behind y>0.068 so full underside + straps stay khaki!):
+bp_all = (y > 0.068) & (z > 0.312) & (z < 0.628) & (x > -0.200) & (x < 0.195) & ~in_map & ~in_rake
 bp_lower = bp_all & (z < 0.460)
 bp_side_pockets = bp_all & (np.abs(x + 0.015) > 0.125) & (z < 0.488)
 bp_patch = bp_all & (x > -0.052) & (x < 0.018) & (z > 0.518) & (z < 0.545) & (y > 0.215)
@@ -266,8 +266,9 @@ seed[in_l_hand] = 4
 # -------------------------------------------------------------------------
 # H. LOWER BODY: SHORTS, CUFFS, SOCKS, BOOTS (SOLE / LEATHER / COLLAR)
 # -------------------------------------------------------------------------
+# Denim shorts stay strictly inside y < 0.066 (measured shorts back max y = 0.0631) so blue NEVER bleeds onto backpack underside!
 not_pouch_whistle = ~in_pouch_zone & ~in_whistle & ~((x > 0.045) & (x < 0.098) & (y < -0.115) & (z > 0.215) & (z < 0.315))
-seed[not_pouch_whistle & (z > 0.175) & (z < 0.332)] = 19
+seed[not_pouch_whistle & (y < 0.066) & (z > 0.175) & (z < 0.332)] = 19
 seed[(z > 0.134) & (z < 0.162)] = 20
 seed[(z > 0.106) & (z < 0.124)] = 21
 seed[(z > 0.082) & (z < 0.097)] = 23

@@ -63,7 +63,10 @@ Colored the open 1.5M-triangle single-mesh untextured sculpt (`Mesh_0`, `749,410
 
 - `blender-asset-qa` (`qa_check.py --profile render`): **`pass: True`**, **`errors: []`** (1 expected warning: `1499056 tris > max_tris 300000: z-fighting/floating checks skipped`).
 - **Front Color Parity**: Reference mean RGB `(165.4, 123.4, 97.8)` vs Blender 3D Final `(170.0, 125.1, 94.5)` → channel ratio `(1.028, 1.014, 0.966)`, `Pixel MAE = 16.08 / 255`.
-- **Multi-Angle Visual Inspection**: Verified across Front, 3/4, Back, Left, Right, Top in both Material Preview and EEVEE Rendered modes — zero seam mismatches, crisp curved bangs, clean peach ears on both sides, seamless 360° gingham hat band & buffalo plaid sleeves, crisp explorer backpack & accessories, dark espresso boot soles.
+- **Multi-Angle Visual Inspection**: Verified across Front, 3/4, Back, Left, Right, Top, and 4 low/underside angles in both Material Preview and EEVEE Rendered modes — zero seam mismatches, crisp curved bangs, clean peach ears on both sides, seamless 360° gingham hat band & buffalo plaid sleeves, crisp explorer backpack (including full khaki underside & bottom straps with zero denim blue bleed), and dark espresso boot soles.
+
+### Post-Review Fix (2026-12-15)
+- **Backpack Underside Fix**: Extended `BACKPACK_ACCENT` lower Z bound from `0.345` to `0.312` (`y > 0.068`) and constrained `SHORTS_DENIM` strictly to `y < 0.066` (measured shorts back max `y = 0.0631`) in `segment_3d.py`, eliminating the blue denim bleed across `~6,556` vertices on the underside of the backpack and bottom straps. Re-verified across 4 underside views (`FarmerBenGuide_BackpackUnderside_Check.png`) and re-saved `FarmerBenGuide_Colored.blend`.
 
 ---
 
