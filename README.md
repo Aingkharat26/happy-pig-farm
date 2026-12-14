@@ -16,6 +16,7 @@ happy-pig-farm/
 │   ├── HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md # Permanent Plaza Fountain + Toggleable Christmas Overlay (v386)
 │   ├── HANDOFF_CHRISTMAS_TERRAIN_2026-12-06.md  # Phase 4: Base Terrain, Christmas Theme, Day/Night & SeasonSwitcher
 │   ├── HANDOFF_FARMER_BEN_AND_UX_2026-12-06.md  # Farmer Ben, Guided Tutorial, Logo & Farm UX handoff
+│   ├── HANDOFF_FARMER_BEN_GUIDE_COLORING_2026-12-15.md # Farmer Ben Guide high-poly Blender 5.3 100% reference-faithful coloring & 360° PBR look-dev
 │   ├── HANDOFF_FARM_REMODEL_2026-12-06.md       # Full 3D remodel plan & handoff notes
 │   ├── HANDOFF_LOG_2026-12-04.md
 │   ├── HANDOFF_LOG_2026-12-06.md
@@ -44,6 +45,7 @@ happy-pig-farm/
 ├── assets/
 │   ├── characters/
 │   │   ├── FarmerBen/                       # Stylized Farmer Ben PBR textures & Cycles render
+│   │   ├── FarmerBenGuide/                  # High-poly Farmer Ben Guide 100% reference-matched coloring scripts, projection texture & 6-angle renders
 │   │   ├── FarmerBoy/                       # Chibi FarmerBoy v2 scripts, 18 PBR textures & Cycles renders (5-finger rig, 3 clips)
 │   │   ├── HappyPigFarm_Shopkeeper/         # Shopkeeper NPC scripts, 9 stylized textures & renders (Foot IK, Idle/Greet, Proximity_Greeting.py)
 │   │   ├── PinkPigGirl/                     # Chibi PinkPigGirl v2 script, 10 PBR textures & Cycles renders (5-finger rig, 3 clips)
@@ -215,6 +217,7 @@ happy-pig-farm/
 | `pigs/MagmaDragonPig` | `P022_MagmaDragonPig` (`P022`) | `122961224610815` | Legendary Magma Dragon Pig (`หมูมังกรแมกมา`, 5★, `10,000` coins, `BasePower = 80`, 3D dragon horns/wings, demonic glowing red eyes & Magma Aura VFX, `18,058` tris, `TextureID: rbxassetid://84146086420487`, `MetalnessMap: rbxassetid://112879417026300`) |
 | `pigs/RainbowNebulaPig` | `P024_RainbowNebulaPig` (`P024`) | `79133120184068` | Legendary Rainbow Nebula Pig (`หมูเนบิวลาสายรุ้ง`, 5★, `12,000` coins, `BasePower = 85`, v2 halo-free 3D nebula mane, iridescent cosmic coat & Bigger Rainbow Nebula Aura VFX, `14,954` tris, `TextureID: rbxassetid://131362250969190`, `NormalMap: rbxassetid://79448587930514`, `RoughnessMap: rbxassetid://103788146738468`, `MetalnessMap: rbxassetid://115169160848399`, script: `assets/pigs/RainbowNebulaPig/scripts/build_rainbow_nebula_pig.py`) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
+| `characters/FarmerBenGuide` | `FarmerBenGuide_Colored.blend` (local Blender) | *Blender high-poly* | 1.5M-tri sculpt colored 100% to reference in Blender 5.3 (`UV_FrontProj` + 360° procedural/vertex PBR, `0` QA errors) |
 | `characters/FarmerBoy` | `FarmerBoy` v2 (local `.glb`) | *Pending Roblox import* | 41-bone 5-finger rig (`35,184` tris, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
 | `characters/HappyPigFarm_Shopkeeper` | `Lily_Shopkeeper_Stylized_v2` (NPC `Lily`) | `132354068711483` | 42-bone skinned NPC (`66,690` tris, `5.21` studs, 12 PBR maps, 6 `ImportedClips`: `Idle`/`Greeting`/`Talking`/`PresentProducts`/`LookAround`) |
 | `characters/PinkPigGirl` | `PinkPigGirl` v2 (local `.glb`) | *Pending Roblox import* | 52-bone 5-finger rig (`46,992` tris, `1.21 m`, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
