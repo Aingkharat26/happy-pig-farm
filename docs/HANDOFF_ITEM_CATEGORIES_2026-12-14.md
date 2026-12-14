@@ -49,3 +49,15 @@
 - **TeamCreate Saved Version:** **621** (`placeId: 117448148254928`)
 - **Verified:** `PigBreedRegistry` (`rows`) automatically sets `BreedingEnabled = (rarity ~= "Limited")`, and `ServerScriptService.Pigs.PigBreedingService` automatically populates `TIER_POOLS` from `Registry.OrderedIds` for every non-Limited pig (`39/39` included, `3/3` Limited excluded).
 - **Hardening (`PigBreedingService`):** Added `normRarity()` so both `"Legend"` and `"Legendary"` map cleanly into `TIER_POOLS["Legendary"]` whenever new pigs are added to `PigBreedRegistry`.
+
+---
+
+## Follow-up: Event Shop (`CandyCaneShop`) 1-Time Limit for `P025` (`LM002`)
+- **TeamCreate Saved Version:** **623** (`placeId: 117448148254928`)
+- **Changes Made:**
+  - `ServerScriptService.Data.PigDataStore`: Persisted `economy.RedeemedCandyShopItems` (`{ [string]: boolean }`).
+  - `ServerScriptService.Services.CandyCaneShopService`: Marked `ITEMS.Pig_P025` with `OneTime = true`; enforces server-side check (`AlreadyRedeemed`) and records `e.RedeemedCandyShopItems["Pig_P025"] = true` after successful `PigService.GrantAdultPig`; includes `RedeemedItems` in `GetState` & `Redeem` responses.
+  - `StarterPlayer.StarterPlayerScripts.UI.CandyCaneShopUI`: Displays `✓ แลกรับแล้ว (1/1)` / `✓ Redeemed (1/1)` and disabled gray `แลกแล้ว` / `REDEEMED` button once redeemed, with toast feedback on duplicate attempt.
+- **Playtest Verification:**
+  - 1st `Redeem("Pig_P025")` succeeded (`GrantedPig`), 2nd `Redeem("Pig_P025")` rejected (`AlreadyRedeemed`), `GetState.RedeemedItems.Pig_P025 == true`.
+  - Visually verified disabled `แลกแล้ว` state in `CandyCaneExchangeShopGui` with 0 Lua errors.
