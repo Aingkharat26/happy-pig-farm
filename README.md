@@ -38,7 +38,7 @@ happy-pig-farm/
 │   ├── HANDOFF_BATCH3_RARE_2026-12-13.md        # Batch 3 Rare Pigs R005–R008 (PumpkinHarvestPig, SunflowerFieldPig, AcornSquirrelPig, BlueberryMuffinPig, Studio v589)
 │   ├── HANDOFF_BATCH4_EPIC_2026-12-13.md        # Batch 4 Epic Pigs E005–E008 (BakerBriochePig, GardenerBotanistPig, PostmanParcelPig, MinerLanternPig, Studio v596)
 │   ├── HANDOFF_PIG_ID_MIGRATION_2026-12-13.md    # Per-Rarity Pig ID Prefix Migration (C/U/R/E/L/SC/SP/LM) + LegacyIdMap DataStore migration
-│   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR paint, R15+bounce rig & 90f seamless IDLE)
+│   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR, R15+bounce rig, 90f IDLE & Studio v649)
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
 │   └── HappyHog_Game_Study.md
