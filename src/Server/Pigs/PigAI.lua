@@ -46,6 +46,8 @@ export type Brain = {
     Velocity: number,
     MoveSpeed: number,
     BlockedFor: number,
+    StuckFor: number?,
+    Rerouted: boolean?,
     NextDecision: number,
     Random: Random,
 }
@@ -54,6 +56,19 @@ local AI = {}
 -- [Feeding fix 2026-12-09] ระยะ "ช่วงท้าย" ของ care route (คูณขนาดหมู) และขนาดสูงสุดของทรงกลมเช็กชนในช่วงนั้น
 local CARE_FINAL_APPROACH = 3.5
 local CARE_CAST_SCALE_MAX = 1.2
+-- [Unstuck 2026-12-14] กันหมูเดินติดระหว่างไปกิน/ดื่ม/อาบน้ำ: เลี่ยงข้าง → คำนวณเส้นทางใหม่ → ขยับไป waypoint ถัดไป
+local UNSTUCK_ANGLES = {30, -30, 55, -55, 80, -80, 105, -105}
+local UNSTUCK_REROUTE = 0.8   -- วิ ที่ติดก่อนคำนวณเส้นทางใหม่
+local UNSTUCK_SNAP = 2.0      -- วิ ที่ติดก่อนขยับไป waypoint ถัดไปตรงๆ
+
+-- [Unstuck 2026-12-14] คำนวณเส้นทางตามขนาดหมูจริง (care: ช่วงท้ายใช้ทรงกลมเล็กเหมือน AI.Move)
+local function findRoute(brain: Brain, from: Vector3, goal: Vector3, care: boolean)
+    local scale = brain.Model:GetScale()
+    if care then
+        return Route.Find(brain.Pen, brain.Extent, from, goal, brain.Obstacles, scale, CARE_FINAL_APPROACH * scale, math.min(scale, CARE_CAST_SCALE_MAX))
+    end
+    return Route.Find(brain.Pen, brain.Extent, from, goal, brain.Obstacles, scale)
+end
 
 local function state(brain: Brain, nextState: State, untilTime: number)
     brain.State, brain.Until = nextState, untilTime
@@ -188,7 +203,7 @@ function AI.Decide(brain: Brain, now: number, neighbors: {BasePart}?)
         return
     end
     local showBreed = brain.Model:GetAttribute("BreedId")
-    local showAction = if showBreed == "P023" then "AeroJetShow" elseif showBreed == "P025" then "SleighShow" elseif showBreed == "P030" then "TigerShow" else nil
+    local showAction = if showBreed == "LM001" then "AeroJetShow" elseif showBreed == "LM002" then "SleighShow" elseif showBreed == "LM003" then "TigerShow" else nil
     if brain.State == "Idle" and showAction
         and not brain.CareRoute and not brain.CareAction and not brain.PendingAction then
         if not brain.NextAeroJet then
@@ -210,7 +225,7 @@ function AI.Decide(brain: Brain, now: number, neighbors: {BasePart}?)
         if brain.AeroJetAfterWake then
             brain.AeroJetAfterWake = nil
             local bId = brain.Model:GetAttribute("BreedId")
-            AI.RequestAction(brain, if bId == "P025" then "SleighShow" elseif bId == "P030" then "TigerShow" else "AeroJetShow", nil, now)
+            AI.RequestAction(brain, if bId == "LM002" then "SleighShow" elseif bId == "LM003" then "TigerShow" else "AeroJetShow", nil, now)
         end
     elseif brain.State == "Wandering" then
                 local origin=brain.Pen:PointToObjectSpace(brain.Root.Position)
@@ -224,7 +239,7 @@ function AI.Decide(brain: Brain, now: number, neighbors: {BasePart}?)
             if math.abs(x)>brain.Extent.X or math.abs(z)>brain.Extent.Y then continue end
             local point=V(x,0,z)
             local world=brain.Pen:PointToWorldSpace(point)
-            if Route.Clear(brain.Root.Position,world,brain.Obstacles) and Ground.Sample(brain.Ground,world,world.Y)
+            if Route.Clear(brain.Root.Position,world,brain.Obstacles,brain.Model:GetScale()) and Ground.Sample(brain.Ground,world,world.Y)
                 and not targetNearNeighbor(brain.Root, world, neighbors) then
                 target=point
                 break
@@ -262,7 +277,7 @@ function AI.RequestAeroPet(brain: Brain, now: number): (boolean, boolean)
         return true, true
     end
     local bId = brain.Model:GetAttribute("BreedId")
-    return AI.RequestAction(brain, if bId == "P030" then "TigerShow" elseif bId == "P025" then "SleighShow" else "AeroJetShow", nil, now), false
+    return AI.RequestAction(brain, if bId == "LM003" then "TigerShow" elseif bId == "LM002" then "SleighShow" else "AeroJetShow", nil, now), false
 end
 
 function AI.ForceSleep(brain: Brain,now: number)
@@ -282,10 +297,11 @@ function AI.SeekCare(brain: Brain,action: string,goal: Vector3,face: Vector3,now
        or brain.State=="LyingDown" or brain.State=="WakingUp" then return false end
     local point=brain.Pen:PointToObjectSpace(goal)
     if math.abs(point.X)>brain.Extent.X or math.abs(point.Z)>brain.Extent.Y then return false end
-    local route=Route.Find(brain.Pen,brain.Extent,brain.Root.Position,goal,brain.Obstacles,brain.Model:GetScale())
+    local route=findRoute(brain,brain.Root.Position,goal,true)
     if not route then return false end
     idle(brain,now)
     brain.CareRoute,brain.CareIndex,brain.CareFace,brain.CareAction=route,1,face,action
+    brain.StuckFor,brain.Rerouted=0,nil
     state(brain,"Walking",now)
     return true
 end
@@ -316,10 +332,11 @@ function AI.ShowerRoute(brain: Brain,destination: Vector3,now: number,leaving: b
     if not brain.ShowerReserved then return false end
     local localGoal=brain.Pen:PointToObjectSpace(destination)
     if math.abs(localGoal.X)>brain.Extent.X or math.abs(localGoal.Z)>brain.Extent.Y then return false end
-    local route=Route.Find(brain.Pen,brain.Extent,brain.Root.Position,destination,brain.Obstacles)
+    local route=findRoute(brain,brain.Root.Position,destination,false)
     if not route then return false end
     brain.ShowerRoute,brain.ShowerIndex=route,1
     brain.BlockedFor=0
+    brain.StuckFor,brain.Rerouted=0,nil
     if leaving or brain.State~="WakingUp" then
         state(brain,if leaving then "LeavingShower" else "GoingToShower",now)
     end
@@ -401,7 +418,7 @@ function AI.StepAway(brain: Brain, awayFrom: Vector3, now: number): boolean
         if math.abs(x) > brain.Extent.X or math.abs(z) > brain.Extent.Y then continue end
         local point = V(x, 0, z)
         local world = brain.Pen:PointToWorldSpace(point)
-        if Route.Clear(brain.Root.Position, world, brain.Obstacles) and Ground.Sample(brain.Ground, world, world.Y) then
+        if Route.Clear(brain.Root.Position, world, brain.Obstacles, brain.Model:GetScale()) and Ground.Sample(brain.Ground, world, world.Y) then
             brain.Target = point
             brain.Trot = false
             brain.Model:SetAttribute("Trotting", false)
@@ -421,9 +438,9 @@ end
 
 -- Shows whose clip timeline has a real run (seconds from the action start). The clip is played in place by the
 -- client skin, so the server moves the pig forward at the clip's stride speed (studs/s at scale 1, x model scale).
--- P030 Tiger_Run stance feet slide back at 7.5 studs/s, so Speed 7.5 keeps the paws planted.
+-- LM003 Tiger_Run stance feet slide back at 7.5 studs/s, so Speed 7.5 keeps the paws planted.
 local SHOW_RUN: {[string]: {Action: string, Start: number, RunEnd: number, Stop: number, Speed: number, JumpSpeed: number}} = {
-    P030 = {Action="TigerShow", Start=7.0, RunEnd=9.0, Stop=10.2, Speed=7.5, JumpSpeed=6.0},
+    LM003 = {Action="TigerShow", Start=7.0, RunEnd=9.0, Stop=10.2, Speed=7.5, JumpSpeed=6.0},
 }
 
 local function showRun(brain: Brain)
@@ -593,7 +610,8 @@ function AI.Move(brain: Brain, elapsed: number, now: number, neighbors: {BasePar
 
     local finalGoalWorld = if caring and path and #path > 0 then path[#path] else nil
     local distToFinal = if finalGoalWorld then V(finalGoalWorld.X - worldPoint.X, 0, finalGoalWorld.Z - worldPoint.Z).Magnitude else math.huge
-    local sepFactor = if caring then (if distToFinal <= 2.6 then 0 else 0.5) elseif traveling then 0.72 else 1.0
+    local isEatingCare = caring and (brain.CareAction == "Eating" or brain.FeedHold == true)
+    local sepFactor = if isEatingCare or traveling then 0 elseif caring then (if distToFinal <= 2.6 then 0 else 0.5) else 1.0
 
     local goalDir = delta / remaining
     local avoidLocal = computeAvoidance(brain, worldPoint, goalDir, neighbors, sepFactor)
@@ -605,7 +623,7 @@ function AI.Move(brain: Brain, elapsed: number, now: number, neighbors: {BasePar
     local forward = V(-math.sin(brain.Yaw), 0, -math.cos(brain.Yaw))
     local rigScale = brain.Model:GetScale()
     -- [Feeding fix 2026-12-09] ช่วงท้ายของการเดินไปราง/จุดรอคิว ใช้ทรงกลมเช็กชนขนาดปกติ (ไม่ขยายตามตัว)
-    -- หมูตัวใหญ่ (P025 ×2.8, P023 ×2) ทรงกลมกว้างจนชนตัวรางก่อนถึงจุดกิน → ยืนนิ่งจนถูกข้ามคิว
+    -- หมูตัวใหญ่ (LM002 ×2.8, LM001 ×2) ทรงกลมกว้างจนชนตัวรางก่อนถึงจุดกิน → ยืนนิ่งจนถูกข้ามคิว
     local castScale = if caring and distToFinal <= CARE_FINAL_APPROACH * rigScale then math.min(rigScale, CARE_CAST_SCALE_MAX) else rigScale
     local curveSpeed = math.min(brain.Speed * rigScale * look(brain.Model).Pace * (if not traveling and (brain.Model:GetAttribute("Health") or 100)<HealthConfig.Warning then HealthConfig.SlowPace else 1) * (if traveling then Shower.RunMultiplier elseif brain.Trot then 1.36 else 1), math.sqrt(2 * A.Deceleration * math.max(0, remaining - arrival)))
     local desiredSpeed = curveSpeed * math.max(0, forward:Dot(steerDir)) ^ 2
@@ -655,11 +673,67 @@ function AI.Move(brain: Brain, elapsed: number, now: number, neighbors: {BasePar
     if not blocked and stepDirection.Magnitude > 0.002 then
         blocked = workspace:Spherecast(worldPoint + V(0, 1.42 * castScale, 0), 1.22 * castScale, stepDirection, brain.Obstacles) ~= nil
     end
+    -- [Unstuck 2026-12-14] เดินไปราง/อาบน้ำแล้วชนสิ่งกีดขวาง (ไม่ใช่ชนหมูตัวอื่น) → ลองเลี่ยงข้างก่อน
+    if blocked and (caring or traveling) and path and not pigOverlap then
+        local stepMag = math.max(distance, brain.Speed * rigScale * elapsed * 0.85, 0.08)
+        for _, deg in UNSTUCK_ANGLES do
+            local rad = math.rad(deg)
+            local cosA, sinA = math.cos(rad), math.sin(rad)
+            local dir = V(forward.X * cosA - forward.Z * sinA, 0, forward.X * sinA + forward.Z * cosA)
+            if dir:Dot(goalDir) < -0.2 then continue end -- ไม่ถอยหลังออกจากเป้าหมาย
+            local detour = point + dir * stepMag
+            if math.abs(detour.X) > edgeX or math.abs(detour.Z) > edgeZ then continue end
+            local candidate = brain.Pen:PointToWorldSpace(detour)
+            if overlaps(brain.Root, candidate, neighbors, sepFactor) then continue end
+            local slideDir = V(candidate.X - worldPoint.X, 0, candidate.Z - worldPoint.Z)
+            if workspace:Spherecast(worldPoint + V(0, 1.42 * castScale, 0), 1.22 * castScale, slideDir, brain.Obstacles) then continue end
+            local slideSupport = Placement.Resolve(brain.Model, brain.Ground, candidate, rotation, worldPoint.Y)
+            if slideSupport and math.abs(slideSupport.Pivot.Position.Y - worldPoint.Y) <= Config.Ground.MaxStep then
+                brain.StuckFor = (brain.StuckFor or 0) + elapsed * 0.5 -- ยังนับว่าติดอยู่ครึ่งหนึ่ง กันไถลวนไม่จบ
+                setSpeed(brain, math.round(stepMag / math.max(elapsed, 1e-3) * 10) / 10)
+                Placement.Apply(brain.Model, slideSupport)
+                return
+            end
+        end
+    end
+    if blocked and (caring or traveling) and path and not pigOverlap then
+        brain.StuckFor = (brain.StuckFor or 0) + elapsed
+        local stuck = brain.StuckFor :: number
+        local index = if caring then (brain.CareIndex or 1) else (brain.ShowerIndex or 1)
+        local goalWorld = path[#path]
+        -- 1) ติดเกิน UNSTUCK_REROUTE วิ → คำนวณเส้นทางใหม่จากจุดที่ยืนอยู่ (ครั้งเดียวต่อการติดหนึ่งครั้ง)
+        if stuck >= UNSTUCK_REROUTE and not brain.Rerouted then
+            brain.Rerouted = true
+            local route = findRoute(brain, worldPoint, goalWorld, caring)
+            if route and #route > 0 then
+                if caring then brain.CareRoute, brain.CareIndex = route, 1 else brain.ShowerRoute, brain.ShowerIndex = route, 1 end
+                brain.Velocity = 0
+                setSpeed(brain, 0)
+                return
+            end
+        end
+        -- 2) ติดเกิน UNSTUCK_SNAP วิ → ขยับหมูไปที่ waypoint ถัดไปตรงๆ (กันค้างถาวร/ถูกข้ามคิว)
+        if stuck >= UNSTUCK_SNAP then
+            local snapWorld = path[math.min(index, #path)]
+            local snapLocal = brain.Pen:PointToObjectSpace(snapWorld)
+            local snapPoint = V(math.clamp(snapLocal.X, -edgeX, edgeX), 0, math.clamp(snapLocal.Z, -edgeZ, edgeZ))
+            local snapHorizontal = brain.Pen:PointToWorldSpace(snapPoint)
+            local snapSupport = Placement.Resolve(brain.Model, brain.Ground, snapHorizontal, rotation, snapWorld.Y, true)
+                or Placement.Resolve(brain.Model, brain.Ground, snapHorizontal, rotation, worldPoint.Y, true)
+            if snapSupport and not overlaps(brain.Root, snapHorizontal, neighbors, 0.28) then
+                Placement.Apply(brain.Model, snapSupport)
+                brain.StuckFor, brain.Rerouted, brain.BlockedFor, brain.Velocity = 0, nil, 0, 0
+                brain.Model:SetAttribute("UnstuckCount", (brain.Model:GetAttribute("UnstuckCount") or 0) + 1)
+                setSpeed(brain, 0)
+                return
+            end
+        end
+    end
     if blocked then
         brain.BlockedFor += elapsed
         brain.Velocity = 0
         setSpeed(brain, 0)
-        local blockLimit = if caring then math.max(A.BlockTimeout, 4.5) elseif pigOverlap then 0.4 else A.BlockTimeout
+        local blockLimit = if caring then math.max(A.BlockTimeout, 4.5, UNSTUCK_SNAP + 2) elseif pigOverlap then 0.4 else A.BlockTimeout
         if not traveling and brain.BlockedFor>=blockLimit then
             if caring then AI.CancelCare(brain,now) else idle(brain,now) end
         end
@@ -667,8 +741,10 @@ function AI.Move(brain: Brain, elapsed: number, now: number, neighbors: {BasePar
     end
 
     brain.BlockedFor = 0
+    brain.StuckFor, brain.Rerouted = 0, nil
     setSpeed(brain, math.round((nextPoint - point).Magnitude / elapsed * 10) / 10)
     Placement.Apply(brain.Model,assert(support))
 end
 
 return AI
+

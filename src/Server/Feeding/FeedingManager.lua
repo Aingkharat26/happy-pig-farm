@@ -70,6 +70,7 @@ local Config = {
 
 	EatMaxSeconds = 4.5,                 -- กินนานสุด (คลิป Eat = 3.2 วิ) เกินนี้บังคับจบ
 	SeekTimeout = 20,                    -- หมูตัวแรกต้องเดินถึงจุดกินภายใน (วิ) ไม่งั้นข้าม
+	SeekTimeoutMoving = 40,              -- [Unstuck 2026-12-14] ถ้าหมูยังเดินมาอยู่ (มีเส้นทาง + กำลังขยับ) รอได้ถึงเท่านี้ กันหมูเดินช้า/อ้อมไกลถูกข้ามก่อนถึงราง
 	SeekRetryInterval = 0.6,             -- ลองหาเส้นทางใหม่ทุก (วิ)
 	WaitMoveInterval = 1.0,              -- หมูในคิวขยับไปจุดรอทุก (วิ)
 	WaitArriveRadius = 1.8,              -- ใกล้จุดรอเท่านี้ถือว่าถึงแล้ว
@@ -552,7 +553,8 @@ local function stepSession(s, now)
 					brain.Model:SetAttribute("CareState", "Eating")
 				elseif (brain.Action or brain.PendingAction) and not brain.CareRoute then
 					AI.CancelAction(brain, now)
-				elseif now - e.Since > Config.SeekTimeout then
+				elseif now - e.Since > Config.SeekTimeout
+					and not (brain.CareRoute and (brain.MoveSpeed or 0) > 0.2 and now - e.Since <= Config.SeekTimeoutMoving) then
 					table.remove(s.Entries, i)
 					skip(s, e, "SeekTimeout")
 					if not s.Active then return end
@@ -671,4 +673,3 @@ function FeedingManager.RegisterNewPig(pigModel)
 end
 
 return FeedingManager
-

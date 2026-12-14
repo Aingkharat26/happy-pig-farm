@@ -1,5 +1,15 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — แก้หมูเดินติดตอนไปกินอาหาร / กินน้ำ / อาบน้ำ (Studio TeamCreate v646, ยังไม่ publish)
+- **ต้นเหตุ**: `PigRoute.Find` คิดเส้นทางช่วงกลางด้วยหมูขนาด 1 แต่หมูโตจริงขนาด 1.5–2.8 และเช็กชนตามขนาดตัว → เส้นทางเฉียดมุมบ้าน/โรงงาน/ตัวรางที่ตัวใหญ่ผ่านไม่ได้ → ยืนชนมุมจนถูกยกเลิก/ข้ามคิว (อาบน้ำไม่ส่ง scale เลย). จุดกิน/น้ำ/อาบน้ำทุกจุดไม่ทับ collider
+- **สิ่งที่เปลี่ยน**: `PigRoute` เช็กทุกช่วงด้วยขนาดหมูจริง (ช่วงท้ายใช้ทรงกลมเล็กเท่า AI.Move) + fallback; `PigAI` ส่งขนาดหมูทุกที่ + ระบบกันติด (เลี่ยงข้าง → หาเส้นทางใหม่ 0.8 วิ → ขยับไป waypoint 2 วิ, attribute `UnstuckCount`); `FeedingManager` หมูที่ยังเดินอยู่ไม่ถูกข้ามที่ 20 วิ (รอได้ 40 วิ)
+- **ตำแหน่ง**: `ServerScriptService.Pigs.PigRoute / PigAI / FeedingManager` → repo `src/Server/Pigs/PigRoute.lua` (ใหม่), `src/Server/Pigs/PigAI.lua`, `src/Server/Feeding/FeedingManager.lua` (hash ตรง Studio)
+- **asset ID**: ไม่มี
+- **สำรอง**: `ServerStorage.Backups.PigUnstuck_2026-12-14`
+- **ทดสอบแล้ว**: ให้อาหาร 6/6 (รวม LM002 2.8), กินน้ำครบ, อาบน้ำ 5/5, กำแพงทดสอบขวาง → อ้อมถึง 6/6, ปิดทางหมด → snap ทำงาน; ไม่มี error ใหม่
+- **ค้าง**: ยังไม่ publish; อาบน้ำรอบแรก (6 ตัว/4 ช่อง) พลาด 1 ตัวครั้งเดียว ทดสอบซ้ำไม่เกิดอีก
+- รายละเอียด: `docs/HANDOFF_PIG_UNSTUCK_2026-12-14.md`
+
 ## 2026-12-14 — Santa event กล่องไม่ดรอป + ลบกล่องหลังจบ 60 วิ + คอลัมน์ player list เป็น Money (Studio TeamCreate, ยังไม่ publish)
 - **สาเหตุกล่องไม่ดรอป**
   - `ChristmasEventServer.groundPoint()` สุ่มจุดใน `Workspace.EventSpawnZone` แล้วทิ้งจุดที่พื้นสูงกว่า attribute `MaxGroundY` (= 6)
