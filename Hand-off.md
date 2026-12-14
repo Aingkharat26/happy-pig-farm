@@ -1,5 +1,34 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-14 — NPC Merry the Elf (ร้านแลก Candy Cane) มาพร้อมต้นคริสต์มาสลานกลาง (Studio TeamCreate, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**
+  - Merry โผล่พร้อมต้นคริสต์มาสตอนลานเปลี่ยนเป็นโหมดคริสต์มาส (pop-in ขยายตัวแบบ Back + ประกาย PopSparkle/StarBurst + เสียงกระดิ่ง ที่วินาที 5.5 ของแอนิเมชัน) และหายไปก่อนอย่างอื่นตอนกลับเป็นน้ำพุ (ย่อหาย 0.35 วิ)
+  - ตอนซ่อน server เก็บ Merry ไว้ใต้ดิน 80 studs แบบเดียวกับต้นไม้ และปิด `CandyCaneShopPrompt` + ป้ายชื่อ `NPCName` ส่วนระหว่างแปลงร่างก็ปิดไว้ แล้วเปิดเมื่อโหมดคริสต์มาสเสร็จ
+  - ฝั่ง server ของร้าน (`CandyCaneShopService`) ไม่ได้ตรวจระยะจาก NPC และยังมีทางเข้าร้านจาก GameHUD อยู่ จึงไม่ได้แก้ server ร้าน (ผู้เล่นยังแลกผ่าน HUD ได้ตามเดิม)
+  - Merry มี idle animation แล้ว (Merry เป็น mesh ไม่มี rig จึงทำแบบ procedural ฝั่ง client: ตัวกระดก/โยกซ้ายขวา/หันมอง หมวกแกว่งตามช้า ๆ โดยขยับเฉพาะ `CharacterMesh` เทียบกับ `RootPart`)
+  - Merry ตั้ง `ModelStreamingMode = Persistent` เพื่อให้ client มีโมเดลเสมอ
+- **ตำแหน่งในเกม**
+  - `Workspace.PlazaEventSystem.EventNPC` (ObjectValue ใหม่) → `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.VillageNPCs.MerryTheElf` (ไม่ได้ย้าย Merry ออกจาก VillageNPCs)
+  - attribute `HomePivot` บน MerryTheElf = `(1.56, 13.29, 33.96)` (ตำแหน่งเดิมข้างต้นไม้)
+  - `ServerScriptService.PlazaTransformServer.PlazaTransformService` → repo `src/Server/Events/PlazaTransformService.luau`
+  - `StarterPlayer.StarterPlayerScripts.PlazaTransformClient` → repo `src/Client/Events/PlazaTransformClient.client.luau`
+  - ไฟล์ใน repo ตรวจ hash ตรงกับใน Studio แล้ว
+- **asset ID**: ไม่มี (ใช้ VFX/SFX `PlazaTransition` เดิม)
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.PlazaElfEvent_2026-12-14` (MerryTheElf, PlazaTransformService, PlazaTransformClient ก่อนแก้)
+- **สิ่งที่ทดสอบแล้ว** (Play ใน Studio)
+  - เริ่มเกม (โหมดน้ำพุ): Merry อยู่ใต้ดิน, prompt และป้ายชื่อปิด
+  - `TestChristmasMode` = true: ระหว่างแปลงร่าง prompt ปิด; จบแล้ว Merry อยู่ที่ HomePivot, prompt/ป้ายชื่อเปิด; client เห็น Merry ข้างต้นไม้ และ idle ขยับจริง (ภาพ `docs/screenshots/plaza_elf_event_2026-12-14_on.jpg`)
+  - late join: ย้าย Merry/ต้นไม้ลงใต้ดินบน client แล้วรัน PlazaTransformClient ใหม่ → snap กลับมาถูกตำแหน่ง
+  - `TestChristmasMode` = false: Merry กลับใต้ดิน ทั้ง server/client, prompt/ป้ายชื่อปิด
+  - ไม่มี warn/error ใหม่
+- **สิ่งที่ยังค้าง**
+  - ยังไม่ publish
+  - ภาพตอนโหมดน้ำพุ (OFF) ถ่ายไม่ได้: ภาพจาก Studio ออกมาดำในรอบนั้น แต่ตรวจตำแหน่ง/prompt ด้วยสคริปต์แล้ว
+  - (เดิม) ถ้าสั่งโหมดคริสต์มาสในช่วงแรกหลังเริ่มเกม อาจถูกตั้งกลับเป็นน้ำพุ 1 ครั้ง (ยังไม่ได้หาว่าสคริปต์ไหน)
+- **วิธีทำต่อ**
+  - เปลี่ยน NPC event ตัวอื่น: ชี้ `PlazaEventSystem.EventNPC.Value` ไปที่โมเดลนั้น แล้วตั้ง attribute `HomePivot` = pivot ที่ต้องการ
+  - ย้อนกลับ: ลบ ObjectValue `EventNPC` (ระบบจะไม่ยุ่งกับ Merry) แล้วเปิด prompt/ป้ายชื่อ Merry กลับ หรือใช้สคริปต์จาก Backups
+
 ## 2026-12-14 — แก้ต้นคริสต์มาสลานกลางไม่อยู่ตรงกลาง + แอนิเมชันแปลงร่างหาย (Studio TeamCreate, ยังไม่ publish)
 - **สาเหตุ**
   - ลาน `CommunityPlaza` ทั้งชุดถูกย้ายและหมุนไปแล้ว (ศูนย์กลางเดิม `(-10.36, 3.5, 13.03)` → ใหม่ `(-9.18, 10.77, 28.73)`, สูงขึ้น 7.27 studs, หมุน 26°) แต่ `Workspace.PlazaEventSystem` อยู่นอกโฟลเดอร์ลานเลยไม่ได้ย้ายตาม
