@@ -22,6 +22,8 @@
 	    ChristmasTreeModel     Model, PrimaryPart at bottom centre, attribute HomePivot
 	    TrapdoorRing           Model, attribute HomePivot
 	    EventProps/{Gifts, SnowPiles, BenchGarlands}/<item Model with attribute HomePivot>
+    EventNPC               (optional) ObjectValue -> event NPC model (MerryTheElf) shown only in Christmas
+                           mode; attribute HomePivot on the NPC; its ProximityPrompts/BillboardGuis follow the state
 	  Parts with attribute PlazaCollide = true collide while their group is active.
 
 	API:
@@ -53,6 +55,7 @@ type Refs = {
 	tree: Model?,
 	ring: Model?,
 	props: Instance?,
+	elf: PVInstance?,
 	remote: RemoteEvent?,
 }
 
@@ -148,6 +151,7 @@ local function resolveRefs()
 	if not refs.props then
 		warnMissing("PlazaEventSystem.EventProps")
 	end
+	refs.elf = resolvePV(sys:FindFirstChild("EventNPC"))
 	local events = ReplicatedStorage:FindFirstChild("Events")
 	local remote = events and events:FindFirstChild("PlazaTransformEvent")
 	refs.remote = if remote and remote:IsA("RemoteEvent") then remote else nil
@@ -164,9 +168,31 @@ local function resolveRefs()
 	end
 end
 
+-- Event NPC shop prompt + name tag follow the plaza state (off while hidden or transitioning).
+local function setElfInteractive(on: boolean)
+	local elf = refs.elf
+	if not elf then
+		return
+	end
+	for _, d in elf:GetDescendants() do
+		if d:IsA("ProximityPrompt") or d:IsA("BillboardGui") then
+			d.Enabled = on
+		end
+	end
+end
+
 -- Final, authoritative layout. Hidden groups are parked HIDE_DEPTH studs underground.
 local function applyLayout(isChristmas: boolean)
 	local down = Vector3.new(0, -HIDE_DEPTH, 0)
+	local elf = refs.elf
+	if elf then
+		local home = homeOf(elf, "HomePivot")
+		if elf:IsA("Model") then
+			elf:ScaleTo(1)
+		end
+		elf:PivotTo(if isChristmas then home else home + down)
+		setElfInteractive(isChristmas)
+	end
 	local f = refs.fountain
 	if f then
 		local home = homeOf(f, "PlazaHomePivot")
@@ -228,7 +254,7 @@ local function pushPlayers()
 			table.insert(ignore, plr.Character)
 		end
 	end
-	for _, root in { refs.tree :: Instance?, refs.ring :: Instance?, refs.props, refs.fountain :: Instance?, refs.extra :: Instance? } do
+	for _, root in { refs.tree :: Instance?, refs.ring :: Instance?, refs.props, refs.fountain :: Instance?, refs.extra :: Instance?, refs.elf :: Instance? } do
 		if root then
 			table.insert(ignore, root)
 		end
@@ -282,6 +308,7 @@ end
 local function transition(target: boolean)
 	busy = true
 	workspace:SetAttribute("PlazaTransitioning", true)
+	setElfInteractive(false)
 	applyCollisions(not target, true)
 	pushPlayers()
 	workspace:SetAttribute("PlazaChristmasMode", target)
@@ -346,6 +373,16 @@ function Service.Init()
 	local f = refs.fountain
 	if f then
 		homeOf(f, "PlazaHomePivot")
+		-- 2026-12-14: the plaza was moved/rotated once without PlazaEventSystem, leaving the tree and all
+		-- transition FX off-centre and under the paving. Warn loudly if the centre and fountain drift apart.
+		local center = refs.center
+		if center then
+			local fp = (f:GetAttribute("PlazaHomePivot") :: CFrame).Position
+			local d = Vector3.new(fp.X - center.Position.X, 0, fp.Z - center.Position.Z).Magnitude
+			if d > 1 then
+				warn(("[PlazaTransform] CenterPoint is %.1f studs from the fountain - move Workspace.PlazaEventSystem with the plaza (and its HomePivot attributes)"):format(d))
+			end
+		end
 		for _, d in f:GetDescendants() do
 			if d:IsA("BasePart") then
 				if d:GetAttribute("PlazaOrigCollide") == nil then
@@ -365,6 +402,12 @@ function Service.Init()
 	for _, m in { refs.tree, refs.ring } do
 		if m then
 			homeOf(m, "HomePivot")
+		end
+	end
+	if refs.elf then
+		homeOf(refs.elf :: PVInstance, "HomePivot")
+		if (refs.elf :: Instance):IsA("Model") then
+			(refs.elf :: Model).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 		end
 	end
 	if workspace:GetAttribute("PlazaChristmasMode") == nil then

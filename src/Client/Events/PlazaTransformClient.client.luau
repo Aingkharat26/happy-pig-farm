@@ -55,6 +55,7 @@ local ringInst = child("TrapdoorRing")
 local propsInst = child("EventProps")
 local fountainRef = child("FountainModel")
 local extraRef = sys:FindFirstChild("FountainExtra")
+local elfRef = sys:WaitForChild("EventNPC", 10) -- optional: event NPC (MerryTheElf) that comes with the tree
 local tree: Model? = if treeInst and treeInst:IsA("Model") then treeInst else nil
 local ring: Model? = if ringInst and ringInst:IsA("Model") then ringInst else nil
 
@@ -138,6 +139,32 @@ if propsInst then
 	end
 end
 local POP_ORDER = { "SnowPiles", "BenchGarlands", "Gifts" }
+
+-- ============================================================ event NPC (MerryTheElf)
+-- Shown only in Christmas mode. Its home is the HomePivot attribute; the server parks it HIDE studs down.
+-- Idle: the CharacterMesh bobs/sways relative to RootPart (RootPart itself is never moved locally,
+-- so server moves replicate normally).
+local ELF_POP_AT = 5.5
+local elfBusy = false -- true while a pop tween owns the model scale/pivot
+local function elfNow(): Model?
+	if not elfRef or not elfRef:IsA("ObjectValue") then
+		return nil
+	end
+	local v = elfRef.Value
+	return if v and v:IsA("Model") then v else nil
+end
+local function elfHome(m: Model): CFrame
+	return pivotAttr(m, "HomePivot", m:GetPivot())
+end
+local function placeElf(shown: boolean, s: number)
+	local m = elfNow()
+	if not m then
+		return
+	end
+	m:ScaleTo(math.max(s, PROP_MIN))
+	local h = elfHome(m)
+	m:PivotTo(if shown then h else h + HIDE)
+end
 
 -- tree lights
 type Bulb = { part: BasePart, on: Color3, off: Color3 }
@@ -501,6 +528,8 @@ local function snapNormal(keepFx: boolean?)
 	eachItemInOrder(function(it)
 		placeItem(it, false, 1)
 	end)
+	elfBusy = false
+	placeElf(false, 1)
 end
 
 local function snapChristmas(keepFx: boolean?)
@@ -516,6 +545,8 @@ local function snapChristmas(keepFx: boolean?)
 	eachItemInOrder(function(it)
 		placeItem(it, true, 1)
 	end)
+	elfBusy = false
+	placeElf(true, 1)
 end
 
 -- ============================================================ forward: fountain -> tree
@@ -593,6 +624,29 @@ local function playForward()
 			it.model:PivotTo(it.home)
 		end)
 	end)
+	-- event NPC pops in last, next to the tree
+	at(ELF_POP_AT, function()
+		local m = elfNow()
+		if not m then
+			return
+		end
+		elfBusy = true
+		placeElf(true, PROP_MIN)
+		local p = elfHome(m).Position
+		burst("PopSparkle", p + Vector3.new(0, 1.5, 0), 40, 3)
+		burst("StarBurst", p + Vector3.new(0, 2.5, 0), 30, 3)
+		sound("FestiveBell", p, 1.25, 0.5)
+	end)
+	tween(ELF_POP_AT, 0.55, function(a)
+		local m = elfNow()
+		if m then
+			m:ScaleTo(math.max(PROP_MIN + (1 - PROP_MIN) * ease(a, BK, OUT), PROP_MIN))
+			m:PivotTo(elfHome(m))
+		end
+	end, function()
+		placeElf(true, 1)
+		elfBusy = false
+	end)
 	local total = 4.5 + 26 * 0.06 + 0.6
 	at(math.max(total, 6.8), function()
 		snapChristmas(true)
@@ -603,8 +657,25 @@ end
 local function playReverse()
 	snapChristmas()
 
-	-- Stage 1 (0.0 - 1.2): props pop out, lights off
+	-- Stage 1 (0.0 - 1.2): props pop out, lights off, event NPC poofs away first
 	setLights(false)
+	do
+		local m = elfNow()
+		if m then
+			elfBusy = true
+			burst("PopSparkle", elfHome(m).Position + Vector3.new(0, 1.5, 0), 30, 2)
+		end
+	end
+	tween(0, 0.35, function(a)
+		local m = elfNow()
+		if m then
+			m:ScaleTo(math.max(1 - (1 - PROP_MIN) * ease(a, BK, IN), PROP_MIN))
+			m:PivotTo(elfHome(m))
+		end
+	end, function()
+		placeElf(false, 1)
+		elfBusy = false
+	end)
 	eachItemInOrder(function(it, i)
 		local t0 = i * 0.04
 		tween(t0, 0.3, function(a)
@@ -663,6 +734,64 @@ local function playReverse()
 	end)
 	at(5.6, function()
 		snapNormal(true)
+	end)
+end
+
+-- ============================================================ event NPC idle (procedural: no rig on this mesh NPC)
+do
+	type ElfPose = { model: Model, root: BasePart, body: Model?, bodyRel: CFrame?, hat: BasePart?, hatRel: CFrame? }
+	local pose: ElfPose? = nil
+	local function buildPose(): ElfPose?
+		local m = elfNow()
+		local root = m and m.PrimaryPart
+		if not (m and root) then
+			return nil
+		end
+		if math.abs(m:GetScale() - 1) > 1e-3 then
+			return nil
+		end
+		local body = m:FindFirstChild("CharacterMesh")
+		local b: Model? = if body and body:IsA("Model") then body else nil
+		local hat = b and b:FindFirstChild("Elf_Hat")
+		local h: BasePart? = if hat and hat:IsA("BasePart") then hat else nil
+		return {
+			model = m,
+			root = root,
+			body = b,
+			bodyRel = if b then root.CFrame:ToObjectSpace(b:GetPivot()) else nil,
+			hat = h,
+			hatRel = if b and h then b:GetPivot():ToObjectSpace(h.CFrame) else nil,
+		}
+	end
+	local t0 = os.clock()
+	RunService.RenderStepped:Connect(function()
+		if elfBusy then
+			return
+		end
+		if not pose or pose.model ~= elfNow() or not pose.root.Parent then
+			pose = buildPose()
+			if not pose then
+				return
+			end
+		end
+		local ps = pose :: ElfPose
+		if not (ps.body and ps.bodyRel) or math.abs(ps.model:GetScale() - 1) > 1e-3 then
+			return
+		end
+		local home = elfHome(ps.model)
+		if (ps.root.Position - home.Position).Magnitude > 2 then
+			return -- parked underground
+		end
+		local t = os.clock() - t0
+		local bob = math.abs(math.sin(t * 2.2)) * 0.18 -- little hop-bob
+		local sway = math.sin(t * 1.1) * math.rad(6) -- look around
+		local tilt = math.sin(t * 2.2) * math.rad(3) -- side-to-side rock
+		local bodyCf = ps.root.CFrame * ps.bodyRel * CFrame.new(0, bob, 0) * CFrame.Angles(0, sway, tilt)
+		ps.body:PivotTo(bodyCf)
+		if ps.hat and ps.hatRel then
+			-- floppy hat lags behind
+			ps.hat.CFrame = bodyCf * ps.hatRel * CFrame.Angles(0, 0, math.sin(t * 2.2 - 0.6) * math.rad(7))
+		end
 	end)
 end
 
