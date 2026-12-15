@@ -1,0 +1,11 @@
+{
+  "_note": "Breeding success popup (owner design, 2026-12-15). Uploaded via Studio MCP upload_image from a local python http.server. Used in ReplicatedStorage.Shared.Modules.PigBreedingAnimationUI (ASSETS table).",
+  "Panel": "rbxassetid://72467141871832",
+  "Heart": "rbxassetid://101227641579970",
+  "Female": "rbxassetid://139966747322153",
+  "Male": "rbxassetid://96810055684399",
+  "Sparkle": "rbxassetid://107963303382546",
+  "HeartCluster": "rbxassetid://130298962248416",
+  "StarBadge": "rbxassetid://109818106248579",
+  "WingedHeart": "rbxassetid://104024230095138"
+}
