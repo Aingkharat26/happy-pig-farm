@@ -1,0 +1,32 @@
+# Hand-off: Co-op Breeding Showcase Booth 3D Model & Farm Deployment (2026-12-15)
+
+## Roblox Studio Status
+- **Place:** `[BETA TEST] Raise a Piggy!` (`placeId: 117448148254928`, `universeId: 10780225925`)
+- **Published 3D Model Asset ID:** `rbxassetid://114655735654286` (`Approved` / `Active`)
+- **Studio Template Path:** `ServerStorage.AssetTemplates.CoopBreedingBoothTemplate`
+- **Deployed Across:** `Workspace.World.FarmPlots.Farm 1` through `Farm 6` (`CoopBooth`)
+- **TeamCreate Saved Version:** **681**
+
+## Deliverables
+- **Blender Source:** `D:\ModelPigHappyPigFarm\CoopBreedingBooth.blend` (collection `CoopBreedingBooth`)
+- **3D Exports:** `D:\ModelPigHappyPigFarm\CoopBreedingBooth.fbx`, `D:\ModelPigHappyPigFarm\CoopBreedingBooth.glb`
+- **Studio Preview Render:** `D:\ModelPigHappyPigFarm\happy-pig-farm\assets\farm\CoopBreedingBooth_preview.png`
+
+## Modular Parts & Roblox Wiring
+- **Deck, Trim & Step:** `Booth_Deck`, `Booth_TrimWhite`, `Booth_Step` (grounded at `Z = 0` in Blender / `Y = 10.67` on all 6 farms).
+- **Center Stage:** `Stage_WoodBase`, `Stage_RarityRug` + `Stage_RarityRug2` (crimson outer ring + cream dashed stitches + cream center), `Pig_SpawnAnchor` / `PigSpot` (`Y = 12.21`), plus `GlowRing` neon halo.
+- **Structure & Details:** `Booth_Posts`, `Booth_BackWall` + white cap rail, `Booth_SideRailings`, `Booth_Ribbons` (coral-red bows + draped swags), `Booth_UpperBrackets` (white curved corner arches & gable V-trusses).
+- **Roof & Festive Toggle:** `Roof_WoodFrame`, `Roof_Awning` + `Roof_Awning2` (11 pillowed red/cream stripes with semicircular scalloped valances), `Roof_SnowCaps` (separate mesh object for seasonal toggle), `Crest_WoodPlaque` + `Crest_Heart` (separate glossy pastel-pink 3D heart).
+- **Hanging Signboard:** `Sign_Frame` (renamed `BoothSign` in cloned booths so `CoopBoothService` tints by `SignTier`) + `Sign_TextSurface` (flat light-wood front panel with `SignGui` `SurfaceGui` facing outward, `signFrontDot = 1.00`).
+- **Hanging Side Lanterns:** `Lantern_Frame_L/R` + `Lantern_Glow_L/R` (`Neon` + warm `PointLight`).
+- **Ground Accent Props:** `Props_HayBales` + `Props_HayBales2` (twine straps).
+
+## Studio Script Updates
+1. **`ServerScriptService.World.BuildCoopBooth`:**
+   - Updated `Build.Build(farm)` to clone `ServerStorage.AssetTemplates.CoopBreedingBoothTemplate`, align to `Build.BaseCFrame(farm)`, and wire `Floor` (`PrimaryPart`), `BoothSign`, `Sign_TextSurface.SignGui`, `GlowRing`, `PigSpot`, `PromptPart.ProximityPrompt` (`CoopBoothFarmId`), and `BillboardAnchor.BoothBillboard`.
+2. **`ServerScriptService.Services.CoopBoothService`:**
+   - Updated `setRing(farmId, logic)` so `Stage_RarityRug` dynamically changes color to the active Pig's Rarity when open and reverts to crimson `(200, 75, 75)` when closed.
+
+## QA & Verification
+- **Blender QA:** Smooth shading, recalculated outward normals, applied transforms, clean UVs, front/right/top/3/4 visual checks passed, preview rendered (`CoopBreedingBooth_preview.png`).
+- **Playtest QA:** Verified all 6 farms (`Farm 1`–`Farm 6`): `deckY = 10.67`, `spotY = 12.21`, `gateDot = 1.00`, `stepFrontDot = 1.00`, `signFrontDot = 1.00`, `signGui = true`, `rug = true`, `prompt = 1..6`, and **0 Lua errors**.
