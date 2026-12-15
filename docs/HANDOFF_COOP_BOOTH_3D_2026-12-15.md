@@ -51,3 +51,14 @@
   - Updated `pigListRow()` to mount a `48×48` 3D `PigPortrait3D` (`ViewportFrame` from `CollectionService` tagged pigs / `Shared.PigPreviews`) with a rarity-tinted border on every pig row (Host & Guest).
   - Updated `renderHost()` to filter `info.Pigs` to `row.Gender == "Male"` only (with an empty-state message `"ยังไม่มีหมูตัวผู้ในฟาร์ม"` if none are owned).
 - **Playtest Verification:** Opened `CoopBoothUI` via `ProximityPrompt` — confirmed `Rows = 3` (all Male pigs, Female pigs excluded), `Portraits(VP) = 3`, clean layout, and **0 Lua errors**.
+
+
+---
+
+## Follow-up: Remove Floating `BoothBillboard` Above Co-op Breeding Booth (2026-12-15)
+- **Studio Save Version**: `690` (`TeamCreate` — Saved to Roblox).
+- **Changes**:
+  1. `ServerScriptService.World.BuildCoopBooth` — Removed creation of `BillboardAnchor` and `BoothBillboard` (`BillboardGui`) in both the 3D booth branch and legacy fallback branch.
+  2. `ServerScriptService.Services.CoopBoothService` — Updated `refreshBillboard(farmId)` to destroy any `BoothBillboard` if present instead of enabling/populating it, while keeping `ProximityPrompt` and `BoothSign` color updates intact.
+  3. `Workspace.World.FarmPlots.Farm 1..6.CoopBooth` — Removed all `6` existing `BillboardAnchor` / `BoothBillboard` instances.
+- **Playtest Verification**: Verified `BoothBillboard/BillboardAnchor count = 0` across all `6` farm booths in Playtest with `0` Lua errors.
