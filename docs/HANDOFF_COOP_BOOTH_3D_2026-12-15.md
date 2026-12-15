@@ -42,3 +42,12 @@
   - `ServerScriptService.Services.CoopBoothService`: `hostPigReason` now requires `data.Gender == "Male"` (returns `"StudMaleOnly"` for non-male pigs).
   - `StarterPlayer.StarterPlayerScripts.UI.CoopBoothUI`: Updated titles to `"ซุ้มยืมพ่อพันธุ์"` / `"ซุ้มของฉัน • ยืมพ่อพันธุ์"` and added `StudMaleOnly` message (`"ซุ้มนี้ตั้งได้เฉพาะหมูตัวผู้ (พ่อพันธุ์) เท่านั้น"`).
 - **Playtest Verification:** `GetBoothInfo(1)` returned `MalePigs = 3`, `FemaleReasons = {"StudMaleOnly": 1}`, `Awning = SmoothPlastic`, `SignText = "ซุ้มยืมพ่อพันธุ์"`, 0 Lua errors.
+
+---
+
+## Follow-up: Pig Portraits & Male-Only Filter in `CoopBoothUI`
+- **TeamCreate Saved Version:** **683** (`placeId: 117448148254928`)
+- **Changes Made (`StarterPlayer.StarterPlayerScripts.UI.CoopBoothUI`):**
+  - Updated `pigListRow()` to mount a `48×48` 3D `PigPortrait3D` (`ViewportFrame` from `CollectionService` tagged pigs / `Shared.PigPreviews`) with a rarity-tinted border on every pig row (Host & Guest).
+  - Updated `renderHost()` to filter `info.Pigs` to `row.Gender == "Male"` only (with an empty-state message `"ยังไม่มีหมูตัวผู้ในฟาร์ม"` if none are owned).
+- **Playtest Verification:** Opened `CoopBoothUI` via `ProximityPrompt` — confirmed `Rows = 3` (all Male pigs, Female pigs excluded), `Portraits(VP) = 3`, clean layout, and **0 Lua errors**.
