@@ -399,7 +399,8 @@ backdrop.Parent = screen
 
 local HEADER_H = 54
 local TAB_H = 40
-local BODY_TOP = 10 + HEADER_H + 8 + TAB_H + 8
+local BODY_TOP_NO_TAB = 10 + HEADER_H + 8
+local BODY_TOP_WITH_TAB = BODY_TOP_NO_TAB + TAB_H + 8
 
 local panel = Instance.new("Frame")
 panel.Name = "Shop"
@@ -534,19 +535,19 @@ corner(tabBar, 13)
 borderStroke(tabBar, C.Tan, 1.6)
 pad(tabBar, 4, 4, 4, 4)
 
-local pigsTabBtn, pigsTabBg, pigsTabStroke, pigsTabLbl, pigsTabGrad =
-	makePillBtn(tabBar, "PigsTab", UDim2.fromOffset(0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
-pigsTabBtn.ZIndex = 15
+local foodTabBtn, foodTabBg, foodTabStroke, foodTabLbl, foodTabGrad =
+	makePillBtn(tabBar, "FoodTab", UDim2.fromOffset(0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
+foodTabBtn.ZIndex = 15
 
-local suppliesTabBtn, suppliesTabBg, suppliesTabStroke, suppliesTabLbl, suppliesTabGrad =
-	makePillBtn(tabBar, "SuppliesTab", UDim2.new(0.5, 3, 0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
-suppliesTabBtn.ZIndex = 15
+local potionsTabBtn, potionsTabBg, potionsTabStroke, potionsTabLbl, potionsTabGrad =
+	makePillBtn(tabBar, "PotionsTab", UDim2.new(0.5, 3, 0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
+potionsTabBtn.ZIndex = 15
 
 -- Body container
 local body = Instance.new("Frame")
 body.Name = "Body"
-body.Position = UDim2.fromOffset(14, BODY_TOP)
-body.Size = UDim2.new(1, -28, 1, -(BODY_TOP + 12))
+body.Position = UDim2.fromOffset(14, BODY_TOP_NO_TAB)
+body.Size = UDim2.new(1, -28, 1, -(BODY_TOP_NO_TAB + 12))
 body.BackgroundTransparency = 1
 body.ZIndex = 14
 body.Parent = panel
@@ -592,7 +593,7 @@ end
 -- ============================================================ State & Data
 local activeTab: "Pigs" | "Supplies" = "Pigs"
 local lockedTab: ("Pigs" | "Supplies")? = nil -- enforced by server PigService NPC proximity check
-local suppliesCategory: "All" | "Food" | "PotionsGenes" = "All"
+local suppliesCategory: "Food" | "PotionsGenes" = "Food"
 local selectedGender: "Male" | "Female" = "Female"
 local featuredPigId = if BreedRegistry.ById["C001"] then "C001" elseif BreedRegistry.ById["P001"] then "P001" else "C001"
 
@@ -819,10 +820,9 @@ local function paintTabPill(
 	lbl: TextLabel,
 	gr: UIGradient,
 	text: string,
-	isActive: boolean,
-	isLocked: boolean
+	isActive: boolean
 )
-	lbl.Text = if isLocked then ("🔒 " .. text) else text
+	lbl.Text = text
 	local tSt = lbl:FindFirstChildOfClass("UIStroke")
 	if isActive then
 		gr.Color = ColorSequence.new(C.Honey1, C.Honey2)
@@ -832,14 +832,6 @@ local function paintTabPill(
 		if tSt then
 			tSt.Transparency = 0
 			tSt.Thickness = 1.4
-		end
-	elseif isLocked then
-		gr.Color = ColorSequence.new(C.Muted1, C.Muted2)
-		st.Color = C.MutedLip
-		st.Thickness = 1.4
-		lbl.TextColor3 = C.Text2
-		if tSt then
-			tSt.Transparency = 1
 		end
 	else
 		gr.Color = ColorSequence.new(C.CardTop, C.CardBot)
@@ -854,26 +846,21 @@ local function paintTabPill(
 end
 
 local function refreshChromeTexts()
-	headerTitle.Text = tx("ร้านค้าฟาร์ม", "Farm Shop")
-	headerIcon.Image = if activeTab == "Pigs" then GameIcons.Pig else GameIcons.Bag
-	paintTabPill(
-		pigsTabBg,
-		pigsTabStroke,
-		pigsTabLbl,
-		pigsTabGrad,
-		tx("🐷 น้องหมู", "🐷 Pigs"),
-		activeTab == "Pigs",
-		lockedTab ~= nil and lockedTab ~= "Pigs"
-	)
-	paintTabPill(
-		suppliesTabBg,
-		suppliesTabStroke,
-		suppliesTabLbl,
-		suppliesTabGrad,
-		tx("🍎 อาหาร & ยา", "🍎 Food & Supplies"),
-		activeTab == "Supplies",
-		lockedTab ~= nil and lockedTab ~= "Supplies"
-	)
+	local isSupplies = activeTab == "Supplies"
+	tabBar.Visible = isSupplies
+	local top = if isSupplies then BODY_TOP_WITH_TAB else BODY_TOP_NO_TAB
+	body.Position = UDim2.fromOffset(14, top)
+	body.Size = UDim2.new(1, -28, 1, -(top + 12))
+
+	if isSupplies then
+		headerTitle.Text = tx("ร้านอาหารและยา", "Food & Medicine")
+		headerIcon.Image = GameIcons.Bag
+		paintTabPill(foodTabBg, foodTabStroke, foodTabLbl, foodTabGrad, tx("🍎 อาหารหมู", "🍎 Pig Food"), suppliesCategory == "Food")
+		paintTabPill(potionsTabBg, potionsTabStroke, potionsTabLbl, potionsTabGrad, tx("🧪 ยา & ยีน", "🧪 Potions & Meds"), suppliesCategory == "PotionsGenes")
+	else
+		headerTitle.Text = tx("ร้านขายหมู", "Pig Shop")
+		headerIcon.Image = GameIcons.Pig
+	end
 	coinLbl.Text = fmt(shopState.Coins)
 end
 
@@ -1306,15 +1293,14 @@ end
 
 local function buildSupplyItemList(): { { Id: string, IsFood: boolean, Spec: any } }
 	local out: { { Id: string, IsFood: boolean, Spec: any } } = {}
-	if suppliesCategory == "All" or suppliesCategory == "Food" then
+	if suppliesCategory == "Food" then
 		for _, id in ipairs(SUPPLY_FOOD_IDS) do
 			local spec = ItemRegistry[id]
 			if spec and spec.ForSale ~= false then
 				table.insert(out, { Id = id, IsFood = true, Spec = spec })
 			end
 		end
-	end
-	if suppliesCategory == "All" or suppliesCategory == "PotionsGenes" then
+	else
 		for _, id in ipairs(SUPPLY_POTION_IDS) do
 			local spec = ItemRegistry[id]
 			if spec and spec.ForSale ~= false then
@@ -1326,69 +1312,11 @@ local function buildSupplyItemList(): { { Id: string, IsFood: boolean, Spec: any
 end
 
 local function renderSuppliesTab()
-	-- Category Filter Bar
-	local filterBar = Instance.new("Frame")
-	filterBar.Name = "CategoryFilterBar"
-	filterBar.Size = UDim2.new(1, 0, 0, 34)
-	filterBar.BackgroundTransparency = 1
-	filterBar.ZIndex = 15
-	filterBar.Parent = body
-
-	local fl = Instance.new("UIListLayout")
-	fl.FillDirection = Enum.FillDirection.Horizontal
-	fl.Padding = UDim.new(0, 8)
-	fl.SortOrder = Enum.SortOrder.LayoutOrder
-	fl.Parent = filterBar
-
-	local cats: { { Key: "All" | "Food" | "PotionsGenes", TH: string, EN: string, W: number } } = {
-		{ Key = "All", TH = "ทั้งหมด", EN = "All", W = if narrow then 0.28 else 0.24 },
-		{ Key = "Food", TH = "🍎 อาหาร", EN = "🍎 Food", W = if narrow then 0.34 else 0.34 },
-		{ Key = "PotionsGenes", TH = "🧪 ยา & ยีน", EN = "🧪 Potions & Genes", W = if narrow then 0.38 else 0.42 },
-	}
-	for i, cat in ipairs(cats) do
-		local isSel = suppliesCategory == cat.Key
-		local cb, cBg, cSt, cLbl, cGr = makePillBtn(
-			filterBar,
-			"Cat_" .. cat.Key,
-			UDim2.new(),
-			UDim2.new(cat.W, -6, 1, 0),
-			tx(cat.TH, cat.EN),
-			14
-		)
-		cb.LayoutOrder = i
-		cb.ZIndex = 16
-		local cTextSt = cLbl:FindFirstChildOfClass("UIStroke")
-		if isSel then
-			cGr.Color = ColorSequence.new(C.Green1, C.Green)
-			cSt.Color = C.GreenDark
-			cSt.Thickness = 1.8
-			cLbl.TextColor3 = C.White
-			if cTextSt then
-				cTextSt.Color = C.GreenEdge
-				cTextSt.Thickness = 1.2
-				cTextSt.Transparency = 0
-			end
-		else
-			cGr.Color = ColorSequence.new(C.CardTop, C.CardBot)
-			cSt.Color = C.Tan
-			cSt.Thickness = 1.4
-			cLbl.TextColor3 = C.Text
-			if cTextSt then
-				cTextSt.Transparency = 1
-			end
-		end
-		cBg.BackgroundTransparency = 0
-		cb.Activated:Connect(function()
-			suppliesCategory = cat.Key
-			renderShop()
-		end)
-	end
-
 	-- Scrollable Supply Grid (UIPadding 8/8/8/14 prevents UIStroke clipping)
 	local sf = Instance.new("ScrollingFrame")
 	sf.Name = "SuppliesScroll"
-	sf.Position = UDim2.fromOffset(0, 42)
-	sf.Size = UDim2.new(1, 0, 1, -42)
+	sf.Position = UDim2.fromOffset(0, 0)
+	sf.Size = UDim2.fromScale(1, 1)
 	sf.BackgroundTransparency = 1
 	sf.BorderSizePixel = 0
 	sf.ScrollBarThickness = 6
@@ -1697,24 +1625,16 @@ closeBtn.MouseLeave:Connect(function()
 	closeBtn.Position = UDim2.fromOffset(0, 0)
 end)
 
-pigsTabBtn.Activated:Connect(function()
-	if lockedTab ~= nil and lockedTab ~= "Pigs" then
-		showToast(tx("ซื้อน้องหมูได้ที่ร้านของ Pippa!", "Visit Pippa's Pig Shop to buy pigs!"), true)
-		return
-	end
-	if activeTab ~= "Pigs" then
-		activeTab = "Pigs"
+foodTabBtn.Activated:Connect(function()
+	if suppliesCategory ~= "Food" then
+		suppliesCategory = "Food"
 		renderShop()
 	end
 end)
 
-suppliesTabBtn.Activated:Connect(function()
-	if lockedTab ~= nil and lockedTab ~= "Supplies" then
-		showToast(tx("ซื้ออาหารและยาได้ที่ร้านของ Lily!", "Visit Lily's stall to buy food & supplies!"), true)
-		return
-	end
-	if activeTab ~= "Supplies" then
-		activeTab = "Supplies"
+potionsTabBtn.Activated:Connect(function()
+	if suppliesCategory ~= "PotionsGenes" then
+		suppliesCategory = "PotionsGenes"
 		renderShop()
 	end
 end)
