@@ -11,6 +11,7 @@ happy-pig-farm/
 ├── README.md
 ├── .gitignore
 ├── docs/
+│   ├── HANDOFF_ASTRAL_THUNDER_PIG_SECRET_2026-12-16.md # SC001 Astral Thunder Pig (Secret) 8 anims, Living Dragon + Dual-Orbit Magic Circles VFX v4.5, Divine Thunderstrike +55% Passive & Studio v714
 │   ├── HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md # PigShower 4-part animations, water VFX & care props
 │   ├── HANDOFF_CHIBI_CHARACTERS_2026-12-06.md   # 3-Character Chibi Pack (FarmerBoy, PinkPigGirl, ReindeerGirl)
 │   ├── HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md # Permanent Plaza Fountain + Toggleable Christmas Overlay (v386)
@@ -62,6 +63,7 @@ happy-pig-farm/
 │   ├── pigs/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
+│   │   ├── AstralThunderPig/                # SC001 Astral Thunder Pig (Secret) — 23-bone rig, 8 clips, v4.5 Living Aura Dragon + Dual-Orbit Magic Circles + Cascading Lightning VFX, Studio v714
 │   │   ├── MechaPigWhiteTiger/              # Transforming Robotic Pig <-> White Tiger Blender 5.3 scripts & 1280x720 renders
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
@@ -220,6 +222,7 @@ happy-pig-farm/
 | `pigs/CelestialAngelPig` | `P020_CelestialAngelPig` (`P020`) | `114354834930703` | Legendary Celestial Angel Pig (`หมูนางฟ้าสวรรค์`, 5★, `9,000` coins, `BasePower = 78`, v2 3D S-curved angel wings, rear-crown stem halo & Cool-Heavenly Aura VFX, `19,666` tris, `TextureID: rbxassetid://107060054444708`, `MetalnessMap: rbxassetid://113061109368985`) |
 | `pigs/MagmaDragonPig` | `P022_MagmaDragonPig` (`P022`) | `122961224610815` | Legendary Magma Dragon Pig (`หมูมังกรแมกมา`, 5★, `10,000` coins, `BasePower = 80`, 3D dragon horns/wings, demonic glowing red eyes & Magma Aura VFX, `18,058` tris, `TextureID: rbxassetid://84146086420487`, `MetalnessMap: rbxassetid://112879417026300`) |
 | `pigs/RainbowNebulaPig` | `P024_RainbowNebulaPig` (`P024`) | `79133120184068` | Legendary Rainbow Nebula Pig (`หมูเนบิวลาสายรุ้ง`, 5★, `12,000` coins, `BasePower = 85`, v2 halo-free 3D nebula mane, iridescent cosmic coat & Bigger Rainbow Nebula Aura VFX, `14,954` tris, `TextureID: rbxassetid://131362250969190`, `NormalMap: rbxassetid://79448587930514`, `RoughnessMap: rbxassetid://103788146738468`, `MetalnessMap: rbxassetid://115169160848399`, script: `assets/pigs/RainbowNebulaPig/scripts/build_rainbow_nebula_pig.py`) |
+| `pigs/AstralThunderPig` | `SC001_AstralThunderPig` (`SC001`) | `132907953486594` | Secret Astral Thunder Pig (`หมูมังกรอัสนีทอง`, 6★, `50,000` coins, `BasePower = 95`, `Breeding`, `17,500` tris, 23-bone rig, `AnimSaves: 71475450618550` 8 clips, Living Aura Dragon `116629219990259`, Dual-Orbit Magic Circles + Progressive 4-Segment Cascading Lightning VFX, Passive `Divine Thunderstrike` `+55%` / `x1.55` centralized via `PigStats`, Studio `v714`) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `characters/FarmerBenGuide` | `FarmerBenGuide_Colored.blend` (local Blender) | *Blender high-poly* | 1.5M-tri sculpt colored 100% to reference in Blender 5.3 (`UV_FrontProj` + 360° procedural/vertex PBR, `0` QA errors) |
 | `characters/FarmerBoy` | `FarmerBoy` v2 (local `.glb`) | *Pending Roblox import* | 41-bone 5-finger rig (`35,184` tris, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
