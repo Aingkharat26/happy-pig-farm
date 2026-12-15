@@ -164,6 +164,7 @@ end
 function Service.CheckPig(player: Player, pig: any, order: any): (boolean, string?)
     if not pig then return false, "Unavailable" end
     if pig.InStorage then return false, "InStorage" end
+    if pig.Locked == true then return false, "PigLocked" end -- [PigLock 2026-12-15]
     if pig.ExpeditionId or pig.State == "Expedition" then return false, "OnExpedition" end
     if pig.PregnancyId or pendingBirth(player, pig) then return false, "BreedReserved" end
     local stage = pig.GrowthState and pig.GrowthState.Stage or "Baby"
@@ -216,6 +217,7 @@ local function serialize(player: Player, st: any)
             InStorage = pig.InStorage == true,
             Reserved = (pig.PregnancyId ~= nil) or (pig.ExpeditionId ~= nil) or pendingBirth(player, pig),
             OwnedSeconds = math.floor(ownedSeconds(pig)),
+            Locked = pig.Locked == true, -- [PigLock 2026-12-15]
         })
     end
     return {

@@ -178,6 +178,7 @@ local function migrate(raw, userId)
                 record.StoredAt=if record.InStorage and type(entry.StoredAt)=="number" then entry.StoredAt else nil
                 record.IsSick=if entry.IsSick==true then true else nil
                 record.IsPoisoned=if entry.IsPoisoned==true then true else nil
+                record.Locked=if entry.Locked==true then true else nil -- [PigLock 2026-12-15] ผู้เล่นล็อกหมู (ขาย/แปรรูป/ลบไม่ได้) เซฟถาวร
                 record.ExpeditionId=if type(entry.ExpeditionId)=="string" and entry.ExpeditionId~="" then entry.ExpeditionId else nil
                 record.RerollPity=if type(entry.RerollPity)=="number" and entry.RerollPity>=0 then math.clamp(math.floor(entry.RerollPity),0,Config.Reroll.PityThreshold) else 0
                 record.State=if entry.State=="Expedition" and record.ExpeditionId then "Expedition" else PigStats.ComputeState(record)
@@ -520,12 +521,30 @@ end
 function Store.Remove(player, id)
     local session=ready(player)
     if not session or not session.Pigs[id] or session.Pigs[id].PregnancyId or session.Pigs[id].ExpeditionId then return false end
+    if session.Pigs[id].Locked==true then return false end -- [PigLock 2026-12-15] หมูที่ผู้เล่นล็อกไว้ ลบ/ขาย/แปรรูป/ส่งออเดอร์ไม่ได้
     -- [CoopBooth 2026-12-15] หมูที่ตั้งในซุ้มยืมพ่อแม่พันธุ์ (หรือล็อกอื่น) ลบ/ขาย/แปรรูปไม่ได้
     if PigLocks.IsLocked(id) then return false end
     local birth=session.Pigs[id].BirthPregnancyId
     if birth and session.Pregnancies[birth] then return false end
     session.Pigs[id]=nil
     return true
+end
+
+-- [PigLock 2026-12-15] ล็อก/ปลดล็อกหมูของผู้เล่นเอง (ค่า Locked อยู่ในเรคคอร์ดหมู เซฟไปกับ Pigs)
+-- คืน true,locked หรือ false,reason
+function Store.SetLocked(player, id, locked: boolean)
+    local session=ready(player)
+    if not session then return false,"Unavailable" end
+    local record=if type(id)=="string" then session.Pigs[id] else nil
+    if not record or record.OwnerUserId~=player.UserId then return false,"Denied" end
+    record.Locked=if locked==true then true else nil
+    return true,record.Locked==true
+end
+
+function Store.IsLocked(player, id): boolean
+    local session=ready(player)
+    local record=session and session.Pigs[id]
+    return record~=nil and record.Locked==true
 end
 
 function Store.Discoveries(player)

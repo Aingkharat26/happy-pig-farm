@@ -161,6 +161,7 @@ local ERR = {
     WrongBreed = { "สายพันธุ์ไม่ตรงกับออร์เดอร์", "Wrong breed for this order." },
     BreedReserved = { "หมูกำลังผสมพันธุ์/ตั้งท้อง", "Pig is busy breeding." },
     OnExpedition = { "หมูกำลังออกสำรวจ", "Pig is on an expedition." },
+    PigLocked = { "หมูตัวนี้ถูกล็อก ปลดล็อกก่อนส่งออเดอร์", "This pig is locked. Unlock it before delivering." }, -- [PigLock 2026-12-15]
     LastPig = { "ส่งหมูตัวสุดท้ายไม่ได้", "You can't deliver your last pig." },
     Wait = { "ช้าลงหน่อยนะ", "Please wait a moment." },
 }
@@ -693,9 +694,11 @@ local REASON = {
     InStorage = { "อยู่ในโกดัง", "In storage" }, NotAdult = { "ยังไม่โต", "Not adult" },
     TooLight = { "น้ำหนักไม่พอ", "Too light" }, TooNew = { "เพิ่งได้มา (<10 นาที)", "Too new (<10 min)" },
     WrongBreed = { "สายพันธุ์ไม่ตรง", "Wrong breed" }, BreedReserved = { "ติดผสมพันธุ์/สำรวจ", "Busy" },
+    PigLocked = { "หมูถูกล็อก (ปลดล็อกก่อน)", "Locked (unlock first)" }, -- [PigLock 2026-12-15]
 }
 local function clientCheck(pig: any, order: any): string?
     if pig.InStorage then return "InStorage" end
+    if pig.Locked then return "PigLocked" end -- [PigLock 2026-12-15]
     if pig.Reserved then return "BreedReserved" end
     if pig.Stage ~= "Adult" then return "NotAdult" end
     if order.BreedId then
