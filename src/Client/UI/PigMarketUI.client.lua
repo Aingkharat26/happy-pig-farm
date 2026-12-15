@@ -283,7 +283,7 @@ local function make3DBtn(
 	hover.Parent = face
 	corner(hover, 11)
 
-	local label = makeLabel(face, text, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), maxTs, txtCol or C.White, Enum.TextXAlignment.Center, 10)
+	local label = makeLabel(face, text, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), maxTs, txtCol or C.White, Enum.TextXAlignment.Center, 12)
 	label.Name = "Label"
 	label.Font = Enum.Font.GothamBlack
 	label.ZIndex = 4
@@ -343,11 +343,11 @@ local function makePillBtn(
 	local gr = grad(bg, C.CardTop, C.CardBot, 90)
 	makeSheen(bg, 9, 2)
 
-	local label = makeLabel(b, text, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), maxTs, C.Text, Enum.TextXAlignment.Center, 10)
+	local label = makeLabel(b, text, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), maxTs, C.Text, Enum.TextXAlignment.Center, 11)
 	label.Name = "Label"
 	label.Font = Enum.Font.GothamBlack
 	label.ZIndex = 3
-	pad(label, 2, 2, 6, 6)
+	pad(label, 2, 2, 4, 4)
 	local tSt = textStroke(label, C.WoodStroke, 0)
 	tSt.Transparency = 1
 
@@ -389,7 +389,7 @@ backdrop.ZIndex = 10
 backdrop.Parent = screen
 
 local HEADER_H = 54
-local TAB_H = 40
+local TAB_H = 46
 local BODY_TOP_NO_TAB = 10 + HEADER_H + 8
 local BODY_TOP_WITH_TAB = BODY_TOP_NO_TAB + TAB_H + 8
 
@@ -444,33 +444,33 @@ makeSheen(header, 10, 1)
 local headerIcon = makeIcon(header, GameIcons.Pig, UDim2.new(0, 12, 0.5, 0), UDim2.fromOffset(32, 32), Vector2.new(0, 0.5), 15)
 headerIcon.Name = "TitleIcon"
 
-local headerTitle = makeLabel(header, "", UDim2.fromOffset(50, 0), UDim2.new(1, -280, 1, 0), 26, C.White, Enum.TextXAlignment.Left, 12)
+local headerTitle = makeLabel(header, "", UDim2.fromOffset(50, 0), UDim2.new(1, -280, 1, 0), 32, C.White, Enum.TextXAlignment.Left, 14)
 headerTitle.Name = "Title"
 headerTitle.Font = Enum.Font.GothamBlack
 headerTitle.ZIndex = 15
 textStroke(headerTitle, rgb(120, 60, 16), 2)
-pad(headerTitle, 6, 6, 0, 4)
+pad(headerTitle, 4, 4, 0, 4)
 
 -- Spacious Live Coin Pill (never truncates 1,923,952+!)
 local coinPill = Instance.new("Frame")
 coinPill.Name = "CoinPill"
 coinPill.AnchorPoint = Vector2.new(1, 0.5)
 coinPill.Position = UDim2.new(1, -58, 0.5, 0)
-coinPill.Size = UDim2.fromOffset(168, 34)
+coinPill.Size = UDim2.fromOffset(180, 38)
 coinPill.BackgroundColor3 = rgb(255, 248, 228)
 coinPill.BorderSizePixel = 0
 coinPill.ZIndex = 15
 coinPill.Parent = header
-corner(coinPill, 17)
+corner(coinPill, 19)
 borderStroke(coinPill, C.HoneyStroke, 2)
 
-local coinIcon = makeIcon(coinPill, GameIcons.Coin, UDim2.new(0, 8, 0.5, 0), UDim2.fromOffset(22, 22), Vector2.new(0, 0.5), 16)
+local coinIcon = makeIcon(coinPill, GameIcons.Coin, UDim2.new(0, 8, 0.5, 0), UDim2.fromOffset(24, 24), Vector2.new(0, 0.5), 16)
 coinIcon.Name = "CoinIcon"
 
 local coinLbl = Instance.new("TextLabel")
 coinLbl.Name = "CoinAmount"
-coinLbl.Position = UDim2.fromOffset(33, 0)
-coinLbl.Size = UDim2.new(1, -43, 1, 0)
+coinLbl.Position = UDim2.fromOffset(36, 0)
+coinLbl.Size = UDim2.new(1, -46, 1, 0)
 coinLbl.BackgroundTransparency = 1
 coinLbl.Font = Enum.Font.GothamBlack
 coinLbl.TextColor3 = C.Text
@@ -480,8 +480,8 @@ coinLbl.TextXAlignment = Enum.TextXAlignment.Right
 coinLbl.Text = "0"
 coinLbl.ZIndex = 16
 coinLbl.Parent = coinPill
-textLimit(coinLbl, 8, 19)
-pad(coinLbl, 4, 4, 0, 0)
+textLimit(coinLbl, 10, 23)
+pad(coinLbl, 3, 3, 0, 0)
 
 -- Close X button (separate Bg + Label so gradient/color never tints text)
 local closeWrap = Instance.new("Frame")
@@ -508,7 +508,7 @@ closeBtn.Parent = closeWrap
 corner(closeBtn, 10)
 makeSheen(closeBtn, 8, 17)
 
-local closeLbl = makeLabel(closeBtn, "X", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 22, C.White, Enum.TextXAlignment.Center, 12)
+local closeLbl = makeLabel(closeBtn, "X", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 24, C.White, Enum.TextXAlignment.Center, 12)
 closeLbl.Font = Enum.Font.GothamBlack
 closeLbl.ZIndex = 18
 textStroke(closeLbl, rgb(120, 24, 32), 1.4)
@@ -527,11 +527,11 @@ borderStroke(tabBar, C.Tan, 1.6)
 pad(tabBar, 4, 4, 4, 4)
 
 local foodTabBtn, foodTabBg, foodTabStroke, foodTabLbl, foodTabGrad =
-	makePillBtn(tabBar, "FoodTab", UDim2.fromOffset(0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
+	makePillBtn(tabBar, "FoodTab", UDim2.fromOffset(0, 0), UDim2.new(0.5, -3, 1, 0), "", 22)
 foodTabBtn.ZIndex = 15
 
 local potionsTabBtn, potionsTabBg, potionsTabStroke, potionsTabLbl, potionsTabGrad =
-	makePillBtn(tabBar, "PotionsTab", UDim2.new(0.5, 3, 0, 0), UDim2.new(0.5, -3, 1, 0), "", 17)
+	makePillBtn(tabBar, "PotionsTab", UDim2.new(0.5, 3, 0, 0), UDim2.new(0.5, -3, 1, 0), "", 22)
 potionsTabBtn.ZIndex = 15
 
 -- Body container
@@ -548,7 +548,7 @@ local toast = Instance.new("Frame")
 toast.Name = "Toast"
 toast.AnchorPoint = Vector2.new(0.5, 0)
 toast.Position = UDim2.new(0.5, 0, 0, 12)
-toast.Size = UDim2.new(0.9, 0, 0, 44)
+toast.Size = UDim2.new(0.9, 0, 0, 48)
 toast.BackgroundColor3 = C.Panel1
 toast.BorderSizePixel = 0
 toast.Visible = false
@@ -558,10 +558,10 @@ corner(toast, 12)
 local toastStroke = borderStroke(toast, C.WoodStroke, 2.4)
 do
 	local m = Instance.new("UISizeConstraint")
-	m.MaxSize = Vector2.new(460, 44)
+	m.MaxSize = Vector2.new(460, 48)
 	m.Parent = toast
 end
-local toastLbl = makeLabel(toast, "", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 16, C.Text, Enum.TextXAlignment.Center, 10)
+local toastLbl = makeLabel(toast, "", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 20, C.Text, Enum.TextXAlignment.Center, 11)
 toastLbl.ZIndex = 61
 pad(toastLbl, 4, 4, 12, 12)
 
@@ -796,8 +796,8 @@ local function fitPanelToScreen()
 	end
 
 	-- Spacious live coin pill + dynamic header title width (never truncates 1,923,952+)
-	local pillW = if narrow then 138 else 174
-	coinPill.Size = UDim2.fromOffset(pillW, 34)
+	local pillW = if narrow then 148 else 184
+	coinPill.Size = UDim2.fromOffset(pillW, 38)
 	local rightReserved = 6 + 44 + 8 + pillW + 10
 	headerTitle.Size = UDim2.new(1, -(50 + rightReserved), 1, 0)
 end
@@ -892,33 +892,34 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	local capPill = Instance.new("Frame")
 	capPill.Name = "CapacityPill"
 	capPill.AnchorPoint = Vector2.new(1, 0)
-	capPill.Position = UDim2.new(1, -10, 0, 12)
-	capPill.Size = UDim2.fromOffset(88, 28)
+	capPill.Position = UDim2.new(1, -10, 0, 10)
+	capPill.Size = UDim2.fromOffset(104, 34)
 	capPill.BackgroundColor3 = if isFull then rgb(255, 228, 224) else rgb(238, 248, 232)
 	capPill.BorderSizePixel = 0
 	capPill.ZIndex = 17
 	capPill.Parent = card
-	corner(capPill, 8)
-	borderStroke(capPill, if isFull then C.Coral else C.Green, 1.4)
+	corner(capPill, 10)
+	borderStroke(capPill, if isFull then C.Coral else C.Green, 1.5)
 	local capLbl = makeLabel(
 		capPill,
 		("🐷 %d/%d"):format(shopState.PigCount, shopState.FarmCapacity),
 		UDim2.fromScale(0, 0),
 		UDim2.fromScale(1, 1),
-		13,
+		19,
 		if isFull then C.Coral else C.GreenDark,
 		Enum.TextXAlignment.Center,
-		9
+		11
 	)
 	capLbl.Font = Enum.Font.GothamBlack
 	capLbl.ZIndex = 18
+	pad(capLbl, 2, 2, 4, 4)
 
 	-- 3D Portrait Showcase Box
 	local portraitBox = Instance.new("Frame")
 	portraitBox.Name = "PortraitBox"
 	portraitBox.AnchorPoint = Vector2.new(0.5, 0)
 	portraitBox.Position = UDim2.new(0.5, 0, 0, 50)
-	portraitBox.Size = UDim2.new(1, -24, 0.39, 0)
+	portraitBox.Size = UDim2.new(1, -24, 0.37, 0)
 	portraitBox.BackgroundColor3 = C.White
 	portraitBox.BorderSizePixel = 0
 	portraitBox.ClipsDescendants = true
@@ -962,7 +963,7 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	end
 
 	-- Pig Name (growth time label removed; vertical layout rebalanced)
-	local nameLbl = makeLabel(card, pigName, UDim2.new(0, 12, 0.55, 0), UDim2.new(1, -24, 0.10, 0), 22, C.Text, Enum.TextXAlignment.Center, 11)
+	local nameLbl = makeLabel(card, pigName, UDim2.new(0, 12, 0.515, 0), UDim2.new(1, -24, 0.115, 0), 29, C.Text, Enum.TextXAlignment.Center, 14)
 	nameLbl.Name = "PigName"
 	nameLbl.Font = Enum.Font.GothamBlack
 	nameLbl.ZIndex = 17
@@ -970,17 +971,17 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	-- Gender Toggle Row (Male / Female with separate Bg + Label)
 	local genderRow = Instance.new("Frame")
 	genderRow.Name = "GenderRow"
-	genderRow.Position = UDim2.new(0, 12, 0.665, 0)
-	genderRow.Size = UDim2.new(1, -24, 0.125, 0)
+	genderRow.Position = UDim2.new(0, 12, 0.642, 0)
+	genderRow.Size = UDim2.new(1, -24, 0.145, 0)
 	genderRow.BackgroundTransparency = 1
 	genderRow.ZIndex = 17
 	genderRow.Parent = card
 
 	local maleBtn, maleBg, maleSt, maleLbl, maleGrad =
-		makePillBtn(genderRow, "MaleBtn", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), tx("♂ ตัวผู้", "♂ Male"), 15)
+		makePillBtn(genderRow, "MaleBtn", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), tx("♂ ตัวผู้", "♂ Male"), 24)
 	maleBtn.ZIndex = 18
 	local femaleBtn, femaleBg, femaleSt, femaleLbl, femaleGrad =
-		makePillBtn(genderRow, "FemaleBtn", UDim2.new(0.5, 4, 0, 0), UDim2.new(0.5, -4, 1, 0), tx("♀ ตัวเมีย", "♀ Female"), 15)
+		makePillBtn(genderRow, "FemaleBtn", UDim2.new(0.5, 4, 0, 0), UDim2.new(0.5, -4, 1, 0), tx("♀ ตัวเมีย", "♀ Female"), 24)
 	femaleBtn.ZIndex = 18
 
 	local function paintGenderBtns()
@@ -1052,23 +1053,23 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	local buyWrap, buyFace, _, buyLbl = make3DBtn(
 		card,
 		"BuyPigBtn",
-		UDim2.new(0.5, 0, 0.965, 0),
-		UDim2.new(1, -24, 0.145, 0),
+		UDim2.new(0.5, 0, 0.968, 0),
+		UDim2.new(1, -24, 0.158, 0),
 		topCol,
 		botCol,
 		lipCol,
 		edgeCol,
 		buyText,
-		18,
+		25,
 		C.White,
 		if isFull or not canAfford then C.MutedEdge else C.WoodStroke
 	)
 	buyWrap.AnchorPoint = Vector2.new(0.5, 1)
 	buyWrap.ZIndex = 17
 	if not isFull then
-		local cIco = makeIcon(buyFace, GameIcons.Coin, UDim2.new(0, 10, 0.5, 0), UDim2.fromOffset(22, 22), Vector2.new(0, 0.5), 5)
+		local cIco = makeIcon(buyFace, GameIcons.Coin, UDim2.new(0, 10, 0.5, 0), UDim2.fromOffset(26, 26), Vector2.new(0, 0.5), 5)
 		cIco.Name = "CoinIcon"
-		pad(buyLbl, 2, 2, 30, 8)
+		pad(buyLbl, 2, 2, 36, 8)
 	end
 
 	buyFace.Activated:Connect(function()
@@ -1125,12 +1126,12 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	local title = makeLabel(
 		card,
 		tx("วิธีหาหมูระดับหายาก", "How to Get Rare Pigs"),
-		UDim2.new(0, 12, 0.025, 0),
-		UDim2.new(1, -24, 0.085, 0),
-		21,
+		UDim2.new(0, 12, 0.020, 0),
+		UDim2.new(1, -24, 0.102, 0),
+		28,
 		rgb(154, 62, 28),
 		Enum.TextXAlignment.Center,
-		12
+		14
 	)
 	title.Name = "GuideTitle"
 	title.Font = Enum.Font.GothamBlack
@@ -1139,12 +1140,12 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	-- 3-Step Guide Strip (warm cream step pills + subtle arrows)
 	local stepStrip = Instance.new("Frame")
 	stepStrip.Name = "StepStrip"
-	stepStrip.Position = UDim2.new(0, 12, 0.125, 0)
-	stepStrip.Size = UDim2.new(1, -24, 0.115, 0)
+	stepStrip.Position = UDim2.new(0, 10, 0.130, 0)
+	stepStrip.Size = UDim2.new(1, -20, 0.132, 0)
 	stepStrip.BackgroundTransparency = 1
 	stepStrip.ZIndex = 16
 	stepStrip.Parent = card
-	pad(stepStrip, 2, 2, 2, 2)
+	pad(stepStrip, 1, 1, 0, 0)
 
 	local steps = {
 		tx("1. ซื้อหมู ♂ + ♀", "1. Buy ♂ + ♀"),
@@ -1152,11 +1153,11 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		tx("3. ผสมพันธุ์ในฟาร์ม!", "3. Breed on Farm!"),
 	}
 	for i, stepText in ipairs(steps) do
-		local xPos = (i - 1) * 0.35
+		local xPos = (i - 1) * 0.344
 		local stepPill = Instance.new("Frame")
 		stepPill.Name = "Step" .. tostring(i)
 		stepPill.Position = UDim2.fromScale(xPos, 0)
-		stepPill.Size = UDim2.fromScale(0.30, 1)
+		stepPill.Size = UDim2.fromScale(0.312, 1)
 		stepPill.BackgroundColor3 = C.White
 		stepPill.BorderSizePixel = 0
 		stepPill.ZIndex = 17
@@ -1165,21 +1166,21 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		borderStroke(stepPill, C.Tan, 1.5)
 		grad(stepPill, C.CardTop, C.Parchment, 90)
 
-		local sLbl = makeLabel(stepPill, stepText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, C.Text, Enum.TextXAlignment.Center, 8)
+		local sLbl = makeLabel(stepPill, stepText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 20, C.Text, Enum.TextXAlignment.Center, 10)
 		sLbl.Font = Enum.Font.GothamBlack
 		sLbl.ZIndex = 18
-		pad(sLbl, 2, 2, 5, 5)
+		pad(sLbl, 2, 2, 4, 4)
 
 		if i < #steps then
 			local arrow = makeLabel(
 				stepStrip,
 				"→",
-				UDim2.fromScale(xPos + 0.30, 0),
-				UDim2.fromScale(0.05, 1),
-				16,
+				UDim2.fromScale(xPos + 0.312, 0),
+				UDim2.fromScale(0.032, 1),
+				22,
 				C.Tan,
 				Enum.TextXAlignment.Center,
-				10
+				12
 			)
 			arrow.Name = "Arrow" .. tostring(i)
 			arrow.Font = Enum.Font.GothamBlack
@@ -1190,8 +1191,8 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	local diagramWrap = Instance.new("Frame")
 	diagramWrap.Name = "DiagramWrap"
 	diagramWrap.AnchorPoint = Vector2.new(0.5, 0)
-	diagramWrap.Position = UDim2.new(0.5, 0, 0.258, 0)
-	diagramWrap.Size = UDim2.new(1, -24, 0.258, 0)
+	diagramWrap.Position = UDim2.new(0.5, 0, 0.275, 0)
+	diagramWrap.Size = UDim2.new(1, -24, 0.232, 0)
 	diagramWrap.BackgroundColor3 = rgb(255, 248, 230)
 	diagramWrap.BorderSizePixel = 0
 	diagramWrap.ZIndex = 16
@@ -1207,12 +1208,12 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	local rarityCaption = makeLabel(
 		card,
 		tx("ระดับที่มีโอกาสออกจากการผสมพันธุ์เท่านั้น", "Obtained by breeding only (not sold in shop)"),
-		UDim2.new(0, 12, 0.530, 0),
-		UDim2.new(1, -24, 0.058, 0),
-		13,
+		UDim2.new(0, 12, 0.515, 0),
+		UDim2.new(1, -24, 0.078, 0),
+		20,
 		C.Text2,
 		Enum.TextXAlignment.Center,
-		9
+		11
 	)
 	rarityCaption.Name = "RarityCaption"
 	rarityCaption.Font = Enum.Font.GothamBold
@@ -1270,14 +1271,14 @@ local function renderPigsTab()
 
 		local leftHolder = Instance.new("Frame")
 		leftHolder.LayoutOrder = 1
-		leftHolder.Size = UDim2.new(1, 0, 0, 336)
+		leftHolder.Size = UDim2.new(1, 0, 0, 350)
 		leftHolder.BackgroundTransparency = 1
 		leftHolder.Parent = sf
 		buildFeaturedPigCard(leftHolder, UDim2.fromScale(1, 1), UDim2.new())
 
 		local rightHolder = Instance.new("Frame")
 		rightHolder.LayoutOrder = 2
-		rightHolder.Size = UDim2.new(1, 0, 0, 320)
+		rightHolder.Size = UDim2.new(1, 0, 0, 340)
 		rightHolder.BackgroundTransparency = 1
 		rightHolder.Parent = sf
 		buildBreedToUnlockCard(rightHolder, UDim2.fromScale(1, 1), UDim2.new())
@@ -1336,7 +1337,7 @@ local function renderSuppliesTab()
 	local gl = Instance.new("UIGridLayout")
 	local cols = if narrow then 2 else 3
 	local gap = if narrow then 8 else 10
-	local cardH = if narrow then 166 else 160
+	local cardH = if narrow then 180 else 174
 	gl.CellSize = UDim2.new(1 / cols, -math.ceil(gap * (cols - 1) / cols), 0, cardH)
 	gl.CellPadding = UDim2.fromOffset(gap, gap)
 	gl.SortOrder = Enum.SortOrder.LayoutOrder
@@ -1379,13 +1380,13 @@ local function renderSuppliesTab()
 		local tPill = Instance.new("Frame")
 		tPill.Name = "TagPill"
 		tPill.Position = UDim2.fromOffset(8, 7)
-		tPill.Size = UDim2.fromOffset(if narrow then 64 else 78, 20)
+		tPill.Size = UDim2.fromOffset(if narrow then 74 else 88, 24)
 		tPill.BackgroundColor3 = tagCol
 		tPill.BorderSizePixel = 0
 		tPill.ZIndex = 17
 		tPill.Parent = card
-		corner(tPill, 7)
-		local tLbl = makeLabel(tPill, tagText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 12, C.White, Enum.TextXAlignment.Center, 8)
+		corner(tPill, 8)
+		local tLbl = makeLabel(tPill, tagText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 15, C.White, Enum.TextXAlignment.Center, 9)
 		tLbl.Font = Enum.Font.GothamBlack
 		tLbl.ZIndex = 18
 		pad(tLbl, 1, 1, 3, 3)
@@ -1395,22 +1396,22 @@ local function renderSuppliesTab()
 		oPill.Name = "OwnedPill"
 		oPill.AnchorPoint = Vector2.new(1, 0)
 		oPill.Position = UDim2.new(1, -8, 0, 7)
-		oPill.Size = UDim2.fromOffset(if narrow then 48 else 56, 20)
+		oPill.Size = UDim2.fromOffset(if narrow then 54 else 62, 24)
 		oPill.BackgroundColor3 = if owned > 0 then rgb(232, 246, 224) else C.Parchment
 		oPill.BorderSizePixel = 0
 		oPill.ZIndex = 17
 		oPill.Parent = card
-		corner(oPill, 7)
+		corner(oPill, 8)
 		borderStroke(oPill, if owned > 0 then C.Green else C.Tan, 1.2)
 		local oLbl = makeLabel(
 			oPill,
 			"×" .. fmt(owned),
 			UDim2.fromScale(0, 0),
 			UDim2.fromScale(1, 1),
-			12,
+			15,
 			if owned > 0 then C.GreenDark else C.Text2,
 			Enum.TextXAlignment.Center,
-			8
+			9
 		)
 		oLbl.Font = Enum.Font.GothamBlack
 		oLbl.ZIndex = 18
@@ -1420,7 +1421,7 @@ local function renderSuppliesTab()
 		local ped = Instance.new("Frame")
 		ped.Name = "IconFrame"
 		ped.AnchorPoint = Vector2.new(0.5, 0)
-		ped.Position = UDim2.new(0.5, 0, 0, 29)
+		ped.Position = UDim2.new(0.5, 0, 0, 34)
 		ped.Size = UDim2.fromOffset(48, 48)
 		ped.BackgroundColor3 = tagCol:Lerp(C.White, 0.82)
 		ped.BorderSizePixel = 0
@@ -1434,12 +1435,12 @@ local function renderSuppliesTab()
 		local nLbl = makeLabel(
 			card,
 			itemDisplayName(id),
-			UDim2.fromOffset(6, 79),
-			UDim2.new(1, -12, 0, 22),
-			15,
+			UDim2.fromOffset(6, 84),
+			UDim2.new(1, -12, 0, 26),
+			20,
 			C.Text,
 			Enum.TextXAlignment.Center,
-			10
+			11
 		)
 		nLbl.Name = "ItemName"
 		nLbl.Font = Enum.Font.GothamBlack
@@ -1448,8 +1449,8 @@ local function renderSuppliesTab()
 		-- Price Row
 		local priceRow = Instance.new("Frame")
 		priceRow.Name = "PriceRow"
-		priceRow.Position = UDim2.fromOffset(8, 101)
-		priceRow.Size = UDim2.new(1, -16, 0, 18)
+		priceRow.Position = UDim2.fromOffset(8, 111)
+		priceRow.Size = UDim2.new(1, -16, 0, 22)
 		priceRow.BackgroundTransparency = 1
 		priceRow.ZIndex = 17
 		priceRow.Parent = card
@@ -1459,16 +1460,16 @@ local function renderSuppliesTab()
 		prLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 		prLayout.Padding = UDim.new(0, 4)
 		prLayout.Parent = priceRow
-		local pIco = makeIcon(priceRow, GameIcons.Coin, UDim2.new(), UDim2.fromOffset(16, 16), nil, 18)
+		local pIco = makeIcon(priceRow, GameIcons.Coin, UDim2.new(), UDim2.fromOffset(18, 18), nil, 18)
 		pIco.LayoutOrder = 1
 		local pLbl = Instance.new("TextLabel")
 		pLbl.Name = "PriceText"
 		pLbl.LayoutOrder = 2
 		pLbl.BackgroundTransparency = 1
-		pLbl.Size = UDim2.fromOffset(0, 18)
+		pLbl.Size = UDim2.fromOffset(0, 22)
 		pLbl.AutomaticSize = Enum.AutomaticSize.X
 		pLbl.Font = Enum.Font.GothamBlack
-		pLbl.TextSize = 14
+		pLbl.TextSize = 18
 		pLbl.TextColor3 = C.HoneyStroke
 		pLbl.TextXAlignment = Enum.TextXAlignment.Left
 		pLbl.Text = fmt(price)
@@ -1480,7 +1481,7 @@ local function renderSuppliesTab()
 		btnRow.Name = "BuyRow"
 		btnRow.AnchorPoint = Vector2.new(0.5, 1)
 		btnRow.Position = UDim2.new(0.5, 0, 1, -7)
-		btnRow.Size = UDim2.new(1, -14, 0, 34)
+		btnRow.Size = UDim2.new(1, -14, 0, 36)
 		btnRow.BackgroundTransparency = 1
 		btnRow.ZIndex = 17
 		btnRow.Parent = card
@@ -1498,7 +1499,7 @@ local function renderSuppliesTab()
 			if can1 then C.GreenDark else C.MutedLip,
 			if can1 then C.GreenEdge else C.MutedEdge,
 			"×1",
-			15,
+			20,
 			C.White,
 			if can1 then C.GreenEdge else C.MutedEdge
 		)
@@ -1513,7 +1514,7 @@ local function renderSuppliesTab()
 			if can5 then C.GoldDark else C.MutedLip,
 			if can5 then C.GoldEdge else C.MutedEdge,
 			"×5",
-			15,
+			20,
 			C.White,
 			if can5 then C.GoldEdge else C.MutedEdge
 		)

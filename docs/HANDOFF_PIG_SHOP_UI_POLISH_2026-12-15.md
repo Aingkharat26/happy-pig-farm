@@ -2,7 +2,7 @@
 
 ## 1. สถานะ Roblox Studio & Repo
 - **Place:** `[BETA TEST] Raise a Piggy!` (Place ID: `117448148254928`, Universe ID: `1078022592`)
-- **TeamCreate Version:** `669` (Saved in Studio; ยังไม่ได้ Publish)
+- **TeamCreate Version:** `670` (Saved in Studio; ยังไม่ได้ Publish)
 - **Branch:** `DrNeet-DEV`
 - **ไฟล์ที่แก้ไข / เพิ่มใน Repo:**
   - `src/Client/UI/PigMarketUI.client.lua`
@@ -87,10 +87,17 @@
   2. **ข้อมูลหมู (`PigInspectController`)**: ปรับกรอบป้ายความหายากด้านบนเป็นสัดส่วน Responsive (`0.86, 0, 0.16, 0` + `UISizeConstraint` `112×44..236×70`) ขนาดใหญ่คมชัดสมดุลกับแท่นหมู 3D และตัดดาวซ้ำออกจากหัวข้อรองด้านบน
   3. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: เปลี่ยนไอคอนแท็บทั้ง 8 ระดับเป็น Pig-Gem Medallion Icons (`20px`), กำหนดความกว้างตามสัดส่วน `TAB_WIDTHS` ให้ทั้ง 9 แท็บ (`ALL` + 8 ระดับ) เรียงจบใน **บรรทัดเดียว** โดยข้อความไม่ตกบรรทัด และเปลี่ยนคอลัมน์ขวาของ `PIGGY DETAILS` เป็น `UIListLayout` (`DetailRightCol` เริ่มที่ `Y=218/518`) ให้โบว์ด้านบนของป้าย `LIMITED EVENT` มีระยะห่างจากแถบหัวสีน้ำตาลอย่างสวยงาม
 
+### อัปเดตเพิ่มเติม (ขยายขนาดตัวหนังสือหน้าร้านขายหมูและร้านอาหาร/ยา — TeamCreate v670)
+- ขยายขนาดตัวอักษร (`MaxTextSize` / `MinTextSize` / `TextSize`) และปรับสัดส่วนกล่องใน `src/Client/UI/PigMarketUI.client.lua` และ `StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` ให้ตัวหนังสือภาษาไทย/อังกฤษใหญ่ชัดเจนสมดุลกับหน้า UI อื่น (`GameHUD`, `NewSystemsUI`):
+  - **Header & Tabs:** `Title` (`26` → `32px`), `CoinPill` (`168×34` / `19px` → `180×38` / `23px`), `TabBar` (`TAB_H 40→46`, `17` → `22px`), `Toast` (`16` → `20px`)
+  - **แท็บซื้อหมู (การ์ดซ้าย `FeaturedPigCard`):** `CapacityPill` (`88×28` / `13px` → `104×34` / `19px`), `PigName` (`22` → `29px`), ปุ่มเพศ `♂ ตัวผู้` / `♀ ตัวเมีย` (`15` → `24px`, `GenderRow` สูง `0.145`), ปุ่มซื้อ `BuyPigBtn` (`18` → `25px`, ไอคอนเหรียญ `26px`)
+  - **แท็บซื้อหมู (การ์ดขวา `BreedToUnlockCard`):** `GuideTitle` (`21` → `28px`), ขั้นตอน `Step1`–`Step3` (`13` → `20px`, ลูกศร `16` → `22px`, ขยาย `StepStrip` เป็น `0.132`), `RarityCaption` (`13` → `20px`)
+  - **แท็บร้านอาหารและยา (`Supplies`):** `TagPill` / `OwnedPill` (`20px` / `12px` → `24px` / `15px`), `ItemName` (`15` → `20px`), `PriceText` (`14` → `18px`), ปุ่ม `×1` / `×5` (`15` → `20px`, `cardH` `160/166` → `174/180`)
+
 ## 3. ผลทดสอบ QA (Code Review & Roblox Studio Play Mode 4 หน้าจอ)
 - **Code & Asset Review:** ตรวจสอบ `src/Client/UI/PigMarketUI.client.lua`, ไฟล์ PNG ทั้ง 16 ไฟล์ (`badge_*.png` + `icon_*.png`), และสคริปต์ Python ทั้ง 2 ตัวเรียบร้อย
-- **Play Mode Visual QA (`screen_capture` ครบ 4 หน้าจอหลัก — TeamCreate v669):**
-  1. **ร้านขายหมู (`PigMarketUI`)**: ป้าย `COMMON ★` มุมซ้ายบนและป้าย 6 ระดับฝั่งขวา (`UNCOMMON`..`SECRET`) แสดงอาร์ต 2D คมชัด ไม่ทับกรอบรูปหมู 3D ไม่ตัดขอบ พร้อมคำแนะนำ 3 ขั้นตอน `"วิธีหาหมูระดับหายาก"`
+- **Play Mode Visual QA (`screen_capture` ครบ 4 หน้าจอหลัก + อัปเดต v670):**
+  1. **ร้านขายหมู (`PigMarketUI` — v670)**: ตรวจสอบ Play Mode ทั้งภาษาไทย (`ร้านขายหมู`) และภาษาอังกฤษ (`Pig Shop`) รวมถึงแท็บอาหารและยา (`ร้านอาหารและยา`) ผ่าน `execute_luau` (`TextFits == true` ทุกรายการ) และ `screen_capture` ยืนยันตัวหนังสือใหญ่คมชัด ไม่ทับกรอบ ไม่ตกขอบ ไม่ตัดเส้นขอบ
   2. **น้องหมูของฉัน (`GameHUD`)**: รูปหมู 3D สะอาดไม่ถูกบัง ส่วนหัว 2 แถวแสดงป้าย `UNCOMMON ★★` + เพศ/น้ำหนักในแถวบน และชื่อหมูเต็มบรรทัดในแถวล่าง ไม่เบียด/ไม่ซ้อนทับ
   3. **ข้อมูลหมู (`PigInspectController`)**: ป้าย `UNCOMMON ★★` ขนาดใหญ่คมชัดกึ่งกลางเหนือหมู 3D ไม่มีดาวซ้ำในแถบชื่อด้านบน
   4. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: แท็บทั้ง 9 ปุ่มเรียงสวยในบรรทัดเดียวพร้อมไอคอนเหรียญตรา Pig-Gem Medallion ใหม่ครบ 8 ระดับ และป้าย `LIMITED EVENT` ใน `PIGGY DETAILS` มีระยะห่างด้านบนสมดุล ไม่ชนแถบหัวข้อ ไม่มี error ใน Console
