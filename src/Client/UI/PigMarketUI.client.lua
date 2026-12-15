@@ -36,59 +36,20 @@ local BREED_DIAGRAM_ICON = "rbxassetid://103736501608348"
 local SUPPLY_FOOD_IDS = { "I016", "I017", "I018", "I019", "I020", "I021", "I022", "I023", "I024", "I025" }
 local SUPPLY_POTION_IDS = { "I002", "I004", "I007", "I008", "I010", "I011", "I012" }
 
-type RarityTheme = {
-	bgTop: Color3,
-	bgBot: Color3,
-	border: Color3,
-	thickness: number,
-	textCol: Color3?,
-	starCol: Color3?,
-	textStrokeCol: Color3?,
-	borderThick: number?,
+-- Custom-illustrated 2D game-art Pig Rarity Badges (Roblox Cloud assets)
+local RARITY_BADGE_IMAGES: { [string]: string } = {
+	Common    = "rbxassetid://103888024511281",
+	Uncommon  = "rbxassetid://73611875261556",
+	Rare      = "rbxassetid://129198051865868",
+	Epic      = "rbxassetid://139922164057130",
+	Legendary = "rbxassetid://78703723400675",
+	Legend    = "rbxassetid://78703723400675",
+	Special   = "rbxassetid://85181414077741",
+	Secret    = "rbxassetid://113855136748411",
+	Limited   = "rbxassetid://125740558931352",
 }
 
--- Matched to My Pigs ("หมูของฉัน") MY_PIGS_RARITY_THEME in GameHUD (distinct hues per tier)
-local MY_PIGS_RARITY_THEME: { [string]: RarityTheme } = {
-	Common    = { bgTop = Color3.fromRGB(252, 249, 243), bgBot = Color3.fromRGB(238, 232, 222), border = Color3.fromRGB(154, 144, 130), thickness = 2.0 },
-	Uncommon  = { bgTop = Color3.fromRGB(236, 254, 240), bgBot = Color3.fromRGB(196, 242, 208), border = Color3.fromRGB(42, 166, 84),   thickness = 2.0 },
-	Rare      = { bgTop = Color3.fromRGB(230, 246, 255), bgBot = Color3.fromRGB(186, 224, 254), border = Color3.fromRGB(40, 122, 222),  thickness = 2.0 },
-	Epic      = { bgTop = Color3.fromRGB(246, 232, 255), bgBot = Color3.fromRGB(218, 186, 252), border = Color3.fromRGB(148, 62, 218),  thickness = 2.2 },
-	Legendary = {
-		bgTop = Color3.fromRGB(255, 248, 204),
-		bgBot = Color3.fromRGB(255, 212, 102),
-		border = Color3.fromRGB(224, 142, 16),
-		thickness = 2.4,
-		starCol = Color3.fromRGB(186, 104, 8),
-	},
-	Special   = {
-		bgTop = Color3.fromRGB(246, 78, 52),
-		bgBot = Color3.fromRGB(178, 22, 42),
-		border = Color3.fromRGB(248, 198, 56),
-		thickness = 2.6,
-		textCol = Color3.new(1, 1, 1),
-		starCol = Color3.fromRGB(255, 232, 118),
-		textStrokeCol = Color3.fromRGB(110, 14, 24),
-	},
-	Secret    = {
-		bgTop = Color3.fromRGB(28, 38, 68),
-		bgBot = Color3.fromRGB(14, 18, 36),
-		border = Color3.fromRGB(42, 224, 248),
-		thickness = 2.6,
-		textCol = Color3.new(1, 1, 1),
-		starCol = Color3.fromRGB(108, 244, 255),
-		textStrokeCol = Color3.fromRGB(8, 14, 28),
-	},
-	Limited   = { bgTop = Color3.fromRGB(255, 238, 248), bgBot = Color3.fromRGB(254, 200, 228), border = Color3.fromRGB(236, 92, 162),  thickness = 2.2 },
-}
-
-local RARITY_PILLS: { { Key: string, TH: string, EN: string, Stars: string } } = {
-	{ Key = "Uncommon",  TH = "Uncommon", EN = "UNCOMMON", Stars = "★★" },
-	{ Key = "Rare",      TH = "Rare",     EN = "RARE",     Stars = "★★★" },
-	{ Key = "Epic",      TH = "Epic",     EN = "EPIC",     Stars = "★★★★" },
-	{ Key = "Legendary", TH = "Legend",   EN = "LEGEND",   Stars = "★★★★★" },
-	{ Key = "Special",   TH = "Special",  EN = "SPECIAL",  Stars = "★★★★★★" },
-	{ Key = "Secret",    TH = "Secret",   EN = "SECRET",   Stars = "★ ??? ★" },
-}
+local RARITY_PILL_KEYS: { string } = { "Uncommon", "Rare", "Epic", "Legendary", "Special", "Secret" }
 
 local function rgb(r: number, g: number, b: number): Color3
 	return Color3.fromRGB(r, g, b)
@@ -897,8 +858,6 @@ end
 local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	local breed = BreedRegistry.ById[featuredPigId]
 	local rarity = tostring((breed and breed.Rarity) or "Common")
-	local stars = math.max(1, math.floor(tonumber(breed and breed.Stars) or 1))
-	local rarityTheme = MY_PIGS_RARITY_THEME[rarity] or MY_PIGS_RARITY_THEME.Common
 	local pigName = if breed
 		then (if isEn() then tostring(breed.DisplayName or featuredPigId) else tostring(breed.DisplayNameTH or breed.DisplayName or featuredPigId))
 		else tx("หมูชมพู", "Pink Pig")
@@ -919,32 +878,22 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	grad(card, C.CardTop, C.CardBot, 90)
 	makeSheen(card, 12, 1)
 
-	-- Top row: Rarity badge (with stars, My Pigs palette) + Farm Capacity pill
-	local badge = Instance.new("Frame")
+	-- Top row: Illustrated Rarity badge + Farm Capacity pill
+	local badge = Instance.new("ImageLabel")
 	badge.Name = "RarityBadge"
-	badge.Position = UDim2.fromOffset(10, 10)
-	badge.Size = UDim2.fromOffset(118, 26)
-	badge.BackgroundColor3 = C.White
-	badge.BorderSizePixel = 0
+	badge.Position = UDim2.fromOffset(8, 6)
+	badge.Size = UDim2.fromOffset(108, 42)
+	badge.BackgroundTransparency = 1
+	badge.Image = RARITY_BADGE_IMAGES[rarity] or RARITY_BADGE_IMAGES.Common
+	badge.ScaleType = Enum.ScaleType.Fit
 	badge.ZIndex = 17
 	badge.Parent = card
-	corner(badge, 8)
-	borderStroke(badge, rarityTheme.border, rarityTheme.borderThick or rarityTheme.thickness)
-	grad(badge, rarityTheme.bgTop, rarityTheme.bgBot, 90)
-	local badgeText = ("%s %s"):format(string.upper(rarity), string.rep("★", stars))
-	local badgeLbl = makeLabel(badge, badgeText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, rarityTheme.textCol or C.Text, Enum.TextXAlignment.Center, 9)
-	badgeLbl.Font = Enum.Font.GothamBlack
-	badgeLbl.ZIndex = 18
-	pad(badgeLbl, 2, 2, 6, 6)
-	if rarityTheme.textStrokeCol then
-		textStroke(badgeLbl, rarityTheme.textStrokeCol, 1.3)
-	end
 
 	local capPill = Instance.new("Frame")
 	capPill.Name = "CapacityPill"
 	capPill.AnchorPoint = Vector2.new(1, 0)
-	capPill.Position = UDim2.new(1, -10, 0, 10)
-	capPill.Size = UDim2.fromOffset(88, 26)
+	capPill.Position = UDim2.new(1, -10, 0, 12)
+	capPill.Size = UDim2.fromOffset(88, 28)
 	capPill.BackgroundColor3 = if isFull then rgb(255, 228, 224) else rgb(238, 248, 232)
 	capPill.BorderSizePixel = 0
 	capPill.ZIndex = 17
@@ -968,8 +917,8 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	local portraitBox = Instance.new("Frame")
 	portraitBox.Name = "PortraitBox"
 	portraitBox.AnchorPoint = Vector2.new(0.5, 0)
-	portraitBox.Position = UDim2.new(0.5, 0, 0, 42)
-	portraitBox.Size = UDim2.new(1, -24, 0.40, 0)
+	portraitBox.Position = UDim2.new(0.5, 0, 0, 50)
+	portraitBox.Size = UDim2.new(1, -24, 0.39, 0)
 	portraitBox.BackgroundColor3 = C.White
 	portraitBox.BorderSizePixel = 0
 	portraitBox.ClipsDescendants = true
@@ -1013,7 +962,7 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	end
 
 	-- Pig Name (growth time label removed; vertical layout rebalanced)
-	local nameLbl = makeLabel(card, pigName, UDim2.new(0, 12, 0.535, 0), UDim2.new(1, -24, 0.105, 0), 22, C.Text, Enum.TextXAlignment.Center, 11)
+	local nameLbl = makeLabel(card, pigName, UDim2.new(0, 12, 0.55, 0), UDim2.new(1, -24, 0.10, 0), 22, C.Text, Enum.TextXAlignment.Center, 11)
 	nameLbl.Name = "PigName"
 	nameLbl.Font = Enum.Font.GothamBlack
 	nameLbl.ZIndex = 17
@@ -1269,7 +1218,7 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	rarityCaption.Font = Enum.Font.GothamBold
 	rarityCaption.ZIndex = 17
 
-	-- 6 rarity chips in 3x2 grid with UIPadding (prevents UIStroke clipping)
+	-- 6 illustrated rarity badges in 3x2 grid with UIPadding
 	local gridWrap = Instance.new("Frame")
 	gridWrap.Name = "RarityGrid"
 	gridWrap.Position = UDim2.new(0, 10, 0.598, 0)
@@ -1277,63 +1226,23 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	gridWrap.BackgroundTransparency = 1
 	gridWrap.ZIndex = 16
 	gridWrap.Parent = card
-	pad(gridWrap, 6, 6, 6, 6)
+	pad(gridWrap, 2, 2, 4, 4)
 
 	local gl = Instance.new("UIGridLayout")
-	gl.CellSize = UDim2.new(1 / 3, -7, 0.5, -5)
-	gl.CellPadding = UDim2.fromOffset(10, 10)
+	gl.CellSize = UDim2.new(1 / 3, -6, 0.5, -3)
+	gl.CellPadding = UDim2.fromOffset(8, 6)
 	gl.SortOrder = Enum.SortOrder.LayoutOrder
 	gl.Parent = gridWrap
 
-	for i, rp in ipairs(RARITY_PILLS) do
-		local theme = MY_PIGS_RARITY_THEME[rp.Key] or MY_PIGS_RARITY_THEME.Common
-		local pill = Instance.new("Frame")
-		pill.Name = "Rarity_" .. rp.Key
+	for i, key in ipairs(RARITY_PILL_KEYS) do
+		local pill = Instance.new("ImageLabel")
+		pill.Name = "Rarity_" .. key
 		pill.LayoutOrder = i
-		pill.BackgroundColor3 = C.White
-		pill.BorderSizePixel = 0
+		pill.BackgroundTransparency = 1
+		pill.Image = RARITY_BADGE_IMAGES[key]
+		pill.ScaleType = Enum.ScaleType.Fit
 		pill.ZIndex = 17
 		pill.Parent = gridWrap
-		corner(pill, 9)
-		borderStroke(pill, theme.border, theme.borderThick or theme.thickness)
-		grad(pill, theme.bgTop, theme.bgBot, 90)
-		makeSheen(pill, 8, 1)
-
-		local titleLbl = makeLabel(
-			pill,
-			if isEn() then rp.EN else rp.TH,
-			UDim2.new(0, 0, 0.08, 0),
-			UDim2.new(1, 0, 0.44, 0),
-			15,
-			theme.textCol or C.Text,
-			Enum.TextXAlignment.Center,
-			10
-		)
-		titleLbl.Name = "RarityName"
-		titleLbl.Font = Enum.Font.GothamBlack
-		titleLbl.ZIndex = 19
-		pad(titleLbl, 0, 0, 4, 4)
-
-		local starColor = theme.starCol or theme.border:Lerp(C.Text, 0.35)
-		local starLbl = makeLabel(
-			pill,
-			rp.Stars,
-			UDim2.new(0, 0, 0.50, 0),
-			UDim2.new(1, 0, 0.42, 0),
-			14,
-			starColor,
-			Enum.TextXAlignment.Center,
-			8
-		)
-		starLbl.Name = "RarityStars"
-		starLbl.Font = Enum.Font.GothamBlack
-		starLbl.ZIndex = 19
-		pad(starLbl, 0, 2, 4, 4)
-
-		if theme.textStrokeCol then
-			textStroke(titleLbl, theme.textStrokeCol, 1.3)
-			textStroke(starLbl, theme.textStrokeCol, 1.1)
-		end
 	end
 end
 

@@ -39,6 +39,7 @@ happy-pig-farm/
 │   ├── HANDOFF_BATCH4_EPIC_2026-12-13.md        # Batch 4 Epic Pigs E005–E008 (BakerBriochePig, GardenerBotanistPig, PostmanParcelPig, MinerLanternPig, Studio v596)
 │   ├── HANDOFF_PIG_ID_MIGRATION_2026-12-13.md    # Per-Rarity Pig ID Prefix Migration (C/U/R/E/L/SC/SP/LM) + LegacyIdMap DataStore migration
 │   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR, R15+bounce rig, 90f IDLE & Studio v649)
+│   ├── HANDOFF_PIG_SHOP_UI_POLISH_2026-12-15.md # Pig Shop 3-step breeding guide, 8 illustrated 2D Rarity Badges & 7-script Studio sync (v668)
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
 │   └── HappyHog_Game_Study.md
@@ -230,6 +231,7 @@ happy-pig-farm/
 | `ui/loading` | `logo_christmas_xmas` | `111535163532871` | Transparent PNG (`1024×682`), Christmas `LoadingScreen` `LOGO_ART_ID` |
 | `ui/loading` | `bg_christmas_xmas` | `109620822878187` | Full-res PNG (`1024×576`), Christmas `LoadingScreen` `HERO_ART_ID` |
 | `ui/icons` | `icon_vip_overhead` | `118836294020809` | Transparent PNG (`512×266`), remastered gold-ivory hexagonal VIP pig crest |
+| `ui/rarity_badges` | `badge_common` .. `badge_limited` (8 tiers) | `103888024511281` (`Common`), `73611875261556` (`Uncommon`), `129198051865868` (`Rare`), `139922164057130` (`Epic`), `78703723400675` (`Legendary`), `85181414077741` (`Special`), `113855136748411` (`Secret`), `125740558931352` (`Limited`) | Custom-illustrated 2D game-art Pig Rarity Badges synced across `PigMarketUI`, `GameHUD` (My Pigs & Piggy Collection), and `PigInspectController` (Studio `v668`) |
 
 ---
 

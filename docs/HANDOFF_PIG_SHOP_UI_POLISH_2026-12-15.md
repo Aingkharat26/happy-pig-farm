@@ -2,11 +2,21 @@
 
 ## 1. สถานะ Roblox Studio & Repo
 - **Place:** `[BETA TEST] Raise a Piggy!` (Place ID: `117448148254928`, Universe ID: `1078022592`)
-- **TeamCreate Version:** `667` (Saved in Studio; ยังไม่ได้ Publish)
+- **TeamCreate Version:** `668` (Saved in Studio; ยังไม่ได้ Publish)
 - **Branch:** `DrNeet-DEV`
-- **ไฟล์ที่แก้ไข (Repo ↔ Studio):**
-  - `src/Client/UI/PigMarketUI.client.lua` ↔ `StarterPlayer.StarterPlayerScripts.UI.PigMarketUI`
-  - `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (Studio live: อัปเดต `RARITY_COLORS` & `MY_PIGS_RARITY_THEME` ให้ใช้ชุดสี Rarity ใหม่ที่แยกแต่ละระดับชัดเจนตรงกับ `PigMarketUI`)
+- **ไฟล์ที่แก้ไข / เพิ่มใน Repo:**
+  - `src/Client/UI/PigMarketUI.client.lua`
+  - `assets/ui/rarity_badges/badge_common.png` .. `badge_limited.png` (8 ไฟล์ PNG พื้นใส)
+  - `tools/extract_rarity_badges.py`
+  - `README.md`
+- **สคริปต์ที่ซิงก์ใน Roblox Studio (ครบทั้ง 7 จุดที่เชื่อมโยงกัน — TeamCreate v668):**
+  1. `ReplicatedStorage.Shared.Config.PigRarityConfig` — อัปเดตชุดสี RGB เฉพาะระดับความหายากทั้ง 8 ระดับไม่ให้ซ้ำกัน
+  2. `ReplicatedStorage.Shared.Config.PigInformationText` — ปรับชื่อระดับภาษาอังกฤษให้เป็นมาตรฐานเดียวกัน (`Common`, `Uncommon`, `Rare`, `Epic`, `Legend`, `Special`, `Secret`, `Limited`)
+  3. `StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` — ใช้ `ImageLabel` ป้าย 2D Illustrated Rarity Badges บนการ์ดซ้าย (`RarityBadge`) และกริด 6 ระดับฝั่งขวา (`RarityGrid`)
+  4. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` — อัปเดตสีและชื่อภาษาอังกฤษบนแท็บ `Piggy Collection` (`COL_TABS`), `CARD_PASTEL_BG`, ป้าย `RarityPill` ในหน้า `PIGGY DETAILS`, และป้าย `RarityBadgeImg` บนการ์ดหน้า "น้องหมูของฉัน"
+  5. `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController` — แสดงป้าย `RarityBadgeImg` มุมบนการ์ดรูปหมูหน้าข้อมูลหมู
+  6. `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` — ซิงก์ตาราง `RARITY_COLORS`
+  7. `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` — ซิงก์ตาราง `RARITY_COLORS`
 
 ## 2. สรุปการเปลี่ยนแปลง (ครบ 5 รายการ)
 1. **ลบข้อความ "โตเต็มวัย" ออกจากการ์ดหมูฝั่งซ้าย:**
@@ -41,12 +51,29 @@
   - **`Secret`:** Obsidian Midnight + Neon Cyan (`bg 28,38,68 → 14,18,36`, `border 42,224,248`, `textCol White`, `starCol 108,244,255`, `textStrokeCol 8,14,28`, `2.6px`, แสดง `★ ??? ★` — เปลี่ยนจาก `✦` เป็น `★` เพื่อป้องกันปัญหาฟอนต์ Roblox แสดงเป็นกล่องสี่เหลี่ยม tofu)
   - **`Limited`:** Rose-Pink (`bg 255,238,248 → 254,200,228`, `border 236,92,162`, `2.2px`)
 
-## 3. ผลทดสอบ QA (Code Review & Roblox Studio Play Mode)
-- **Code Diff Review:** ตรวจสอบ `git diff -- src/Client/UI/PigMarketUI.client.lua` แล้ว ครบทั้ง 5 ข้อ + Option 2 3-step guide + Distinct High-Tier Rarity Palette โค้ดสะอาด ไม่มีไฟล์อื่นถูกแก้ไขโดยไม่ตั้งใจ
-- **Play Mode Visual QA (`screen_capture`):**
-  - `COMMON ★` แสดงดาวและสีตรงกับหมูของฉัน ไม่ล้น/ไม่ตัดขอบ พร้อมโมเดลหมู 3D แสดงผลปกติ
-  - ไม่มีป้าย "โตเต็มวัย" การ์ดซ้ายจัดวางสมดุล
-  - การ์ดฝั่งขวาแสดงหัวข้อ `"วิธีหาหมูระดับหายาก"`, แถบ 3 ขั้นตอนพร้อมลูกศร, ไดอะแกรม, คำอธิบายผสมพันธุ์เท่านั้น, และการ์ด Rarity 6 ใบไม่มีเลข `(N)`, `Special` (Ruby Fire + Gold `★★★★★★`) และ `Secret` (Obsidian Midnight + Neon Cyan `★ ??? ★`) โดดเด่นชัดเจน ไม่มีปัญหาฟอนต์ tofu (`▯`) และไม่มี `UIStroke` หรือข้อความโดนตัด
+### อัปเดตเพิ่มเติม (Custom-Illustrated 2D Pig Rarity Badges — 8 Assets & 7 Studio Scripts)
+- สกัดป้าย 2D Illustrated Rarity Badges พื้นใสทั้ง 8 ระดับด้วย `tools/extract_rarity_badges.py` ไปยัง `assets/ui/rarity_badges/` และอัปโหลดขึ้น Roblox Cloud เรียบร้อย:
+
+| Rarity Tier | Local File | Roblox Asset ID | Stars / Emblem |
+|---|---|---|---|
+| `Common` | `assets/ui/rarity_badges/badge_common.png` | `rbxassetid://103888024511281` | `COMMON ★` (Warm Wood/Bronze) |
+| `Uncommon` | `assets/ui/rarity_badges/badge_uncommon.png` | `rbxassetid://73611875261556` | `UNCOMMON ★★` (Emerald Leaf) |
+| `Rare` | `assets/ui/rarity_badges/badge_rare.png` | `rbxassetid://129198051865868` | `RARE ★★★` (Sapphire Gem) |
+| `Epic` | `assets/ui/rarity_badges/badge_epic.png` | `rbxassetid://139922164057130` | `EPIC ★★★★` (Amethyst Star) |
+| `Legendary` (`Legend`) | `assets/ui/rarity_badges/badge_legendary.png` | `rbxassetid://78703723400675` | `LEGEND ★★★★★` (Royal Gold Wings & Crown) |
+| `Special` | `assets/ui/rarity_badges/badge_special.png` | `rbxassetid://85181414077741` | `SPECIAL ★★★★★★` (Ruby Fire & Royal Gold Heart) |
+| `Secret` | `assets/ui/rarity_badges/badge_secret.png` | `rbxassetid://113855136748411` | `SECRET ★ ??? ★` (Obsidian Midnight & Neon Cyan Crystal) |
+| `Limited` | `assets/ui/rarity_badges/badge_limited.png` | `rbxassetid://125740558931352` | `LIMITED` (Rose-Pink Ribbon Crest) |
+
+- นำ `RARITY_BADGE_IMAGES` ไปแสดงผลด้วย `ImageLabel` (`BackgroundTransparency = 1`, `ScaleType = Enum.ScaleType.Fit`) ใน `PigMarketUI` (`RarityBadge` `108x42` ด้านบนซ้าย + `PortraitBox` ขยับลงเป็น `Y=50` ไม่ทับป้าย, และ `RarityGrid` 6 ป้ายฝั่งขวา) รวมถึงซิงก์ไปทุกหน้า UI ที่เกี่ยวข้องใน Studio (`GameHUD` น้องหมูของฉัน & Piggy Collection, `PigInspectController` ข้อมูลหมู, `PigRarityConfig`, `PigInformationText`, `RewardsAndAdminUI`, `AdminConsoleUI`)
+
+## 3. ผลทดสอบ QA (Code Review & Roblox Studio Play Mode 4 หน้าจอ)
+- **Code Diff Review:** ตรวจสอบ `git diff -- src/Client/UI/PigMarketUI.client.lua` และไฟล์ asset/script ใหม่ทั้งหมดแล้ว โค้ดสะอาด กระชับ ไม่มีการอ้างอิงค้าง
+- **Play Mode Visual QA (`screen_capture` ครบ 4 หน้าจอหลัก):**
+  1. **ร้านขายหมู (`PigMarketUI`)**: ป้าย `COMMON ★` มุมซ้ายบนและป้าย 6 ระดับฝั่งขวา (`UNCOMMON`..`SECRET`) แสดงอาร์ต 2D คมชัด ไม่ทับกรอบรูปหมู 3D ไม่ตัดขอบ พร้อมคำแนะนำ 3 ขั้นตอน `"วิธีหาหมูระดับหายาก"`
+  2. **น้องหมูของฉัน (`GameHUD`)**: การ์ดหมูแสดงป้าย Illustrated Badge (เช่น `UNCOMMON ★★`) บนมุมล่างรูปหมูเข้ากับสีพื้นการ์ดพาสเทลอย่างกลมกลืน
+  3. **ข้อมูลหมู (`PigInspectController`)**: แสดงป้าย Illustrated Badge ด้านบนการ์ดหมู 3D และชื่อความหายากภาษาอังกฤษมาตรฐาน (`Uncommon`)
+  4. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: แท็บด้านบนทั้ง 8 ระดับใช้เฉดสีแยกชัดและชื่อภาษาอังกฤษมาตรฐาน พร้อมป้าย Illustrated Badge ในช่อง `PIGGY DETAILS` ไม่ล้นและไม่มี error ใน Console
 
 ## 4. สิ่งที่ยังค้าง
 - กด Publish (`Alt+P`) ใน Roblox Studio เมื่อพร้อมปล่อยอัปเดตจริง
