@@ -106,6 +106,10 @@ function Service.Claim(player: Player)
         end
         pigInfo = { BreedId = breedId, NameTH = breed and breed.DisplayNameTH, NameEN = breed and breed.DisplayName, Placed = placed }
     end
+    do -- [FarmLevel 2026-12-15] EXP เลเวลฟาร์ม
+        local okFL, FL = pcall(require, script.Parent.FarmLevelService)
+        if okFL and FL then (FL :: any).AddExp(player, nil, "DailyLogin") end
+    end
     return true, { Day = day, Reward = reward, Pig = pigInfo, Status = Service.GetStatus(player) }
 end
 

@@ -137,6 +137,7 @@ local PANELS: { { string } } = {
 	{ "RewardsAndAdminUI", "AdminModal" },
 	{ "NewSystemsUI", "Window" },
 	{ "FarmCareStation", "Trough" },
+	{ "FarmLevelUI", "InfoPanel" }, -- [FarmLevel 2026-12-15]
 }
 local PANEL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue" }
 local CHROME: { { string } } = {
@@ -150,6 +151,7 @@ local CHROME: { { string } } = {
 	{ "NewSystemsUI", "LoginOrdersRow" },
 	{ "ChristmasEventUI", "TimerCard" },
 	{ "FarmerBenTutorial", "TutorialBanner" },
+	{ "FarmLevelUI", "HudWidget" }, -- [FarmLevel 2026-12-15]
 }
 local hiddenByGuard: { [GuiObject]: boolean } = {}
 local applying = false
@@ -255,6 +257,7 @@ local function hook(o: Instance)
 		BottomRightIcons = true, RightCollapseWrap = true, SettingsBtnWrap = true, VisitBar = true,
 		Modal = true, RobuxShopWoodFrame = true, Shop = true, PiggyCollectionFrame = true,
 		RewardsModal = true, MailModal = true, AdminModal = true, Window = true, Trough = true,
+		HudWidget = true, InfoPanel = true, -- [FarmLevel 2026-12-15]
 	}
 	local parentGui = o:FindFirstAncestorWhichIsA("ScreenGui")
 	local panelGuiChild = false

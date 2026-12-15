@@ -1,5 +1,21 @@
 # Hand-off (ล่าสุด)
 
+> **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
+
+## 2026-12-15 — ระบบเลเวลฟาร์ม (Farm Level / EXP) + ไอคอนเจนใหม่ 14 ชิ้น (Studio TeamCreate + Repo, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**
+  - ระบบใหม่ `FarmLevelConfig` + `FarmLevelService` + `FarmLevelUI` — เลเวล 1–50, สูตร EXP `max(100, ปัดสิบ(60×L^1.4+40))`, รางวัลทุกเลเวล `100+20×เลเวล` เหรียญ, ทุก 5 เลเวลได้ไอเทม, ฉายา 7 ขั้น
+  - EXP จาก: ให้อาหาร 4–28 (ตามระดับอาหาร), ดื่มน้ำ 2, อาบน้ำ 6, ลูบ 3, หมูโต 25/50, ผสม 20, คลอด 40, ผจญภัยชนะ 20/35/55/80 แพ้ 5, สำรวจ 30, สำรวจทีม 40, ตีบอส 3, ล้มบอส 60, ออเดอร์ NPC 40, โรงงาน 15, คราฟต์ 10, ขายหมู 10, ล็อกอิน 50
+  - กันฟาร์ม: คูลดาวน์ต่อหมูตัวเดิม (อาหาร 60 วิ, น้ำ 120, อาบ 180, ลูบ 90), ตีบอส 8 วิ, EXP ดูแลหมูรวมไม่เกิน 2,500/วัน
+  - UI: การ์ดเลเวลใต้แถบเหรียญ, ป๊อปอัป +EXP, ป๊อปอัป Level Up พร้อมรางวัล, หน้าต่างข้อมูล (รางวัลถัดไป/วิธีได้ EXP), TH/EN, มือถือ — ไม่มี emoji
+  - ไม่ชนระบบเดิม: `FarmLevel` (อัปเกรดฟาร์ม 1–5) ไม่ได้แตะ ระบบใหม่ใช้ `Economy.FarmExpLevel/FarmExp/FarmExpTotal` + attributes `FarmExp*`
+- **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.FarmLevelConfig`, `ServerScriptService.Services.FarmLevelService` (Start ใน `Main`), `StarterPlayerScripts.UI.FarmLevelUI`, `Remotes.FarmLevelEvent`; hooks แท็ก `[FarmLevel 2026-12-15]` ใน FeedingManager, PigCareService, PigService, AdventureService, ExpeditionService, NPCOrderService, DailyLoginService, CoopBossService, FarmUpgradeAndFactoryService, HudLayoutGuard (อาบน้ำต่อ `PigShower.OnPigCleaned`)
+- **Asset ID ไอคอน**: Badge 131048406695813, ExpOrb 127278994658917, LevelUpBurst 94200146154351, RewardChest 83855101816678, Feed 73966094749926, Water 102001872009172, Bath 124406687653562, Pet 133375462175490, Adventure 111050854025411, Growth 97690394352745, Breed 118090180643445, Order 128481044038967, Factory 110549046880078, Login 79493411832673 (ไฟล์ใน `assets/ui/farm_level/`, สคริปต์เจน `tools/generate_farm_level_icons.py`)
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.FarmLevel_2026-12-15` (11 สคริปต์ต้นฉบับ, Disabled)
+- **สิ่งที่ทดสอบแล้ว (Studio Play)**: ลูบหมูจริง +3 / ลูบซ้ำคูลดาวน์, ให้อาหารรางจริง 4 ตัว +112, ผจญภัย/ตีบอส/คูลดาวน์/source ผิด, เลเวลอัปหลายขั้น + รางวัล Lv5, เซฟ Close→Open ค่าคงเดิม, มือถือ iPhone 14 (HUD ไม่ทับ), ไม่มี error
+- **สิ่งที่ยังค้าง**: owner Publish เอง; ปุ่ม Admin Set Level / Leaderboard เลเวลฟาร์มยังไม่ทำ; ป้าย "Lv.N" ใน GameHUD (เลเวลอัปเกรดฟาร์ม) อาจสับสน; ยังไม่มีเสียงเลเวลอัป (`SoundService.LevelUp`)
+- **วิธีทำต่อ / รายละเอียด**: `docs/HANDOFF_FARM_LEVEL_2026-12-15.md`, hooks สคริปต์ที่ไม่มีใน repo: `docs/PATCHES_FARM_LEVEL_2026-12-15.md`
+
 ## 2026-12-15 — ปรับโฉมร้านค้าฟาร์ม 2 แท็บ (`PigMarketUI`) & แก้ UI ทุกส่วนใน Studio/Repo (Studio TeamCreate + Repo, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
   - **`PigMarketUI` (`StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` ↔ `src/Client/UI/PigMarketUI.client.lua`)**:

@@ -42,6 +42,12 @@ local CareConfig = require(Shared.Config.PigCareConfig)
 local AI = require(script.Parent.PigAI)
 local Progression = require(script.Parent.PigProgression)
 local Economy = require(script.Parent.Parent.Services.EconomyService)
+-- [FarmLevel 2026-12-15] EXP เลเวลฟาร์ม: หมูกิน 1 มื้อ = EXP ตามระดับอาหาร (FarmLevelConfig.FeedExp)
+local FarmLevelConfig = require(Shared.Config.FarmLevelConfig)
+local function farmExp(player, amount, source, pigId)
+	local ok, FL = pcall(require, script.Parent.Parent.Services.FarmLevelService)
+	if ok and FL then FL.AddExp(player, amount, source, pigId) end
+end
 
 local V = Vector3.new
 
@@ -439,6 +445,7 @@ local function serve(s, entry)
 	showGainBillboard(model, gain, happy)
 	model:SetAttribute("LastFeedFoodId", s.Food.Id)
 	s.Served += 1
+	farmExp(s.Player, FarmLevelConfig.FeedExp[s.Food.Id], "Feed", data.Id) -- [FarmLevel 2026-12-15]
 	table.insert(s.Log, { PigId = data.Id, Rarity = data.Rarity, Mult = mult, Gain = gain, Before = before, After = data.CurrentWeight, Happy = happy, HappyBefore = happyBefore, HappyAfter = data.Happiness })
 	log("serve", data.Id, data.Rarity, gain, before, "->", data.CurrentWeight)
 	release(pig, true)

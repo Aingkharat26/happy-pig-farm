@@ -23,6 +23,12 @@ local feedback,pourFx,openUiEvent
 local activePigsRef=nil
 local nextDecay=0
 local Care={}
+-- [FarmLevel 2026-12-15] EXP เลเวลฟาร์ม (หมูดื่มน้ำ / ลูบหมู)
+local function farmExp(player,amount,source,pigId)
+    if not player then return end
+    local ok,FL=pcall(require,script.Parent.Parent.Services.FarmLevelService)
+    if ok and FL then FL.AddExp(player,amount,source,pigId) end
+end
 
 local function normalized(value)
     return if type(value)=="number" and value==value then math.clamp(value,0,100) else 100
@@ -464,6 +470,7 @@ function Care.Step(active,now)
                     if remaining>=rules.Units then
                         showAmount(station,ticket.Kind,remaining-rules.Units)
                         pig.Data[rules.Stat]=normalized(pig.Data[rules.Stat]+rules.Gain)
+                        if ticket.Kind=="Water" then farmExp(pig.Owner,nil,"Water",pig.Data.Id) end -- [FarmLevel 2026-12-15]
                         if ticket.Kind=="Food" then
                             local tierId = tostring(station.Model:GetAttribute("FeedTier") or "Standard")
                             local tier = Config.FeedTiers[tierId] or Config.FeedTiers.Standard
@@ -566,6 +573,7 @@ function Care.Pet(pig,now)
         petted[pig]=now
         pig.Data.Happiness=normalized(pig.Data.Happiness+Config.PetGain)
         publish(pig)
+        farmExp(pig.Owner,nil,"Pet",pig.Data.Id) -- [FarmLevel 2026-12-15]
     end
     pig.Brain.Model:SetAttribute("PetReactionAt",workspace:GetServerTimeNow())
     return true, if petBreedId == "LM003" then (if queued then "TigerShowQueued" else "TigerShowStarted") elseif isAero then (if queued then "AeroJetQueued" else "AeroJetStarted") else "PetSuccess"

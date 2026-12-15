@@ -286,6 +286,10 @@ function Service.Deliver(player: Player, slotIndex: unknown, pigId: unknown)
     st.Done += 1
     grantItems(player, items)
     pcall(PigDataStore.RecordMetric, player, "NPCOrdersDone", 1)
+    do -- [FarmLevel 2026-12-15] EXP เลเวลฟาร์ม
+        local okFL, FL = pcall(require, script.Parent.FarmLevelService)
+        if okFL and FL then (FL :: any).AddExp(player, nil, "NPCOrder") end
+    end
     return true, { Items = items, Value = order.Value, State = serialize(player, st) }
 end
 
