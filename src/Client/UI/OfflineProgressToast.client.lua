@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local PIG_ICON = "rbxassetid://124662608575886" -- generated Pig icon (assets/ui/coop_booth)
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -70,7 +71,6 @@ local function show(summary: {[string]: any})
     local sizeLimit = Instance.new("UISizeConstraint")
     sizeLimit.MaxSize = Vector2.new(420, 76)
     sizeLimit.Parent = panel
-    -- [UIFix 2026-12-15] shrink on short screens (800x360 / 667x375); width follows screen on portrait phones
     local fit = Instance.new("UIScale")
     fit.Name = "FitScale"
     fit.Parent = panel
@@ -93,8 +93,8 @@ local function show(summary: {[string]: any})
     local function label(text: string, y: number, h: number, color: Color3, maxSize: number, font: Enum.Font)
         local l = Instance.new("TextLabel")
         l.BackgroundTransparency = 1
-        l.Position = UDim2.new(0, 0, y, 0)
-        l.Size = UDim2.new(1, 0, h, 0)
+        l.Position = UDim2.new(0, 62, y, 0)
+        l.Size = UDim2.new(1, -62, h, 0)
         l.Text = text
         l.TextColor3 = color
         l.Font = font
@@ -105,7 +105,17 @@ local function show(summary: {[string]: any})
         l.Parent = panel
         return l
     end
-    label("🐷 " .. title, 0, 0.48, Color3.fromRGB(72, 38, 16), 19, Enum.Font.GothamBlack)
+    -- [BagBreedUI 2026-12-15] generated pig image icon (no emoji in game)
+    local icon = Instance.new("ImageLabel")
+    icon.Name = "PigIcon"
+    icon.AnchorPoint = Vector2.new(0, 0.5)
+    icon.Position = UDim2.new(0, 0, 0.5, 0)
+    icon.Size = UDim2.fromOffset(54, 54)
+    icon.BackgroundTransparency = 1
+    icon.Image = PIG_ICON
+    icon.ScaleType = Enum.ScaleType.Fit
+    icon.Parent = panel
+    label(title, 0, 0.48, Color3.fromRGB(72, 38, 16), 19, Enum.Font.GothamBlack)
     label(table.concat(parts, "  •  "), 0.52, 0.48, Color3.fromRGB(132, 86, 48), 17, Enum.Font.GothamBold)
 
     screen.Parent = playerGui

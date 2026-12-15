@@ -2,6 +2,15 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-15 (ต่อ 2) — ป้าย "ระหว่างที่คุณไม่อยู่" เลิกใช้ emoji หมู + สแกน emoji ทั้งเกม (Studio TeamCreate + Repo, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**: `OfflineProgressToast` ลบ emoji หมูออกจากหัวข้อ (TH/EN) ใส่ ImageLabel `PigIcon` 54x54 ทางซ้ายของป้าย ข้อความเลื่อนไปทางขวา 62 px; ไฟล์ repo ตรงกับ Studio ทุกไบต์
+- **ตำแหน่งในเกม**: `StarterPlayer.StarterPlayerScripts.UI.OfflineProgressToast` (แท็ก `[BagBreedUI 2026-12-15]`), `src/Client/UI/OfflineProgressToast.client.lua`
+- **Asset ID**: ใช้ไอคอนหมูที่เจนไว้แล้วชุด Co-op Booth `rbxassetid://124662608575886` (`assets/ui/coop_booth/`) ไม่ได้เจนใหม่ เพราะเข้ากับสไตล์ป้าย
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.BagBreedUI_2026-12-15.OfflineProgressToast` (Disabled)
+- **สิ่งที่ทดสอบแล้ว (Studio Play)**: desktop + 800x360 (Galaxy A06) ป้ายขึ้นพร้อมรูปหมู ไม่มี emoji ไม่มี Lua error — `17_offline_toast_pig_icon_desktop.jpg`, `18_offline_toast_pig_icon_phone_800x360.jpg`
+- **สิ่งที่ยังค้าง — emoji อื่นที่ยังเหลือในข้อความที่ผู้เล่นเห็น (สแกน Studio 161 สคริปต์, ยังไม่ได้แก้)**: ChristmasEventClient (3: +N ลูกอม, ระฆังรถซานต้า, ซานต้ามาแล้ว), EventBoardDisplay (1: ซานต้ามาแล้ว), TutorialController (1), RewardsAndAdminUI (7), NewSystemsUI (4: กุญแจ "ยังไม่ถึง", ไฟ streak), CandyCaneShopUI (6: ต้นคริสต์มาสในหัวข้อ, ลูกอมหน้าราคา), AdminAnnouncementUI (1: โทรโข่ง "ประกาศจากแอดมิน"), GiftShopUI (6: กล่องของขวัญในแจ้งเตือน), NPCConfig (2), ItemRegistry (2), Localization (2), MailService (4: กล่องของขวัญในหัวข้อจดหมาย) — นับเฉพาะ emoji ช่วง U+1F300+; ต้องเจนไอคอนรูปแทนทีละระบบ
+- **วิธีทำต่อ**: เปิดสคริปต์ตามรายการ ค้นตัวอักษร emoji แล้วแทนด้วย ImageLabel ไอคอนที่เจน (ข้อความจดหมาย/แจ้งเตือนให้ตัด emoji ออก แล้วใส่ไอคอนในตัว UI ที่แสดงแทน)
+
 ## 2026-12-15 (ต่อ) — ปุ่ม "ใช้" ในกระเป๋าขึ้นหลังกดไอเทม 1 ครั้ง (Studio TeamCreate + Repo, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**: owner สั่ง "กดที่ Items ก่อน 1 ที คำว่าใช้ค่อยขึ้น ไม่ใช่ขึ้นค้างไว้" → ปุ่ม `UseTile` ซ่อนไว้ทุกช่อง แตะไอเทม 1 ครั้ง ปุ่ม "ใช้" จึงขึ้นเฉพาะช่องนั้น (แตะช่องอื่นปุ่มย้ายไป), เปิดกระเป๋าใหม่ = ซ่อนทั้งหมด, กดย้อนกลับจากหน้าเลือกหมูปุ่มยังอยู่ที่ช่องเดิม
 - **ตำแหน่งในเกม**: `StarterPlayerScripts.UI.GameHUD` ตัวแปร `bagTapId` (แท็ก `[BagBreedUI 2026-12-15]`) + test hook รับ `"TAP:<ItemId>"`
