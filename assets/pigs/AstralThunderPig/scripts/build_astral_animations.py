@@ -35,7 +35,7 @@ def q_euler(rx=0.0, ry=0.0, rz=0.0):
     return Euler((math.radians(rx), math.radians(ry), math.radians(rz)), "XYZ").to_quaternion()
 
 
-def key_pose(rig, frame, loc_map=None, rot_map=None):
+def key_pose(rig, frame, loc_map=None, rot_map=None, prev_quats=None):
     loc_map = loc_map or {}
     rot_map = rot_map or {}
     bpy.context.scene.frame_set(frame)
@@ -54,9 +54,15 @@ def key_pose(rig, frame, loc_map=None, rot_map=None):
             pb.keyframe_insert(data_path="location", frame=frame)
         if pb.name in rot_map:
             w_q = q_euler(*rot_map[pb.name])
-            pb.rotation_quaternion = rest_q.inverted() @ w_q @ rest_q
+            q = rest_q.inverted() @ w_q @ rest_q
         else:
-            pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+            q = rest_q.inverted() @ rest_q
+        if prev_quats is not None:
+            pq = prev_quats.get(pb.name)
+            if pq is not None and q.dot(pq) < 0.0:
+                q = -q
+            prev_quats[pb.name] = q.copy()
+        pb.rotation_quaternion = q
         pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
 
 
@@ -73,11 +79,12 @@ def build_action(rig, name, frames, eval_fn):
     rig.animation_data.action_slot = slot
     clear_pose(rig)
 
-    # Dense 1-frame sampling guarantees zero loop hitches and exact baked curves for Roblox!
+    # Dense 1-frame sampling + quaternion hemisphere continuity guarantees silky 360-deg spins & zero hitches!
+    prev_quats = {}
     for f in range(1, frames + 1):
         u = 0.0 if f == frames else (f - 1) / float(frames - 1)
         loc_map, rot_map = eval_fn(u)
-        key_pose(rig, f, loc_map, rot_map)
+        key_pose(rig, f, loc_map, rot_map, prev_quats=prev_quats)
 
     from bpy_extras import anim_utils
     cb = anim_utils.action_ensure_channelbag_for_slot(act, slot)
@@ -411,6 +418,91 @@ def anim_secret_storm_hover(u):
     )
 
 
+def anim_secret_thunder_cast(u):
+    """DEDICATED SECRET SKILL CAST ANIMATION (151f = 5.0s @ 30fps):
+    0.00..0.18 (f1..28)  : Thunder Coil Crouch (gathers storm power, wings tucked tight, horns lowered)
+    0.18..0.42 (f28..64) : Explosive Aerial Ascension + 360-deg Heroic Tornado Spin (wings snap wide!)
+    0.42..0.64 (f64..97) : Skyward Summon Climax (apex hover +0.36m, horned head roars to the sky, shockwave wingbeats!)
+    0.64..0.82 (f97..124): Thunder Command Slam Thrust (snaps head & wings forward-down, commanding the bolt, heroic stomp!)
+    0.82..1.00 (f124..151): Regal Touchdown & Proud Wing-Fold Return
+    """
+    charge = bell(u, 0.01, 0.10, 0.16, 0.22)
+    air = bell(u, 0.17, 0.30, 0.66, 0.78)
+    climax = bell(u, 0.42, 0.50, 0.61, 0.69)
+    slam = bell(u, 0.64, 0.70, 0.76, 0.84)
+    stomp = bell(u, 0.75, 0.80, 0.83, 0.94)
+
+    # Smooth 360-deg aerial spin during ascension (u: 0.18 -> 0.42)
+    if u <= 0.18:
+        spin_deg = 0.0
+    elif u >= 0.42:
+        spin_deg = 360.0
+    else:
+        spin_deg = 360.0 * smooth((u - 0.18) / 0.24)
+    spin_env = bell(u, 0.18, 0.24, 0.36, 0.42)
+
+    # Subtle electric tremble during charge & summon climax
+    tremble = math.sin(2.0 * math.pi * u * 18.0) * (0.65 * charge + 1.0 * climax)
+    hover_bob = math.sin(2.0 * math.pi * u * 5.0) * 0.022 * air
+
+    z = -0.018 * charge + (0.330 * air + 0.038 * climax + hover_bob) - 0.016 * stomp
+    y_shift = -0.02 * charge + 0.025 * climax - 0.035 * slam
+
+    # Wing shockwave flaps during ascension & summon climax
+    flap = math.sin(2.0 * math.pi * u * 6.0) * air * (1.0 - 0.5 * slam)
+    flap_tip = math.sin(2.0 * math.pi * u * 6.0 - 0.55) * air * (1.0 - 0.5 * slam)
+
+    tw1 = math.sin(2.0 * math.pi * u * 5.0) * (air + charge * 0.6)
+    tw2 = math.sin(2.0 * math.pi * u * 5.0 - 0.65) * (air + charge * 0.6)
+    tw3 = math.sin(2.0 * math.pi * u * 5.0 - 1.30) * (air + charge * 0.6)
+
+    body_rx = 7.0 * charge - 12.0 * air - 10.0 * climax + 20.0 * slam + 5.0 * stomp
+    body_ry = 8.0 * spin_env + 2.5 * tremble
+    body_rz = spin_deg + 3.0 * tremble
+
+    return (
+        {"Body": (0.0, y_shift, z)},
+        {
+            "Body": (body_rx, body_ry, body_rz),
+            "Spine": (6.0 * charge - 10.0 * air - 14.0 * climax + 16.0 * slam + 4.0 * stomp, 0.0, -3.5 * tremble),
+            "Head": (10.0 * charge - 6.0 * air - 28.0 * climax + 22.0 * slam - 4.0 * stomp, 0.0, 4.0 * tremble),
+            "Ear_L": (10.0 * charge - 14.0 * climax + 12.0 * slam, 0.0, 18.0 * air + 10.0 * climax),
+            "Ear_R": (10.0 * charge - 14.0 * climax + 12.0 * slam, 0.0, -18.0 * air - 10.0 * climax),
+            "Wing_L_1": (
+                16.0 * charge - 16.0 * climax + 28.0 * slam + 14.0 * flap,
+                38.0 * charge - 52.0 * flap - 28.0 * climax + 24.0 * slam - 18.0 * spin_env,
+                -18.0 * climax - 14.0 * spin_env + 22.0 * slam,
+            ),
+            "Wing_L_2": (
+                12.0 * charge - 12.0 * climax + 20.0 * slam + 10.0 * flap_tip,
+                30.0 * charge - 38.0 * flap_tip - 22.0 * climax + 18.0 * slam,
+                -12.0 * climax + 16.0 * slam,
+            ),
+            "Wing_R_1": (
+                16.0 * charge - 16.0 * climax + 28.0 * slam + 14.0 * flap,
+                -38.0 * charge + 52.0 * flap + 28.0 * climax - 24.0 * slam + 18.0 * spin_env,
+                18.0 * climax + 14.0 * spin_env - 22.0 * slam,
+            ),
+            "Wing_R_2": (
+                12.0 * charge - 12.0 * climax + 20.0 * slam + 10.0 * flap_tip,
+                -30.0 * charge + 38.0 * flap_tip + 22.0 * climax - 18.0 * slam,
+                12.0 * climax - 16.0 * slam,
+            ),
+            "Leg_FL": (18.0 * charge + 36.0 * air + 12.0 * climax - 16.0 * slam + 16.0 * stomp, 0.0, 0.0),
+            "Hoof_FL": (32.0 * air - 14.0 * slam, 0.0, 0.0),
+            "Leg_FR": (18.0 * charge + 36.0 * air + 12.0 * climax - 16.0 * slam + 16.0 * stomp, 0.0, 0.0),
+            "Hoof_FR": (32.0 * air - 14.0 * slam, 0.0, 0.0),
+            "Leg_BL": (-16.0 * charge - 34.0 * air - 12.0 * climax + 14.0 * slam - 14.0 * stomp, 0.0, 0.0),
+            "Hoof_BL": (24.0 * air, 0.0, 0.0),
+            "Leg_BR": (-16.0 * charge - 34.0 * air - 12.0 * climax + 14.0 * slam - 14.0 * stomp, 0.0, 0.0),
+            "Hoof_BR": (24.0 * air, 0.0, 0.0),
+            "Tail_1": (16.0 * charge + 16.0 * climax - 12.0 * air - 16.0 * slam, 0.0, 22.0 * tw1),
+            "Tail_2": (10.0 * climax - 14.0 * air, 0.0, 30.0 * tw2),
+            "Tail_3": (-20.0 * climax - 16.0 * air, 0.0, 38.0 * tw3),
+        },
+    )
+
+
 def run():
     scene = bpy.context.scene
     scene.render.fps = 30
@@ -433,21 +525,22 @@ def run():
         ("06_HappyJump", 41, anim_happy_jump),
         ("07_Secret_DivineThunderstrike", 121, anim_secret_divine_thunderstrike),
         ("08_Secret_StormHover", 61, anim_secret_storm_hover),
+        ("09_Secret_ThunderCast", 151, anim_secret_thunder_cast),
     ]
     built = []
     for name, frames, fn in specs:
         act = build_action(rig, name, frames, fn)
         built.append((act.name, frames))
 
-    # Leave 07_Secret_DivineThunderstrike active for hero preview (1..120 seamless loop)
-    hero = bpy.data.actions["07_Secret_DivineThunderstrike"]
+    # Leave 09_Secret_ThunderCast active for live Blender preview (1..150)
+    hero = bpy.data.actions["09_Secret_ThunderCast"]
     rig.animation_data.action = hero
     rig.animation_data.action_slot = hero.slots[0]
     scene.frame_start = 1
-    scene.frame_end = 120
-    scene.frame_set(70)  # Climax frame!
+    scene.frame_end = 150
+    scene.frame_set(80)  # Skyward Summon Climax!
     bpy.context.view_layer.update()
-    print("Built 8 Secret actions:", built)
+    print("Built 9 Secret actions:", built)
     return built
 
 

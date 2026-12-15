@@ -166,7 +166,7 @@ def main():
     blob = header + b"".join(chunks)
     with open(RBXM_PATH, "wb") as f:
         f.write(blob)
-    print(f"WROTE {RBXM_PATH} -> {len(blob):,} bytes ({total_insts:,} instances, 8 SC001 clips)")
+    print(f"WROTE {RBXM_PATH} -> {len(blob):,} bytes ({total_insts:,} instances, {len(sequences)} SC001 clips)")
 
 
 if __name__ == "__main__":

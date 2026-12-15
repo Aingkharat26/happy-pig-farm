@@ -2,7 +2,7 @@
 
 ## 1. Roblox Place / Studio Status
 - **Experience**: `[BETA TEST] Raise a Piggy!` (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Saved Version**: **TeamCreate `v714`** (saved to Roblox Cloud after full live Playtest verification; `0` Lua script errors, `0` sound load errors).
+- **Saved Version**: **TeamCreate `v716`** (saved to Roblox Cloud after full live Playtest verification; `0` Lua script errors, `0` sound load errors, `0` console warnings).
 - **Creator Account (Open Cloud)**: `userId = 1224025393`
 - **Git Branch**: `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
 
@@ -14,9 +14,9 @@
 - **Source Model Cleanup & Optimization**:
   - Backed up untouched source mesh at `D:\ModelPigHappyPigFarm\AstralThunderPig_Secret\AstralThunderPig_SourceBackup.blend`.
   - Decimated high-poly `Mesh_0` (`1,499,198` tris) to clean game-ready `AstralThunderPig_Mesh` (`8,752` verts, `17,500` tris, `0` n-gons, `0` QA errors/warnings, `ground_z = 0.0001`), preserving UV layout and exporting 1K PBR PNG maps (`Color`, `Normal`, `Roughness`, `Metallic`).
-- **Rig & 8 Secret-Tier Animations** ([build_astral_animations.py](file:///d:/ModelPigHappyPigFarm/happy-pig-farm/assets/pigs/AstralThunderPig/scripts/build_astral_animations.py)):
-  - `AstralThunderPig_Rig` (`23` bones: `22` deform + `Root`, `QUATERNION`, `rig_check` PASS: `0` unweighted, `0` over-4 influences).
-  - 8 authored clips exported to `SC001_AnimSaves.rbxm` (`SCALE = 5.28` studs/meter) via [build_sc001_animsaves_rbxm.py](file:///d:/ModelPigHappyPigFarm/happy-pig-farm/assets/pigs/AstralThunderPig/scripts/build_sc001_animsaves_rbxm.py):
+- **Rig & 9 Secret-Tier Animations** ([build_astral_animations.py](file:///d:/ModelPigHappyPigFarm/happy-pig-farm/assets/pigs/AstralThunderPig/scripts/build_astral_animations.py)):
+  - `AstralThunderPig_Rig` (`23` bones: `22` deform + `Root`, `QUATERNION`, `rig_check` PASS: `0` unweighted, `0` over-4 influences, quaternion hemisphere continuity for silky 360° spins).
+  - 9 authored clips exported to `SC001_AnimSaves.rbxm` (`SCALE = 5.28` studs/meter, `527,326` bytes) via [build_sc001_animsaves_rbxm.py](file:///d:/ModelPigHappyPigFarm/happy-pig-farm/assets/pigs/AstralThunderPig/scripts/build_sc001_animsaves_rbxm.py):
     1. `01_Idle`
     2. `02_Walk`
     3. `03_Run`
@@ -25,6 +25,7 @@
     6. `06_HappyJump`
     7. `07_Secret_DivineThunderstrike` (levitation + wings flare + skyward thunder roar climax at frame 70)
     8. `08_Secret_StormHover`
+    9. `09_Secret_ThunderCast` (**5.0s / 151f dedicated Secret Skill Cast animation**: Thunder Coil Crouch → Explosive Ascension + 360° Heroic Tornado Spin → Skyward Summon Climax Roar → Thunder Command Slam Thrust → Regal Touchdown)
 - **User-Directed Secret VFX v4.5** ([build_astral_vfx.py](file:///d:/ModelPigHappyPigFarm/happy-pig-farm/assets/pigs/AstralThunderPig/scripts/build_astral_vfx.py)):
   - **Living Celestial Golden Aura Dragon** (`VFX_AuraDragon` -> `SC001_AuraDragon_v4.glb`): sleek translucent golden spirit body with Voronoi energy scale veins, dorsal flame ridge, ethereal claws, blazing white-gold eyes, roaring jaws with thunder orb, swept antler horns, flowing whiskers, smooth C²-continuous swan-neck arch (head gazing proudly forward-level, never upturned, never obstructing the pig's face/armor), animated `WAVE` slither + 360° wide orbit.
   - **Twin Opposite-Side Glowing Magic Circles** (`VFX_SideCircle_L` & `VFX_SideCircle_R`): BOTH spin rapidly on their own face axis (`±720°`) AND orbit 360° around the pig (counter-orbiting the dragon via `VFX_MagicCircles_OrbitPivot`).
@@ -36,27 +37,24 @@
 ### B. Roblox Studio Integration (`SC001` Template, Scripts & Secret Passive Skill)
 - **Studio Template**: `ServerStorage.AssetTemplates.Pigs.Secret.SC001`
   - Attributes: `BreedId = "SC001"`, `Species = "AstralThunderPig"`, `Rarity = "Secret"`, `GroundOffsetFromMesh = Vector3.new(0, 0, 0)`, `AstralThunderAura = true`, `AstralThunderVersion = 4`, `PortraitUseTextureID = true`, `PortraitHasOuterAura = true`.
-  - Live lag-free v4.5 VFX hierarchy:
-    - `SC001_AuraGround` (`SC001_GroundMotor6D`) + `SC001_GroundCrackles` + `SC001_GroundSparks`.
-    - `SC001_DragonHub` (`SC001_DragonMotor6D`) -> `SC001_AuraDragon` (`SC001_AuraDragon_Body` translucent Neon `0.44` + `SC001_AuraDragon_Core_2` blazing white-gold eyes/horns/mane/orb + `SC001_DragonSparks`).
-    - `SC001_CirclesOrbitHub` (`SC001_CirclesOrbitMotor6D`, 360° counter-orbit around pig) -> `SC001_SideCircle_L` & `SC001_SideCircle_R` (`SC001_CircleLMotor6D` / `SC001_CircleRMotor6D` fast self-spin), each driving a pre-allocated zero-GC **4-segment progressive cascading downward lightning chain (`Seg1..Seg4`) + 2 forks (`Fork1`, `Fork2`)** + `SC001_ImpactSparks` + `SC001_PortalCrackles` + `SC001_PortalSparks` + `SC001_PortalLight`.
-    - `SC001_AuraBodyCenter`: `SC001_BoltCrackles` (`Rate = 20`) + `SC001_ThunderSparks` (`Rate = 26`) + `SC001_AuraLight`.
-- **Passive Skill — `Divine Thunderstrike (อัสนีประทานพร)` (Style A)**:
-  - **Shared Per-Player Cooldown** (`ServerScriptService.Services.FarmUpgradeAndFactoryService`):
-    - 1x `SC001`: `10 min` (`600s`)
-    - 2x `SC001`: `8 min` (`480s`)
-    - 3x `SC001`: `6 min` (`360s`)
-    - 4+ `SC001`: `5 min` (`300s` floor to prevent economy inflation)
-  - **Strict No-Stacking Rule**: Selects 1 random active farm pig where `not PigStats.IsGoldenStruck(rec)`. Each pig can receive **`⚡ Golden-Struck (ต้องอัสนีทอง)`** at most **once** (`GoldenStruck = true`, persisted in `PigDataStore`).
+  - **Stage-Progressive VFX Evolution (`SC001Stage = 1 | 2 | 3` in `ImportedPigSkin`)**:
+    - **Stage 1 (`Baby`)**: Ground Aura ONLY (`SC001_AuraGround`, `SC001_GroundCrackles`, `SC001_GroundSparks`, soft `SC001_AuraLight`). Twin circles, cascading bolts, body crackles, dragon, and passive skill are locked/hidden.
+    - **Stage 2 (`Juvenile`)**: Unlocks **Twin Opposite-Side Orbiting & Self-Spinning Magic Circles** (`SC001_CirclesOrbitHub`, `SC001_SideCircle_L`/`R`) + **Dual-Layer Solid Glowing Cascading Lightning (`Seg1..Seg4` white-gold core + `SegHalo1..SegHalo4` golden plasma glow + `Fork1..2` + `ForkHalo1..2`, `Texture = ""`, live-locked to `Motor6D.C0` with `0.000` stud alignment error)** + body electric crackles (`SC001_BoltCrackles`, `SC001_ThunderSparks`). Aura Dragon & passive skill still locked.
+    - **Stage 3 (`Adult`)**: Full Secret Awakening — unlocks **Living Golden Aura Dragon** (`SC001_DragonHub` -> `SC001_AuraDragon_Body` + `SC001_AuraDragon_Core_2` + `SC001_DragonSparks`) AND **Passive Skill (`Divine Thunderstrike`)**!
+- **Passive Skill — `Divine Thunderstrike (อัสนีประทานพร)`**:
+  - **Adult-Only Caster & Cadence** (`ServerScriptService.Services.FarmUpgradeAndFactoryService`):
+    - Only **Adult** `SC001` pigs in the active pen activate the skill.
+    - Casts every **10 minutes (`600s`)**, ALWAYS playing the Adult `SC001`'s 5.0-second **`09_Secret_ThunderCast`** animation (locked through completion even while walking) + golden caster surge ring + sky-to-target lightning VFX!
+    - **2% Proc Chance (`THUNDER_PROC_CHANCE = 0.02`)**: On proc, permanently grants **`⚡ Golden-Struck (ต้องอัสนีทอง)`** (`GoldenStruck = true`, **+55% / x1.55** sale value across all channels, strict **No-Stacking**, persisted in `PigDataStore`). On non-proc (98%), shows subtle feedback Toast (`ยังไม่ติดบัฟ • โอกาส 2%`).
   - **Centralized Multi-Channel Value Boost (`+55%` / `x1.55`)**:
     - Implemented in `ReplicatedStorage.Shared.Modules.PigStats` (`GOLDEN_STRUCK_MULT = 1.55`, `IsGoldenStruck`, `GetTraitValueMultiplier`, `GetPigSaleValue`, `GetFactoryPayout`).
     - Wired into `PigService` (direct sell & Quote), `FarmUpgradeAndFactoryService` (Factory processing payout), and `LeaderboardService` (farm valuation).
   - **Live VFX, SFX & UI Feedback**:
-    - `ReplicatedStorage.Remotes.AstralThunderStrike` fires on every strike (`CasterPigId`, `TargetPigId`, `TargetName`, `OwnerUserId`, `TargetPos`).
-    - Caster `SC001` updates `ThunderStrikeAt` -> `ImportedPigSkin` immediately plays `07_Secret_DivineThunderstrike` with dragon & portal surge.
-    - `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD`: renders 6-segment progressive sky-to-target golden lightning strike + expanding shockwave ring + 28 golden sparks + booming thunder SFX (`rbxassetid://9118666839`, `PlaybackSpeed = 0.65`) + owner golden toast banner (`"⚡ สายฟ้าทองผ่าลงบน [ชื่อหมู]! มูลค่าเพิ่มขึ้น +55%"`), plus persistent `GoldenStruckSparks` particle & overhead **`⚡ +55%`** badge on all `GoldenStruck` pigs.
+    - `ReplicatedStorage.Remotes.AstralThunderStrike` fires on every cast (`CasterPigId`, `TargetPigId`, `TargetName`, `OwnerUserId`, `Proc`, `BonusPct`).
+    - Caster `SC001` updates `ThunderStrikeAt` -> `ImportedPigSkin` immediately plays `09_Secret_ThunderCast` with dragon & twin-portal lightning storm surge.
+    - `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD`: renders caster surge ring + 6-segment progressive sky-to-target golden lightning strike + expanding shockwave ring + 28 golden sparks + booming thunder SFX (`rbxassetid://9118666839`, `PlaybackSpeed = 0.65`) + owner golden Toast (proc & non-proc variants), plus persistent `GoldenStruckSparks` particle & overhead **`⚡ +55%`** badge on all `GoldenStruck` pigs.
     - `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`: shows `⚡+55%` on the Rarity card, `GoldenStruckBadge` / `SC001PassiveTag` in `detail.Message`, and `+55%` bonus line in the Sell confirmation summary.
-    - Admin-only test action `"TriggerDivineThunderstrike"` exposed on `PigActionExtra` for live Studio testing.
+    - Admin-only test action `"TriggerDivineThunderstrike"` on `PigActionExtra` (supports normal 2% roll or `"ForceProc"` for deterministic verification).
 
 ---
 
@@ -66,7 +64,7 @@
 | :--- | :--- | :--- | :--- |
 | `SC001_AstralThunderPig` | Model (GLB) | `132907953486594` | Skinned `AstralThunderPig_Mesh` (`23` bones, `17.5k` tris) |
 | `SC001_AuraDragon_v4_5` | Model (GLB) | `116629219990259` | Perfected living orbiting Golden Aura Dragon (2 primitives: body + core) |
-| `SC001_AnimSaves` | Model (RBXM) | `71475450618550` | 8 Secret-tier `KeyframeSequence` clips (`SCALE = 5.28`) |
+| `SC001_AnimSaves_9Clips` | Model (RBXM) | `87355517493996` | 9 Secret-tier `KeyframeSequence` clips including `09_Secret_ThunderCast` (`SCALE = 5.28`) |
 | `T_SC001_Color` | Image (PNG) | `rbxassetid://113561360746346` | 1K PBR Base Color (`SurfaceAppearance` + `TextureID`) |
 | `T_SC001_Normal` | Image (PNG) | `rbxassetid://117043306540064` | 1K PBR Normal Map |
 | `T_SC001_Roughness` | Image (PNG) | `rbxassetid://72022798384544` | 1K PBR Roughness Map |
@@ -106,15 +104,16 @@
 
 ---
 
-## 5. Playtest QA Verification Results
-- **SC001 Spawn & Hierarchy**: `Workspace.World.FarmPlots.Farm 1.Astral Thunder Pig` verified (`Mesh=true`, `Dragon=true`, `OrbitHub=true`, `CircleL=true`, `CircleR=true`, `SegsL=4`, `Crackles=true`, `Clips=8`).
-- **Live VFX Motors**: `DragonMotor6D`, `CirclesOrbitMotor6D`, `CircleLMotor6D` all actively transforming during runtime.
-- **Divine Thunderstrike Passive & Economy**:
-  - `SaleValue C001`: Base `360` -> Golden `558` (**exact `1.550x`**).
-  - `FactoryPayout C001`: Base `462` -> Golden `716` (**exact `1.550x`**).
-  - Target received `GoldenStruck = true`, `GoldenStruckSparks = true`, `PigGoldenStruckBadge = true`, and Client displayed `DivineThunderToast = true`.
-  - **No-Stacking verified**: Repeatedly triggered until all 11 pen pigs were struck -> `Duplicate = false`, stopped cleanly with `AllAlreadyGoldenStruck`.
-- **Console**: `0` Lua errors, `0` sound load errors.
+## 5. Playtest QA Verification Results (`v716`)
+- **AnimSaves 9 Clips**: `AnimSaves Clips=9`, `Has09ThunderCast=true` verified on spawned `SC001`.
+- **Stage-Progressive VFX & Solid Cascading Portal Lightning**:
+  - `Stage 1 (Baby)`: `GroundVis=true`, `RingVis=false`, `CracklesOn=false`, `DragonVis=false`, `SegLit=0`, `HaloLit=0`.
+  - `Stage 2 (Juvenile)`: `GroundVis=true`, `RingVis=true`, `CracklesOn=true`, `DragonVis=false`, `SegLit=33`, `HaloLit=33`, `N0Err=0.000`, `N4Y=0.12`.
+  - `Stage 3 (Adult)`: `GroundVis=true`, `RingVis=true`, `CracklesOn=true`, `DragonVis=true`, `SegLit=21`, `HaloLit=21`, `N0Err=0.000`, `N4Y=0.12`.
+- **Divine Thunderstrike Passive (Adult-Only, 10m, 2% Chance) & Economy**:
+  - Normal 2% roll cast: `ok=true`, `Proc=false`, caster plays `09_Secret_ThunderCast` + surge ring + strike VFX.
+  - `ForceProc` cast: `ok=true`, `Proc=true`, target gets `GoldenStruck=true`, `Toast=true`, `Badge=true`, `SaleValue` & `FactoryPayout` exact **`1.550x`**, strict No-Stacking verified.
+- **Console**: `0` Lua errors, `0` sound load errors, `0` warnings.
 
 ## 6. Pending Next Steps
 - Publish place from Roblox Studio (`File > Publish to Roblox`) when ready to push live to players.
