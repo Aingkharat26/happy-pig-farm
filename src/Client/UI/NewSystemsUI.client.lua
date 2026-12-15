@@ -336,7 +336,7 @@ textStroke(winTitle, rgb(120, 60, 16), 2)
 pad(winTitle, 8, 8, 0, 0)
 
 local streakPill = Instance.new("Frame")
-streakPill.Name = "StreakPill"; streakPill.AnchorPoint = Vector2.new(1, 0.5); streakPill.Position = UDim2.new(1, -60, 0.5, 0)
+streakPill.Name = "StreakPill"; streakPill.AnchorPoint = Vector2.new(1, 0.5); streakPill.Position = UDim2.new(1, -66, 0.5, 0)
 streakPill.Size = UDim2.fromOffset(104, 32); streakPill.BackgroundColor3 = rgb(255, 248, 228); streakPill.Visible = false
 streakPill.Parent = header
 corner(streakPill, 16); stroke(streakPill, C.HoneyStroke, 2)
@@ -344,7 +344,7 @@ local streakTxt = lbl(streakPill, "", UDim2.fromOffset(8, 0), UDim2.new(1, -16, 
 streakTxt.Font = Enum.Font.GothamBlack
 pad(streakTxt, 5, 5, 0, 0)
 
-local closeBtn = btn(header, "X", UDim2.new(1, -6, 0.5, 0), UDim2.fromOffset(44, 42), C.Close, 22)
+local closeBtn = btn(header, "X", UDim2.new(1, -8, 0.5, 0), UDim2.fromOffset(44, 42), C.Close, 22)
 closeBtn.Name = "CloseButton"; closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 do local s = closeBtn:FindFirstChildOfClass("UIStroke"); if s then s.Color = rgb(150, 36, 44) end end
 
@@ -369,10 +369,10 @@ local function fitWindowToScreen()
     winK = k
     win.Size = UDim2.fromOffset(math.floor(math.min(L.MaxW, availW / k)), math.floor(math.min(L.MaxH, availH / k)))
     if win.Visible then winScale.Scale = k end
-    -- header: smaller streak pill + title room on narrow windows
+    -- header: smaller streak pill + 14px gap to CloseButton + title room on narrow windows
     local pillW = if narrow then 84 else 104
     streakPill.Size = UDim2.fromOffset(pillW, 32)
-    local right = 6 + 44 + 8 + (if streakPill.Visible then pillW + 8 else 0)
+    local right = 8 + 44 + (if streakPill.Visible then 14 + pillW + 10 else 10)
     winTitle.Size = UDim2.new(1, -(16 + right), 1, 0)
 end
 local function bodyLogicalSize(): (number, number)
@@ -511,7 +511,7 @@ local function dayCard(parent: Instance, st: any, d: number): TextButton
     local claimed, isToday = dayState(st, d)
     local card = cardShell(parent, "Day" .. d, claimed, isToday, false)
     card.LayoutOrder = d
-    local dl = lbl(card, tx("วันที่ ", "Day ") .. d, UDim2.new(0, 20, 0.05, 0), UDim2.new(1, -40, 0.17, 0), 20,
+    local dl = lbl(card, tx("วันที่ ", "Day ") .. d, UDim2.new(0, 28, 0.05, 0), UDim2.new(1, -56, 0.17, 0), 20,
         if claimed then C.GreenDark else C.Text, Enum.TextXAlignment.Center)
     dl.Name = "DayLabel"; dl.Font = Enum.Font.GothamBlack
     local im = icon(card, rewardIcon(r), UDim2.new(0.5, 0, 0.345, 0), 0)
@@ -634,7 +634,7 @@ renderLogin = function()
         local sf = mid :: ScrollingFrame
         sf.ScrollBarThickness = 6; sf.ScrollBarImageColor3 = C.Tan; sf.ScrollingDirection = Enum.ScrollingDirection.Y
         sf.AutomaticCanvasSize = Enum.AutomaticSize.Y; sf.CanvasSize = UDim2.new(); sf.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
-        pad(sf, 8, 8, 8, 14)
+        pad(sf, 8, 12, 8, 14)
         local ll = Instance.new("UIListLayout"); ll.Padding = UDim.new(0, 12); ll.SortOrder = Enum.SortOrder.LayoutOrder; ll.Parent = sf
         local CELL_H, GAP = 132, 12
         local g = Instance.new("Frame")
@@ -648,7 +648,7 @@ renderLogin = function()
     else
         local g = Instance.new("Frame")
         g.Name = "Days1to6"; g.Size = UDim2.new(0.64, -6, 1, 0); g.BackgroundTransparency = 1; g.Parent = mid
-        pad(g, 4, 4, 4, 4)
+        pad(g, 6, 6, 6, 6)
         local gl = Instance.new("UIGridLayout")
         gl.CellSize = UDim2.new(1 / 3, -8, 0.5, -6); gl.CellPadding = UDim2.fromOffset(12, 12)
         gl.SortOrder = Enum.SortOrder.LayoutOrder; gl.Parent = g

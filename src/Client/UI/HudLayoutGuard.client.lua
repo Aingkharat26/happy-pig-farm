@@ -150,6 +150,7 @@ local CHROME: { { string } } = {
 	{ "RewardsAndAdminUI", "CodesAndMailRow" },
 	{ "NewSystemsUI", "LoginOrdersRow" },
 	{ "ChristmasEventUI", "TimerCard" },
+	{ "ChristmasEventUI", "WarningBanner" },
 	{ "FarmerBenTutorial", "TutorialBanner" },
 	{ "FarmLevelUI", "HudWidget" }, -- [FarmLevel 2026-12-15]
 }

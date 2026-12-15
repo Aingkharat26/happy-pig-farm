@@ -562,7 +562,12 @@ local bodyList = Instance.new("UIListLayout")
 bodyList.Padding = UDim.new(0, 6)
 bodyList.SortOrder = Enum.SortOrder.LayoutOrder
 bodyList.Parent = scroll
-local bodyPad = Instance.new("UIPadding"); bodyPad.PaddingRight = UDim.new(0, 8); bodyPad.PaddingBottom = UDim.new(0, 8); bodyPad.Parent = scroll
+local bodyPad = Instance.new("UIPadding")
+bodyPad.PaddingTop = UDim.new(0, 6)
+bodyPad.PaddingBottom = UDim.new(0, 10)
+bodyPad.PaddingLeft = UDim.new(0, 6)
+bodyPad.PaddingRight = UDim.new(0, 14)
+bodyPad.Parent = scroll
 
 -- หัวข้อ: ไอคอนรูปที่เจนเอง (ไม่ใช้ emoji) + ข้อความ
 local function section(textTH: string, textEN: string, order: number, iconImage: string?)

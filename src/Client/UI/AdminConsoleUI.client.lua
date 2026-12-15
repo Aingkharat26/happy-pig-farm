@@ -848,7 +848,7 @@ local loggedLbl = make("TextLabel", {
 	Name = "LoggedInAs",
 	BackgroundTransparency = 1,
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, -36, 0, 50),
+	Position = UDim2.new(1, -64, 0, 52),
 	Size = UDim2.fromOffset(300, 52),
 	Font = Enum.Font.FredokaOne,
 	TextSize = 20,
@@ -1929,7 +1929,7 @@ pageBuilders.Economy = function(pg: Frame)
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, c4)
-	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
+	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
 	make("UIGridLayout", {
 		CellSize = UDim2.new(0.25, -8, 0, 54),
 		CellPadding = UDim2.fromOffset(8, 8),
@@ -2169,7 +2169,7 @@ pageBuilders.Logs = function(pg: Frame)
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, c)
 	make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
+	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
 	refreshLogs = function()
 		for _, ch in ipairs(list:GetChildren()) do
 			if ch:IsA("GuiObject") then
