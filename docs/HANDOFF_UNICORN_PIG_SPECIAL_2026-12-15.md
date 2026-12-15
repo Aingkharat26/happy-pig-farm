@@ -1,9 +1,20 @@
 # Hand-off — Special-Tier Unicorn Pig (`UnicornPiggySpecial`) Rig, Animations & VFX — 2026-12-15
 
 ## 1. Status & Scope
-- **Asset**: **Unicorn Pig (หมูยูนิคอน)** — **Special Tier (ระดับ Special)**, rigged, animated, and equipped with full Special-tier pastel rainbow VFX directly in the user's live **Blender 5.3.1** session.
-- **Roblox Studio Status**: Not yet imported into Roblox Studio (`[BETA TEST] HAPPY PIG FARM`, `PlaceId: 117448148254928`, `UniverseId: 10780225925`, TeamCreate remains clean at Version `683`). Ready for Roblox import upon user approval.
-- **Roblox Asset IDs**: Pending upload (Blender phase complete; FBX/GLB + VFX PNG sprites ready).
+- **Asset**: **Unicorn Pig (`หมูยูนิคอน`)** — **`SP002`**, **Special Tier (ระดับ Special)**, 5★, `BasePower = 85`, `Price = 20,000` coins, `BreedingEnabled = true` (`"Breeding"`).
+- **Roblox Studio Status**: **INSTALLED & PLAYTEST-VERIFIED** in `[BETA TEST] Raise a Piggy!` (`PlaceId: 117448148254928`, `UniverseId: 10780225925`), Studio `Edit` workspace clean, saved to Roblox Cloud TeamCreate **Version `689`** (`Saved to Roblox.`).
+- **Roblox Open Cloud Asset IDs (`creator.userId = "1224025393"`, all `Approved` & `Active`)**:
+  - `SP002_UnicornPig` (Skinned Model GLB): **`116921877352054`**
+  - `SP002_AuraRibbons` (3D Rainbow Ribbons Model GLB): **`92406389027945`**
+  - `SP002_AnimSaves` (8 KeyframeSequences RBXM): **`132791615940301`**
+  - `T_SP002_Color` (1K PBR Color / TextureID): **`rbxassetid://102578603381200`**
+  - `T_SP002_Normal` (1K PBR Normal): **`rbxassetid://83318672226264`**
+  - `T_SP002_Roughness` (1K PBR Roughness): **`rbxassetid://100720419096061`**
+  - `T_SP002_Metallic` (1K PBR Metallic): **`rbxassetid://83953435618896`**
+  - `T_SP002_FX_MagicCircle` (1K Magic Circle Decal): **`rbxassetid://102229152161816`**
+  - `T_SP002_FX_StarFlare` (512 Horn Starburst / Sparkles Sprite): **`rbxassetid://95399892101307`**
+  - `T_SP002_FX_HoofRipple` (512 Hoof Ripple Decal): **`rbxassetid://121170433503808`**
+  - `T_SP002_FX_RainbowRibbon` (512 Rainbow Ribbon Transparency Map): **`rbxassetid://119217266588132`**
 
 ---
 
@@ -81,6 +92,24 @@ Mirrored into Git repository (`happy-pig-farm/assets/pigs/UnicornPiggySpecial/`)
 
 ---
 
-## 6. Pending Next Steps
-1. Review live animations & VFX in Blender (`Spacebar` plays `07_Special_MagicBlessing`; switch actions in Dope Sheet / Action Editor to preview all 8 clips).
-2. Upon user approval, assign a BreedId (e.g. `P031` or next available Special ID), upload FBX/GLB + VFX textures to Roblox Open Cloud, build `ServerStorage.AssetTemplates.Pigs.Special.<BreedId>` + `Client` Aura/VFX controller, and register in `PigBreedRegistry`.
+## 6. Roblox Studio Integration (`TeamCreate Version 689`)
+- **Template**: `ServerStorage.AssetTemplates.Pigs.Special.SP002`
+  - `RootPart` + `UnicornPig_Mesh` (`2.238 × 3.215 × 3.978` studs at `1x`, `22` deform bones, `TextureID = rbxassetid://102578603381200`, `PortraitUseTextureID = true`, 1K `SurfaceAppearance`, `UnicornPig_MeshMotor6D`).
+  - `AnimationController -> Animator` + `AnimSaves` (`8` `KeyframeSequence` clips: `01_Idle`, `02_Walk`, `03_Run`, `04_Eat`, `05_Sleep`, `06_HappyJump`, `07_Special_MagicBlessing`, `08_Special_HoverFloat`).
+  - **Special Unicorn VFX (`SP002_*`)**:
+    - `SP002_AuraGround` + `SP002_AuraGroundRipples` (rotating pastel rainbow magic circle + hoof ripples via `SP002_MagicCircleMotor6D` & `SP002_HoofRipplesMotor6D`, named with `AuraGround` for clean `PigPortrait3D` framing).
+    - `SP002_AuraRibbons` (3D translucent double-sided pastel rainbow ribbons `MeshPart` with `AlphaMode = Transparency` + Emissive tint, floating/swaying via `SP002_AuraRibbonsMotor6D`).
+    - `Horn.SP002_HornTipAttachment` (bone-tracked tip of Unicorn Horn): `SP002_HornStarFlare` + `SP002_HornSparkles` + pulsing `SP002_HornLight`.
+    - `UnicornPig_Mesh`: `SP002_RainbowStardust` + `SP002_FloatingStars` + `SP002_AuraLight`.
+- **Modified Studio Scripts**:
+  1. `ReplicatedStorage.Shared.Config.PigBreedRegistry` — Added `SP002` (`UnicornPig`, `"Unicorn Pig"`, `"หมูยูนิคอน"`, `Special`, `5★`, `BasePower = 85`, `"Breeding"`, `BreedingEnabled = true`, `BodyScale = 1.35`, `AnimationProfile = "UnicornAura"`).
+  2. `ReplicatedStorage.Shared.Config.PigEconomyConfig` — Added `SP002 = 20000` to `PigPrices`.
+  3. `ReplicatedStorage.Shared.Modules.ImportedPigSkin` — Added `bindUnicornAura` & `stepUnicornAura` (smooth ground circle rotation, floating/orbiting 3D ribbons, horn light & sparkle climax surge during `07_Special_MagicBlessing`, periodic automatic `07_Special_MagicBlessing` showcase during calm `Idle`, `PigSpecialEffects` attribute toggle support) and mapped `PowerPose`/`RearPose`/`CelebrationFlip`/`ShowDance` to `07_Special_MagicBlessing`.
+- **Playtest Verification**:
+  - `PigBreedRegistry.ById.SP002`, `PigEconomyConfig.PigPrices.SP002 = 20000`, `BreedingEnabled = true`, and runtime `ReplicatedStorage.Shared.PigPreviews.SP002` verified.
+  - Client `ImportedPigSkin.Bind` bound all `8/8` tracks + `unicornAura = true`, verified live mid-air `07_Special_MagicBlessing` levitation, horn starburst tracking, 3D pastel ribbons, and spinning ground magic circle (`renders/SP002_Roblox_LiveBlessing.jpg`, `renders/SP002_Roblox_PortraitAndVFX.jpg`).
+  - `PigPortrait3D.Mount` verified true-color centered framing on pedestal (`Distance = 11.44`, `0` Lua errors).
+
+## 7. Pending Next Steps
+- Publish place when ready to roll out `SP002` Unicorn Pig to live players (currently saved to TeamCreate Version `689`, not yet published).
+
