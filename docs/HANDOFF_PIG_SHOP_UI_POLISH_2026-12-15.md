@@ -2,19 +2,20 @@
 
 ## 1. สถานะ Roblox Studio & Repo
 - **Place:** `[BETA TEST] Raise a Piggy!` (Place ID: `117448148254928`, Universe ID: `1078022592`)
-- **TeamCreate Version:** `668` (Saved in Studio; ยังไม่ได้ Publish)
+- **TeamCreate Version:** `669` (Saved in Studio; ยังไม่ได้ Publish)
 - **Branch:** `DrNeet-DEV`
 - **ไฟล์ที่แก้ไข / เพิ่มใน Repo:**
   - `src/Client/UI/PigMarketUI.client.lua`
-  - `assets/ui/rarity_badges/badge_common.png` .. `badge_limited.png` (8 ไฟล์ PNG พื้นใส)
-  - `tools/extract_rarity_badges.py`
+  - `assets/ui/rarity_badges/badge_common.png` .. `badge_limited.png` (8 ไฟล์ PNG ป้ายเต็มพื้นใส)
+  - `assets/ui/rarity_badges/icon_common.png` .. `icon_limited.png` (8 ไฟล์ PNG ไอคอนเหรียญตรา Pig-Gem Medallion พื้นใส `160×160`)
+  - `tools/extract_rarity_badges.py`, `tools/extract_rarity_icons.py`
   - `README.md`
-- **สคริปต์ที่ซิงก์ใน Roblox Studio (ครบทั้ง 7 จุดที่เชื่อมโยงกัน — TeamCreate v668):**
+- **สคริปต์ที่ซิงก์ใน Roblox Studio (ครบทั้ง 7 จุดที่เชื่อมโยงกัน — TeamCreate v669):**
   1. `ReplicatedStorage.Shared.Config.PigRarityConfig` — อัปเดตชุดสี RGB เฉพาะระดับความหายากทั้ง 8 ระดับไม่ให้ซ้ำกัน
   2. `ReplicatedStorage.Shared.Config.PigInformationText` — ปรับชื่อระดับภาษาอังกฤษให้เป็นมาตรฐานเดียวกัน (`Common`, `Uncommon`, `Rare`, `Epic`, `Legend`, `Special`, `Secret`, `Limited`)
   3. `StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` — ใช้ `ImageLabel` ป้าย 2D Illustrated Rarity Badges บนการ์ดซ้าย (`RarityBadge`) และกริด 6 ระดับฝั่งขวา (`RarityGrid`)
-  4. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` — อัปเดตสีและชื่อภาษาอังกฤษบนแท็บ `Piggy Collection` (`COL_TABS`), `CARD_PASTEL_BG`, ป้าย `RarityPill` ในหน้า `PIGGY DETAILS`, และป้าย `RarityBadgeImg` บนการ์ดหน้า "น้องหมูของฉัน"
-  5. `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController` — แสดงป้าย `RarityBadgeImg` มุมบนการ์ดรูปหมูหน้าข้อมูลหมู
+  4. `StarterPlayer.StarterPlayerScripts.UI.GameHUD` — ปรับโฉม Responsive 2 แถวบนการ์ด "น้องหมูของฉัน" (ไม่บังรูปหมู 3D, รองรับชื่อยาวทั้งในฟาร์มและคลัง), อัปเดตแท็บ `Piggy Collection` (`COL_TABS`) ด้วยไอคอนเหรียญตรา Pig-Gem Medallion ทั้ง 8 ระดับเรียงบรรทัดเดียวไม่ตกบรรทัด (`TAB_WIDTHS`), และจัด `DetailRightCol` ด้วย `UIListLayout` ในหน้า `PIGGY DETAILS`
+  5. `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController` — ขยายป้าย `RarityBadgeImg` แบบ Responsive กึ่งกลางด้านบนการ์ดหมู 3D (`0.86, 0, 0.16, 0` + `UISizeConstraint` `112x44..236x70`) และตัดดาวซ้ำในแถบหัวข้อรอง
   6. `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI` — ซิงก์ตาราง `RARITY_COLORS`
   7. `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` — ซิงก์ตาราง `RARITY_COLORS`
 
@@ -67,13 +68,32 @@
 
 - นำ `RARITY_BADGE_IMAGES` ไปแสดงผลด้วย `ImageLabel` (`BackgroundTransparency = 1`, `ScaleType = Enum.ScaleType.Fit`) ใน `PigMarketUI` (`RarityBadge` `108x42` ด้านบนซ้าย + `PortraitBox` ขยับลงเป็น `Y=50` ไม่ทับป้าย, และ `RarityGrid` 6 ป้ายฝั่งขวา) รวมถึงซิงก์ไปทุกหน้า UI ที่เกี่ยวข้องใน Studio (`GameHUD` น้องหมูของฉัน & Piggy Collection, `PigInspectController` ข้อมูลหมู, `PigRarityConfig`, `PigInformationText`, `RewardsAndAdminUI`, `AdminConsoleUI`)
 
+### อัปเดตเพิ่มเติม (8 Pig-Gem Medallion Tab Icons & Responsive Layout Overhaul — TeamCreate v669)
+- สกัดไอคอนเหรียญตราหมู-อัญมณี (`Pig-Gem Medallion Icons`, `160×160` พื้นใส) จากหัวป้ายทั้ง 8 ระดับด้วย `tools/extract_rarity_icons.py` และอัปโหลดขึ้น Roblox Cloud:
+
+| Rarity Tier | Local Icon File | Roblox Asset ID | Usage |
+|---|---|---|---|
+| `Common` | `assets/ui/rarity_badges/icon_common.png` | `rbxassetid://109413469529270` | `Piggy Collection` Tab Icon (`20px`) |
+| `Uncommon` | `assets/ui/rarity_badges/icon_uncommon.png` | `rbxassetid://92342862951821` | `Piggy Collection` Tab Icon (`20px`) |
+| `Rare` | `assets/ui/rarity_badges/icon_rare.png` | `rbxassetid://105809113471234` | `Piggy Collection` Tab Icon (`20px`) |
+| `Epic` | `assets/ui/rarity_badges/icon_epic.png` | `rbxassetid://110542831575907` | `Piggy Collection` Tab Icon (`20px`) |
+| `Legendary` (`Legend`) | `assets/ui/rarity_badges/icon_legendary.png` | `rbxassetid://92704395648837` | `Piggy Collection` Tab Icon (`20px`) |
+| `Special` | `assets/ui/rarity_badges/icon_special.png` | `rbxassetid://101748619860460` | `Piggy Collection` Tab Icon (`20px`) |
+| `Secret` | `assets/ui/rarity_badges/icon_secret.png` | `rbxassetid://115946826920768` | `Piggy Collection` Tab Icon (`20px`) |
+| `Limited` | `assets/ui/rarity_badges/icon_limited.png` | `rbxassetid://98740744684314` | `Piggy Collection` Tab Icon (`20px`) |
+
+- **ปรับปรุงเลย์เอาต์แบบ Responsive ทั้ง 3 หน้าหลักใน Studio (TeamCreate v669):**
+  1. **น้องหมูของฉัน (`GameHUD`)**: ย้ายป้ายออกจากกรอบรูปหมู 3D มาจัดเป็นส่วนหัวการ์ด 2 แถวแบบ Responsive (แถว 1: ป้ายความหายาก `102×36` + เพศ `♂/♀` + ช่วงวัย/น้ำหนัก; แถว 2: ชื่อหมู + สายพันธุ์เต็มความกว้างพร้อม `TextTruncate.AtEnd` และตัด `(★★)` ที่ซ้ำออก รองรับชื่อหมูยาวทั้งแท็บในฟาร์มและคลังเก็บหมู)
+  2. **ข้อมูลหมู (`PigInspectController`)**: ปรับกรอบป้ายความหายากด้านบนเป็นสัดส่วน Responsive (`0.86, 0, 0.16, 0` + `UISizeConstraint` `112×44..236×70`) ขนาดใหญ่คมชัดสมดุลกับแท่นหมู 3D และตัดดาวซ้ำออกจากหัวข้อรองด้านบน
+  3. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: เปลี่ยนไอคอนแท็บทั้ง 8 ระดับเป็น Pig-Gem Medallion Icons (`20px`), กำหนดความกว้างตามสัดส่วน `TAB_WIDTHS` ให้ทั้ง 9 แท็บ (`ALL` + 8 ระดับ) เรียงจบใน **บรรทัดเดียว** โดยข้อความไม่ตกบรรทัด และเปลี่ยนคอลัมน์ขวาของ `PIGGY DETAILS` เป็น `UIListLayout` (`DetailRightCol` เริ่มที่ `Y=218/518`) ให้โบว์ด้านบนของป้าย `LIMITED EVENT` มีระยะห่างจากแถบหัวสีน้ำตาลอย่างสวยงาม
+
 ## 3. ผลทดสอบ QA (Code Review & Roblox Studio Play Mode 4 หน้าจอ)
-- **Code Diff Review:** ตรวจสอบ `git diff -- src/Client/UI/PigMarketUI.client.lua` และไฟล์ asset/script ใหม่ทั้งหมดแล้ว โค้ดสะอาด กระชับ ไม่มีการอ้างอิงค้าง
-- **Play Mode Visual QA (`screen_capture` ครบ 4 หน้าจอหลัก):**
+- **Code & Asset Review:** ตรวจสอบ `src/Client/UI/PigMarketUI.client.lua`, ไฟล์ PNG ทั้ง 16 ไฟล์ (`badge_*.png` + `icon_*.png`), และสคริปต์ Python ทั้ง 2 ตัวเรียบร้อย
+- **Play Mode Visual QA (`screen_capture` ครบ 4 หน้าจอหลัก — TeamCreate v669):**
   1. **ร้านขายหมู (`PigMarketUI`)**: ป้าย `COMMON ★` มุมซ้ายบนและป้าย 6 ระดับฝั่งขวา (`UNCOMMON`..`SECRET`) แสดงอาร์ต 2D คมชัด ไม่ทับกรอบรูปหมู 3D ไม่ตัดขอบ พร้อมคำแนะนำ 3 ขั้นตอน `"วิธีหาหมูระดับหายาก"`
-  2. **น้องหมูของฉัน (`GameHUD`)**: การ์ดหมูแสดงป้าย Illustrated Badge (เช่น `UNCOMMON ★★`) บนมุมล่างรูปหมูเข้ากับสีพื้นการ์ดพาสเทลอย่างกลมกลืน
-  3. **ข้อมูลหมู (`PigInspectController`)**: แสดงป้าย Illustrated Badge ด้านบนการ์ดหมู 3D และชื่อความหายากภาษาอังกฤษมาตรฐาน (`Uncommon`)
-  4. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: แท็บด้านบนทั้ง 8 ระดับใช้เฉดสีแยกชัดและชื่อภาษาอังกฤษมาตรฐาน พร้อมป้าย Illustrated Badge ในช่อง `PIGGY DETAILS` ไม่ล้นและไม่มี error ใน Console
+  2. **น้องหมูของฉัน (`GameHUD`)**: รูปหมู 3D สะอาดไม่ถูกบัง ส่วนหัว 2 แถวแสดงป้าย `UNCOMMON ★★` + เพศ/น้ำหนักในแถวบน และชื่อหมูเต็มบรรทัดในแถวล่าง ไม่เบียด/ไม่ซ้อนทับ
+  3. **ข้อมูลหมู (`PigInspectController`)**: ป้าย `UNCOMMON ★★` ขนาดใหญ่คมชัดกึ่งกลางเหนือหมู 3D ไม่มีดาวซ้ำในแถบชื่อด้านบน
+  4. **สมุดสะสมหมู (`Piggy Collection` ใน `GameHUD`)**: แท็บทั้ง 9 ปุ่มเรียงสวยในบรรทัดเดียวพร้อมไอคอนเหรียญตรา Pig-Gem Medallion ใหม่ครบ 8 ระดับ และป้าย `LIMITED EVENT` ใน `PIGGY DETAILS` มีระยะห่างด้านบนสมดุล ไม่ชนแถบหัวข้อ ไม่มี error ใน Console
 
 ## 4. สิ่งที่ยังค้าง
 - กด Publish (`Alt+P`) ใน Roblox Studio เมื่อพร้อมปล่อยอัปเดตจริง
