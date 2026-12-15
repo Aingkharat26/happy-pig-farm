@@ -433,17 +433,18 @@ local function makeGlossyIconTile(
     lbl.Name = "Label"
     lbl.AnchorPoint = Vector2.new(0.5, 1)
     lbl.Position = UDim2.new(0.5, 0, 1, -3)
-    lbl.Size = UDim2.new(1, -6, 0, 22)
+    lbl.Size = UDim2.new(1, -4, 0, 22)
     lbl.BackgroundTransparency = 1
     lbl.Font = Enum.Font.FredokaOne
     lbl.TextColor3 = Color3.fromRGB(68, 34, 16)
     lbl.TextSize = 19
     lbl.TextScaled = true
+    lbl.TextTruncate = Enum.TextTruncate.AtEnd
     lbl.Text = ""
     lbl.ZIndex = 7
     lbl.Parent = btn
     lbl:SetAttribute("_ThFont", "GothamBlack")
-    fitText(lbl, 12, 18)
+    fitText(lbl, 10, 18)
     local lblStroke = Instance.new("UIStroke")
     lblStroke.Color = Color3.fromRGB(255, 255, 255)
     lblStroke.Thickness = 2.4
@@ -612,17 +613,17 @@ toast.Name = "Toast"
 toast.AnchorPoint = Vector2.new(0.5, 0)
 toast.Position = UDim2.new(0.5, 0, 0, 18)
 toast.Size = UDim2.new(0.9, 0, 0, 48)
-toast.BackgroundColor3 = Color3.fromRGB(24, 28, 42)
+toast.BackgroundColor3 = Color3.fromRGB(255, 246, 224)
 toast.Visible = false
 toast.ZIndex = 50
 toast.Parent = screen
 corner(toast, 14)
-stroke(toast, Color3.fromRGB(255, 204, 54), 2.4)
+stroke(toast, Color3.fromRGB(132, 74, 34), 2.5)
 local toastLim = Instance.new("UISizeConstraint")
 toastLim.MaxSize = Vector2.new(480, 48)
 toastLim.Parent = toast
 
-local toastLbl = makeLbl(toast, "Text", UDim2.fromOffset(14, 0), UDim2.new(1, -28, 1, 0), 16, true, C.White)
+local toastLbl = makeLbl(toast, "Text", UDim2.fromOffset(14, 0), UDim2.new(1, -28, 1, 0), 16, true, Color3.fromRGB(72, 38, 16))
 toastLbl.Font = Enum.Font.FredokaOne
 toastLbl.TextXAlignment = Enum.TextXAlignment.Center
 toastLbl.ZIndex = 51
@@ -632,7 +633,7 @@ local toastSeq = 0
 local function showToast(msg: string, color: Color3?)
     toastSeq += 1
     local mySeq = toastSeq
-    toast.BackgroundColor3 = if color then color:Lerp(Color3.fromRGB(18, 22, 34), 0.55) else Color3.fromRGB(24, 28, 42)
+    toast.BackgroundColor3 = if color then color:Lerp(Color3.fromRGB(255, 246, 224), 0.72) else Color3.fromRGB(255, 246, 224)
     toastLbl.Text = msg
     toast.Visible = true
     toast.Position = UDim2.new(0.5, 0, 0, 6)
@@ -1047,17 +1048,21 @@ visitBar.Name = "VisitBar"
 visitBar.AnchorPoint = Vector2.new(0.5, 1)
 visitBar.Position = UDim2.new(0.5, 0, 1, -18)
 visitBar.Size = UDim2.new(0.94, 0, 0, 84)
-visitBar.BackgroundColor3 = Color3.fromRGB(22, 26, 38)
-visitBar.BackgroundTransparency = 0.06
+visitBar.BackgroundColor3 = Color3.new(1, 1, 1)
+visitBar.BackgroundTransparency = 0.02
 visitBar.Visible = false
 visitBar.Parent = screen
 corner(visitBar, 16)
-stroke(visitBar, Color3.fromRGB(255, 120, 138), 2.5)
+stroke(visitBar, Color3.fromRGB(132, 74, 34), 2.5)
+local visitGrad = Instance.new("UIGradient")
+visitGrad.Color = ColorSequence.new(Color3.fromRGB(255, 246, 224), Color3.fromRGB(246, 230, 198))
+visitGrad.Rotation = 90
+visitGrad.Parent = visitBar
 local visitMax = Instance.new("UISizeConstraint")
 visitMax.MaxSize = Vector2.new(620, 84)
 visitMax.Parent = visitBar
 
-local visitTitle = makeLbl(visitBar, "Title", UDim2.fromOffset(14, 6), UDim2.new(1, -28, 0, 26), 16, true, C.White)
+local visitTitle = makeLbl(visitBar, "Title", UDim2.fromOffset(14, 6), UDim2.new(1, -28, 0, 26), 16, true, Color3.fromRGB(72, 38, 16))
 visitTitle.Font = Enum.Font.FredokaOne
 visitTitle.TextXAlignment = Enum.TextXAlignment.Center
 fitText(visitTitle, 12, 17)

@@ -1,5 +1,22 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-15 — ปรับโฉมร้านค้าฟาร์ม 2 แท็บ (`PigMarketUI`) & แก้ UI ทุกส่วนใน Studio/Repo (Studio TeamCreate + Repo, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**
+  - **`PigMarketUI` (`StarterPlayer.StarterPlayerScripts.UI.PigMarketUI` ↔ `src/Client/UI/PigMarketUI.client.lua`)**:
+    - ปรับโฉมใหม่หมดเป็น **Cozy Valley Warm Wood & Cream + Responsive Mobile** พร้อม **2 แท็บ (`🐷 น้องหมู` + `🍎 อาหาร & ยา`)** คงระบบล็อกแท็บตามระยะ NPC (`PigShop`/`Lily`) และใช้ `Sequence + 1` ตรงกับ `PigService`
+    - แท็บ `น้องหมู`: แสดงหมู 3D (`PigPortrait3D`, `C001`), ป้ายความจุคอก, ตัวเลือกเพศ `♂/♀`, ปุ่มซื้อ 3D + การ์ด `ผสมพันธุ์เพื่อปลดล็อก!` (6 ระดับ)
+    - แท็บ `อาหาร & ยา`: ตัวกรองหมวดหมู่ (`ทั้งหมด` / `อาหาร` / `ยา & ยีน`) + กริดเลื่อนได้ 3 คอลัมน์ (2 คอลัมน์บนจอแคบ) พร้อมปุ่มซื้อ `×1` / `×5`
+    - แก้ `CoinPill` ให้กว้าง `174px` ไม่ตัดเลข `1,923,952+` ทั้ง Desktop และมือถือ (`800x360`)
+  - **แก้จุดบกพร่อง UI อื่นๆ (Studio + Repo):**
+    - `GameHUD`: แก้ปุ่ม `ขยายฟาร์ม` ไม่ให้โดนตัดเหลือ `ขยายฟา` บน `800x360`, เปลี่ยน `VisitBar` & `Toast` จากสีกรมท่าเป็นธีมครีม-ขอบไม้ Cozy Valley
+    - `HudLayoutGuard`: กัน `TutorialBanner` ซ้อน `WarningBanner` และ clamp ขอบซ้าย/ขวา
+    - `CandyCaneShopUI` (export ไปที่ `src/Client/UI/CandyCaneShopUI.client.lua`): เพิ่ม `FitScale` `UIScale` (`860x728` logical) + `TextTruncate`
+    - `OfflineProgressToast`: กว้าง `0.92` (`MaxSize 420x76`) + `FitScale` `UIScale`
+    - `AdminConsoleUI` & `AdminAnnouncementUI`: เพิ่ม `PaddingTop/Left=6` ใน `ScrollingFrame` 3 จุด, อัปเดต `holdingScale` ตามขนาดจอ
+- **สำรองใน Studio**: `ServerStorage.Backups.UIFixes_2026-12-15` (Disabled)
+- **ทดสอบแล้ว (`screen_capture` + Play Mode)**: Desktop (`914x572`) & Galaxy A06 (`800x360`) — `PigMarketUI` ทั้ง 2 แท็บ, `ขยายฟาร์ม` เต็มคำ, `VisitBar` ธีมครีม-ไม้ ทำงานปกติ และ **0 Lua errors**; Studio reset to default viewport
+- **รายละเอียดเต็ม**: `docs/HANDOFF_UI_REDESIGN_AND_FIXES_2026-12-15.md`
+
 ## 2026-12-15 — ปรับโฉม UI ล็อกอิน 7 วัน (Cozy Valley + Responsive Mobile) & ตรวจ UI ใน Studio (Studio TeamCreate + Repo, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
   - **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI` & `src/Client/UI/NewSystemsUI.client.lua`**:

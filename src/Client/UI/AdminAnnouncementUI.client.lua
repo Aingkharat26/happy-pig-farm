@@ -59,12 +59,18 @@ local holder = make("Frame", {
 	Visible = false,
 }, screen)
 local fit = make("UIScale", {}, holder)
+local holdingScale: UIScale? = nil
 local function refit()
 	local cam = Workspace.CurrentCamera
 	local vp = if cam then cam.ViewportSize else Vector2.new(1280, 720)
-	fit.Scale = math.clamp(math.min(vp.X * 0.94 / 760, vp.Y * 0.22 / 118), 0.35, 1.15)
+	local s = math.clamp(math.min(vp.X * 0.94 / 760, vp.Y * 0.22 / 118), 0.35, 1.15)
+	fit.Scale = s
+	if holdingScale and holdingScale.Parent then
+		holdingScale.Scale = math.clamp(math.min(vp.X * 0.92 / 620, vp.Y * 0.65 / 200), 0.35, 1.15)
+	end
 end
 refit()
+screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
 local function hookCam()
 	local cam = Workspace.CurrentCamera
 	if cam then
@@ -269,7 +275,7 @@ end
 local function showHolding()
 	local cover = make("Frame", {
 		Name = "Holding",
-		BackgroundColor3 = rgb(20, 10, 4),
+		BackgroundColor3 = rgb(38, 22, 12),
 		BackgroundTransparency = 0.15,
 		Size = UDim2.fromScale(1, 1),
 		ZIndex = 50,
@@ -281,7 +287,8 @@ local function showHolding()
 		BackgroundColor3 = Color3.new(1, 1, 1),
 		ZIndex = 51,
 	}, cover)
-	make("UIScale", { Scale = fit.Scale }, c)
+	holdingScale = make("UIScale", {}, c)
+	refit()
 	make("UICorner", { CornerRadius = UDim.new(0, 20) }, c)
 	make("UIGradient", { Rotation = 90, Color = ColorSequence.new(rgb(126, 76, 36), rgb(80, 46, 20)) }, c)
 	make("UIStroke", { Thickness = 5, Color = GOLD }, c)

@@ -1701,7 +1701,7 @@ pageBuilders.PigSpawner = function(pg: Frame)
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, pg)
-	make("UIPadding", { PaddingRight = UDim.new(0, 12), PaddingBottom = UDim.new(0, 8) }, list)
+	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12), PaddingBottom = UDim.new(0, 8) }, list)
 	local gridLayout = make("UIGridLayout", {
 		CellSize = UDim2.new(0.333, -8, 0, 70),
 		CellPadding = UDim2.fromOffset(10, 10),
@@ -1929,7 +1929,7 @@ pageBuilders.Economy = function(pg: Frame)
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, c4)
-	make("UIPadding", { PaddingRight = UDim.new(0, 12) }, list)
+	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
 	make("UIGridLayout", {
 		CellSize = UDim2.new(0.25, -8, 0, 54),
 		CellPadding = UDim2.fromOffset(8, 8),
@@ -2169,7 +2169,7 @@ pageBuilders.Logs = function(pg: Frame)
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, c)
 	make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-	make("UIPadding", { PaddingRight = UDim.new(0, 12) }, list)
+	make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 12) }, list)
 	refreshLogs = function()
 		for _, ch in ipairs(list:GetChildren()) do
 			if ch:IsA("GuiObject") then

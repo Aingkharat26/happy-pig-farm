@@ -71,6 +71,12 @@ local function layoutTutorial()
 		local _, _, _, ty2 = rect(timer)
 		top = math.max(top, math.ceil(ty2) + 6)
 	end
+	-- [UIFix 2026-12-15] never stack the tutorial card on top of the WarningBanner
+	local warnBanner = find({ "ChristmasEventUI", "WarningBanner" })
+	if warnBanner and visibleChain(warnBanner) then
+		local _, _, _, wy2 = rect(warnBanner)
+		top = math.max(top, math.ceil(wy2) + 6)
+	end
 	local h = BANNER_H * k
 	local y1, y2 = top, top + h
 
@@ -104,6 +110,13 @@ local function layoutTutorial()
 		width = right - left
 	end
 	local designW = math.clamp(width / k, 300, BANNER_MAX_W)
+	-- [UIFix 2026-12-15] keep the card inside the screen edges (never clip left/right)
+	local halfW = (designW * k) / 2
+	if W - GAP - halfW >= GAP + halfW then
+		cx = math.clamp(cx, GAP + halfW, W - GAP - halfW)
+	else
+		cx = W / 2
+	end
 	;(sc :: UIScale).Scale = k
 	card.AnchorPoint = Vector2.new(0.5, 0)
 	card.Size = UDim2.fromOffset(designW, BANNER_H)
@@ -237,7 +250,7 @@ local hooked: { [Instance]: boolean } = {}
 local function hook(o: Instance)
 	if hooked[o] then return end
 	local watch = {
-		TutorialBanner = true, TimerCard = true, LeftIconMenu = true, LeftCollapseWrap = true,
+		TutorialBanner = true, TimerCard = true, WarningBanner = true, LeftIconMenu = true, LeftCollapseWrap = true,
 		CodesAndMailRow = true, LoginOrdersRow = true, RightResourceBars = true,
 		BottomRightIcons = true, RightCollapseWrap = true, SettingsBtnWrap = true, VisitBar = true,
 		Modal = true, RobuxShopWoodFrame = true, Shop = true, PiggyCollectionFrame = true,

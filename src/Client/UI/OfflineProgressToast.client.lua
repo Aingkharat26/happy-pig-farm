@@ -63,13 +63,22 @@ local function show(summary: {[string]: any})
     panel.Name = "Panel"
     panel.AnchorPoint = Vector2.new(0.5, 0)
     panel.Position = UDim2.new(0.5, 0, 0, -120)
-    panel.Size = UDim2.new(0, 420, 0, 76)
+    panel.Size = UDim2.new(0.92, 0, 0, 76)
     panel.BackgroundColor3 = Color3.fromRGB(255, 246, 224)
     panel.BorderSizePixel = 0
     panel.Parent = screen
     local sizeLimit = Instance.new("UISizeConstraint")
     sizeLimit.MaxSize = Vector2.new(420, 76)
     sizeLimit.Parent = panel
+    -- [UIFix 2026-12-15] shrink on short screens (800x360 / 667x375); width follows screen on portrait phones
+    local fit = Instance.new("UIScale")
+    fit.Name = "FitScale"
+    fit.Parent = panel
+    local function refit()
+        fit.Scale = math.clamp(math.min(1, screen.AbsoluteSize.Y / 420), 0.72, 1)
+    end
+    refit()
+    screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
     local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, 14); c.Parent = panel
     local s = Instance.new("UIStroke"); s.Color = Color3.fromRGB(132, 74, 34); s.Thickness = 3; s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; s.Parent = panel
     local g = Instance.new("UIGradient")
