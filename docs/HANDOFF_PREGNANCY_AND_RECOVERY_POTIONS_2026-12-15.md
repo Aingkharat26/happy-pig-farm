@@ -4,7 +4,7 @@
 - **Place Name**: `[BETA TEST] Raise a Piggy!`
 - **Place ID**: `117448148254928`
 - **Universe ID**: `10780225925`
-- **Studio Version**: Saved to TeamCreate **v692**
+- **Studio Version**: Saved to TeamCreate **v693** (updated from `v692` with vibrant v2 `I032` artwork, clearer naming, Gift DevProduct `3746309034`, and automatic Robux Shop + Gift Shop synchronization)
 - **Workspace Rule Update**: Added Rule #4 to `D:\ModelPigHappyPigFarm\GEMINI.md` requiring newly generated custom 2D icon PNGs (`assetType: "Image"`, never Emotes/Emoji) for every newly added item.
 
 ---
@@ -22,7 +22,7 @@ All 7 icons were freshly illustrated (`512×512` transparent RGBA PNG), stored u
 | `I029` | Recovery Potion Lv.1 / น้ำยาบำรุง ระดับ 1 | Cuts post-breeding cooldown by **15 min** (`900s`) — **1x per pig (Lv.1–3)** | `150` Coins | — | `rbxassetid://85111371136790` | `assets/ui/icons/potion_recovery_1.png` |
 | `I030` | Recovery Potion Lv.2 / น้ำยาบำรุง ระดับ 2 | Cuts post-breeding cooldown by **30 min** (`1800s`) — **1x per pig (Lv.1–3)** | `280` Coins | — | `rbxassetid://74583143493082` | `assets/ui/icons/potion_recovery_2.png` |
 | `I031` | Recovery Potion Lv.3 / น้ำยาบำรุง ระดับ 3 | Cuts post-breeding cooldown by **45 min** (`2700s`) — **1x per pig (Lv.1–3)** | `420` Coins | — | `rbxassetid://72241655853463` | `assets/ui/icons/potion_recovery_3.png` |
-| `I032` | Recovery Potion Lv.4 (Instant) / น้ำยาบำรุง ระดับ 4 (หายทันที!) | Instantly clears remaining post-breeding cooldown to `0` | **`79 R$`** | `3746303817` (`iconImageAssetId: 72041566281337`) | `rbxassetid://75958612253075` | `assets/ui/icons/potion_recovery_4.png` |
+| `I032` | Instant Breed Refresh Lv.4 / ยาฟื้นพลังผสมทันที ระดับ 4 | Instantly clears remaining post-breeding cooldown to `0` | **`79 R$`** | `3746303817` (Gift: `3746309034`) | `rbxassetid://85892665523548` | `assets/ui/icons/potion_recovery_4.png` |
 
 ---
 
@@ -46,6 +46,9 @@ All 7 icons were freshly illustrated (`512×512` transparent RGBA PNG), stored u
 - `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`:
   - Contextualized the 5th action button (`GrowthPotion`) so it switches live between Growth (`เร่งโต`), Labor (`เร่งคลอด` when pregnant), and Recovery (`ยาบำรุง` when on breeding cooldown), plus unified `GrowthPotionDialog` into a 3-mode picker supporting Growth, Labor, and Recovery potions (showing `1x Used` lock for Lv.1–3 and `79 R$` direct purchase option for Lv.4 if unowned).
 - `StarterPlayer.StarterPlayerScripts.UI.RewardsAndAdminUI`: Added `I026`–`I032` to the Admin Give Item list.
+- **Auto Robux Shop & Auto Gift Shop Sync (`v693`)**:
+  - `ReplicatedStorage.Shared.Config.GiftConfig`: Refactored to automatically build gift entries (`GiftConfig.Gifts`, `ByProductId`, `BySourceItemId`, `Ordered`) for every `ItemRegistry` item that has `RobuxPrice > 0`, `GiftDevProductId > 0`, `ForSale ~= false`, and `Giftable ~= false`. Created Gift Developer Product `3746309034` (`"Gift: Recovery Potion Lv.4 (Instant)"`, `79 R$`, `iconImageAssetId: 118301632681675`) and updated self-purchase `3746303817` icon/name via Open Cloud.
+  - `StarterPlayer.StarterPlayerScripts.UI.GameHUD`: `RobuxShop` `Potions` tab now dynamically collects all Robux `Medicine` / `Prank` items from `ItemRegistry` sorted by `RobuxOrder`, automatically rendering cards + `[🎁]` Gift buttons for any future Robux potions without manual UI lists.
 
 ---
 

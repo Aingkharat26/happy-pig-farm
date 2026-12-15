@@ -41,7 +41,7 @@ happy-pig-farm/
 │   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR, R15+bounce rig, 90f IDLE & Studio v649)
 │   ├── HANDOFF_PIG_SHOP_UI_POLISH_2026-12-15.md # Pig Shop 3-step breeding guide, 8 illustrated 2D Rarity Badges, 8 Medallion Tab Icons & responsive UI overhaul (v669)
 │   ├── HANDOFF_POPPY_PIGSHOP_NPC_2026-12-15.md  # Poppy Pig Shop NPC (Poppy.fbx -> 17.9k retopo, 2K PBR bake, R15+bounce rig, 90f IDLE & Studio v686)
-│   ├── HANDOFF_PREGNANCY_AND_RECOVERY_POTIONS_2026-12-15.md # Labor Potions Lv.1-3 & Recovery Potions Lv.1-4 (+79 R$ DevProduct), custom PNG icons & Studio v692
+│   ├── HANDOFF_PREGNANCY_AND_RECOVERY_POTIONS_2026-12-15.md # Labor Potions Lv.1-3 & Recovery Potions Lv.1-4 (+79 R$ Self & Gift DevProducts), Auto-Gift/RobuxShop & Studio v693
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
 │   └── HappyHog_Game_Study.md
@@ -238,7 +238,7 @@ happy-pig-farm/
 | `ui/rarity_badges` | `badge_common` .. `badge_limited` (8 tiers) | `103888024511281` (`Common`), `73611875261556` (`Uncommon`), `129198051865868` (`Rare`), `139922164057130` (`Epic`), `78703723400675` (`Legendary`), `85181414077741` (`Special`), `113855136748411` (`Secret`), `125740558931352` (`Limited`) | Custom-illustrated 2D game-art Pig Rarity Badges synced across `PigMarketUI`, `GameHUD` (My Pigs 2-row responsive header & Piggy Collection detail stack), and `PigInspectController` (Studio `v669`) |
 | `ui/rarity_badges` | `icon_common` .. `icon_limited` (8 tiers) | `109413469529270` (`Common`), `92342862951821` (`Uncommon`), `105809113471234` (`Rare`), `110542831575907` (`Epic`), `92704395648837` (`Legendary`), `101748619860460` (`Special`), `115946826920768` (`Secret`), `98740744684314` (`Limited`) | Standalone `160×160` Pig-Gem Medallion Tab Icons for single-line `Piggy Collection` filter tabs (`GameHUD`, Studio `v669`) |
 | `ui/icons` | `potion_labor_1..3` (`I026`–`I028`) | `106795963120548` / `74710619055126` / `73859578923071` | Custom 512×512 transparent Labor Acceleration Potions (-5m / -10m / -15m pregnancy time, `120`/`220`/`320` Coins, Studio `v692`) |
-| `ui/icons` | `potion_recovery_1..4` (`I029`–`I032`) | `85111371136790` / `74583143493082` / `72241655853463` / `75958612253075` | Custom 512×512 transparent Post-Breeding Recovery Potions (`I029`–`I031` 1x/pig Lv.1–3 Coins; `I032` Instant Robux `79 R$`, DevProduct `3746303817`, Studio `v692`) |
+| `ui/icons` | `potion_recovery_1..4` (`I029`–`I032`) | `85111371136790` / `74583143493082` / `72241655853463` / `85892665523548` | Custom 512×512 transparent Post-Breeding Recovery Potions (`I029`–`I031` 1x/pig Lv.1–3 Coins; `I032` Instant Breed Refresh `79 R$`, DevProduct `3746303817` & Gift DevProduct `3746309034`, Auto-Gift & Auto-RobuxShop `v693`) |
 
 ---
 
