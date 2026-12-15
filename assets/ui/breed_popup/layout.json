@@ -1,0 +1,12 @@
+{
+  "note": "Breeding success popup (owner design, image 4). Panel image = BreedPopup_Panel.png (1024x757, aspect 1.352). Positions are UDim2 scale relative to the panel ImageLabel.",
+  "panel_aspect": 1.352,
+  "ribbon_title_text": {"pos": [0.258, 0.070], "size": [0.485, 0.090]},
+  "stage_viewport_pigs": {"pos": [0.039, 0.181], "size": [0.922, 0.492], "platform_top_y_in_stage": 0.62},
+  "female_plate_text": {"pos": [0.097, 0.694], "size": [0.331, 0.090]},
+  "center_heart": {"pos": [0.467, 0.698], "size": [0.067, 0.078]},
+  "male_plate_text": {"pos": [0.628, 0.694], "size": [0.328, 0.090]},
+  "status_line": {"pos": [0.10, 0.795], "size": [0.80, 0.050]},
+  "button_text": {"pos": [0.330, 0.854], "size": [0.340, 0.094]},
+  "icons": ["BreedPopup_Heart", "BreedPopup_Female", "BreedPopup_Male", "BreedPopup_Sparkle", "BreedPopup_HeartCluster", "BreedPopup_StarBadge", "BreedPopup_WingedHeart"]
+}
