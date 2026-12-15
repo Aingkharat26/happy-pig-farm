@@ -1,5 +1,16 @@
 # Hand-off (ล่าสุด)
 
+## 2026-12-15 — ปรับโฉม UI ล็อกอิน 7 วัน (Cozy Valley + Responsive Mobile) & ตรวจโค้ด UI Repo (Repo only, ยังไม่ซิงก์เข้า Studio)
+- **สิ่งที่เปลี่ยน**
+  - **`src/Client/UI/NewSystemsUI.client.lua`**:
+    - รวมอัปเดต `LoginTile` ให้ตรงกับ Studio v574 (ลบ `OrdersTile` จาก HUD, ย้าย `LoginTile` ไป `x=88` ข้าง `จดหมาย`, ซิงก์ `UIScale`/ตำแหน่งกับ `LeftIconMenu`)
+    - ออกแบบหน้าต่างล็อกอิน 7 วันใหม่ตามธีม Cozy Valley (ครีม/ขอบไม้ + หัวส้มน้ำผึ้ง + ป้ายสตรีค + แถบความคืบหน้า + ปุ่ม Claim 3D)
+    - รองรับ **Responsive Mobile**: แนวนอน/PC/iPad (`3×2` + การ์ดใหญ่ Day 7 Hero ทางขวา, `UIScale` `0.63–1.0`), แนวตั้ง (`ScrollingFrame` 2 คอลัมน์ + Day 7 Hero เต็มกว้าง พร้อม `UIPadding` `8/8/8/14`), และปรับ `renderOrders` ให้รองรับมือถือด้วย
+  - **HTML Visual Preview**: สร้างไฟล์จำลองแบบโต้ตอบได้สำหรับตรวจภาพ Desktop/Mobile/TH-EN
+  - **Static UI Audit**: ตรวจสคริปต์ UI ใน `src/Client/` ทั้งหมด พบจุดต้องแก้เพิ่มเติมบนมือถือแนวตั้ง/ธีมเข้มใน `GameHUD`, `HudLayoutGuard`, `ChristmasEventClient`, `GiftShopUI`, `OfflineProgressToast`, `AdminConsoleUI`, `AdminAnnouncementUI` (รายละเอียดเต็มใน `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`)
+- **ตำแหน่ง**: `src/Client/UI/NewSystemsUI.client.lua`, `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`
+- **สิ่งที่ยังค้าง**: เชื่อมต่อ Roblox Studio MCP (หรืออัปเดตสคริปต์เข้า Studio ด้วยมือ) แล้วทดสอบ Play Mode + `screen_capture` ตรวจภาพจริงทุกขนาดหน้าจอ
+
 ## 2026-12-15 — ระบบโตออฟไลน์ (หมูโต / ตั้งท้อง / คูลดาวน์ นับเวลาตอนออฟไลน์) (Studio TeamCreate, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "เพิ่มระบบโตออฟไลน์ หมูตั้งท้องแล้วออก เข้ามาใหม่ก็นับเวลาที่ออฟไลน์ไปด้วย")
   - **เซฟเวลา**: ทุกครั้งที่เซฟ (autosave 45 วิ / ออกเกม / BindToClose / Admin SaveAll) เขียน `Economy.LastOnlineAt = os.time()`
