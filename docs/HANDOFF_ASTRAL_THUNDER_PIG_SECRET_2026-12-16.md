@@ -2,7 +2,7 @@
 
 ## 1. Roblox Place / Studio Status
 - **Experience**: `[BETA TEST] Raise a Piggy!` (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Saved Version**: **TeamCreate `v716`** (saved to Roblox Cloud after full live Playtest verification; `0` Lua script errors, `0` sound load errors, `0` console warnings).
+- **Saved Version**: **TeamCreate `v721`** (saved to Roblox Cloud after full live Playtest verification; `0` Lua script errors, `0` sound load errors, `0` console warnings).
 - **Creator Account (Open Cloud)**: `userId = 1224025393`
 - **Git Branch**: `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
 
@@ -52,7 +52,7 @@
   - **Live VFX, SFX & UI Feedback**:
     - `ReplicatedStorage.Remotes.AstralThunderStrike` fires on every cast (`CasterPigId`, `TargetPigId`, `TargetName`, `OwnerUserId`, `Proc`, `BonusPct`).
     - Caster `SC001` updates `ThunderStrikeAt` -> `ImportedPigSkin` immediately plays `09_Secret_ThunderCast` with dragon & twin-portal lightning storm surge.
-    - `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD`: renders caster surge ring + 6-segment progressive sky-to-target golden lightning strike + expanding shockwave ring + 28 golden sparks + booming thunder SFX (`rbxassetid://9118666839`, `PlaybackSpeed = 0.65`) + owner golden Toast (proc & non-proc variants), plus persistent `GoldenStruckSparks` particle & overhead **`⚡ +55%`** badge on all `GoldenStruck` pigs.
+    - `StarterPlayer.StarterPlayerScripts.UI.PigCareHUD`: renders caster surge ring + 6-segment progressive sky-to-target golden lightning strike + expanding shockwave ring + 28 golden sparks + booming thunder SFX (`rbxassetid://9118666839`, `PlaybackSpeed = 0.65`) + owner golden Toast (proc & non-proc variants), plus persistent `GoldenStruckSparks` starbursts + `GoldenStruckBolts` subtle crackling golden lightning bolts around the pig's body + overhead **`⚡ +55%`** badge on all `GoldenStruck` pigs (verified `Sparks=true, Bolts=true` on proc and clean toggle-off).
     - `StarterPlayer.StarterPlayerScripts.Controllers.PigInspectController`: shows `⚡+55%` on the Rarity card, `GoldenStruckBadge` / `SC001PassiveTag` in `detail.Message`, and `+55%` bonus line in the Sell confirmation summary.
     - Admin-only test action `"TriggerDivineThunderstrike"` on `PigActionExtra` (supports normal 2% roll or `"ForceProc"` for deterministic verification).
 
