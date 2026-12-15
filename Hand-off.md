@@ -1,15 +1,18 @@
 # Hand-off (ล่าสุด)
 
-## 2026-12-15 — ปรับโฉม UI ล็อกอิน 7 วัน (Cozy Valley + Responsive Mobile) & ตรวจโค้ด UI Repo (Repo only, ยังไม่ซิงก์เข้า Studio)
+## 2026-12-15 — ปรับโฉม UI ล็อกอิน 7 วัน (Cozy Valley + Responsive Mobile) & ตรวจ UI ใน Studio (Studio TeamCreate + Repo, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
-  - **`src/Client/UI/NewSystemsUI.client.lua`**:
-    - รวมอัปเดต `LoginTile` ให้ตรงกับ Studio v574 (ลบ `OrdersTile` จาก HUD, ย้าย `LoginTile` ไป `x=88` ข้าง `จดหมาย`, ซิงก์ `UIScale`/ตำแหน่งกับ `LeftIconMenu`)
+  - **`StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI` & `src/Client/UI/NewSystemsUI.client.lua`**:
+    - รวมอัปเดต `LoginTile` (ลบ `OrdersTile` จาก HUD, ย้าย `LoginTile` ไป `x=88` ข้าง `จดหมาย`, ซิงก์ `UIScale`/ตำแหน่งกับ `LeftIconMenu`)
     - ออกแบบหน้าต่างล็อกอิน 7 วันใหม่ตามธีม Cozy Valley (ครีม/ขอบไม้ + หัวส้มน้ำผึ้ง + ป้ายสตรีค + แถบความคืบหน้า + ปุ่ม Claim 3D)
-    - รองรับ **Responsive Mobile**: แนวนอน/PC/iPad (`3×2` + การ์ดใหญ่ Day 7 Hero ทางขวา, `UIScale` `0.63–1.0`), แนวตั้ง (`ScrollingFrame` 2 คอลัมน์ + Day 7 Hero เต็มกว้าง พร้อม `UIPadding` `8/8/8/14`), และปรับ `renderOrders` ให้รองรับมือถือด้วย
-  - **HTML Visual Preview**: สร้างไฟล์จำลองแบบโต้ตอบได้สำหรับตรวจภาพ Desktop/Mobile/TH-EN
-  - **Static UI Audit**: ตรวจสคริปต์ UI ใน `src/Client/` ทั้งหมด พบจุดต้องแก้เพิ่มเติมบนมือถือแนวตั้ง/ธีมเข้มใน `GameHUD`, `HudLayoutGuard`, `ChristmasEventClient`, `GiftShopUI`, `OfflineProgressToast`, `AdminConsoleUI`, `AdminAnnouncementUI` (รายละเอียดเต็มใน `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`)
-- **ตำแหน่ง**: `src/Client/UI/NewSystemsUI.client.lua`, `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`
-- **สิ่งที่ยังค้าง**: เชื่อมต่อ Roblox Studio MCP (หรืออัปเดตสคริปต์เข้า Studio ด้วยมือ) แล้วทดสอบ Play Mode + `screen_capture` ตรวจภาพจริงทุกขนาดหน้าจอ
+    - รองรับ **Responsive Mobile** (`fitWindowToScreen` + `UIScale`): แนวนอน/PC/iPad (`3×2` + การ์ดใหญ่ Day 7 Hero ทางขวา), จอแคบ/แนวตั้ง (`ScrollingFrame` 2 คอลัมน์ + Day 7 Hero เต็มกว้าง), และปรับ `renderOrders` ให้รองรับมือถือด้วย
+    - แก้บั๊กที่พบจากภาพ Playtest จริงใน Studio: ลบ `TextWrapped = false` ที่ทับ `TextScaled = true` จนตัวหนังสือหด 8px, ย้าย `UIGradient` บนปุ่ม Claim ไปที่ `Bg` เพื่อไม่ให้ตัวหนังสือสีขาวกลายเป็นสีเขียว, และเพิ่มพื้นที่ข้อความรางวัลวันที่ 3/5 ไม่ให้ตัด `...` บน `800x360` / `667x375`
+- **ตำแหน่ง**: `StarterPlayer.StarterPlayerScripts.UI.NewSystemsUI`, `src/Client/UI/NewSystemsUI.client.lua`, `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`
+- **สำรอง**: `ServerStorage.Backups.Login7Day_2026-12-15.NewSystemsUI` (Disabled)
+- **สิ่งที่ทดสอบแล้ว (Studio Play Mode + Device Simulator + `screen_capture`)**:
+  - ทดสอบบน Desktop (`914x572`), `iPhone 14 (844x390)`, `Samsung Galaxy A06 (800x360)`, `iPhone 7 (667x375)` แล้ว: `LoginTile` ตรงแถว, การ์ดครบ 7 วันไม่ล้นไม่ตัดคำ, กดรับรางวัลวันที่ 2 บน `iPhone 7` สำเร็จและอัปเดต `🔥 2/7`, Console ไม่มี Lua error
+  - เปิดตรวจ UI ส่วนอื่นใน Studio (`LoadingScreen`, `HUD`, `Upgrade`, `Bag`, `RobuxShop`, `PigMarketUI`, `PiggyCollectionUI`, `CandyCaneExchangeShopGui`, `GiftShopUI`, `MailModal`) พบจุดปรับปรุงเพิ่มเติม: `ขยายฟาร์ม` บน `800x360` ตัดเหลือ `ขยายฟา`, กล่องเหรียญใน `PigMarketUI` ตัดเลข `1,923,9` บน `800x360`, และ `VisitBar`/`Toast` ใน `GameHUD` ยังใช้สีกรมท่าเข้ม (รายละเอียดใน `docs/HANDOFF_LOGIN_7DAY_MOBILE_2026-12-15.md`)
+- **สิ่งที่ยังค้าง**: Publish Place (`Alt+P`) และพิจารณาเก็บงาน UI ส่วนอื่นที่พบเพิ่มในรอบถัดไป
 
 ## 2026-12-15 — ระบบโตออฟไลน์ (หมูโต / ตั้งท้อง / คูลดาวน์ นับเวลาตอนออฟไลน์) (Studio TeamCreate, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน** (owner สั่ง "เพิ่มระบบโตออฟไลน์ หมูตั้งท้องแล้วออก เข้ามาใหม่ก็นับเวลาที่ออฟไลน์ไปด้วย")

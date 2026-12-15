@@ -206,7 +206,7 @@ local function tile(name: string, x: number, iconId: string): (TextButton, TextL
     local cap = Instance.new("TextLabel")
     cap.Name = "Label"; cap.AnchorPoint = Vector2.new(0.5, 1); cap.Position = UDim2.new(0.5, 0, 1, -3)
     cap.Size = UDim2.new(1, -6, 0, 22); cap.BackgroundTransparency = 1; cap.TextColor3 = rgb(68, 34, 16)
-    cap.Font = Enum.Font.GothamBlack; cap.TextScaled = true; cap.TextWrapped = false; cap.Text = ""; cap.ZIndex = 7
+    cap.Font = Enum.Font.GothamBlack; cap.TextScaled = true; cap.TextTruncate = Enum.TextTruncate.AtEnd; cap.Text = ""; cap.ZIndex = 7
     cap.Parent = b
     textLimit(cap, 13, 22)
     textStroke(cap, Color3.new(1, 1, 1), 2.6)
@@ -331,7 +331,6 @@ grad(header, C.Honey1, C.Honey2, 90)
 sheen(header, 10)
 local winTitle = lbl(header, "", UDim2.fromOffset(16, 0), UDim2.new(1, -190, 1, 0), 28, Color3.new(1, 1, 1))
 winTitle.Name = "Title"; winTitle.Font = Enum.Font.GothamBlack; winTitle.TextYAlignment = Enum.TextYAlignment.Center
-winTitle.TextWrapped = false
 textLimit(winTitle, 12, 28)
 textStroke(winTitle, rgb(120, 60, 16), 2)
 pad(winTitle, 8, 8, 0, 0)
@@ -342,7 +341,7 @@ streakPill.Size = UDim2.fromOffset(104, 32); streakPill.BackgroundColor3 = rgb(2
 streakPill.Parent = header
 corner(streakPill, 16); stroke(streakPill, C.HoneyStroke, 2)
 local streakTxt = lbl(streakPill, "", UDim2.fromOffset(8, 0), UDim2.new(1, -16, 1, 0), 18, C.Text, Enum.TextXAlignment.Center)
-streakTxt.Font = Enum.Font.GothamBlack; streakTxt.TextWrapped = false
+streakTxt.Font = Enum.Font.GothamBlack
 pad(streakTxt, 5, 5, 0, 0)
 
 local closeBtn = btn(header, "X", UDim2.new(1, -6, 0.5, 0), UDim2.fromOffset(44, 42), C.Close, 22)
@@ -468,9 +467,9 @@ local function statusPill(card: Instance, claimed: boolean, isToday: boolean, po
         txt = tx("🔒 ยังไม่ถึง", "🔒 Locked"); col = C.Text2
     end
     local l = lbl(p, txt, UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), ts, col, Enum.TextXAlignment.Center)
-    l.Font = Enum.Font.GothamBlack; l.TextWrapped = false
+    l.Font = Enum.Font.GothamBlack
     pad(l, 2, 2, 0, 0)
-    if claimed or isToday then textStroke(l, if claimed then C.GreenDark else rgb(150, 76, 14), 1.4) end
+    if claimed or isToday then textStroke(l, if claimed then C.GreenDark else rgb(150, 76, 14), 0.8) end
 end
 
 local function checkBadge(card: Instance)
@@ -514,12 +513,12 @@ local function dayCard(parent: Instance, st: any, d: number): TextButton
     card.LayoutOrder = d
     local dl = lbl(card, tx("วันที่ ", "Day ") .. d, UDim2.new(0, 20, 0.05, 0), UDim2.new(1, -40, 0.17, 0), 20,
         if claimed then C.GreenDark else C.Text, Enum.TextXAlignment.Center)
-    dl.Name = "DayLabel"; dl.Font = Enum.Font.GothamBlack; dl.TextWrapped = false
-    local im = icon(card, rewardIcon(r), UDim2.new(0.5, 0, 0.375, 0), 0)
-    im.Name = "Icon"; im.AnchorPoint = Vector2.new(0.5, 0.5); im.Size = UDim2.new(0.68, 0, 0.26, 0)
+    dl.Name = "DayLabel"; dl.Font = Enum.Font.GothamBlack
+    local im = icon(card, rewardIcon(r), UDim2.new(0.5, 0, 0.345, 0), 0)
+    im.Name = "Icon"; im.AnchorPoint = Vector2.new(0.5, 0.5); im.Size = UDim2.new(0.68, 0, 0.24, 0)
     if claimed then im.ImageTransparency = 0.3 end
-    local rl = lbl(card, rewardLines(r), UDim2.new(0, 6, 0.525, 0), UDim2.new(1, -12, 0.255, 0), 16, C.Text2, Enum.TextXAlignment.Center)
-    rl.Name = "Reward"; rl.TextYAlignment = Enum.TextYAlignment.Center
+    local rl = lbl(card, rewardLines(r), UDim2.new(0, 4, 0.48, 0), UDim2.new(1, -8, 0.305, 0), 16, C.Text2, Enum.TextXAlignment.Center)
+    rl.Name = "Reward"; rl.TextYAlignment = Enum.TextYAlignment.Center; textLimit(rl, 8, 16)
     statusPill(card, claimed, isToday, UDim2.new(0.5, 0, 0.955, 0), UDim2.new(0.84, 0, 0.17, 0), 15)
     if claimed then checkBadge(card) end
     return card
@@ -536,12 +535,12 @@ local function heroCard(parent: Instance, st: any): TextButton
     rib.Size = UDim2.new(0.88, 0, 0.12, 0); rib.BackgroundColor3 = Color3.new(1, 1, 1); rib.BorderSizePixel = 0; rib.Parent = card
     corner(rib, 10); stroke(rib, rgb(150, 40, 60), 1.6); grad(rib, C.Rose1, C.Rose2, 90)
     local rl = lbl(rib, tx("★ รางวัลใหญ่! ★", "★ GRAND REWARD! ★"), UDim2.fromOffset(6, 0), UDim2.new(1, -12, 1, 0), 20, Color3.new(1, 1, 1), Enum.TextXAlignment.Center)
-    rl.Font = Enum.Font.GothamBlack; rl.TextWrapped = false; pad(rl, 3, 3, 0, 0)
+    rl.Font = Enum.Font.GothamBlack; pad(rl, 3, 3, 0, 0)
     textStroke(rl, rgb(120, 30, 50), 1.6)
     -- day label
     local dl = lbl(card, tx("วันที่ 7", "Day 7"), UDim2.new(0, 30, 0.165, 0), UDim2.new(1, -60, 0.1, 0), 26,
         if claimed then C.GreenDark else rgb(160, 60, 40), Enum.TextXAlignment.Center)
-    dl.Name = "DayLabel"; dl.Font = Enum.Font.GothamBlack; dl.TextWrapped = false
+    dl.Name = "DayLabel"; dl.Font = Enum.Font.GothamBlack
     -- big pig + side reward icons
     local pig = icon(card, GameIcons.Pig, UDim2.new(0.5, 0, 0.41, 0), 0)
     pig.Name = "Icon"; pig.AnchorPoint = Vector2.new(0.5, 0.5); pig.Size = UDim2.new(0.56, 0, 0.25, 0)
@@ -569,12 +568,16 @@ local function ctaButton(parent: Instance, text: string, enabled: boolean, width
     corner(wrap, 14); stroke(wrap, edge, 2)
     local m = Instance.new("UISizeConstraint"); m.MaxSize = Vector2.new(340, 54); m.Parent = wrap
     local face = Instance.new("TextButton")
-    face.Name = "Face"; face.Size = UDim2.new(1, 0, 1, -6); face.BackgroundColor3 = Color3.new(1, 1, 1); face.BorderSizePixel = 0
-    face.AutoButtonColor = false; face.Text = text; face.TextColor3 = Color3.new(1, 1, 1); face.Font = Enum.Font.GothamBlack
-    face.TextScaled = true; face.TextWrapped = false; face.TextTruncate = Enum.TextTruncate.AtEnd; face.Parent = wrap
-    corner(face, 14); grad(face, top, bot, 90); sheen(face, 10)
-    textLimit(face, 12, 24); pad(face, 8, 8, 14, 14)
-    textStroke(face, edge, 2)
+    face.Name = "Face"; face.Size = UDim2.new(1, 0, 1, -6); face.BackgroundTransparency = 1; face.BorderSizePixel = 0
+    face.AutoButtonColor = false; face.Text = ""; face.Parent = wrap
+    local bg = Instance.new("Frame")
+    bg.Name = "Bg"; bg.Size = UDim2.fromScale(1, 1); bg.BackgroundColor3 = Color3.new(1, 1, 1); bg.BorderSizePixel = 0
+    bg.ZIndex = 1; bg.Active = false; bg.Parent = face
+    corner(bg, 14); grad(bg, top, bot, 90); sheen(bg, 10, 2)
+    local cl = lbl(face, text, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 24, Color3.new(1, 1, 1), Enum.TextXAlignment.Center)
+    cl.Name = "Label"; cl.Font = Enum.Font.GothamBlack; cl.ZIndex = 3
+    textLimit(cl, 12, 24); pad(cl, 6, 6, 14, 14)
+    textStroke(cl, edge, 1.3)
     face.MouseButton1Down:Connect(function() face.Position = UDim2.fromOffset(0, 3) end)
     face.MouseButton1Up:Connect(function() face.Position = UDim2.fromOffset(0, 0) end)
     face.MouseLeave:Connect(function() face.Position = UDim2.fromOffset(0, 0) end)
@@ -618,7 +621,7 @@ renderLogin = function()
         t.BackgroundColor3 = C.Tan; t.BackgroundTransparency = 0.35; t.BorderSizePixel = 0; t.ZIndex = 2; t.Parent = track
     end
     local pt = lbl(track, ("%d / 7"):format(done), UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, Color3.new(1, 1, 1), Enum.TextXAlignment.Center)
-    pt.Font = Enum.Font.GothamBlack; pt.ZIndex = 3; pt.TextWrapped = false; textStroke(pt, C.Text, 1.6)
+    pt.Font = Enum.Font.GothamBlack; pt.ZIndex = 3; textStroke(pt, C.Text, 1.6)
 
     local topH = subH + 4 + 16 + 8
     local FOOT_H = 56
