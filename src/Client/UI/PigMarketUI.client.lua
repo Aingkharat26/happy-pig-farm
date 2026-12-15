@@ -1146,34 +1146,74 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 
 	local title = makeLabel(
 		card,
-		tx("ผสมพันธุ์เพื่อปลดล็อก!", "BREED TO UNLOCK!"),
-		UDim2.new(0, 12, 0, 10),
-		UDim2.new(1, -24, 0, 26),
+		tx("วิธีหาหมูระดับหายาก", "How to Get Rare Pigs"),
+		UDim2.new(0, 12, 0.025, 0),
+		UDim2.new(1, -24, 0.085, 0),
 		21,
 		rgb(154, 62, 28),
 		Enum.TextXAlignment.Center,
-		11
+		12
 	)
+	title.Name = "GuideTitle"
 	title.Font = Enum.Font.GothamBlack
 	title.ZIndex = 17
 
-	local sub = makeLabel(
-		card,
-		tx("เลี้ยงหมูโตเต็มวัย ♂ + ♀ แล้วจับคู่ผสมพันธุ์เพื่อลุ้นหมูระดับหายาก", "Breed adult ♂ + ♀ pigs on your farm to unlock rare breeds!"),
-		UDim2.new(0, 12, 0, 36),
-		UDim2.new(1, -24, 0, 24),
-		13,
-		C.Text2,
-		Enum.TextXAlignment.Center,
-		9
-	)
-	sub.ZIndex = 17
+	-- 3-Step Guide Strip (warm cream step pills + subtle arrows)
+	local stepStrip = Instance.new("Frame")
+	stepStrip.Name = "StepStrip"
+	stepStrip.Position = UDim2.new(0, 12, 0.125, 0)
+	stepStrip.Size = UDim2.new(1, -24, 0.115, 0)
+	stepStrip.BackgroundTransparency = 1
+	stepStrip.ZIndex = 16
+	stepStrip.Parent = card
+	pad(stepStrip, 2, 2, 2, 2)
+
+	local steps = {
+		tx("1. ซื้อหมู ♂ + ♀", "1. Buy ♂ + ♀"),
+		tx("2. เลี้ยงให้โตเต็มวัย", "2. Grow to Adult"),
+		tx("3. ผสมพันธุ์ในฟาร์ม!", "3. Breed on Farm!"),
+	}
+	for i, stepText in ipairs(steps) do
+		local xPos = (i - 1) * 0.35
+		local stepPill = Instance.new("Frame")
+		stepPill.Name = "Step" .. tostring(i)
+		stepPill.Position = UDim2.fromScale(xPos, 0)
+		stepPill.Size = UDim2.fromScale(0.30, 1)
+		stepPill.BackgroundColor3 = C.White
+		stepPill.BorderSizePixel = 0
+		stepPill.ZIndex = 17
+		stepPill.Parent = stepStrip
+		corner(stepPill, 8)
+		borderStroke(stepPill, C.Tan, 1.5)
+		grad(stepPill, C.CardTop, C.Parchment, 90)
+
+		local sLbl = makeLabel(stepPill, stepText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, C.Text, Enum.TextXAlignment.Center, 8)
+		sLbl.Font = Enum.Font.GothamBlack
+		sLbl.ZIndex = 18
+		pad(sLbl, 2, 2, 5, 5)
+
+		if i < #steps then
+			local arrow = makeLabel(
+				stepStrip,
+				"→",
+				UDim2.fromScale(xPos + 0.30, 0),
+				UDim2.fromScale(0.05, 1),
+				16,
+				C.Tan,
+				Enum.TextXAlignment.Center,
+				10
+			)
+			arrow.Name = "Arrow" .. tostring(i)
+			arrow.Font = Enum.Font.GothamBlack
+			arrow.ZIndex = 17
+		end
+	end
 
 	local diagramWrap = Instance.new("Frame")
 	diagramWrap.Name = "DiagramWrap"
 	diagramWrap.AnchorPoint = Vector2.new(0.5, 0)
-	diagramWrap.Position = UDim2.new(0.5, 0, 0, 64)
-	diagramWrap.Size = UDim2.new(1, -24, 0.37, 0)
+	diagramWrap.Position = UDim2.new(0.5, 0, 0.258, 0)
+	diagramWrap.Size = UDim2.new(1, -24, 0.258, 0)
 	diagramWrap.BackgroundColor3 = rgb(255, 248, 230)
 	diagramWrap.BorderSizePixel = 0
 	diagramWrap.ZIndex = 16
@@ -1185,11 +1225,26 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 	local diagImg = makeIcon(diagramWrap, BREED_DIAGRAM_ICON, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), 17)
 	diagImg.Name = "BreedDiagram"
 
-	-- 6 rarity pills in 3x2 grid with UIPadding (prevents UIStroke clipping)
+	-- Clear 1-line caption clarifying breeding-only rarities
+	local rarityCaption = makeLabel(
+		card,
+		tx("ระดับที่มีโอกาสออกจากการผสมพันธุ์เท่านั้น", "Obtained by breeding only (not sold in shop)"),
+		UDim2.new(0, 12, 0.530, 0),
+		UDim2.new(1, -24, 0.058, 0),
+		13,
+		C.Text2,
+		Enum.TextXAlignment.Center,
+		9
+	)
+	rarityCaption.Name = "RarityCaption"
+	rarityCaption.Font = Enum.Font.GothamBold
+	rarityCaption.ZIndex = 17
+
+	-- 6 rarity chips in 3x2 grid with UIPadding (prevents UIStroke clipping)
 	local gridWrap = Instance.new("Frame")
 	gridWrap.Name = "RarityGrid"
-	gridWrap.Position = UDim2.new(0, 10, 0.585, 0)
-	gridWrap.Size = UDim2.new(1, -20, 0.39, 0)
+	gridWrap.Position = UDim2.new(0, 10, 0.598, 0)
+	gridWrap.Size = UDim2.new(1, -20, 0.378, 0)
 	gridWrap.BackgroundTransparency = 1
 	gridWrap.ZIndex = 16
 	gridWrap.Parent = card
@@ -1210,8 +1265,8 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		pill.BorderSizePixel = 0
 		pill.ZIndex = 17
 		pill.Parent = gridWrap
-		corner(pill, 10)
-		borderStroke(pill, theme.border, math.min(theme.thickness, 3.0))
+		corner(pill, 9)
+		borderStroke(pill, theme.border, 2.0)
 		grad(pill, theme.bgTop, theme.bgBot, 90)
 		makeSheen(pill, 8, 1)
 
@@ -1279,7 +1334,7 @@ local function renderPigsTab()
 
 		local rightHolder = Instance.new("Frame")
 		rightHolder.LayoutOrder = 2
-		rightHolder.Size = UDim2.new(1, 0, 0, 290)
+		rightHolder.Size = UDim2.new(1, 0, 0, 320)
 		rightHolder.BackgroundTransparency = 1
 		rightHolder.Parent = sf
 		buildBreedToUnlockCard(rightHolder, UDim2.fromScale(1, 1), UDim2.new())
