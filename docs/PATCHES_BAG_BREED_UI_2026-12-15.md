@@ -12,6 +12,17 @@ Search for the marker `[BagBreedUI 2026-12-15]` in Studio to find every block.
 
 ## GameHUD: `StarterPlayer.StarterPlayerScripts.UI.GameHUD`
 
+### 0. Follow-up (owner, 2026-12-15 16:53Z): Use button only after one tap
+
+The tile Use button is hidden until that item tile is tapped once.
+```lua
+local bagTapId: string? = nil -- [BagBreedUI 2026-12-15] tile tapped once -> its Use button shows   (after bagKeepScroll)
+if not wasOpen then bagPickItemId = nil; bagTapId = nil end                                       -- openInventory start
+        useTile.Visible = (bagTapId == id) -- only after the item was tapped once                  -- tile build
+            bagTapId = id                                                                          -- slot.Activated
+```
+Studio test hook also accepts `"TAP:<ItemId>"` (same as tapping a tile once).
+
 ### 1. Status helper (line ~347, before `local function formatNumber`)
 
 ```lua
