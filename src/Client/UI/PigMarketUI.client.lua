@@ -41,18 +41,44 @@ type RarityTheme = {
 	bgBot: Color3,
 	border: Color3,
 	thickness: number,
+	textCol: Color3?,
+	starCol: Color3?,
+	textStrokeCol: Color3?,
+	borderThick: number?,
 }
 
--- Matched to My Pigs ("หมูของฉัน") MY_PIGS_RARITY_THEME in GameHUD
+-- Matched to My Pigs ("หมูของฉัน") MY_PIGS_RARITY_THEME in GameHUD (distinct hues per tier)
 local MY_PIGS_RARITY_THEME: { [string]: RarityTheme } = {
-	Common    = { bgTop = Color3.fromRGB(252, 249, 243), bgBot = Color3.fromRGB(238, 232, 222), border = Color3.fromRGB(154, 144, 130), thickness = 2.6 },
-	Uncommon  = { bgTop = Color3.fromRGB(240, 254, 242), bgBot = Color3.fromRGB(208, 242, 216), border = Color3.fromRGB(62, 164, 92),   thickness = 3.0 },
-	Rare      = { bgTop = Color3.fromRGB(236, 248, 255), bgBot = Color3.fromRGB(202, 228, 254), border = Color3.fromRGB(52, 128, 214),  thickness = 3.2 },
-	Epic      = { bgTop = Color3.fromRGB(248, 238, 255), bgBot = Color3.fromRGB(224, 200, 252), border = Color3.fromRGB(152, 74, 212),  thickness = 3.4 },
-	Legendary = { bgTop = Color3.fromRGB(255, 249, 222), bgBot = Color3.fromRGB(255, 224, 142), border = Color3.fromRGB(228, 152, 22),  thickness = 3.6 },
-	Special   = { bgTop = Color3.fromRGB(255, 238, 240), bgBot = Color3.fromRGB(254, 198, 206), border = Color3.fromRGB(214, 46, 62),   thickness = 3.8 },
-	Secret    = { bgTop = Color3.fromRGB(240, 236, 255), bgBot = Color3.fromRGB(208, 196, 252), border = Color3.fromRGB(108, 72, 204),  thickness = 3.8 },
-	Limited   = { bgTop = Color3.fromRGB(255, 238, 248), bgBot = Color3.fromRGB(254, 200, 228), border = Color3.fromRGB(236, 92, 162),  thickness = 3.8 },
+	Common    = { bgTop = Color3.fromRGB(252, 249, 243), bgBot = Color3.fromRGB(238, 232, 222), border = Color3.fromRGB(154, 144, 130), thickness = 2.0 },
+	Uncommon  = { bgTop = Color3.fromRGB(236, 254, 240), bgBot = Color3.fromRGB(196, 242, 208), border = Color3.fromRGB(42, 166, 84),   thickness = 2.0 },
+	Rare      = { bgTop = Color3.fromRGB(230, 246, 255), bgBot = Color3.fromRGB(186, 224, 254), border = Color3.fromRGB(40, 122, 222),  thickness = 2.0 },
+	Epic      = { bgTop = Color3.fromRGB(246, 232, 255), bgBot = Color3.fromRGB(218, 186, 252), border = Color3.fromRGB(148, 62, 218),  thickness = 2.2 },
+	Legendary = {
+		bgTop = Color3.fromRGB(255, 248, 204),
+		bgBot = Color3.fromRGB(255, 212, 102),
+		border = Color3.fromRGB(224, 142, 16),
+		thickness = 2.4,
+		starCol = Color3.fromRGB(186, 104, 8),
+	},
+	Special   = {
+		bgTop = Color3.fromRGB(246, 78, 52),
+		bgBot = Color3.fromRGB(178, 22, 42),
+		border = Color3.fromRGB(248, 198, 56),
+		thickness = 2.6,
+		textCol = Color3.new(1, 1, 1),
+		starCol = Color3.fromRGB(255, 232, 118),
+		textStrokeCol = Color3.fromRGB(110, 14, 24),
+	},
+	Secret    = {
+		bgTop = Color3.fromRGB(28, 38, 68),
+		bgBot = Color3.fromRGB(14, 18, 36),
+		border = Color3.fromRGB(42, 224, 248),
+		thickness = 2.6,
+		textCol = Color3.new(1, 1, 1),
+		starCol = Color3.fromRGB(108, 244, 255),
+		textStrokeCol = Color3.fromRGB(8, 14, 28),
+	},
+	Limited   = { bgTop = Color3.fromRGB(255, 238, 248), bgBot = Color3.fromRGB(254, 200, 228), border = Color3.fromRGB(236, 92, 162),  thickness = 2.2 },
 }
 
 local RARITY_PILLS: { { Key: string, TH: string, EN: string, Stars: string } } = {
@@ -61,7 +87,7 @@ local RARITY_PILLS: { { Key: string, TH: string, EN: string, Stars: string } } =
 	{ Key = "Epic",      TH = "Epic",     EN = "EPIC",     Stars = "★★★★" },
 	{ Key = "Legendary", TH = "Legend",   EN = "LEGEND",   Stars = "★★★★★" },
 	{ Key = "Special",   TH = "Special",  EN = "SPECIAL",  Stars = "★★★★★★" },
-	{ Key = "Secret",    TH = "Secret",   EN = "SECRET",   Stars = "???" },
+	{ Key = "Secret",    TH = "Secret",   EN = "SECRET",   Stars = "★ ??? ★" },
 }
 
 local function rgb(r: number, g: number, b: number): Color3
@@ -903,13 +929,16 @@ local function buildFeaturedPigCard(parent: Instance, size: UDim2, pos: UDim2)
 	badge.ZIndex = 17
 	badge.Parent = card
 	corner(badge, 8)
-	borderStroke(badge, rarityTheme.border, 2)
+	borderStroke(badge, rarityTheme.border, rarityTheme.borderThick or rarityTheme.thickness)
 	grad(badge, rarityTheme.bgTop, rarityTheme.bgBot, 90)
 	local badgeText = ("%s %s"):format(string.upper(rarity), string.rep("★", stars))
-	local badgeLbl = makeLabel(badge, badgeText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, C.Text, Enum.TextXAlignment.Center, 9)
+	local badgeLbl = makeLabel(badge, badgeText, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), 13, rarityTheme.textCol or C.Text, Enum.TextXAlignment.Center, 9)
 	badgeLbl.Font = Enum.Font.GothamBlack
 	badgeLbl.ZIndex = 18
 	pad(badgeLbl, 2, 2, 6, 6)
+	if rarityTheme.textStrokeCol then
+		textStroke(badgeLbl, rarityTheme.textStrokeCol, 1.3)
+	end
 
 	local capPill = Instance.new("Frame")
 	capPill.Name = "CapacityPill"
@@ -1266,7 +1295,7 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		pill.ZIndex = 17
 		pill.Parent = gridWrap
 		corner(pill, 9)
-		borderStroke(pill, theme.border, 2.0)
+		borderStroke(pill, theme.border, theme.borderThick or theme.thickness)
 		grad(pill, theme.bgTop, theme.bgBot, 90)
 		makeSheen(pill, 8, 1)
 
@@ -1276,7 +1305,7 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 			UDim2.new(0, 0, 0.08, 0),
 			UDim2.new(1, 0, 0.44, 0),
 			15,
-			C.Text,
+			theme.textCol or C.Text,
 			Enum.TextXAlignment.Center,
 			10
 		)
@@ -1285,7 +1314,7 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		titleLbl.ZIndex = 19
 		pad(titleLbl, 0, 0, 4, 4)
 
-		local starColor = theme.border:Lerp(C.Text, 0.35)
+		local starColor = theme.starCol or theme.border:Lerp(C.Text, 0.35)
 		local starLbl = makeLabel(
 			pill,
 			rp.Stars,
@@ -1300,6 +1329,11 @@ local function buildBreedToUnlockCard(parent: Instance, size: UDim2, pos: UDim2)
 		starLbl.Font = Enum.Font.GothamBlack
 		starLbl.ZIndex = 19
 		pad(starLbl, 0, 2, 4, 4)
+
+		if theme.textStrokeCol then
+			textStroke(titleLbl, theme.textStrokeCol, 1.3)
+			textStroke(starLbl, theme.textStrokeCol, 1.1)
+		end
 	end
 end
 

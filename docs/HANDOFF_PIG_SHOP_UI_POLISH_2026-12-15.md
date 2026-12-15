@@ -2,10 +2,11 @@
 
 ## 1. สถานะ Roblox Studio & Repo
 - **Place:** `[BETA TEST] Raise a Piggy!` (Place ID: `117448148254928`, Universe ID: `1078022592`)
-- **TeamCreate Version:** `666` (Saved in Studio; ยังไม่ได้ Publish)
+- **TeamCreate Version:** `667` (Saved in Studio; ยังไม่ได้ Publish)
 - **Branch:** `DrNeet-DEV`
 - **ไฟล์ที่แก้ไข (Repo ↔ Studio):**
   - `src/Client/UI/PigMarketUI.client.lua` ↔ `StarterPlayer.StarterPlayerScripts.UI.PigMarketUI`
+  - `StarterPlayer.StarterPlayerScripts.UI.GameHUD` (Studio live: อัปเดต `RARITY_COLORS` & `MY_PIGS_RARITY_THEME` ให้ใช้ชุดสี Rarity ใหม่ที่แยกแต่ละระดับชัดเจนตรงกับ `PigMarketUI`)
 
 ## 2. สรุปการเปลี่ยนแปลง (ครบ 5 รายการ)
 1. **ลบข้อความ "โตเต็มวัย" ออกจากการ์ดหมูฝั่งซ้าย:**
@@ -29,12 +30,23 @@
 - ปรับตำแหน่ง `DiagramWrap` (`Y=0.258, H=0.258`) และเพิ่มคำอธิบาย `RarityCaption` (`"ระดับที่มีโอกาสออกจากการผสมพันธุ์เท่านั้น"` / `"Obtained by breeding only (not sold in shop)"`) เหนือ `RarityGrid` (`Y=0.598, H=0.378`)
 - ปรับความสูง `rightHolder` บนจอแคบจาก `290` → `320` ให้แสดงครบทุกส่วนโดยไม่อัดแน่น
 
+### อัปเดตเพิ่มเติม (Distinct High-Tier Rarity Palette — `PigMarketUI` + Studio `GameHUD`)
+- อัปเกรดพาเลตต์ `MY_PIGS_RARITY_THEME` (และ `RARITY_COLORS` ใน Studio `GameHUD`) ให้ทุกระดับมีเฉดสีเฉพาะตัว ไม่ซ้ำกัน (แก้ปัญหา `Epic` ชนกับ `Secret` โทนม่วง และ `Special` ชนกับ `Limited` โทนชมพู):
+  - **`Common`:** Warm Stone (`bg 252,249,243 → 238,232,222`, `border 154,144,130`, `2.0px`)
+  - **`Uncommon`:** Emerald (`bg 236,254,240 → 196,242,208`, `border 42,166,84`, `2.0px`)
+  - **`Rare`:** Sapphire Sky (`bg 230,246,255 → 186,224,254`, `border 40,122,222`, `2.0px`)
+  - **`Epic`:** Amethyst Purple (`bg 246,232,255 → 218,186,252`, `border 148,62,218`, `2.2px`)
+  - **`Legendary`:** Royal Golden Amber (`bg 255,248,204 → 255,212,102`, `border 224,142,16`, `starCol 186,104,8`, `2.4px`)
+  - **`Special`:** Ruby Fire + Royal Gold (`bg 246,78,52 → 178,22,42`, `border 248,198,56`, `textCol White`, `starCol 255,232,118`, `textStrokeCol 110,14,24`, `2.6px`, แสดง `★★★★★★`)
+  - **`Secret`:** Obsidian Midnight + Neon Cyan (`bg 28,38,68 → 14,18,36`, `border 42,224,248`, `textCol White`, `starCol 108,244,255`, `textStrokeCol 8,14,28`, `2.6px`, แสดง `★ ??? ★` — เปลี่ยนจาก `✦` เป็น `★` เพื่อป้องกันปัญหาฟอนต์ Roblox แสดงเป็นกล่องสี่เหลี่ยม tofu)
+  - **`Limited`:** Rose-Pink (`bg 255,238,248 → 254,200,228`, `border 236,92,162`, `2.2px`)
+
 ## 3. ผลทดสอบ QA (Code Review & Roblox Studio Play Mode)
-- **Code Diff Review:** ตรวจสอบ `git diff -- src/Client/UI/PigMarketUI.client.lua` แล้ว ครบทั้ง 5 ข้อ + Option 2 3-step guide โค้ดสะอาด ไม่มีไฟล์อื่นถูกแก้ไขโดยไม่ตั้งใจ
+- **Code Diff Review:** ตรวจสอบ `git diff -- src/Client/UI/PigMarketUI.client.lua` แล้ว ครบทั้ง 5 ข้อ + Option 2 3-step guide + Distinct High-Tier Rarity Palette โค้ดสะอาด ไม่มีไฟล์อื่นถูกแก้ไขโดยไม่ตั้งใจ
 - **Play Mode Visual QA (`screen_capture`):**
-  - `COMMON ★` แสดงดาวและสีตรงกับหมูของฉัน ไม่ล้น/ไม่ตัดขอบ
+  - `COMMON ★` แสดงดาวและสีตรงกับหมูของฉัน ไม่ล้น/ไม่ตัดขอบ พร้อมโมเดลหมู 3D แสดงผลปกติ
   - ไม่มีป้าย "โตเต็มวัย" การ์ดซ้ายจัดวางสมดุล
-  - การ์ดฝั่งขวาแสดงหัวข้อ `"วิธีหาหมูระดับหายาก"`, แถบ 3 ขั้นตอนพร้อมลูกศร, ไดอะแกรม, คำอธิบายผสมพันธุ์เท่านั้น, และการ์ด Rarity 6 ใบไม่มีเลข `(N)`, `Special` แสดง `★★★★★★` ครบ 6 ดาว, สีพื้นและขอบตรงกับหน้า "หมูของฉัน" ไม่มี `UIStroke` หรือข้อความโดนตัด
+  - การ์ดฝั่งขวาแสดงหัวข้อ `"วิธีหาหมูระดับหายาก"`, แถบ 3 ขั้นตอนพร้อมลูกศร, ไดอะแกรม, คำอธิบายผสมพันธุ์เท่านั้น, และการ์ด Rarity 6 ใบไม่มีเลข `(N)`, `Special` (Ruby Fire + Gold `★★★★★★`) และ `Secret` (Obsidian Midnight + Neon Cyan `★ ??? ★`) โดดเด่นชัดเจน ไม่มีปัญหาฟอนต์ tofu (`▯`) และไม่มี `UIStroke` หรือข้อความโดนตัด
 
 ## 4. สิ่งที่ยังค้าง
 - กด Publish (`Alt+P`) ใน Roblox Studio เมื่อพร้อมปล่อยอัปเดตจริง
