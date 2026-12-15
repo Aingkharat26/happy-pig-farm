@@ -30,3 +30,15 @@
 ## QA & Verification
 - **Blender QA:** Smooth shading, recalculated outward normals, applied transforms, clean UVs, front/right/top/3/4 visual checks passed, preview rendered (`CoopBreedingBooth_preview.png`).
 - **Playtest QA:** Verified all 6 farms (`Farm 1`–`Farm 6`): `deckY = 10.67`, `spotY = 12.21`, `gateDot = 1.00`, `stepFrontDot = 1.00`, `signFrontDot = 1.00`, `signGui = true`, `rug = true`, `prompt = 1..6`, and **0 Lua errors**.
+
+---
+
+## Follow-up: SmoothPlastic Bright Materials & Stud-Only (พ่อพันธุ์อย่างเดียว)
+- **TeamCreate Saved Version:** **682** (`placeId: 117448148254928`)
+- **Material Fix (`CoopBreedingBoothTemplate` + all 6 farms rebuilt):**
+  - Switched `Roof_Awning`, `Roof_Awning2`, `Stage_RarityRug`, `Stage_RarityRug2`, `Booth_Ribbons`, `Roof_SnowCaps`, and `Props_HayBales` from `Enum.Material.Fabric` / `Snow` (which darkened/muddied colors in Roblox) to `Enum.Material.SmoothPlastic` with bright coral-red (`216, 82, 82`), warm cream (`252, 245, 230`), and warm wood (`Enum.Material.Wood`) matching the Blender preview render.
+- **Stud-Only (พ่อพันธุ์อย่างเดียว):**
+  - `ServerScriptService.World.BuildCoopBooth` & all 6 farms' `SignGui`: Changed signboard text to `"ซุ้มยืมพ่อพันธุ์"`.
+  - `ServerScriptService.Services.CoopBoothService`: `hostPigReason` now requires `data.Gender == "Male"` (returns `"StudMaleOnly"` for non-male pigs).
+  - `StarterPlayer.StarterPlayerScripts.UI.CoopBoothUI`: Updated titles to `"ซุ้มยืมพ่อพันธุ์"` / `"ซุ้มของฉัน • ยืมพ่อพันธุ์"` and added `StudMaleOnly` message (`"ซุ้มนี้ตั้งได้เฉพาะหมูตัวผู้ (พ่อพันธุ์) เท่านั้น"`).
+- **Playtest Verification:** `GetBoothInfo(1)` returned `MalePigs = 3`, `FemaleReasons = {"StudMaleOnly": 1}`, `Awning = SmoothPlastic`, `SignText = "ซุ้มยืมพ่อพันธุ์"`, 0 Lua errors.
