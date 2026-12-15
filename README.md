@@ -12,6 +12,7 @@ happy-pig-farm/
 ├── .gitignore
 ├── docs/
 │   ├── HANDOFF_ASTRAL_THUNDER_PIG_SECRET_2026-12-16.md # SC001 Astral Thunder Pig (Secret) 9 anims (09_Secret_ThunderCast), Stage-Progressive VFX, Solid Cascading Lightning, Adult 10m 2% Passive & Studio v716
+│   ├── HANDOFF_NINETAIL_FOX_PIG_SECRET_2026-12-16.md # SC002 Nine-Tail Fox Pig (Secret) 35-bone 10-tail rig, 9 clips (09_Secret_FoxFireCast), Stage-Progressive VFX (Concentric Halo, Organic Orbs, Silky Ribbons, Head-First Galloping Spirit Wolves), Fox-Fire Passive & Synergy
 │   ├── HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md # PigShower 4-part animations, water VFX & care props
 │   ├── HANDOFF_CHIBI_CHARACTERS_2026-12-06.md   # 3-Character Chibi Pack (FarmerBoy, PinkPigGirl, ReindeerGirl)
 │   ├── HANDOFF_CHRISTMAS_FOUNTAIN_2026-12-07.md # Permanent Plaza Fountain + Toggleable Christmas Overlay (v386)
@@ -64,6 +65,7 @@ happy-pig-farm/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
 │   │   ├── AstralThunderPig/                # SC001 Astral Thunder Pig (Secret) — 23-bone rig, 9 clips (09_Secret_ThunderCast), Stage-Progressive Living Dragon + Solid Cascading Lightning VFX, Studio v716
+│   │   ├── NineTailFoxPig/                  # SC002 Nine-Tail Fox Pig (Secret) — 35-bone flowing 10-tail rig, 9 clips (09_Secret_FoxFireCast), Concentric Halo, 3 Organic Fox-Fire Orbs, Silky Ground Ribbons, 2 Galloping Spirit Wolves & Fox-Fire Passive
 │   │   ├── MechaPigWhiteTiger/              # Transforming Robotic Pig <-> White Tiger Blender 5.3 scripts & 1280x720 renders
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures
 │   │   ├── NinjaPig/                        # Animation JSON exports
@@ -223,6 +225,7 @@ happy-pig-farm/
 | `pigs/MagmaDragonPig` | `P022_MagmaDragonPig` (`P022`) | `122961224610815` | Legendary Magma Dragon Pig (`หมูมังกรแมกมา`, 5★, `10,000` coins, `BasePower = 80`, 3D dragon horns/wings, demonic glowing red eyes & Magma Aura VFX, `18,058` tris, `TextureID: rbxassetid://84146086420487`, `MetalnessMap: rbxassetid://112879417026300`) |
 | `pigs/RainbowNebulaPig` | `P024_RainbowNebulaPig` (`P024`) | `79133120184068` | Legendary Rainbow Nebula Pig (`หมูเนบิวลาสายรุ้ง`, 5★, `12,000` coins, `BasePower = 85`, v2 halo-free 3D nebula mane, iridescent cosmic coat & Bigger Rainbow Nebula Aura VFX, `14,954` tris, `TextureID: rbxassetid://131362250969190`, `NormalMap: rbxassetid://79448587930514`, `RoughnessMap: rbxassetid://103788146738468`, `MetalnessMap: rbxassetid://115169160848399`, script: `assets/pigs/RainbowNebulaPig/scripts/build_rainbow_nebula_pig.py`) |
 | `pigs/AstralThunderPig` | `SC001_AstralThunderPig` (`SC001`) | `132907953486594` | Secret Astral Thunder Pig (`หมูมังกรอัสนีทอง`, 6★, `50,000` coins, `BasePower = 95`, `Breeding`, `17,500` tris, 23-bone rig, `AnimSaves: 87355517493996` 9 clips incl. `09_Secret_ThunderCast`, Living Aura Dragon `116629219990259`, Stage-Progressive VFX (Baby Ground → Juvenile Dual-Orbit Circles + Solid Cascading Lightning → Adult Dragon + Skill), Adult Passive `Divine Thunderstrike` every 10m / 2% proc `+55%` / `x1.55`, Studio `v716`) |
+| `pigs/NineTailFoxPig` | `SC002_NineTailFoxPig` (`SC002`) | `105063695743323` | Secret Nine-Tail Fox Pig (`หมูจิ้งจอกเก้าหาง`, 6★, `55,000` coins, `BasePower = 98`, `Breeding`, `17,500` tris, 35-bone flowing 10-tail rig / no Halo bone, `AnimSaves: 74189547885559` 9 clips incl. `09_Secret_FoxFireCast`, Articulated Spirit Wolves `116295981725137`, Fox-Fire Orbs `91522256898776`, Crystal Shards `95819460348554`, Stage-Progressive VFX (Baby Ground + Silky Ribbons → Juvenile Concentric Halo + 3 Organic Floating Orbs + 10 Bone-Attached Tail Flames → Adult 2 Head-First Circular Galloping Spirit Wolves), Adult Passive `Fox-Fire` every 10m / 2% Jackpot firing 3 homing orbs `+35%..+55%` value (Synergy with `SC001`), `+50%` speed, `-20%` rem grow/preg or `+30%` Adult coins) |
 | `characters/FarmerBen` | `FarmerBen_Stylized` | `122045782964219` | 28-bone skinned NPC (`29,982` tris, `5.75` studs) |
 | `characters/FarmerBenGuide` | `FarmerBenGuide_Colored.blend` (local Blender) | *Blender high-poly* | 1.5M-tri sculpt colored 100% to reference in Blender 5.3 (`UV_FrontProj` + 360° procedural/vertex PBR, `0` QA errors) |
 | `characters/FarmerBoy` | `FarmerBoy` v2 (local `.glb`) | *Pending Roblox import* | 41-bone 5-finger rig (`35,184` tris, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
