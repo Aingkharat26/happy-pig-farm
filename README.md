@@ -40,6 +40,7 @@ happy-pig-farm/
 │   ├── HANDOFF_PIG_ID_MIGRATION_2026-12-13.md    # Per-Rarity Pig ID Prefix Migration (C/U/R/E/L/SC/SP/LM) + LegacyIdMap DataStore migration
 │   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR, R15+bounce rig, 90f IDLE & Studio v649)
 │   ├── HANDOFF_PIG_SHOP_UI_POLISH_2026-12-15.md # Pig Shop 3-step breeding guide, 8 illustrated 2D Rarity Badges, 8 Medallion Tab Icons & responsive UI overhaul (v669)
+│   ├── HANDOFF_POPPY_PIGSHOP_NPC_2026-12-15.md  # Poppy Pig Shop NPC (Poppy.fbx -> 17.9k retopo, 2K PBR bake, R15+bounce rig, 90f IDLE & Studio v686)
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
 │   └── HappyHog_Game_Study.md
@@ -51,6 +52,7 @@ happy-pig-farm/
 │   │   ├── HappyPigFarm_Shopkeeper/         # Shopkeeper NPC scripts, 9 stylized textures & renders (Foot IK, Idle/Greet, Proximity_Greeting.py)
 │   │   ├── PinkPigGirl/                     # Chibi PinkPigGirl v2 script, 10 PBR textures & Cycles renders (5-finger rig, 3 clips)
 │   │   ├── Pippa/                           # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR textures, R15+bounce rig, 90f Pippa_Idle & renders)
+│   │   ├── Poppy/                           # Poppy Pig Shop NPC (Poppy.fbx -> 17.9k retopo, 2K baked PBR, R15+bounce rig, 90f Poppy_Idle & Studio v686)
 │   │   └── ReindeerGirl/                    # Chibi ReindeerGirl v2 script, 13 PBR textures & Cycles renders (5-finger rig, 3 clips)
 │   ├── farm/                                # Phase 1: FarmKit (01_FenceKit .. 09_FoodWaterStation)
 │   ├── plaza/                               # Phase 2: PlazaKit (01_GoldenPigMonument .. 04_AdventurePortalFrame)
@@ -222,6 +224,7 @@ happy-pig-farm/
 | `characters/FarmerBoy` | `FarmerBoy` v2 (local `.glb`) | *Pending Roblox import* | 41-bone 5-finger rig (`35,184` tris, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
 | `characters/HappyPigFarm_Shopkeeper` | `Lily_Shopkeeper_Stylized_v2` (NPC `Lily`) | `132354068711483` | 42-bone skinned NPC (`66,690` tris, `5.21` studs, 12 PBR maps, 6 `ImportedClips`: `Idle`/`Greeting`/`Talking`/`PresentProducts`/`LookAround`) |
 | `characters/PinkPigGirl` | `PinkPigGirl` v2 (local `.glb`) | *Pending Roblox import* | 52-bone 5-finger rig (`46,992` tris, `1.21 m`, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
+| `characters/Poppy` | `Poppy_PigShop_NPC_Rigged` (NPC `PigShop`) | `78814698577586` | 19-deform-bone R15+bounce Pig Shop NPC (`17,956` tris, `5.75` studs, 2K baked PBR: `ColorMap: rbxassetid://133132310329702`, `NormalMap: rbxassetid://117768414509689`, `RoughnessMap: rbxassetid://83899721824884`, `MetalnessMap: rbxassetid://94967909629444`, `ImportedClips/Idle` 90f loop, Studio `v686`) |
 | `characters/ReindeerGirl` | `ReindeerGirl` v2 (local `.glb`) | *Pending Roblox import* | 46-bone 5-finger rig (`49,412` tris, 3 clips: `Idle`/`Wave`/`HappyBounce`) |
 | `farm/08_PigShower` | `SM_PigShower_Base` / `Head` / `Valve` / `Duck` | `101824594710087` / `103209629383712` / `117142468236312` / `114250740446450` | Split 4-part animated PigShower (`Farm 1`–`Farm 6`) |
 | `farm/08_PigShower` | `SM_PigShower_Ripple` / `Splash_F1` / `Splash_F2` | `77867812384945` / `136621645499952` / `126901317154975` | Stylized Blender water ripple & splash crown FX (`ReplicatedStorage.PigShowerFX`) |
