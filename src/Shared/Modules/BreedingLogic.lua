@@ -131,14 +131,15 @@ end
 -- คำนวณตัวคูณโชคและตารางน้ำหนักสุ่มใหม่ตามสูตร 5 ขั้นตอน
 -- availableTiers (ไม่บังคับ): set ของระดับที่มีหมูให้สุ่มจริง เช่น { Common = true, ..., Special = true }
 -- ระดับที่ไม่อยู่ใน set (เช่น Secret ที่ยังไม่มีหมู) จะได้น้ำหนัก 0 และไม่ถูกนับในเปอร์เซ็นต์
-local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLevel: any, hasLuckyPass: any, availableTiers: any): ({ [string]: number }, number, number)
-	local p1 = validateRarity(parent1Rarity, "parent1Rarity")
-	local p2 = validateRarity(parent2Rarity, "parent2Rarity")
+-- [CoopBooth 2026-12-15] แยกส่วนคำนวณจาก "ค่าเฉลี่ยยีนพ่อแม่" ออกมา เพื่อให้ซุ้มยืมพ่อแม่พันธุ์ส่งค่ายีนที่ปรับแล้ว (Host x0.8) ได้
+-- โดย computeWeights เดิม (รับ Rarity) เรียกผ่านฟังก์ชันนี้ ผลลัพธ์จึงเหมือนเดิมทุกค่า
+local function computeWeightsFromScore(avgParentScore: number, potionLevel: any, hasLuckyPass: any, availableTiers: any): ({ [string]: number }, number, number, number)
 	local pLevel = validatePotionLevel(potionLevel)
 	local luckyPass = (hasLuckyPass == true)
-
-	-- ขั้นที่ 1: หาค่าเฉลี่ยคะแนนยีนของพ่อแม่หมู
-	local avgParentScore = (GENE_SCORES[p1] + GENE_SCORES[p2]) / 2
+	if type(avgParentScore) ~= "number" or avgParentScore ~= avgParentScore or math.abs(avgParentScore) == math.huge then
+		avgParentScore = 0
+	end
+	avgParentScore = math.max(0, avgParentScore)
 
 	-- ขั้นที่ 2: บวกคะแนนโบนัสจากน้ำยายีน
 	local potionData = POTIONS[pLevel] or POTIONS[DEFAULT_POTION_LEVEL]
@@ -166,7 +167,39 @@ local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLeve
 		totalWeight += finalW
 	end
 
+	return weights, totalWeight, luckMultiplier, totalScore
+end
+
+local function computeWeights(parent1Rarity: any, parent2Rarity: any, potionLevel: any, hasLuckyPass: any, availableTiers: any): ({ [string]: number }, number, number)
+	local p1 = validateRarity(parent1Rarity, "parent1Rarity")
+	local p2 = validateRarity(parent2Rarity, "parent2Rarity")
+
+	-- ขั้นที่ 1: หาค่าเฉลี่ยคะแนนยีนของพ่อแม่หมู
+	local avgParentScore = (GENE_SCORES[p1] + GENE_SCORES[p2]) / 2
+
+	local weights, totalWeight, luckMultiplier = computeWeightsFromScore(avgParentScore, potionLevel, hasLuckyPass, availableTiers)
 	return weights, totalWeight, luckMultiplier
+end
+
+local function rollWeights(weights: { [string]: number }, totalWeight: number): string
+	local roll = rng:NextNumber() * totalWeight
+	local cumulative = 0
+	for _, rarityName in ipairs(RARITY_ORDER) do
+		cumulative += weights[rarityName]
+		if weights[rarityName] > 0 and roll <= cumulative then
+			return rarityName
+		end
+	end
+	return DEFAULT_RARITY
+end
+
+local function toChances(weights: { [string]: number }, totalWeight: number): { [string]: number }
+	local chances: { [string]: number } = {}
+	for _, rarityName in ipairs(RARITY_ORDER) do
+		local pct = (weights[rarityName] / totalWeight) * 100
+		chances[rarityName] = math.floor(pct * 100 + 0.5) / 100
+	end
+	return chances
 end
 
 -- ============================================================================
@@ -266,6 +299,41 @@ function BreedingLogic.BuildAvailableTiers(registry: any): { [string]: boolean }
 	end
 	tiers[DEFAULT_RARITY] = true
 	return tiers
+end
+
+-- ============================================================================
+-- [CoopBooth 2026-12-15] ฟังก์ชันที่รับ "ค่าเฉลี่ยยีนพ่อแม่ที่คำนวณแล้ว" (ไม่แก้ตาราง GENE_SCORES)
+-- ============================================================================
+
+-- 6) คะแนนยีนของระดับหมู (รับ "Legendary" ได้, Limited/ไม่รู้จัก = 0)
+function BreedingLogic.GetGeneScore(rarity: string?): number
+	if rarity == "Legendary" then rarity = "Legend" end
+	local s = if type(rarity) == "string" then GENE_SCORES[rarity] else nil
+	return s or 0
+end
+
+-- 7) ค่าเฉลี่ยยีนแบบซุ้ม: (Guest + Host x borrowedMultiplier) / 2
+function BreedingLogic.GetCoopParentScore(guestRarity: string?, hostRarity: string?, borrowedMultiplier: number?): (number, number, number)
+	local guest = BreedingLogic.GetGeneScore(guestRarity)
+	local borrowed = BreedingLogic.GetGeneScore(hostRarity) * (if type(borrowedMultiplier) == "number" then borrowedMultiplier else 1)
+	return (guest + borrowed) / 2, guest, borrowed
+end
+
+-- 8) ตารางเปอร์เซ็นต์จากค่าเฉลี่ยยีน: คืน chances, luckMultiplier, totalScore (= avg + potion)
+function BreedingLogic.GetChancesFromScore(avgParentScore: number, potionLevel: number?, hasLuckyPass: boolean?, availableTiers: { [string]: boolean }?): ({ [string]: number }, number, number)
+	local weights, totalWeight, luck, totalScore = computeWeightsFromScore(avgParentScore, potionLevel or 0, hasLuckyPass, availableTiers)
+	return toChances(weights, totalWeight), luck, totalScore
+end
+
+-- 9) สุ่มระดับลูกหมูจากค่าเฉลี่ยยีน (Server เท่านั้น)
+function BreedingLogic.RollFromScore(avgParentScore: number, potionLevel: number?, hasLuckyPass: boolean?, availableTiers: { [string]: boolean }?): string
+	local weights, totalWeight = computeWeightsFromScore(avgParentScore, potionLevel or 0, hasLuckyPass, availableTiers)
+	return rollWeights(weights, totalWeight)
+end
+
+function BreedingLogic.GetPotionBonus(potionLevel: number?): number
+	local info = POTIONS[validatePotionLevel(potionLevel)]
+	return if info then info.BonusScore else 0
 end
 
 BreedingLogic.RARITY_ORDER = table.freeze(table.clone(RARITY_ORDER))

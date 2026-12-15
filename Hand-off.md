@@ -2,6 +2,21 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-15 — Co-op Breeding Booth (ซุ้มยืมพ่อแม่พันธุ์) + ไอคอนเจนใหม่ 20 ชิ้น (Studio TeamCreate + Repo, ยังไม่ publish)
+- **สิ่งที่เปลี่ยน**
+  - ซุ้มหน้าฟาร์มทั้ง 6 ฟาร์ม: เจ้าของตั้งหมูโตเต็มวัย 1 ตัว + ตั้งค่าบริการ → ผู้เล่นอื่นกด E เลือกหมูตัวเอง (ต่างเพศ) จ่ายเหรียญ ได้ลูก 1 ตัวเกิดในฟาร์มตัวเองทันที; Host ได้ค่าบริการหักภาษี 10%; หมู Host ไม่โดนคูลดาวน์/ไม่หาย แค่ถูกล็อกระหว่างตั้งซุ้ม
+  - ยีน: `avg = (Guest + Host×0.8)/2` แล้วใช้สูตร Gene Score เดิม (`BreedingLogic`); ยืมสูงกว่าตัวเองได้ไม่เกิน +2 ขั้น; Limited ตั้งโชว์ได้อย่างเดียว
+  - ปลดล็อก: ผสมในฟาร์มสำเร็จ 5 ครั้ง หรืออัปเกรดฟาร์ม Lv.3; Stamina ซุ้ม 5 (ฟื้น 1/10 นาที); Guest ใช้ซุ้มเดิมซ้ำทุก 15 นาที; ชื่อเสียง 10/50/200 ครั้ง (ป้ายเงิน/น้ำยายีน/ป้ายทอง+ฉายา); ประกาศทั้งเซิร์ฟเมื่อได้ Special/Secret
+  - กันโกง: server คำนวณทุกอย่าง, mutex ต่อซุ้ม, RequestId กันกดซ้ำ, Revision กันราคาเปลี่ยนกลางทาง, ระยะ 20 studs, ทุกอย่างใน Transaction เดียว
+  - owner สั่ง **"เอาป้ายออก"** → ซุ้มปิดไม่มีป้ายลอยแล้ว (ปุ่ม E ยังอยู่) ป้ายข้อมูลขึ้นเฉพาะตอนเปิดซุ้ม
+  - owner ตั้งกฎ **ห้ามใช้ Emoji** → ลบ emoji ทั้งหมดจาก UI/ป้าย/แจ้งเตือน/ประกาศของซุ้ม ใช้ไอคอนรูปที่เจนใหม่ (ImageLabel) แทน + เพิ่มกฎลง `GEMINI.md` ข้อ 3.3
+- **ตำแหน่งในเกม**: ซุ้ม `Workspace.World.FarmPlots["Farm 1..6"].CoopBooth` (ขวาป้ายชื่อฟาร์ม นอกรั้ว); `ReplicatedStorage.Shared.Config.CoopBoothConfig`, `ServerScriptService.Services.CoopBoothService` (Start ใน `Main`), `ServerScriptService.Pigs.PigLocks`, `ServerScriptService.World.BuildCoopBooth`, `StarterPlayerScripts.UI.CoopBoothUI`, `Remotes.CoopBooth.*`; แพตช์แท็ก `[CoopBooth 2026-12-15]` ใน BreedingLogic, PigBreedingService, PigDataStore, PigService, ExpeditionService, FarmUpgradeAndFactoryService, Localization, PigInformationText, HudLayoutGuard
+- **Asset ID ไอคอน** (`assets/ui/coop_booth/`, สคริปต์เจน `tools/gen_coop_booth_icons.py`, `asset_ids.json`): Booth 101951707267351, Pig 124662608575886, Gene 86972135127130, Coin 108138813772708, Stamina 78045363149522, Rest 87125682611510, Bell 80301301267571, Celebrate 112240773822689, Heart 129021255261524, Star 84596049031322, Lock 119133557142258, Warning 77007050449198, PotionLv1 110178762026011, PotionLv2 115040052080401, PotionLv3 90876849785476, Male 131338234563371, Female 113061172488352, Check 110172871396999, Refresh 118733866088317, Stop 80202837262390
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.CoopBooth_2026-12-15` (Disabled) — ต้นฉบับ 10 สคริปต์ก่อนแก้ + `CoopBoothService_v1`
+- **สิ่งที่ทดสอบแล้ว (Studio Play, ข้อมูลในหน่วยความจำ ไม่แตะ DataStore จริง)**: ล็อกปลดล็อก, เพดานค่าบริการ, ล็อกหมู (ขาย/โกดัง/ผสม), โอกาสตรงสูตร + สุ่ม 20,000 ครั้ง, RarityGap/เพศ/Limited, StaleRevision, ผสมจริง (จ่าย 15,000 Host ได้ 4,500, ลูก Epic, คูลดาวน์ Guest ×1.25, Host ไม่มีคูลดาวน์), RequestId ซ้ำไม่หักเงิน, GuestCooldown, Busy, Stamina หมด/ฟื้น, เงินไม่พอ, ไม่มีน้ำยา, Showcase — ผ่านทั้งหมด, ไม่มี Lua error (ตารางเต็มใน doc); รอบไอคอน: ไอคอนขึ้นครบ, Emoji ในสคริปต์ซุ้ม = 0, ภาพหน้าจอ 914x572 / 800x360 / 667x375 ที่ `docs/screenshots/coop_booth/`
+- **สิ่งที่ยังค้าง**: owner Publish เอง; ทดสอบ 2 ผู้เล่นจริง; โมเดลป้ายเงิน/ทองแบบพิเศษ (ตอนนี้เปลี่ยนสีป้าย)
+- **วิธีทำต่อ / รายละเอียด**: `docs/HANDOFF_COOP_BREEDING_BOOTH_2026-12-15.md`, แพตช์สคริปต์ที่ไม่มีใน repo: `docs/PATCHES_COOP_BREEDING_BOOTH_2026-12-15.md`; ปรับตัวเลขที่ `CoopBoothConfig`, สร้างซุ้มใหม่ `require(ServerScriptService.World.BuildCoopBooth).All()`
+
 ## 2026-12-15 — ระบบเลเวลฟาร์ม (Farm Level / EXP) + ไอคอนเจนใหม่ 14 ชิ้น (Studio TeamCreate + Repo, ยังไม่ publish)
 - **สิ่งที่เปลี่ยน**
   - ระบบใหม่ `FarmLevelConfig` + `FarmLevelService` + `FarmLevelUI` — เลเวล 1–50, สูตร EXP `max(100, ปัดสิบ(60×L^1.4+40))`, รางวัลทุกเลเวล `100+20×เลเวล` เหรียญ, ทุก 5 เลเวลได้ไอเทม, ฉายา 7 ขั้น

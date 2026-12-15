@@ -9,6 +9,7 @@ local Economy=require(script.Parent.Parent.Services.EconomyService)
 local TelemetryService=require(script.Parent.Parent.Services.TelemetryService)
 local ItemRegistry=require(Shared.Config.ItemRegistry)
 local BreedingLogic=require(Shared.Modules.BreedingLogic)
+local PigLocks=require(script.Parent.PigLocks) -- [CoopBooth 2026-12-15]
 local random=Random.new()
 local Breeding={}
 
@@ -45,8 +46,13 @@ function Breeding.ReservedSlotsForMother(player, pigId)
  return 0
 end
 
-function Breeding.Reason(data)
+-- [CoopBooth 2026-12-15] ignoreLock=true ใช้ตอนตรวจหมูในซุ้มเอง (หมูในซุ้มถูกล็อกไว้ไม่ให้ผสมในคอก)
+function Breeding.Reason(data, ignoreLock)
  if not data then return "BreedOwner" end
+ if not ignoreLock then
+  local locked=PigLocks.Reason(data.Id)
+  if locked then return locked end
+ end
  if data.InStorage then return "BreedStorage" end
  if data.ExpeditionId or data.State=="Expedition" then return "OnExpedition" end
  local breed=Registry.ById[data.BreedId]
@@ -280,7 +286,69 @@ local function grant(player,row,records)
   parent.BreedingCooldownRemaining=Config.Cooldown
   parent.LastBirthTimestamp=os.time()
  end
+ -- [CoopBooth 2026-12-15] นับการผสมในฟาร์มตัวเองที่สำเร็จ (คลอดแล้ว) ใช้ปลดล็อกซุ้มยืมพ่อแม่พันธุ์ (5 ครั้ง)
+ Breeding.AddHomeBreed(player)
  return true
+end
+
+function Breeding.AddHomeBreed(player)
+ local econ=Store.Economy(player)
+ if not econ then return end
+ local coop=if type(econ.CoopBooth)=="table" then econ.CoopBooth else {}
+ econ.CoopBooth=coop
+ coop.HomeBreeds=(if type(coop.HomeBreeds)=="number" and coop.HomeBreeds>=0 then math.floor(coop.HomeBreeds) else 0)+1
+ player:SetAttribute("HomeBreeds",coop.HomeBreeds)
+end
+
+-- [CoopBooth 2026-12-15] ลูกหมูจากซุ้ม: ระดับมาจาก BreedingLogic.RollFromScore(avgScore) (ยีน Host x0.8 คิดมาแล้ว)
+-- สเตตัส/Potential ใช้ PigStats.InheritFromParents เหมือนผสมในฟาร์ม โดยใช้ snapshot ของหมู Host เป็นพ่อ/แม่อีกตัว
+function Breeding.ResolveCoopOffspring(guestPig,hostPig,avgScore,potionLevel,hasLuckyPass)
+ local father=if guestPig.Gender=="Male" then guestPig else hostPig
+ local mother=if father==guestPig then hostPig else guestPig
+ local level=if type(potionLevel)=="number" then math.clamp(math.floor(potionLevel),0,3) else 0
+ local rolled=BreedingLogic.RollFromScore(avgScore,level,hasLuckyPass==true,AVAILABLE_TIERS)
+ local tier=BreedingLogic.ToRegistryRarity(rolled)
+ local pool=pickPoolForTier(tier)
+ local entry=pool[random:NextInteger(1,#pool)]
+ if not Registry.ById[entry] then entry="C001" end
+ local gBreed,hBreed=Registry.ById[guestPig.BreedId],Registry.ById[hostPig.BreedId]
+ local breedSource=if logicRank(tier)>math.max(logicRank(gBreed and gBreed.Rarity or "Common"),logicRank(hBreed and hBreed.Rarity or "Common")) then "TierMutation" else "Inherited"
+ local function generation(v) return if finite(v) then math.max(0,math.floor(v)) else 0 end
+ local offspringBreed=Registry.ById[entry]
+ local nextGen=math.max(generation(father.Generation),generation(mother.Generation))+1
+ local geneTier=if level>0 then level else nil
+ local childStats,childPotential,genetics=PigStats.InheritFromParents(father,mother,offspringBreed.Rarity,geneTier,nextGen,random)
+ genetics.BreedSource=breedSource
+ genetics.CoopBreeding=true
+ return {
+  Id=Http:GenerateGUID(false),BreedId=entry,
+  Gender=if offspringBreed.FixedGender then offspringBreed.FixedGender elseif random:NextNumber()<Config.MaleProbability then "Male" else "Female",
+  Generation=nextGen,Stats=childStats,Potential=childPotential,Genetics=genetics,
+  FatherId=father.Id,MotherId=mother.Id,FatherBreedId=father.BreedId,MotherBreedId=mother.BreedId,
+  FatherName=father.Name,MotherName=mother.Name,Rarity=tier,
+ }
+end
+
+-- สร้าง record ลูกหมู (ยังไม่ Insert) ให้เหมือน grant() ทุกอย่าง ยกเว้น AcquisitionMethod="CoopBreeding" และไม่มี BirthPregnancyId
+function Breeding.CreateCoopChildRecord(player,child)
+ local breed=Registry.ById[child.BreedId]
+ if not breed or not breed.IsProductionEnabled then return nil end
+ local data=Store.Create(player.UserId,breed.Species,breed.DisplayName,child.Id)
+ data.Gender,data.Generation,data.AcquisitionMethod=child.Gender,child.Generation,"CoopBreeding"
+ data.ParentAId,data.ParentBId=child.FatherId,child.MotherId
+ data.FatherBreedId,data.MotherBreedId=child.FatherBreedId,child.MotherBreedId
+ data.FatherName,data.MotherName=child.FatherName,child.MotherName
+ if type(child.Potential)=="number" then
+  data.Potential=math.clamp(math.floor(child.Potential+0.5),1,5)
+ end
+ if type(child.Stats)=="table" then
+  data.Stats=PigStats.Normalize(child.Stats,breed.Rarity,data.Potential)
+ end
+ if type(child.Genetics)=="table" then
+  data.Genetics=table.clone(child.Genetics)
+ end
+ data.State=PigStats.ComputeState(data)
+ return data
 end
 
 -- One synchronous ownership commit precedes world spawning. Failed world spawns retry existing IDs.

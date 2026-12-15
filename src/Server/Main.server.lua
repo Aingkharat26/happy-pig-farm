@@ -38,6 +38,7 @@ require(script.Parent.Services.DailyLoginService).Start() -- [NewSystems 2026-12
 require(script.Parent.Services.NPCOrderService).Start() -- [NewSystems 2026-12-13]
 require(script.Parent.Services.CandyCaneShopService).Start() -- [CandyCaneShop 2026-12-13]
 require(script.Parent.Services.CoopBossService).Start()
+require(script.Parent.Services.CoopBoothService).Start() -- [CoopBooth 2026-12-15] Co-op Breeding Booth
 require(script.Parent.Services.FarmLevelService).Start() -- [FarmLevel 2026-12-15] Farm Level / EXP
 
 PlayerService.Start()

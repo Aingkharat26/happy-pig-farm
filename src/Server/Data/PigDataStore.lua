@@ -15,6 +15,7 @@ local MaterialRegistry=require(Shared.Config.MaterialRegistry)
 local Growth = require(script.Parent.Parent.Pigs.PigGrowthService)
 local PigStats = require(Shared.Modules.PigStats)
 local GrowthConfig = require(Shared.Config.PigGrowthConfig)
+local PigLocks = require(script.Parent.Parent.Pigs.PigLocks) -- [CoopBooth 2026-12-15]
 type Data = PigData.Data
 
 local Store = {}
@@ -519,6 +520,8 @@ end
 function Store.Remove(player, id)
     local session=ready(player)
     if not session or not session.Pigs[id] or session.Pigs[id].PregnancyId or session.Pigs[id].ExpeditionId then return false end
+    -- [CoopBooth 2026-12-15] หมูที่ตั้งในซุ้มยืมพ่อแม่พันธุ์ (หรือล็อกอื่น) ลบ/ขาย/แปรรูปไม่ได้
+    if PigLocks.IsLocked(id) then return false end
     local birth=session.Pigs[id].BirthPregnancyId
     if birth and session.Pregnancies[birth] then return false end
     session.Pigs[id]=nil

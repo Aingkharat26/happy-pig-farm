@@ -49,3 +49,8 @@ Every UI modal, panel, or HUD created or updated in this repository **MUST** fol
      - **Header Bar**: Warm honey-orange gradient (`RGB(246, 174, 52)` -> `RGB(224, 128, 32)`) with white/cream title and red close button (`RGB(224, 68, 76)`).
      - **Inner Containers / Grids**: Warm parchment (`RGB(246, 230, 198)`) with tan stroke (`RGB(184, 132, 78)`).
      - **Cards & Text**: Crisp white (`RGB(255, 255, 255)`) or soft cream cards with dark wood primary text (`RGB(72, 38, 16)`) and warm brown secondary text (`RGB(132, 86, 48)`). Do **not** use dark navy or black modal backgrounds.
+
+3. **No Emoji — Generated Icons Only (owner rule, 2026-12-15, applies to every task)**:
+   - Never put emoji (🐷 🧬 💰 ⚡ ⏳ 🔔 🎉 ✅ ⭐ ♂ ♀ …) in any in-game text: GUIs, buttons, billboards, SurfaceGuis, toasts, announcements, chat/system messages.
+   - Every icon must be a **newly generated image** in the Cozy Valley sticker style (cream outer border, thick dark-brown outline, flat two-tone fill, soft white highlight — see `HappyPigFarm_UI_Assets/icons`, `AdminUI_Icons`, `assets/ui/coop_booth`), uploaded to Roblox and shown with `ImageLabel`/`ImageButton` + `rbxassetid://`.
+   - Save the PNGs under `assets/ui/<feature>/`, keep the generator script in `tools/`, and list every asset ID in the Hand-off entry.
