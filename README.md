@@ -44,7 +44,8 @@ happy-pig-farm/
 │   ├── HANDOFF_PIPPA_NPC_BLENDER_2026-12-14.md  # Pippa NPC (NPCMODEL.fbx -> 18k retopo, 2K PBR, R15+bounce rig, 90f IDLE & Studio v649)
 │   ├── HANDOFF_PIG_SHOP_UI_POLISH_2026-12-15.md # Pig Shop 3-step breeding guide, 8 illustrated 2D Rarity Badges, 8 Medallion Tab Icons & responsive UI overhaul (v669)
 │   ├── HANDOFF_POPPY_PIGSHOP_NPC_2026-12-15.md  # Poppy Pig Shop NPC (Poppy.fbx -> 17.9k retopo, 2K PBR bake, R15+bounce rig, 90f IDLE & Studio v686)
-│   ├── HANDOFF_PLAZA_3NPCS_IDLE_2026-12-16.md   # 3 Plaza NPCs (FarmerBen_v4, MayorHogwood, MrCelebration: R15 rig, relaxed Rest Pose & 90f stationary-leg IDLE)
+│   ├── HANDOFF_PLAZA_3NPCS_IDLE_2026-12-16.md   # 3 Plaza NPCs (FarmerBen_v4, MayorHogwood, MrCelebration: R15 rig, relaxed Rest Pose, 90f stationary-leg IDLE & Studio v740)
+│   ├── HANDOFF_LILY_NPC_IDLE_2026-12-16.md      # Lily General Merchant NPC (Lily_v4: smooth-shaded R15 rig, relaxed Rest Pose, 90f stationary-leg IDLE & Studio v741)
 │   ├── HANDOFF_PREGNANCY_AND_RECOVERY_POTIONS_2026-12-15.md # Labor Potions Lv.1-3 & Recovery Potions Lv.1-4 (+79 R$ Self & Gift DevProducts), Auto-Gift/RobuxShop & Studio v693
 │   ├── HANDOFF_SHOPKEEPER_BLEND_2026-12-07.md   # HappyPigFarm_Shopkeeper.blend (4-view model, Foot IK rig, Idle/Greet, Proximity_Greeting.py)
 │   ├── PIG_BASE_REFERENCE.md                    # Measured NormalPig.blend landmarks, 24-bone rig/anim ranges & Roblox parity cheat sheet
@@ -56,6 +57,7 @@ happy-pig-farm/
 │   │   ├── FarmerBenGuide/                  # High-poly Farmer Ben Guide 100% reference-matched coloring scripts, projection texture & 6-angle renders
 │   │   ├── FarmerBoy/                       # Chibi FarmerBoy v2 scripts, 18 PBR textures & Cycles renders (5-finger rig, 3 clips)
 │   │   ├── HappyPigFarm_Shopkeeper/         # Shopkeeper NPC scripts, 9 stylized textures & renders (Foot IK, Idle/Greet, Proximity_Greeting.py)
+│   │   ├── Lily_v4/                         # Lily General Merchant NPC (smooth-shaded R15 rig, relaxed Rest Pose, 90f stationary-leg IDLE, 2K PBR & Studio v741)
 │   │   ├── MayorHogwood/                    # Mayor Hogwood R15 rig, relaxed Rest Pose, 90f stationary-leg IDLE, 2K PBR & renders
 │   │   ├── MrCelebration/                   # Mr. Celebration R15 rig, relaxed Rest Pose, 90f stationary-leg IDLE, 2K PBR & renders
 │   │   ├── PinkPigGirl/                     # Chibi PinkPigGirl v2 script, 10 PBR textures & Cycles renders (5-finger rig, 3 clips)
