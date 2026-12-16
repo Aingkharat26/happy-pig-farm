@@ -26,7 +26,8 @@
 ## 2. Phase 2 Scripts & Hooks Created / Updated
 1. **New Modules**:
    - `ReplicatedStorage.Shared.Config.TutorialConfig` — Real Item IDs, StarterKit (`I016 x3`, `I023 x2`, `I004 x1`, `I026 x1`), Thai/English step dialogues (`0..6`), graduation rewards (`500` coins).
-   - `ServerScriptService.Services.TutorialManager` — Server-authoritative state machine, `Remotes.TutorialAction` (`RemoteFunction`), `Remotes.TutorialState` (`RemoteEvent`), opposite-gender starter partner spawning (`PigService.CreateOwnedPig(..., partnerGender)`), rejoin consumable recovery, Step 3 guaranteed Adult promotion on `I004`, Step 5 offspring processing completion & `500` coin grant, and Skip handler.
+   - `ServerScriptService.Services.TutorialManager` — Server-authoritative state machine, `Remotes.TutorialAction` (`RemoteFunction`), `Remotes.TutorialState` (`RemoteEvent`), opposite-gender starter partner spawning (`PigService.CreateOwnedPig(..., partnerGender)`), sends Starter Kit (`I016 x3`, `I023 x2`, `I004 x1`, `I026 x1`) & Graduation/Skip `500` Coins via `MailService.SendMail`, rejoin consumable recovery, Step 3 guaranteed Adult promotion on `I004`, Step 5 offspring processing completion, and Skip handler.
+   - `ServerScriptService.Services.MailService` — Hooks `TUTORIAL_STARTER_KIT` mail claim (`Claim` / `ClaimAll`) into `TutorialManager.OnStarterMailClaimed(player)` to apply `TutorialLockedItems` on claim.
    - `StarterPlayer.StarterPlayerScripts.Controllers.TutorialClient` — `FarmerBenTutorial` HUD banner, `[ข้ามไกด์ / Skip]` confirmation modal, 3D `Beam` + `BillboardGui` guidance (including offspring-to-factory beam in Step 5), and `TutorialHighlightItems` attribute driving golden slot highlights in `GameHUD`.
 2. **Gameplay System Hooks**:
    - `ServerScriptService.Main` & `StarterPlayer.StarterPlayerScripts.Main` & `NPCInteractionController`
