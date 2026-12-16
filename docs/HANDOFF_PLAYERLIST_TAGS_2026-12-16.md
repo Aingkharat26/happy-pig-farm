@@ -13,7 +13,7 @@
    - Replicated `PlayerRoleTag` (`"Dev"` for admins, `"Beta Tester"` for Beta Testers, `""` for post-launch players).
 3. **Custom PlayerList UI (`StarterPlayer.StarterPlayerScripts.UI.CustomPlayerList`)**:
    - Positioned dynamically to the **left** of `HappyPigGameHUD.RightResourceBars` (`Gap = 12px`, `Overlap = false`) so it never covers Coins, CandyCanes, FarmStats, or FarmLevel.
-   - **Mobile / Compact Responsive**: automatically starts collapsed as a compact `People (N)` pill to the left of `RightResourceBars`, and opens centered at top-center (`width: 260–350px`) when tapped.
+   - **Mobile / Compact Responsive**: placed at the **top-right corner** (`UDim2.new(1, -12, 0, 8)`), starting collapsed as a compact `People (N)` pill (`92×26`) while shifting `RightResourceBars` cleanly below (`y = 42`) so nothing overlaps.
    - Displays `[ Dev ]` (gold `#FFD24C`), `[ Beta Tester ]` (sky blue `#6EE2FF`), or plain DisplayName (no tag post-launch), plus columns `People | Level | Money` (comma-formatted).
 
 4. **Admin Panel (`F2`) Player Tag Customizer (`StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` & `ServerScriptService.Services.RewardsAndAdminService`)**:
