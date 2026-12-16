@@ -2,7 +2,8 @@
 
 - **Date**: 2026-12-17
 - **Project**: Happy Pig Farm (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox TeamCreate (`version: 756`), Play mode verified with zero console errors.
+- **Studio Status**: Saved to Roblox TeamCreate (`version: 757`), Play mode verified with zero console errors.
+- **Hotfix**: Replaced `Instance.new("ChatWindowMessageProperties")` with `ChatWindowConfiguration:DeriveNewMessageProperties()` inside `ChatStyler` (`TextChatService.OnIncomingMessage`).
 
 ---
 
