@@ -12,7 +12,8 @@
    - Extended `leaderstats` with `Level` (`FarmExpLevel`) and `Money` (`Coins`), live-synced on attribute changes.
    - Replicated `PlayerRoleTag` (`"Dev"` for admins, `"Beta Tester"` for Beta Testers, `""` for post-launch players).
 3. **Custom PlayerList UI (`StarterPlayer.StarterPlayerScripts.UI.CustomPlayerList`)**:
-   - Disabled default `Enum.CoreGuiType.PlayerList` and replaced it with a sleek top-right semi-transparent `CustomPlayerListGui` (`Tab` key and `×` / `People (N)` pill toggle).
+   - Positioned dynamically to the **left** of `HappyPigGameHUD.RightResourceBars` (`Gap = 12px`, `Overlap = false`) so it never covers Coins, CandyCanes, FarmStats, or FarmLevel.
+   - **Mobile / Compact Responsive**: automatically starts collapsed as a compact `People (N)` pill to the left of `RightResourceBars`, and opens centered at top-center (`width: 260–350px`) when tapped.
    - Displays `[ Dev ]` (gold `#FFD24C`), `[ Beta Tester ]` (sky blue `#6EE2FF`), or plain DisplayName (no tag post-launch), plus columns `People | Level | Money` (comma-formatted).
 
 4. **Admin Panel (`F2`) Player Tag Customizer (`StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` & `ServerScriptService.Services.RewardsAndAdminService`)**:
