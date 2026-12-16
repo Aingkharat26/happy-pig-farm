@@ -1,7 +1,7 @@
 # Hand-off Log — 3 Plaza NPCs R15 Rig, Relaxed Standing Pose & Upper-Body IDLE Animation (Legs Stationary) — 2026-12-16
 
 ## 1. Status & Environment
-- **Roblox Place**: `[BETA TEST] Raise a Piggy!` (`Place ID: 117448148254928`, `Universe ID: 10780225925`) — Blender 5.3 asset rigging, pose baking, IDLE authoring, QA & multi-format export complete (not yet imported into Roblox Studio; ready for immediate 3D Import / Open Cloud upload).
+- **Roblox Place**: `[BETA TEST] Raise a Piggy!` (`Place ID: 117448148254928`, `Universe ID: 10780225925`) — **Imported, Replaced in `CommunityPlaza.VillageNPCs` & `ServerStorage.MapAssetTemplates.VillageNPCs`, Verified in Play Mode & Saved to Studio (`TeamCreate`, Saved Version `740`)**.
 - **Branch**: `DrNeet-DEV` (`https://github.com/Aingkharat26/happy-pig-farm`)
 - **Tooling**: Blender `5.3.0` (headless `--factory-startup`) + `tools/blender-skills/skills/` (`blender-core`, `blender-character-rigging`, `blender-animation`, `blender-asset-qa`, `blender-export-pipelines`) + `tools/rig_idle_3npcs.py`.
 - **Source Inputs (workspace root, untouched)**:
@@ -78,5 +78,37 @@ All 3 unrigged A-pose character FBX models were cleaned, rigged with Roblox R15 
 
 ---
 
-## 5. Pending Next Steps
-- Import `export/<Name>_Idle.fbx` or `export/<Name>.glb` into Roblox Studio (or upload via Open Cloud) and attach `export/<Name>_Idle_RobloxClip.json` to `ImportedClips/Idle` when ready to replace the corresponding Plaza NPCs (`FarmerBen`, `MayorHogwood`, `MrCelebration`).
+## 5. Roblox Studio Integration (`Saved Version 740`)
+
+- **Open Cloud Uploads** (`creator.userId = "124810140"`, `3` uploads total, all `Approved` & `Active`):
+  1. **FarmerBen** (`assets/characters/FarmerBen_v4/export/FarmerBen_Upload.glb`, `3.48 MB`):
+     - **Model Asset ID**: `81113203252982` (`FarmerBen_Plaza_NPC_Rigged`)
+     - **MeshId**: `rbxassetid://75132041130695` (`15` deform `Bone` instances)
+     - **SurfaceAppearance**: `ColorMap = rbxassetid://82410284408676`, `NormalMap = rbxassetid://103721723772320`, `RoughnessMap = rbxassetid://126560627698216`, `MetalnessMap = rbxassetid://93854086207221`
+  2. **MayorHogwood** (`assets/characters/MayorHogwood/export/MayorHogwood_Upload.glb`, `3.29 MB`):
+     - **Model Asset ID**: `77254261131794` (`MayorHogwood_Plaza_NPC_Rigged`)
+     - **MeshId**: `rbxassetid://116125957561086` (`15` deform `Bone` instances)
+     - **SurfaceAppearance**: `ColorMap = rbxassetid://93982283189546`, `NormalMap = rbxassetid://129702616485350`, `RoughnessMap = rbxassetid://133743616937930`, `MetalnessMap = rbxassetid://100766874005025`
+  3. **MrCelebration** (`assets/characters/MrCelebration/export/MrCelebration_Upload.glb`, `3.36 MB`):
+     - **Model Asset ID**: `138205022097852` (`MrCelebration_Plaza_NPC_Rigged`)
+     - **MeshId**: `rbxassetid://83179406758358` (`15` deform `Bone` instances)
+     - **SurfaceAppearance**: `ColorMap = rbxassetid://129209598946876`, `NormalMap = rbxassetid://79384545710517`, `RoughnessMap = rbxassetid://108536106313170`, `MetalnessMap = rbxassetid://109710426898817`
+- **Studio Instance Paths**:
+  - Live Plaza NPCs: `Workspace.World.FarmWorld.HappyPigValley.CommunityPlaza.VillageNPCs.{FarmerBen, MayorHogwood, MrCelebration}`
+  - Synced Template Cache: `ServerStorage.MapAssetTemplates.VillageNPCs.{FarmerBen, MayorHogwood, MrCelebration}`
+- **Repairs & Gameplay Wiring (`rbx-import-asset` Step 5)**:
+  - **Scale & Grounding**: Rescaled from `1 m = 1 stud` import default to **`5.75` studs tall**, grounded cleanly on `CircularStonePlaza` (`MinY = 10.77125`) with exact original positions and facing `LookVector`s preserved.
+  - **Anchoring & Textures**: Anchored `MeshPart` + invisible `HumanoidRootPart` (`PrimaryPart`, `2×5.75×2`), set `MeshPart.TextureID = ColorMap`, `Color = (1, 1, 1)`, and preserved all 4 `SurfaceAppearance` PBR maps.
+  - **Prompt, Nametag & IDLE Clip**: Preserved `VillageDialogue` `ProximityPrompt` and `NPCName` `BillboardGui` (`StudsOffset = (0, 3.85, 0)`), attributes (`NPCId`, `ImportedRig = true`, `PoseSeed`), and attached `ImportedClips/Idle` (`StringValue`, `31` seamless frames `0.0s..3.0s`).
+- **Play-Mode Bone Telemetry (`0.8s` sample)**:
+  - `FarmerBen`: `Head = 6.14°`, `LowerTorso` & all 6 leg bones = **`0°`**
+  - `MayorHogwood`: `Head = 7.18°`, `LowerTorso` & all 6 leg bones = **`0°`**
+  - `MrCelebration`: `Head = 6.98°`, `LowerTorso` & all 6 leg bones = **`0°`**
+  - `0` NPC/animation console errors.
+- **Package Caveat (`rbx-import-asset` Step 6)**:
+  - Models were inserted with `PackageLink` retained; all Step 5 repairs (5.75-stud scale, `HumanoidRootPart`, `ImportedClips/Idle`, prompt & nametag) live on this place copy until unlinked or published as new package versions.
+
+---
+
+## 6. Pending Next Steps
+- Press **Publish to Roblox (`Alt + P`)** in Studio when ready to push `version 740` live to players.
