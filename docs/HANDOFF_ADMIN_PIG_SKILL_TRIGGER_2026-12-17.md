@@ -1,20 +1,20 @@
-# Hand-off Log — Admin Panel Auto Pig Skill Trigger (2026-12-17)
+# Hand-off Log — Admin Panel Auto Pig Skill Trigger in SERVER SETTINGS (2026-12-17)
 
 ## 1. Studio / Place Status
 - **Place ID**: `117448148254928` (Happy Pig Farm)
-- **Saved Version**: `773` (TeamCreate, Saved to Roblox)
+- **Saved Version**: `774` (TeamCreate, Saved to Roblox)
 - **Play Mode QA**: Passed with 0 console errors.
 
 ## 2. Summary of Changes
-1. **Fixed Clipping in `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` (Players Tab)**:
-   - `content` has `CONTENT_H = 490` with `ClipsDescendants = true`, so `y = 478..554` was clipped off below the bottom.
-   - Repositioned `SERVER ANNOUNCEMENT` (`0, 386, 462, 104`) and **`PIG SKILL TRIGGER (AUTO)`** (`472, 386, 460, 104`) side-by-side at the bottom of the Players tab so both fit 100% inside `0..490` without clipping.
-2. **Card Contents (`PIG SKILL TRIGGER (AUTO)`)**:
-   - Auto-populated Skill Dropdown (`PigSkillRegistry.GetAll()`).
-   - **True / False** Force Proc toggle (`☑ True (การันตี 100%)` / `☐ False (สุ่มตามจริง)`).
-   - **`TRIGGER SKILL`** button -> `AdminPanelAction("TriggerPigSkill", ...)` for the selected target player.
+- **`StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI`**:
+  - Restored `SERVER ANNOUNCEMENT` on the `PLAYERS` tab to its full-width layout (`0, 390, 932, 100`).
+  - Reorganized **`SERVER SETTINGS`** tab (`CONTENT_H = 490`) so all controls fit cleanly without wasted space:
+    - Compacted `FARM TOOLS (target player)` (`0, 0, 932, 130`, button height `36`).
+    - Compacted `GAME BALANCE REPORT` (`0, 138, 610, 260`) and `SERVER CONTROL` (`620, 138, 312, 260`).
+    - Added **`PIG SKILL TRIGGER (AUTO • target player)`** at the bottom (`0, 406, 932, 84`) with:
+      - Auto-populated Skill Dropdown (`PigSkillRegistry.GetAll()`)
+      - **True / False** Force Proc toggle (`☑ True (การันตี 100%)` / `☐ False (สุ่มตามจริง)`)
+      - **`TRIGGER SKILL`** button -> `AdminPanelAction("TriggerPigSkill", ...)` for the currently selected `TARGET PLAYER` shown in the sidebar.
 
-## 3. Created / Modified Studio Instances
-- `ReplicatedStorage.Shared.Config.PigSkillRegistry` (`ModuleScript`)
-- `ServerScriptService.Services.RewardsAndAdminService` (`ModuleScript`)
+## 3. Modified Studio Instances
 - `StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` (`LocalScript`)
