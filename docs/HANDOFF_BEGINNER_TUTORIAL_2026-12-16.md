@@ -2,7 +2,8 @@
 
 - **Date**: 2026-12-16
 - **Project**: Happy Pig Farm (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox TeamCreate (`version: 749`), Play mode verified with zero console errors.
+- **Studio Status**: Saved to Roblox TeamCreate (`version: 750`), Play mode verified with zero console errors.
+- **Persistence**: Saves `TutorialCompleted` + `TutorialStep = 6` in `PigDataStore.Economy` (with immediate `Store.SavePlayer(player)`) AND in `HappyPigFarm_TutorialStatus_v1` DataStore so completed/skipped players never see the tutorial popup again on rejoin (in both Live Servers and Studio Playtest).
 - **Hotfix**: Fixed `TutorialClient` `pcall(rAction:InvokeServer(...))` 2-tuple unpacking via `invokeAction(cmd)` helper (`ok, sok, payload`) so `Skip` / `AcceptStep1` / `TalkBen` / `GetState` never index a boolean.
 
 ---
