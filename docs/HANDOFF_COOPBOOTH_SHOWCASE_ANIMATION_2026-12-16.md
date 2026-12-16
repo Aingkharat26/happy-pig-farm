@@ -2,7 +2,10 @@
 
 - **Date**: 2026-12-16
 - **Project**: Happy Pig Farm (`Place ID: 117448148254928`, `Universe ID: 10780225925`)
-- **Studio Status**: Saved to Roblox TeamCreate (`version: 752`), Play mode verified with zero console errors.
+- **Studio Status**: Saved to Roblox TeamCreate (`version: 754`), Play mode verified with zero console errors.
+- **Replication-Safe Fix**:
+  - `CoopBoothService.buildDisplay`: forces `src.Archivable = true` during cloning, guards vertical `LookVector`, and logs any error instead of silent `pcall`.
+  - `PigAnimationController`: uses `PigAnimationScheduler` (`schedule("CoopBoothDisplay", ...)`) so binding retries every `0.2s` until `DisplayPig` and its child custom 3D skin (`SC002`, `SC001`, `SP001`, etc.) finish replicating to the Client, and triggers Showcase Idle animations right away (`idleTimer = 1.2s`).
 
 ---
 
