@@ -12,6 +12,7 @@ happy-pig-farm/
 ├── .gitignore
 ├── docs/
 │   ├── HANDOFF_ASTRAL_THUNDER_PIG_SECRET_2026-12-16.md # SC001 Astral Thunder Pig (Secret) 9 anims (09_Secret_ThunderCast), Stage-Progressive VFX, Solid Cascading Lightning, Adult 10m 2% Passive & Studio v716
+│   ├── HANDOFF_IRON_PIG_MK85_SPECIAL_2026-12-16.md # SP003 Iron Pig MK 85 (Special) Blender 5.3 sculpted MK 85 armor, fixed spiral tail, 10 collections, GN surface nanotech growth, 7-phase 60fps transform, Idle + 7 game clips & Roblox GLB
 │   ├── HANDOFF_NINETAIL_FOX_PIG_SECRET_2026-12-16.md # SC002 Nine-Tail Fox Pig (Secret) 35-bone 10-tail rig, 9 clips (09_Secret_FoxFireCast), Stage-Progressive VFX (Concentric Halo, Organic Orbs, Silky Ribbons, Head-First Galloping Spirit Wolves), Fox-Fire Passive & Synergy
 │   ├── HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md # PigShower 4-part animations, water VFX & care props
 │   ├── HANDOFF_CHIBI_CHARACTERS_2026-12-06.md   # 3-Character Chibi Pack (FarmerBoy, PinkPigGirl, ReindeerGirl)
@@ -65,6 +66,7 @@ happy-pig-farm/
 │   │   ├── AeroMechaPig/                    # Dual-state Aero Mecha Pig scripts, textures, renders & AnimSaves
 │   │   ├── AngelPig/
 │   │   ├── AstralThunderPig/                # SC001 Astral Thunder Pig (Secret) — 23-bone rig, 9 clips (09_Secret_ThunderCast), Stage-Progressive Living Dragon + Solid Cascading Lightning VFX, Studio v716
+│   │   ├── IronPigMK85/                     # SP003 Iron Pig MK 85 (Special) — 17k sculpted MK85 armor, fixed spiral tail, 10 collections, GN surface nanotech growth, 60fps 7-phase transform & Stark HUD VFX
 │   │   ├── NineTailFoxPig/                  # SC002 Nine-Tail Fox Pig (Secret) — 35-bone flowing 10-tail rig, 9 clips (09_Secret_FoxFireCast), Concentric Halo, 3 Organic Fox-Fire Orbs, Silky Ground Ribbons, 2 Galloping Spirit Wolves & Fox-Fire Passive
 │   │   ├── MechaPigWhiteTiger/              # Transforming Robotic Pig <-> White Tiger Blender 5.3 scripts & 1280x720 renders
 │   │   ├── MechaTitanPig/                   # P021/P022 AnimData & PBR textures

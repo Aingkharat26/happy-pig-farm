@@ -1,0 +1,62 @@
+{
+  "asset": "IronPigMK85",
+  "tier": "Special",
+  "fps": 60,
+  "bones": 23,
+  "collections_exported": [
+    "01_Base_Pig",
+    "02_Arc_Reactor",
+    "03_Chest_Armor",
+    "04_Body_Armor",
+    "05_Leg_Armor",
+    "06_Helmet",
+    "07_Nanotech_Blades"
+  ],
+  "clips": [
+    {
+      "name": "IronPig_MK85_Transformation",
+      "frames": 600,
+      "duration_s": 10.0
+    },
+    {
+      "name": "IronPig_MK85_Idle",
+      "frames": 180,
+      "duration_s": 3.0
+    },
+    {
+      "name": "02_Walk",
+      "frames": 60,
+      "duration_s": 1.0
+    },
+    {
+      "name": "03_Run",
+      "frames": 48,
+      "duration_s": 0.8
+    },
+    {
+      "name": "04_Eat",
+      "frames": 120,
+      "duration_s": 2.0
+    },
+    {
+      "name": "05_Sleep",
+      "frames": 180,
+      "duration_s": 3.0
+    },
+    {
+      "name": "06_HappyJump",
+      "frames": 80,
+      "duration_s": 1.33
+    },
+    {
+      "name": "08_Special_RepulsorHover",
+      "frames": 120,
+      "duration_s": 2.0
+    },
+    {
+      "name": "09_Special_ArcOverdrive",
+      "frames": 180,
+      "duration_s": 3.0
+    }
+  ]
+}
