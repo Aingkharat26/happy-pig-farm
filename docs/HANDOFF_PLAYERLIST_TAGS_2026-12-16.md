@@ -12,7 +12,7 @@
    - Extended `leaderstats` with `Level` (`FarmExpLevel`) and `Money` (`Coins`), live-synced on attribute changes.
    - Replicated `PlayerRoleTag` (`"Dev"` for admins, `"Beta Tester"` for Beta Testers, `""` for post-launch players).
 3. **Custom PlayerList UI (`StarterPlayer.StarterPlayerScripts.UI.CustomPlayerList`)**:
-   - Positioned dynamically to the **left** of `HappyPigGameHUD.RightResourceBars` (`Gap = 12px`, `Overlap = false`) so it never covers Coins, CandyCanes, FarmStats, or FarmLevel.
+   - **Desktop / PC**: anchored at the **very top-right corner** (`UDim2.new(1, -12, 0, 12)`), toggled cleanly with **`Tab`** (hides completely with no leftover `People` pill when closed, matching default Roblox behavior).
    - **Mobile / Compact Responsive**: placed at the **top-right corner** (`UDim2.new(1, -12, 0, 8)`), starting collapsed as a compact `People (N)` pill (`92×26`) while shifting `RightResourceBars` cleanly below (`y = 42`) so nothing overlaps.
    - Displays `[ Dev ]` (gold `#FFD24C`), `[ Beta Tester ]` (sky blue `#6EE2FF`), or plain DisplayName (no tag post-launch), plus columns `People | Level | Money` (comma-formatted).
 
