@@ -15,6 +15,13 @@
    - Disabled default `Enum.CoreGuiType.PlayerList` and replaced it with a sleek top-right semi-transparent `CustomPlayerListGui` (`Tab` key and `×` / `People (N)` pill toggle).
    - Displays `[ Dev ]` (gold `#FFD24C`), `[ Beta Tester ]` (sky blue `#6EE2FF`), or plain DisplayName (no tag post-launch), plus columns `People | Level | Money` (comma-formatted).
 
+4. **Admin Panel (`F2`) Player Tag Customizer (`StarterPlayer.StarterPlayerScripts.UI.AdminConsoleUI` & `ServerScriptService.Services.RewardsAndAdminService`)**:
+   - Added a **`TAG`** button in `PLAYER MANAGEMENT` (Players tab) opening a rich `TagModal` customizer (no Admin rights granted to the tagged player).
+   - Supports custom tag text (1–20 chars) + 7 quick presets (`VIP`, `Mod`, `Supporter`, `MVP`, `King`, `Beta Tester`, `Dev`).
+   - Supports **8 Style Templates**: `Normal`, `BoldUpper` (ตัวพิมพ์ใหญ่), `Rainbow` (สีรุ้ง), `RainbowUpper` (สีรุ้ง + พิมพ์ใหญ่), `Gold`, `Fire`, `Neon`, and `Galaxy`.
+   - Supports **10 Color Swatches** + custom **`#RRGGBB` Hex** input with live RichText preview, `APPLY TAG TO PLAYER`, and `CLEAR CUSTOM TAG`.
+   - Saved permanently in `PigDataStore` (`CustomTag`, `CustomTagStyle`, `CustomTagColor`).
+
 ## Verification
-- Playtest verified `PlayerRoleTag=Dev`, `leaderstats(Level=9, Money=462009)`, and live UI row `[ Dev ] DarkReconCH | Level=9 | Money=462,009` with `0` Lua errors.
+- Playtest verified `IsBetaTester=true`, `leaderstats(Level=9, Money=462009)`, `SetPlayerTag` (`RainbowUpper`, `BoldUpper #FF55AA`, and `Clear` fallback to `[ Dev ]`) updating `CustomPlayerListGui` live with `0` Lua errors.
 - Saved to Roblox TeamCreate.
