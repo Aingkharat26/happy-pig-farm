@@ -237,3 +237,15 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 - Hook ทดสอบ: `StudioBagPickTest="CRAFT"` (มีแค่ใน Studio)
 - Studio TeamCreate v820; repo มี MaterialRegistry.lua และ ItemRegistry.lua เป็นไฟล์ใหม่
 - ทดสอบ desktop และจอ 800x360 แล้ว ไม่มี Lua error; รูปอยู่ใน `docs/screenshots/expeditions_2026-12-18/`
+## 15. อัปเดต 2026-12-18 (รอบ 7): ลบวัตถุดิบเก่า M001-M006 `[RemoveLegacyMats 2026-12-18]`
+- วัตถุดิบที่ผู้เล่นมีอยู่แปลงตาม `LegacyMaterialMap`: M001→M101, M004→M103, M002→M102, M005→M104, M003→M110, M006→M112 (แปลงใน PigDataStore.Open; AddMaterial และ ExpeditionService.grant ก็แปลง id เก่าด้วย)
+- สูตรคราฟใหม่:
+  - R_GROW_1 = M101×2 + M103×2
+  - R_GROW_2 = M101×3 + M103×3 + M102×1
+  - R_MED = M101×2 + M102×1
+  - R_GENE_1 = M102×2 + M104×2
+  - R_GENE_2 = M104×2 + M110×1 + M112×1
+  - ลบ R_REROLL_OLD
+- ExpeditionConfig: ลบ `Legacy` ของทุกโซน และตั้ง `LegacyMatChance=0`
+- PigConfig, DailyQuest, Coop, LiveOps เปลี่ยน id ตามตารางเดียวกัน
+- Studio v821; โฟลเดอร์สำรอง `ServerStorage.Backups.RemoveLegacyMats_2026-12-18`

@@ -5288,8 +5288,8 @@ local function openInventory()
     end
 
     if bagCategory == "Materials" then
-        local matOrder = { "M001", "M004", "M002", "M005", "M003", "M006" }
-        -- [ExpeditionsMaterials 2026-12-18] expedition materials M101-M120 were counted in the tab but never listed
+        -- [RemoveLegacyMats 2026-12-18] only the expedition materials M101-M120 (old M001-M006 removed)
+        local matOrder = {}
         for mi = 101, 120 do table.insert(matOrder, "M" .. mi) end
         local shownMats = 0
         for _, matId in ipairs(matOrder) do

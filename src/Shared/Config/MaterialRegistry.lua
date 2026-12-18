@@ -14,48 +14,7 @@ export type MaterialSpec = {
 }
 
 local Materials: {[string]: MaterialSpec} = {
-    M001 = table.freeze({
-        Id = "M001", Name = "Meadow Herb", TH = "สมุนไพรทุ่งหญ้า", Rarity = "Common",
-        Emoji = "", Icon = "rbxassetid://122569596728851", Accent = Color3.fromRGB(78, 196, 102),
-        Desc = "Fresh healing herbs gathered from sunny meadows.",
-        DescTH = "สมุนไพรสดจากทุ่งหญ้า ใช้แปรรูปอาหารและยาในโรงงาน",
-        MaxStack = 9999,
-    }),
-    M002 = table.freeze({
-        Id = "M002", Name = "Moon Mushroom", TH = "เห็ดเรืองแสง", Rarity = "Rare",
-        Emoji = "", Icon = "rbxassetid://78606978732646", Accent = Color3.fromRGB(148, 102, 236),
-        Desc = "Glowing rare mushrooms found deep in mystical woods.",
-        DescTH = "เห็ดเรืองแสงหายากจากป่าเห็ด เหมาะสำหรับทำน้ำยาพิเศษ",
-        MaxStack = 9999,
-    }),
-    M003 = table.freeze({
-        Id = "M003", Name = "Starlight Crystal", TH = "ผลึกแสงดาว", Rarity = "Legendary",
-        Emoji = "", Icon = "rbxassetid://83285909073555", Accent = Color3.fromRGB(246, 178, 42),
-        Desc = "Ancient glowing crystal infused with starlight.",
-        DescTH = "ผลึกแสงดาวระดับตำนานจากถ้ำโบราณ",
-        MaxStack = 9999,
-    }),
-    M004 = table.freeze({
-        Id = "M004", Name = "Golden Wheat", TH = "ข้าวสาลีทอง", Rarity = "Common",
-        Emoji = "", Icon = "rbxassetid://100391609875916", Accent = Color3.fromRGB(234, 182, 58),
-        Desc = "Sun-ripened golden grain harvested in the meadows.",
-        DescTH = "รวงข้าวสาลีสีทองคุณภาพดีจากทุ่งหญ้า",
-        MaxStack = 9999,
-    }),
-    M005 = table.freeze({
-        Id = "M005", Name = "Mystic Spore", TH = "สปอร์ป่าลึก", Rarity = "Rare",
-        Emoji = "", Icon = "rbxassetid://123271059426343", Accent = Color3.fromRGB(64, 194, 214),
-        Desc = "Shimmering spores drifting through mushroom groves.",
-        DescTH = "ละอองสปอร์เรืองแสงจากป่าเห็ด ใช้ปรุงน้ำยาผสมพันธุ์",
-        MaxStack = 9999,
-    }),
-    M006 = table.freeze({
-        Id = "M006", Name = "Starlight Ore", TH = "แร่อุกกาบาต", Rarity = "Legendary",
-        Emoji = "", Icon = "rbxassetid://89069075125894", Accent = Color3.fromRGB(255, 132, 74),
-        Desc = "Dense celestial ore mined from crystal caverns.",
-        DescTH = "แร่หายากจากถ้ำผลึกโบราณ ใช้ปรุงน้ำยารีสเตตัส",
-        MaxStack = 9999,
-    }),
+    -- [RemoveLegacyMats 2026-12-18] old materials M001-M006 removed (saved data is converted by LegacyMaterialMap)
     -- [Expeditions 2026-12-17] วัตถุดิบจากการสำรวจ 10 โซน (ใช้คราฟที่โต๊ะคราฟ/โรงงานแปรรูป) ไอคอนเจนใหม่ทั้งหมด
     -- [ExpeditionsMaterials 2026-12-18] M101-M116 icons = owner pictures (assets/ui/expeditions_2026-12-17/owner_materials); M117-M120 still the old icons
     M101 = table.freeze({

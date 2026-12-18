@@ -12,6 +12,7 @@ local EconomyConfig=require(Shared.Config.PigEconomyConfig)
 local LaunchResetConfig=require(Shared.Config.LaunchResetConfig)
 local EconomyItems=require(Shared.Config.ItemRegistry)
 local MaterialRegistry=require(Shared.Config.MaterialRegistry)
+local LegacyMaterialMap = require(game:GetService("ReplicatedStorage").Shared.Config.LegacyMaterialMap) -- [RemoveLegacyMats 2026-12-18]
 local Growth = require(script.Parent.Parent.Pigs.PigGrowthService)
 local PigStats = require(Shared.Modules.PigStats)
 local GrowthConfig = require(Shared.Config.PigGrowthConfig)
@@ -323,14 +324,23 @@ function Store.Open(player: Player): boolean
     economy.Items=validItems
     local validMaterials={}
     if type(economy.Materials)=="table" then
+        -- [RemoveLegacyMats 2026-12-18] old M001-M006 are converted 1:1 (LegacyMaterialMap) and the old keys dropped
+        local legacyMoved=0
         for matId,qty in economy.Materials do
-            local spec=if type(matId)=="string" then MaterialRegistry[matId] else nil
+            local mapped=if type(matId)=="string" then LegacyMaterialMap[matId] else nil
+            local target=mapped or matId
+            local spec=if type(target)=="string" then MaterialRegistry[target] else nil
             if spec and type(qty)=="number" and qty==qty and qty%1==0 and qty>0 then
-                validMaterials[matId]=math.min(qty,spec.MaxStack or EconomyConfig.MaxStack)
+                validMaterials[target]=math.min((validMaterials[target] or 0)+qty,spec.MaxStack or EconomyConfig.MaxStack)
+                if mapped then legacyMoved+=qty end
             end
+        end
+        if legacyMoved>0 then
+            print(("[PigDataStore] RemoveLegacyMats: user %d converted %d old materials"):format(userId,legacyMoved))
         end
     end
     economy.Materials=validMaterials
+    economy.LegacyMatsMigrated=1
     economy.FarmLevel=if type(economy.FarmLevel)=="number" and economy.FarmLevel>=1 and economy.FarmLevel%1==0 then economy.FarmLevel else 1
     economy.FactoryLevel=if type(economy.FactoryLevel)=="number" and economy.FactoryLevel>=1 and economy.FactoryLevel%1==0 then economy.FactoryLevel else 1
     economy.LooseFeed=0

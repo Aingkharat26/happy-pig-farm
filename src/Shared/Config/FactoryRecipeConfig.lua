@@ -1,4 +1,5 @@
 --!strict
+-- [RemoveLegacyMats 2026-12-18] old materials M001-M006 removed; ids remapped (M001>M101 M004>M103 M002>M102 M005>M104 M003>M110 M006>M112)
 export type Ingredient = {
     MaterialId: string,
     Qty: number,
@@ -25,8 +26,8 @@ local Recipes: { RecipeSpec } = {
         Name = "Growth Potion Lv.1",
         NameTH = "อาหารเร่งโต (โพชั่น Lv.1)",
         Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M001", Qty = 2 }),
-            table.freeze({ MaterialId = "M004", Qty = 2 }),
+            table.freeze({ MaterialId = "M101", Qty = 2 }),
+            table.freeze({ MaterialId = "M103", Qty = 2 }),
         }),
     }),
     table.freeze({
@@ -38,9 +39,9 @@ local Recipes: { RecipeSpec } = {
         Name = "Growth Potion Lv.2",
         NameTH = "อาหารเร่งโตเข้มข้น (Lv.2)",
         Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M001", Qty = 3 }),
-            table.freeze({ MaterialId = "M004", Qty = 3 }),
-            table.freeze({ MaterialId = "M002", Qty = 1 }),
+            table.freeze({ MaterialId = "M101", Qty = 3 }),
+            table.freeze({ MaterialId = "M103", Qty = 3 }),
+            table.freeze({ MaterialId = "M102", Qty = 1 }),
         }),
     }),
     table.freeze({
@@ -52,8 +53,8 @@ local Recipes: { RecipeSpec } = {
         Name = "Medicine & Antidote",
         NameTH = "ยารักษา / ยาแก้พิษ",
         Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M001", Qty = 2 }),
-            table.freeze({ MaterialId = "M002", Qty = 1 }),
+            table.freeze({ MaterialId = "M101", Qty = 2 }),
+            table.freeze({ MaterialId = "M102", Qty = 1 }),
         }),
     }),
     table.freeze({
@@ -65,8 +66,8 @@ local Recipes: { RecipeSpec } = {
         Name = "Mutation Gene Lv.1",
         NameTH = "น้ำยาผสมพันธุ์ (ยีน Lv.1)",
         Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M002", Qty = 2 }),
-            table.freeze({ MaterialId = "M005", Qty = 2 }),
+            table.freeze({ MaterialId = "M102", Qty = 2 }),
+            table.freeze({ MaterialId = "M104", Qty = 2 }),
         }),
     }),
     table.freeze({
@@ -78,9 +79,9 @@ local Recipes: { RecipeSpec } = {
         Name = "Mutation Gene Lv.2",
         NameTH = "น้ำยาผสมพันธุ์เข้มข้น (ยีน Lv.2)",
         Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M005", Qty = 2 }),
-            table.freeze({ MaterialId = "M003", Qty = 1 }),
-            table.freeze({ MaterialId = "M006", Qty = 1 }),
+            table.freeze({ MaterialId = "M104", Qty = 2 }),
+            table.freeze({ MaterialId = "M110", Qty = 1 }),
+            table.freeze({ MaterialId = "M112", Qty = 1 }),
         }),
     }),
     -- [Expeditions 2026-12-17] สูตรจากวัตถุดิบสำรวจ (ผู้เล่นหาของมาทำรีสเตตัสเอง) — ดูตารางใน docs/HANDOFF_EXPEDITIONS_V2_2026-12-17.md
@@ -97,20 +98,6 @@ local Recipes: { RecipeSpec } = {
             table.freeze({ MaterialId = "M103", Qty = 4 }),
             table.freeze({ MaterialId = "M105", Qty = 3 }),
             table.freeze({ MaterialId = "M102", Qty = 1 }),
-        }),
-    }),
-    table.freeze({
-        Id = "R_REROLL_OLD",
-        Category = "Reroll",
-        OutputItemId = "I013",
-        OutputQty = 1,
-        CoinCost = 120,
-        Name = "Stat Reroll Potion (old recipe)",
-        NameTH = "น้ำยารีสเตตัส (สูตรวัตถุดิบเก่า)",
-        Ingredients = table.freeze({
-            table.freeze({ MaterialId = "M002", Qty = 2 }),
-            table.freeze({ MaterialId = "M005", Qty = 2 }),
-            table.freeze({ MaterialId = "M003", Qty = 1 }),
         }),
     }),
     table.freeze({

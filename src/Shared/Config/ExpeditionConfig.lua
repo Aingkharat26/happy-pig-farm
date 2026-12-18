@@ -91,7 +91,7 @@ Config.Drops = {
 	GoldItemChance = 0.45,
 	RelicChance = { Gold = 0.08, Rainbow = 0.20 },
 	RelicLukBonus = 0.001,
-	LegacyMatChance = 0.60, -- old M00x materials still drop in early zones so the old recipes stay alive
+	LegacyMatChance = 0, -- [RemoveLegacyMats 2026-12-18] old M00x materials removed: no legacy drops
 }
 
 -- ---------------------------------------------------------------- zones
@@ -99,27 +99,27 @@ Config.Drops = {
 local function Z(t) return t end
 Config.Zones = {
 	Z({ Id = "mushroom_woods", Order = 1, NameTH = "ป่าเห็ดและทุ่งหญ้า", Name = "Mushroom Woods", Minutes = 15, RecommendedPower = 120, RestMinutes = 10,
-		Tags = { "Farm", "Nature" }, Common = "M101", Rare = "M102", Legacy = { "M001", "M004" }, Items = { "I004" }, BaseCoins = 60,
+		Tags = { "Farm", "Nature" }, Common = "M101", Rare = "M102", Items = { "I004" }, BaseCoins = 60,
 		Accent = Color3.fromRGB(96, 186, 92), Scene = "rbxassetid://105537234495343", Thumb = "rbxassetid://138980794476385", Relic = "rbxassetid://134652279668756",
 		DescTH = "ทุ่งหญ้าปลอดภัยสำหรับมือใหม่ เก็บเห็ดหมวกเรืองแสงไปทำน้ำยารีสเตตัส", Desc = "A safe meadow for new teams. Glow caps here brew Re-stat Potions." }),
 	Z({ Id = "treasure_island", Order = 2, NameTH = "เกาะมหาสมบัติ", Name = "Treasure Island", Minutes = 30, RecommendedPower = 220, RestMinutes = 15,
-		Tags = { "Pirate", "Adventurer" }, Common = "M103", Rare = "M104", Legacy = { "M002", "M005" }, Items = { "I004", "I007" }, BaseCoins = 170,
+		Tags = { "Pirate", "Adventurer" }, Common = "M103", Rare = "M104", Items = { "I004", "I007" }, BaseCoins = 170,
 		Accent = Color3.fromRGB(52, 176, 214), Scene = "rbxassetid://135779535969079", Thumb = "rbxassetid://97170916002516", Relic = "rbxassetid://91131765912347",
 		DescTH = "เกาะโจรสลัดกลางทะเล ขุดเหรียญโจรสลัดและเศษแผนที่สมบัติ", Desc = "Pirate isles full of doubloons and treasure-map scraps." }),
 	Z({ Id = "sakura_valley", Order = 3, NameTH = "หุบเขาภูตซากุระ", Name = "Sakura Spirit Valley", Minutes = 45, RecommendedPower = 360, RestMinutes = 20,
-		Tags = { "Sakura", "Spirit" }, Common = "M105", Rare = "M106", Legacy = { "M002", "M005" }, Items = { "I007" }, BaseCoins = 310,
+		Tags = { "Sakura", "Spirit" }, Common = "M105", Rare = "M106", Items = { "I007" }, BaseCoins = 310,
 		Accent = Color3.fromRGB(240, 140, 190), Scene = "rbxassetid://135971842926538", Thumb = "rbxassetid://84694709523779", Relic = "rbxassetid://114429720195170",
 		DescTH = "หุบเขากลีบซากุระและโคมภูต หมูสายซากุระ/ภูตได้โบนัส", Desc = "Petal valley of spirit lanterns. Sakura and spirit pigs shine here." }),
 	Z({ Id = "abyssal_trench", Order = 4, NameTH = "ร่องสมุทรลึก", Name = "Abyssal Trench", Minutes = 60, RecommendedPower = 520, RestMinutes = 25,
-		Tags = { "Ocean", "Diver" }, Common = "M107", Rare = "M108", Legacy = { "M005" }, Items = { "I033", "I007" }, BaseCoins = 480,
+		Tags = { "Ocean", "Diver" }, Common = "M107", Rare = "M108", Items = { "I033", "I007" }, BaseCoins = 480,
 		Accent = Color3.fromRGB(40, 110, 200), Scene = "rbxassetid://81315310113806", Thumb = "rbxassetid://133965462722156", Relic = "rbxassetid://130139274182130",
 		DescTH = "ดำดิ่งใต้ทะเลลึก เก็บไข่มุกและปะการังห้วงลึก (วัตถุดิบยาฟื้นพลัง)", Desc = "Dive deep for pearls and abyss coral (Vitality Tonic ingredients)." }),
 	Z({ Id = "crystal_cavern", Order = 5, NameTH = "ถ้ำผลึกน้ำแข็ง", Name = "Crystal Ice Cavern", Minutes = 90, RecommendedPower = 720, RestMinutes = 35,
-		Tags = { "Ice", "Crystal" }, Common = "M109", Rare = "M110", Legacy = { "M003", "M006" }, Items = { "I026", "I033" }, BaseCoins = 670,
+		Tags = { "Ice", "Crystal" }, Common = "M109", Rare = "M110", Items = { "I026", "I033" }, BaseCoins = 670,
 		Accent = Color3.fromRGB(120, 190, 250), Scene = "rbxassetid://70878310044529", Thumb = "rbxassetid://139824305991941", Relic = "rbxassetid://125080036950614",
 		DescTH = "ถ้ำน้ำแข็งใต้แสงออโรร่า ผลึกที่นี่ใช้ทำน้ำยารีสเตตัสเจาะจง", Desc = "Aurora-lit ice caves. Their crystals brew the Focus Re-stat Potion." }),
 	Z({ Id = "volcano_forge", Order = 6, NameTH = "โรงตีเหล็กภูเขาไฟ", Name = "Volcano Forge", Minutes = 120, RecommendedPower = 950, RestMinutes = 45,
-		Tags = { "Fire", "Dragon" }, Common = "M111", Rare = "M112", Legacy = { "M006" }, Items = { "I008", "I026" }, BaseCoins = 880,
+		Tags = { "Fire", "Dragon" }, Common = "M111", Rare = "M112", Items = { "I008", "I026" }, BaseCoins = 880,
 		Accent = Color3.fromRGB(236, 96, 48), Scene = "rbxassetid://77387215460997", Thumb = "rbxassetid://119835475520301", Relic = "rbxassetid://100522784150143",
 		DescTH = "ภูเขาไฟร้อนระอุ แร่ลาวาและเกล็ดมังกร หมูสายไฟ/มังกรได้โบนัส", Desc = "A blazing forge of lava ore and dragon scales." }),
 	-- [ExpeditionsArt 2026-12-18] zone 7 is now the Golden Pyramid Desert (Id kept "candy_cloud" so saved runs/unlocks stay valid)

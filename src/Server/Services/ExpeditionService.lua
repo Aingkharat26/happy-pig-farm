@@ -22,6 +22,7 @@ local Config = require(Shared.Config.ExpeditionConfig)
 local Calc = require(Shared.Modules.ExpeditionCalculator)
 local LiveOpsConfig = require(Shared.Config.LiveOpsConfig)
 local MaterialRegistry = require(Shared.Config.MaterialRegistry)
+local LegacyMaterialMap = require(game:GetService("ReplicatedStorage").Shared.Config.LegacyMaterialMap) -- [RemoveLegacyMats 2026-12-18]
 local ItemRegistry = require(Shared.Config.ItemRegistry)
 local BreedRegistry = require(Shared.Config.PigBreedRegistry)
 local PigConfig = require(Shared.Config.PigConfig)
@@ -411,7 +412,7 @@ local function computeRewards(player: Player, run: any)
 	if tier.Id == "Wood" then common = 1 end
 	addTo(mats, zone.Common, math.max(1, common))
 	-- legacy materials keep the old recipes useful
-	if tier.Id ~= "Wood" and #zone.Legacy > 0 and rng:NextNumber() < D.LegacyMatChance then -- Wood = consolation: 1 common only
+	if tier.Id ~= "Wood" and zone.Legacy and #zone.Legacy > 0 and rng:NextNumber() < D.LegacyMatChance then -- Wood = consolation: 1 common only
 		addTo(mats, zone.Legacy[rng:NextInteger(1, #zone.Legacy)], rng:NextInteger(1, 2))
 	end
 	-- rares (Gold+)
@@ -523,6 +524,7 @@ local function grant(player: Player, rewards: any): any
 	EconomyService.AddCoins(player, rewards.Coins or 0)
 	table.insert(list, { Kind = "Coins", Id = "Coins", Qty = rewards.Coins or 0 })
 	for mid, qty in pairs(rewards.Materials or {}) do
+		mid = LegacyMaterialMap[mid] or mid -- [RemoveLegacyMats 2026-12-18] runs rolled before the change
 		local spec = MaterialRegistry[mid]
 		if spec and InventoryService.AddMaterial(player, mid, qty) then
 			table.insert(list, { Kind = "Material", Id = mid, Qty = qty, Name = spec.Name, TH = spec.TH, Icon = spec.Icon, Rarity = spec.Rarity })

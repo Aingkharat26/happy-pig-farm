@@ -2,6 +2,61 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-18 (รอบ 7): ลบวัตถุดิบเก่า M001-M006 ออกจากเกมทั้งหมด (Studio TeamCreate v821 + Repo, ยังไม่ publish) `[RemoveLegacyMats 2026-12-18]`
+
+เจ้าของขอให้ลบวัตถุดิบเก่าออกทั้งหมด ให้เหลือแต่วัตถุดิบสำรวจใหม่ M101-M120
+
+### ของเก่าที่ผู้เล่นมีอยู่: แปลง 1:1 (ไม่ได้ลบทิ้ง)
+| เก่า | ใหม่ |
+|---|---|
+| M001 สมุนไพรทุ่งหญ้า (Common) | M101 เห็ดหมวกเรืองแสง (Common โซน 1) |
+| M004 ข้าวสาลีทอง (Common) | M103 เหรียญโจรสลัด (Common โซน 2) |
+| M002 เห็ดเรืองแสง (Rare) | M102 โคลเวอร์ภูติ (Rare โซน 1) |
+| M005 สปอร์ป่าลึก (Rare) | M104 เศษแผนที่สมบัติ (Rare โซน 2) |
+| M003 ผลึกแสงดาว (Legendary) | M110 ผลึกออโรร่า (Rare โซน 5) |
+| M006 แร่อุกกาบาต (Legendary) | M112 เกล็ดมังกร (Rare โซน 6) |
+
+- ตารางนี้อยู่ในโมดูลใหม่ `ReplicatedStorage.Shared.Config.LegacyMaterialMap`
+- `PigDataStore.Open` แปลงตอนโหลดโปรไฟล์ ลบคีย์เก่าทิ้ง และตั้ง `Economy.LegacyMatsMigrated=1` พร้อม log `[PigDataStore] RemoveLegacyMats: user X converted N old materials`
+- `InventoryService.AddMaterial` และ `ExpeditionService.grant` แปลง id เก่าเป็นใหม่ด้วย จดหมายเก่าหรือรอบสำรวจที่สุ่มของไว้ก่อนแก้จึงยังได้ของใหม่
+
+### สูตรคราฟที่เปลี่ยน (ราคาเหรียญเท่าเดิม)
+- R_GROW_1 โพชั่นเร่งโต 1: M101×2 + M103×2 + 20
+- R_GROW_2 โพชั่นเร่งโต 2: M101×3 + M103×3 + M102×1 + 50
+- R_MED ยารักษา/ยาแก้พิษ: M101×2 + M102×1 + 15
+- R_GENE_1 ขวดยีน 1: M102×2 + M104×2 + 80
+- R_GENE_2 ขวดยีน 2: M104×2 + M110×1 + M112×1 + 160
+- ลบ R_REROLL_OLD (น้ำยารีสเตตัสสูตรวัตถุดิบเก่า) เพราะยังทำได้จาก R_REROLL
+- สูตรของระบบสำรวจ (R_REROLL, R_VIT_TONIC, R_SPEED_TICKET, R_FOCUS, R_PRIME, R_CAP) ไม่ได้แตะ
+
+### แหล่งได้ของที่เปลี่ยน (เปลี่ยน id ตามตารางข้างบน)
+- PigConfig ค่าล็อกสเตตัสตอนรีโรล, DailyQuestConfig ของรางวัลเควส, CoopConfig ของดรอปและรางวัลบอส, LiveOpsConfig ของดรอปอีเวนต์
+- ExpeditionConfig: ลบรายการ `Legacy` ของทุกโซน และตั้ง `LegacyMatChance=0` (หีบไม่ดรอปของเก่าแล้ว)
+- MaterialRegistry: ลบ M001-M006 ออก
+- กระเป๋า (GameHUD): แท็บวัตถุดิบแสดงแค่ M101-M120
+
+### สิ่งที่สำรองไว้
+`ServerStorage.Backups.RemoveLegacyMats_2026-12-18` เก็บ 11 สคริปต์ก่อนแก้:
+MaterialRegistry, FactoryRecipeConfig, PigConfig, DailyQuestConfig, CoopConfig, LiveOpsConfig, ExpeditionConfig, ExpeditionService, PigDataStore, InventoryService, GameHUD
+
+### Repo
+- ไฟล์เหล่านี้ hash ตรงกับ Studio ทั้งไฟล์: `src/Shared/Config/` MaterialRegistry, FactoryRecipeConfig, ExpeditionConfig, LegacyMaterialMap (ไฟล์ใหม่); `src/Server/Services/ExpeditionService.lua`; `src/Server/Data/PigDataStore.lua`
+- GameHUD ได้แค่ matOrder
+- PigConfig / DailyQuestConfig / CoopConfig / LiveOpsConfig / InventoryService **ไม่มีใน repo** อยู่แล้ว จึงเปลี่ยนแค่ใน Studio (การเปลี่ยนเขียนไว้ข้างบน)
+
+### สิ่งที่ทดสอบแล้ว (Play)
+- ใส่ของเก่า 17 ชิ้นแล้ว Close→Open: แปลงครบทุกตัว ไม่เหลือคีย์เก่า และตั้ง flag แล้ว (ข้อมูลเทสต์เดิมก็มีของเก่า 48 ชิ้น ซึ่งแปลงแล้วเช่นกัน)
+- `AddMaterial("M006")` เข้า M112
+- ทุกสูตรใช้ id ที่มีจริง และ config ทั้งหมดไม่มี id วัตถุดิบที่ไม่มีอยู่
+- คราฟ R_GROW_1 / R_MED / R_GENE_1 ได้ ส่วน R_REROLL_OLD ขึ้น Invalid
+- เปิดหีบสำรวจ 48 หีบ (โซน 1-6 ระดับ Bronze-Rainbow) ไม่มีของเก่าดรอปเลย
+- กระเป๋าและโต๊ะคราฟไม่มีของเก่า ทั้งบน desktop และจอ 800x360
+- Console ไม่มี error
+- รูป: `docs/screenshots/expeditions_2026-12-18/legacy_removed_*.jpg`
+
+### สิ่งที่ยังค้าง
+- M117-M120 ยังเป็นไอคอนเดิม (รอเจ้าของแนบไฟล์)
+- ถ้าจะคืนค่า ให้เอาสคริปต์จากโฟลเดอร์สำรองไปทับ แต่ข้อมูลผู้เล่นที่แปลงไปแล้วจะไม่ย้อนกลับ
 ## 2026-12-18 (รอบ 6): ไอคอนวัตถุดิบสำรวจ M101-M116 + ไอเทมสำรวจ I033-I037 เป็นรูปของเจ้าของ (Studio TeamCreate v820 + Repo, ยังไม่ publish) `[ExpeditionsMaterials 2026-12-18]` `[ExpeditionsItems 2026-12-18]`
 
 ### สิ่งที่เปลี่ยน
