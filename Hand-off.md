@@ -2,6 +2,34 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: ปรับสมดุลราคายาในร้านลิลี่ (Studio TeamCreate v861 + Repo, ยังไม่ publish) `[PotionPrices 2026-12-19]`
+
+รายละเอียดเต็ม: `docs/HANDOFF_POTION_PRICES_2026-12-19.md`
+
+### สิ่งที่เปลี่ยน
+- `ItemRegistry` (Studio + `src/Shared/Config/ItemRegistry.lua`): I007 โพชั่นเร่งโต Lv.2 **220 -> 450**, I008 โพชั่นเร่งโต Lv.3 **380 -> 1500** (แก้แค่ Price ไม่แตะกลไก); ตัวอื่นคงเดิม (I002 50, I004 100, I010-I012 300/600/1200, I026-I028 120/220/320, I029-I031 150/280/420)
+- เหตุผล: ราคาเทียบมูลค่าเวลาโตที่ประหยัดได้ (Lv.1 20/นาที, Lv.2 22.5/นาที, Lv.3 25/นาที) เดิม Lv.2/Lv.3 ถูกเกิน (11 และ 6.3/นาที)
+- ค่าที่อ่านได้: PigBreedingConfig `Fee=200, Duration=1800, Cooldown=3600, OffspringCount=1`; GrowthPotion ลดเวลาแบบ `GrowthBoostSeconds` คงที่ (Frac เป็นแค่ fallback) ไม่จำกัดขวดต่อหมู; PigMarketUI อ่านราคาจาก ItemRegistry ไม่ได้เขียนตาย
+
+### ตำแหน่งในเกม
+ร้านลิลี่ (CommunityPlaza.VillageNPCs.Lily) -> ร้านอาหารและยา -> แท็บ "ยา & ยีน"
+
+### Asset ID
+ไม่มีไอคอนใหม่ (ไม่ได้แก้ UI)
+
+### สิ่งที่สำรองไว้
+- `ServerStorage.Backups.PotionPrices_2026-12-19.ItemRegistry`
+
+### สิ่งที่ทดสอบแล้ว
+- Play Mode: การ์ดแสดง I007 450 / I008 1,500; กดซื้อ x1 หักเหรียญ 450 และ 1,500 ตรง; Console Client+Server ไม่มี Error; ภาพใน `docs/screenshots/potion_prices_2026-12-19/`
+
+### สิ่งที่ยังค้าง
+- ลูป Legendary (P022 10,000 + I008 3 ขวด -> โรงงาน ~49,875) ยังกำไร ~35k เพราะยาลดเวลาแบบวินาทีคงที่ แก้ได้ด้วยกลไก (จำกัด 2 ขวด/ตัว หรือลดเป็น % ของเวลาโต) รอเจ้าของตัดสินใจ
+- ยังไม่ publish
+
+### วิธีทำต่อ / ย้อนกลับ
+- ย้อนกลับ: ตั้ง I007 `Price=220`, I008 `Price=380` หรือคัดลอกจาก backup ข้างบน แล้ว revert commit
+
 ## 2026-12-18 (รอบ 12): สำรองข้อมูลผู้เล่นทั้งหมด + Tag "Beta Test" (Studio TeamCreate v833, ยังไม่ publish)
 
 รายละเอียดเต็ม: `docs/HANDOFF_BETA_TAG_PLAYER_BACKUP_2026-12-18.md`
