@@ -1023,7 +1023,105 @@ local function resetMechaTigerV2(mt: any)
 end
 
 -- SP003 uses the shared embedded Blender tracks. Keep its effects client-side.
-local function bindFrostAura(visual: Model)
+-- SP003 crystal highlights. Offsets are in unscaled bone space (studs).
+local frostLighting = game:GetService("Lighting")
+local function bindFrostLights(visual: Model, bones: {[string]: Bone})
+    local mesh = visual:FindFirstChild("FrostQueenPig", true)
+    if not (mesh and mesh:IsA("MeshPart")) then return nil end
+    local rig: any = {mesh=mesh, nodes={}, visible=false}
+    local function pin(name: string, bone: string, offset: Vector3, tint: Color3, radius: number, power: number, phase: number)
+        local source = bones[bone]
+        if not source then return end
+        local id = "FrostPin_" .. name
+        local anchor = mesh:FindFirstChild(id) :: Attachment?
+        if not anchor then
+            anchor = Instance.new("Attachment")
+            anchor.Name = id
+            anchor.Parent = mesh
+        end
+        local node: any = {anchor=anchor, bone=source, offset=offset, radius=radius, power=power, phase=phase}
+        if power > 0 then
+            local light = anchor:FindFirstChildOfClass("PointLight") or Instance.new("PointLight")
+            light.Name = "IceLight"
+            light.Color = tint
+            light.Shadows = false
+            light.Enabled = false
+            light.Parent = anchor
+            node.light = light
+        else
+            local flare = anchor:FindFirstChildOfClass("ParticleEmitter") or Instance.new("ParticleEmitter")
+            flare.Name = "IceGlint"
+            flare.Texture = "rbxasset://textures/glow.png"
+            flare.Color = ColorSequence.new(tint)
+            flare.LightEmission = 1
+            flare.LightInfluence = 0
+            flare.LockedToPart = true
+            flare.Speed = NumberRange.new(0)
+            flare.Lifetime = NumberRange.new(.54)
+            flare.Rate = 5
+            flare.Rotation = NumberRange.new(-18,18)
+            flare.RotSpeed = NumberRange.new(-28,28)
+            flare.ZOffset = .07
+            flare.Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0,1), NumberSequenceKeypoint.new(.45,.16), NumberSequenceKeypoint.new(1,1)
+            })
+            flare.Enabled = false
+            flare.Parent = anchor
+            node.flare = flare
+        end
+        table.insert(rig.nodes, node)
+    end
+    local ice = Color3.fromRGB(148,227,255)
+    pin("Pearl", "Head", Vector3.new(0,-1.83,1.32), Color3.fromRGB(219,242,255), 3.18, .68, 0)
+    pin("Rim", "Lift", Vector3.new(0,1.42,1.92), Color3.fromRGB(125,193,255), 3.6, 1.09, 1.6)
+    pin("Tiara", "Head", Vector3.new(0,-.79,1.765), Color3.fromRGB(208,249,255), 1.05, 0, 0)
+    pin("Left", "Wing_L", Vector3.new(1.17,.71,1.45), ice, .88, 0, 1.3)
+    pin("Right", "Wing_R", Vector3.new(-1.17,.71,1.45), ice, .88, 0, 1.3)
+    pin("Tail", "Tail", Vector3.new(.972,1.092,.132), Color3.fromRGB(174,245,255), .85, 0, 2.6)
+    return rig
+end
+
+local function stepFrostLights(skin: any, enabled: boolean, lift: number, clipTime: number)
+    local fx = skin.frost
+    local rig = fx.lights
+    if not rig then return end
+    local camera = Workspace.CurrentCamera
+    local distance = if camera then (camera.CFrame.Position - rig.mesh.Position).Magnitude else 0
+    local near = math.clamp((65 - distance)/20, 0, 1)
+    local visible = enabled and near > 0
+    if not visible and not rig.visible then return end
+    local hour = frostLighting.ClockTime
+    local daylight = math.clamp((6 - math.abs(hour-12)) / 1.7, 0, 1)
+    local scale = skin.visual:GetScale()
+    local hop = if skin.currentName=="06_HappyJump" then math.max(0, 1 - math.abs(clipTime-1.62)/.72) else 0
+    local energy = .52*lift*lift + .33*hop*hop
+    for _, node in rig.nodes do
+        if visible then
+            local point = node.bone.TransformedWorldCFrame:PointToWorldSpace(node.offset * scale)
+            node.anchor.Position = rig.mesh.CFrame:PointToObjectSpace(point)
+            local pulse = math.sin(fx.time*2.6 + node.phase)
+            if node.light then
+                if scale~=rig.scale then node.light.Range=node.radius*scale end
+                node.light.Brightness = node.power*(1 + .085*pulse + energy)*near*(1 - .74*daylight)
+            else
+                if scale~=rig.scale then node.flare.Size=NumberSequence.new(node.radius*scale) end
+                node.flare.Brightness = (.72 + .22*pulse + .68*energy)*near
+            end
+        end
+        if visible~=rig.visible then
+            if node.light then
+                node.light.Enabled=visible
+            else
+                node.flare.Enabled=visible
+                if not visible then node.flare:Clear() end
+            end
+        end
+    end
+    rig.visible=visible
+    if visible then rig.scale=scale end
+end
+
+local function bindFrostAura(visual: Model, bones: {[string]: Bone})
     if not visual:GetAttribute("FrostAura") then return nil end
     local state: any = {time=0, particles={}, beams={}, fired=false}
     for _, obj in visual:GetDescendants() do
@@ -1036,6 +1134,7 @@ local function bindFrostAura(visual: Model)
             table.insert(state.particles,obj)
         end
     end
+    state.lights = bindFrostLights(visual, bones)
     return state
 end
 
@@ -1053,6 +1152,7 @@ local function stepFrostAura(skin: any, dt: number, reset: boolean?)
         if fx.runes then fx.runes.ImageTransparency=if on then .12 else 1 end
     end
     if not on then
+        stepFrostLights(skin, false, 0, 0)
         fx.fired=false
         if fx.spin then fx.spin.Transform=CFrame.identity end
         return
@@ -1060,6 +1160,7 @@ local function stepFrostAura(skin: any, dt: number, reset: boolean?)
     fx.time+=dt
     local t=if skin.currentTrack then skin.currentTrack.TimePosition else 0
     local lift=if skin.currentName=="01_Idle" then math.max(0,1-math.abs(t-3.1)/1.14) else 0
+    stepFrostLights(skin, true, lift, t)
     if fx.spin then fx.spin.Transform=CFrame.Angles(0,fx.time*.33+.16*lift,0) end
     if fx.light then fx.light.Brightness=.69+.13*math.sin(fx.time*3)+lift*.72 end
     if fx.runes then fx.runes.ImageTransparency=.17+.05*math.sin(fx.time*3)-lift*.1 end
@@ -1128,7 +1229,7 @@ local function bindKeyframeRig(model: Model, visual: Model)
         phase = 0,
         amount = 0,
         faceTime = 0,
-        frost = bindFrostAura(visual),
+        frost = bindFrostAura(visual, bones),
         sleigh = if tracks["Transform_ToSleigh"] and tracks["Sleigh_Fly"] then bindSleigh(visual, bones, animSaves) else nil,
         mechaTiger = if tracks["Transform_Pig_To_Tiger"] and tracks["Transform_Tiger_To_Pig"] then (if visual:GetAttribute("MechaTigerVersion") == 2 then bindMechaTigerV2(visual, bones) else bindMechaTiger(visual, bones)) else nil,
     }
