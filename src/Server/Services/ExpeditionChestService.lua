@@ -5,6 +5,7 @@
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config.ExpeditionConfig)
@@ -61,7 +62,7 @@ local function chestCFrame(player: Player, index: number): CFrame?
 	local right = dir:Cross(Vector3.yAxis)
 	local offset = (index - 1)
 	local side = if offset % 2 == 0 then 1 else -1
-	local lateral = 5 + math.floor(offset / 2) * 4.5
+	local lateral = 5.5 + math.floor(offset / 2) * 6.5 -- [ExpeditionsChests 2026-12-18] 3D chests are ~4-5 studs wide
 	local pos = spawnPos + dir * 6 + right * lateral * side
 	-- ground snap
 	local params = RaycastParams.new()
@@ -90,46 +91,33 @@ local function build(player: Player, run: any, index: number): Model?
 	m:SetAttribute("RunId", run.Id)
 	m:SetAttribute("Tier", tier.Id)
 
-	local s = 1.25 + (tierIdx - 1) * 0.12 -- higher tier = slightly bigger chest
-	local origin = base * CFrame.new(0, 1.0 * s, 0)
-	local body = part(m, "Body", Vector3.new(3.4, 2.0, 2.4) * s, origin, WOOD, Enum.Material.Wood)
+	-- [ExpeditionsChests 2026-12-18] 3D chest per tier, cloned from ServerStorage.ExpeditionChestModels
+	-- (built by tools/build_expedition_chests.luau after the owner's 5 chest pictures; FX part carries tier glow/aura)
+	local s = 1.2 + tierIdx * 0.06 -- Wood 1.26 .. Rainbow 1.5
+	local templates = ServerStorage:FindFirstChild("ExpeditionChestModels")
+	local tpl = templates and (templates:FindFirstChild(tier.Id) or templates:FindFirstChild("Bronze"))
+	if not tpl then
+		warn("[ExpeditionChest] missing ServerStorage.ExpeditionChestModels." .. tier.Id)
+		return nil
+	end
+	local chest = (tpl :: Model):Clone()
+	chest.Name = "Chest"
+	chest:ScaleTo(s)
+	chest:PivotTo(base)
+	chest.Parent = m
+	local body = chest:FindFirstChild("Body") :: BasePart
 	m.PrimaryPart = body
-	part(m, "Bottom", Vector3.new(3.6, 0.3, 2.6) * s, origin * CFrame.new(0, -1.0 * s, 0), WOOD_DARK, Enum.Material.Wood)
-	local metal = if tier.Id == "Rainbow" then Enum.Material.Neon else Enum.Material.Metal
-	part(m, "BandL", Vector3.new(0.35, 2.05, 2.5) * s, origin * CFrame.new(-1.1 * s, 0, 0), tier.Color, metal)
-	part(m, "BandR", Vector3.new(0.35, 2.05, 2.5) * s, origin * CFrame.new(1.1 * s, 0, 0), tier.Color, metal)
-	part(m, "Rim", Vector3.new(3.5, 0.28, 2.5) * s, origin * CFrame.new(0, 0.95 * s, 0), tier.Color, metal)
-	-- lid: half cylinder look (cylinder part, hinge at the back top edge)
-	-- cylinder axis = X, centred on the rim line: the upper half shows as a rounded lid
-	part(m, "Lid", Vector3.new(3.4 * s, 2.3 * s, 2.3 * s), origin * CFrame.new(0, 1.0 * s, 0), WOOD, Enum.Material.Wood, Enum.PartType.Cylinder)
-	local lidBand = part(m, "LidBand", Vector3.new(0.4 * s, 2.36 * s, 2.36 * s), origin * CFrame.new(0, 1.0 * s, 0), tier.Color, metal, Enum.PartType.Cylinder)
-	local lock = part(m, "Lock", Vector3.new(0.7, 0.8, 0.3) * s, origin * CFrame.new(0, 0.75 * s, -1.25 * s), tier.Color, Enum.Material.Neon)
-	-- hide lower half of the cylinder inside the body (cylinder is centered on the rim line)
-	m:SetAttribute("LidHinge", origin * CFrame.new(0, 1.0 * s, 1.15 * s))
-
-	local light = Instance.new("PointLight")
-	light.Color = tier.Color
-	light.Brightness = 1.5 + tierIdx * 0.4
-	light.Range = 10 + tierIdx * 2
-	light.Parent = lock
-
-	local sparkle = Instance.new("ParticleEmitter")
-	sparkle.Name = "Sparkle"
-	sparkle.Color = ColorSequence.new(tier.Color, Color3.new(1, 1, 1))
-	sparkle.LightEmission = 0.8
-	sparkle.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
-	sparkle.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
-	sparkle.Lifetime = NumberRange.new(0.8, 1.4)
-	sparkle.Rate = 4 + tierIdx * 3
-	sparkle.Speed = NumberRange.new(1, 2.5)
-	sparkle.SpreadAngle = Vector2.new(60, 60)
-	sparkle.Parent = lidBand
+	local hingeRel = tpl:GetAttribute("HingeRel")
+	if typeof(hingeRel) == "CFrame" then
+		m:SetAttribute("LidHinge", base * CFrame.new(hingeRel.Position * s))
+	end
+	local topY = (tonumber(tpl:GetAttribute("TopY")) or 3) * s
 
 	-- billboard: tier badge + zone name (images, no emoji)
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "ChestTag"
 	bb.Size = UDim2.fromOffset(170, 74)
-	bb.StudsOffsetWorldSpace = Vector3.new(0, 3.6 * s, 0)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, topY - body.Position.Y + base.Position.Y + 1.6, 0)
 	bb.AlwaysOnTop = true
 	bb.MaxDistance = 70
 	bb.Parent = body
@@ -195,13 +183,27 @@ end
 -- runs: list of returned, unclaimed runs for this player (ordered)
 function ChestService.Sync(player: Player, runs: { any })
 	local wanted: { [string]: boolean } = {}
-	for i, run in ipairs(runs) do
+	-- [ExpeditionsChests 2026-12-18] each chest keeps its own spot: new chests take the lowest free slot
+	-- (the list order changes between syncs, so using the list index stacked two chests on one spot)
+	local prefix0 = tostring(player.UserId) .. "_"
+	local usedSlots: { [number]: boolean } = {}
+	for k, m in pairs(chestsByKey) do
+		if k:sub(1, #prefix0) == prefix0 and m.Parent then
+			local sl = m:GetAttribute("Slot")
+			if type(sl) == "number" then usedSlots[sl] = true end
+		end
+	end
+	for _, run in ipairs(runs) do
 		local k = keyOf(player.UserId, run.Id)
 		wanted[k] = true
 		local existing = chestsByKey[k]
 		if not existing or not existing.Parent then
-			local ok, m = pcall(build, player, run, i)
+			local slot = 1
+			while usedSlots[slot] do slot += 1 end
+			local ok, m = pcall(build, player, run, slot)
 			if ok and m then
+				usedSlots[slot] = true
+				m:SetAttribute("Slot", slot)
 				chestsByKey[k] = m
 			elseif not ok then
 				warn("[ExpeditionChest] build failed: " .. tostring(m))
@@ -226,23 +228,25 @@ function ChestService.PlayOpen(player: Player, runId: string)
 	m:SetAttribute("Opening", true)
 	local prompt = m:FindFirstChild("OpenPrompt", true)
 	if prompt then (prompt :: ProximityPrompt).Enabled = false end
+	-- [ExpeditionsChests 2026-12-18] every part of the Lid model swings back around the hinge (back top edge)
 	local hinge = m:GetAttribute("LidHinge")
-	local lid = m:FindFirstChild("Lid") :: BasePart?
-	local band = m:FindFirstChild("LidBand") :: BasePart?
-	if typeof(hinge) == "CFrame" and lid and band then
-		for _, p in ipairs({ lid, band }) do
-			local rel = hinge:ToObjectSpace(p.CFrame)
-			local target = hinge * CFrame.Angles(math.rad(-75), 0, 0) * rel
-			TweenService:Create(p, TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { CFrame = target }):Play()
+	local lid = m:FindFirstChild("Lid", true)
+	if typeof(hinge) == "CFrame" and lid then
+		for _, p in ipairs(lid:GetDescendants()) do
+			if p:IsA("BasePart") then
+				local rel = hinge:ToObjectSpace(p.CFrame)
+				local target = hinge * CFrame.Angles(math.rad(105), 0, 0) * rel
+				TweenService:Create(p, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { CFrame = target }):Play()
+			end
 		end
 	end
-	local lock = m:FindFirstChild("Lock")
-	local light = lock and lock:FindFirstChildOfClass("PointLight")
-	if light then
-		TweenService:Create(light, TweenInfo.new(0.4), { Brightness = 8, Range = 22 }):Play()
+	local fx = m:FindFirstChild("FX", true)
+	local light = fx and fx:FindFirstChild("Glow")
+	if light and light:IsA("PointLight") then
+		TweenService:Create(light, TweenInfo.new(0.4), { Brightness = light.Brightness * 3, Range = light.Range * 1.6 }):Play()
 	end
-	local sparkle = m:FindFirstChild("Sparkle", true) :: ParticleEmitter?
-	if sparkle then sparkle:Emit(40) end
+	local burst = fx and fx:FindFirstChild("OpenBurst")
+	if burst and burst:IsA("ParticleEmitter") then burst:Emit(30) end
 	task.delay(2.6, function()
 		if m.Parent then
 			for _, d in ipairs(m:GetDescendants()) do

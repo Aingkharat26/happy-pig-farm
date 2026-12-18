@@ -214,3 +214,12 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 - เรือ 65% ของความสูงฉาก, ไม่มี Rotation (Rotation บน ancestor ทำให้ ViewportFrame ไม่ render)
 - ทดสอบ 1/2/3/4 หมู desktop + 667x375 + 800x360, 0 error; รูป `docs/screenshots/expeditions_2026-12-18/pigs_on_deck_*.jpg`
 - Studio TeamCreate v806 (ไม่ publish)
+## 12. อัปเดต 2026-12-18 (รอบ 4): หีบ 5 ระดับตามรูปของเจ้าของ `[ExpeditionsChests 2026-12-18]`
+- ระดับใหม่ **Wood (ไม้)** 25-49% (CoinMult 0.30, วัตถุดิบธรรมดา 1 ชิ้น, ไม่มีวัตถุดิบเก่า/ไอเทม); Bronze .50 / Silver .80 / Gold 1.10 / Rainbow 1.50 คงเดิม; `MinLaunchRatio` 0.50 → 0.25 (รอเจ้าของยืนยัน)
+- `ExpV2.Best` (เลขระดับแบบ 4 ขั้น) แปลงครั้งเดียว → `TierV = 2` ผ่าน `Config.LegacyTierIds`; id อื่นเป็นข้อความอยู่แล้ว
+- หีบ 3D: `ServerStorage.ExpeditionChestModels.<TierId>` (builder: `tools/build_expedition_chests.luau`), ไม่มี PrimaryPart, WorldPivot = จุดกลางพื้น, หน้า = -Z, attr `HingeRel`/`TopY`; ภายในมี `FX` (Glow PointLight, Sparkle, Aura, OpenBurst), `Lid` (ทุกชิ้นหมุน 105° รอบบานพับ), `Treasure` (เหรียญ)
+- FX: Rainbow ออร่า+ประกาย+แสงไล่สี (client `ExpeditionChestFXClient`), Gold แสงอุ่นนิดๆ+ประกายน้อย, Silver แสงเย็นนิดๆ+ประกายจาง, Bronze/Wood ไม่มีแสง
+- ChestService: เลือกช่อง `Slot` ว่างต่ำสุด (แก้หีบซ้อนกัน), ระยะห่าง `5.5 + floor(offset/2)*6.5`
+- UI: LootChest/มาตรวัด 5 ช่อง/ป๊อปอัปรางวัลใช้รูป `owner_chest_*` (asset: wood 97689496850320, bronze 107019858027988, silver 128322526800556, gold 110395275108427, rainbow 90948272892386)
+- Hook Studio: `StudioFakeRun(tier, zoneId, secs)`, `StudioRush(runId, tier)`
+- สำรอง: `ServerStorage.Backups.ExpeditionsChests_2026-12-18`; ทดสอบ Play 5 ระดับ + iphone_14 sim, 0 error; รูป `docs/screenshots/expeditions_2026-12-18/chest_tier_*.jpg`; Studio TeamCreate v812 (ไม่ publish)

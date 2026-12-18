@@ -89,7 +89,7 @@ function Calc.TierFor(ratio)
 	for i, t in ipairs(Config.Tiers) do
 		if ratio >= t.Min then tier = i end
 	end
-	return tier -- nil = below Bronze (cannot launch)
+	return tier -- nil = below Wood (cannot launch) [ExpeditionsChests 2026-12-18]
 end
 
 function Calc.RestSeconds(zone, vit, buffs)

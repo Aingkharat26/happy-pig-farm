@@ -80,6 +80,15 @@ local function expData(player: Player): any?
 	if type(d.Best) ~= "table" then d.Best = {} end
 	if type(d.Relics) ~= "table" then d.Relics = {} end
 	d.Launched = tonumber(d.Launched) or 0
+	-- [ExpeditionsChests 2026-12-18] Best was saved as a 4-tier index (1=Bronze); Wood is now index 1 -> remap once
+	if d.TierV ~= 2 then
+		for zid, v in pairs(d.Best) do
+			local n = tonumber(v)
+			local id = n and Config.LegacyTierIds[n]
+			d.Best[zid] = if id then (Config.TierIndex[id] or 0) else 0
+		end
+		d.TierV = 2
+	end
 	return d
 end
 
@@ -399,9 +408,10 @@ local function computeRewards(player: Player, run: any)
 	-- commons
 	local common = rng:NextInteger(tier.MatMin, tier.MatMax)
 	common = math.floor(common * (1 + (buffs.Common or 0)) * personal + 0.5) + (buffs.CommonFlat or 0)
+	if tier.Id == "Wood" then common = 1 end
 	addTo(mats, zone.Common, math.max(1, common))
 	-- legacy materials keep the old recipes useful
-	if #zone.Legacy > 0 and rng:NextNumber() < D.LegacyMatChance then
+	if tier.Id ~= "Wood" and #zone.Legacy > 0 and rng:NextNumber() < D.LegacyMatChance then -- Wood = consolation: 1 common only
 		addTo(mats, zone.Legacy[rng:NextInteger(1, #zone.Legacy)], rng:NextInteger(1, 2))
 	end
 	-- rares (Gold+)
@@ -413,7 +423,7 @@ local function computeRewards(player: Player, run: any)
 		if rng:NextNumber() < D.RainbowSecondRare + (buffs.Rare or 0) then addTo(mats, zone.Rare, 1) end
 	end
 	-- zone item
-	local itemChance = if tierIdx >= 3 then D.GoldItemChance elseif tierIdx == 2 then D.SilverItemChance else 0
+	local itemChance = if tierIdx >= Config.TierIndex.Gold then D.GoldItemChance elseif tierIdx == Config.TierIndex.Silver then D.SilverItemChance else 0
 	if itemChance > 0 and #zone.Items > 0 and rng:NextNumber() < itemChance then
 		local iid = zone.Items[rng:NextInteger(1, #zone.Items)]
 		if ItemRegistry[iid] then addTo(items, iid, 1) end
@@ -675,12 +685,14 @@ function ExpeditionService.GrantInstantReturn(player: Player): boolean
 	return true
 end
 
-function ExpeditionService.Rush(player: Player, runId: string?): number
+-- forceTier (admin/Studio test): [ExpeditionsChests 2026-12-18] e.g. "Wood" .. "Rainbow" overrides the run's loot tier
+function ExpeditionService.Rush(player: Player, runId: string?, forceTier: string?): number
 	local all = runs(player)
 	if not all then return 0 end
 	local n = 0
 	for id, run in pairs(all) do
 		if type(run) == "table" and run.V == 2 and not run.Returned and (runId == nil or runId == "" or id == runId) then
+			if forceTier and Config.TierIndex[forceTier] then run.LootTier = forceTier end
 			run.EndsAt = now()
 			n += 1
 		end
@@ -1047,9 +1059,23 @@ function ExpeditionService.Start()
 			return coopLaunch(player)
 		elseif action == "StudioRush" then
 			if RunService:IsStudio() or player:GetAttribute("IsAdmin") == true or player:GetAttribute("IsGameAdmin") == true then
-				return true, ExpeditionService.Rush(player, if type(a1) == "string" then a1 else nil)
+				return true, ExpeditionService.Rush(player, if type(a1) == "string" then a1 else nil, if type(a2) == "string" then a2 else nil)
 			end
 			return false, "Denied"
+		elseif action == "StudioFakeRun" then
+			-- [ExpeditionsChests 2026-12-18] Studio only: a pig-less finished run of tier a1 -> chest appears at the farm entrance
+			if not RunService:IsStudio() then return false, "Denied" end
+			local all = runs(player)
+			local tierId = if type(a1) == "string" and Config.TierIndex[a1] then a1 else "Bronze"
+			local zone = Config.ZonesById[if type(a2) == "string" then a2 else ""] or Config.Zones[1]
+			if not all then return false, "Unavailable" end
+			local t = now()
+			local dur = math.clamp(tonumber(a3) or 1, 1, 3600) -- a3 = seconds still travelling (travel-strip tests)
+			local run = { V = 2, Id = HttpService:GenerateGUID(false), ZoneId = zone.Id, Mode = "Solo", PlayerCount = 1, PigIds = {}, PigBreeds = { "C001" }, PartyPigs = {},
+				TeamScore = 0, MyScore = 0, PersonalFactor = 1, AvgLUK = 0, AvgVIT = 0, AvgAGI = 0, ThemeCount = 0, GreatRate = 0,
+				LootTier = tierId, StartedAt = t - 1, Duration = dur, EndsAt = t - 1 + dur, Returned = false, StudioFake = true, Incident = { Id = "none", Resolved = true } }
+			all[run.Id] = run
+			return true, run.Id
 		end
 		return false, "Invalid"
 	end

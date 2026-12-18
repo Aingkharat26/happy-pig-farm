@@ -19,6 +19,10 @@ local A = {
 	ui_relic_book = "rbxassetid://87280545861925", ui_theme = "rbxassetid://119163753003327",
 	-- [ExpeditionsArt 2026-12-18] owner-painted airship (scenes/thumbs below are the owner's paintings too)
 	airship_owner = "rbxassetid://88628214842590", ui_dock_gold = "rbxassetid://95295717345860",
+	-- [ExpeditionsChests 2026-12-18] owner-painted chests (assets/ui/expeditions_2026-12-17/owner_chests); replace the old generated chest/tier icons above
+	owner_chest_wood = "rbxassetid://97689496850320", owner_chest_bronze = "rbxassetid://107019858027988",
+	owner_chest_silver = "rbxassetid://128322526800556", owner_chest_gold = "rbxassetid://110395275108427",
+	owner_chest_rainbow = "rbxassetid://90948272892386",
 }
 
 local Config = {}
@@ -32,7 +36,7 @@ Config.FreeSlots = 2 -- simultaneous runs (solo + co-op share these)
 Config.MaxSlots = 3
 Config.SlotGamepassId = 0 -- [placeholder] set the 3rd-slot Gamepass id here (0 = not on sale; Studio attr ExpExtraSlot=true grants it)
 Config.InstantReturnProductId = 0 -- [placeholder] Robux Developer Product for Instant Return (0 = hidden; Speed-up Ticket I037 still works)
-Config.MinLaunchRatio = 0.50 -- TeamScore / RecommendedPower below this cannot launch
+Config.MinLaunchRatio = 0.25 -- [ExpeditionsChests 2026-12-18] was 0.50; 25-49% now launches and earns the Wood chest
 Config.UnlockRule = "PrevSilver" -- zone N unlocks after clearing zone N-1 with Silver or better (zone 1 always open)
 Config.IncidentAt = 0.50 -- incident appears at 50% of the trip
 Config.TickSeconds = 2
@@ -63,13 +67,18 @@ Config.Formula = {
 	VitRestMax = 0.50,
 }
 
--- 4-tier loot meter (TeamScore / RecommendedPower)
+-- 5-tier loot meter (TeamScore / RecommendedPower)
+-- [ExpeditionsChests 2026-12-18] Wood added below Bronze. Ids are strings everywhere (run.LootTier, rewards.Tier);
+-- the only stored index is ExpV2.Best, migrated once in ExpeditionService (TierV = 2).
 Config.Tiers = {
-	{ Id = "Bronze", Min = 0.50, CoinMult = 0.60, MatMin = 1, MatMax = 2, TH = "ทองแดง", EN = "Bronze", Icon = A.tier_bronze, Chest = A.chest_bronze_closed, ChestOpen = A.chest_bronze_open, Color = Color3.fromRGB(214, 140, 80) },
-	{ Id = "Silver", Min = 0.80, CoinMult = 1.00, MatMin = 2, MatMax = 4, TH = "เงิน", EN = "Silver", Icon = A.tier_silver, Chest = A.chest_silver_closed, ChestOpen = A.chest_silver_open, Color = Color3.fromRGB(196, 206, 222) },
-	{ Id = "Gold", Min = 1.10, CoinMult = 1.40, MatMin = 3, MatMax = 6, TH = "ทอง", EN = "Gold", Icon = A.tier_gold, Chest = A.chest_gold_closed, ChestOpen = A.chest_gold_open, Color = Color3.fromRGB(255, 196, 60) },
-	{ Id = "Rainbow", Min = 1.50, CoinMult = 1.80, MatMin = 4, MatMax = 7, TH = "รุ้ง", EN = "Rainbow", Icon = A.tier_rainbow, Chest = A.chest_rainbow_closed, ChestOpen = A.chest_rainbow_open, Color = Color3.fromRGB(190, 120, 255) },
+	{ Id = "Wood", Min = 0.25, CoinMult = 0.30, MatMin = 1, MatMax = 1, TH = "ไม้", EN = "Wood", Icon = A.owner_chest_wood, Chest = A.owner_chest_wood, ChestOpen = A.owner_chest_wood, Color = Color3.fromRGB(170, 112, 62) },
+	{ Id = "Bronze", Min = 0.50, CoinMult = 0.60, MatMin = 1, MatMax = 2, TH = "ทองแดง", EN = "Bronze", Icon = A.owner_chest_bronze, Chest = A.owner_chest_bronze, ChestOpen = A.owner_chest_bronze, Color = Color3.fromRGB(214, 140, 80) },
+	{ Id = "Silver", Min = 0.80, CoinMult = 1.00, MatMin = 2, MatMax = 4, TH = "เงิน", EN = "Silver", Icon = A.owner_chest_silver, Chest = A.owner_chest_silver, ChestOpen = A.owner_chest_silver, Color = Color3.fromRGB(196, 206, 222) },
+	{ Id = "Gold", Min = 1.10, CoinMult = 1.40, MatMin = 3, MatMax = 6, TH = "ทอง", EN = "Gold", Icon = A.owner_chest_gold, Chest = A.owner_chest_gold, ChestOpen = A.owner_chest_gold, Color = Color3.fromRGB(255, 196, 60) },
+	{ Id = "Rainbow", Min = 1.50, CoinMult = 1.80, MatMin = 4, MatMax = 7, TH = "รุ้ง", EN = "Rainbow", Icon = A.owner_chest_rainbow, Chest = A.owner_chest_rainbow, ChestOpen = A.owner_chest_rainbow, Color = Color3.fromRGB(190, 120, 255) },
 }
+-- old 4-tier index -> id (ExpV2.Best saved before Wood existed)
+Config.LegacyTierIds = { "Bronze", "Silver", "Gold", "Rainbow" }
 Config.TierIndex = {}
 for i, t in ipairs(Config.Tiers) do Config.TierIndex[t.Id] = i end
 

@@ -2,6 +2,50 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-18 (รอบ 4): หีบรางวัลสำรวจ 5 ระดับ ไม้/ทองแดง/เงิน/ทอง/รุ้ง ตามรูปของเจ้าของ + แสง/ออร่า (Studio TeamCreate v812 + Repo, ยังไม่ publish) `[ExpeditionsChests 2026-12-18]`
+
+### สิ่งที่เปลี่ยน
+- **เพิ่มระดับ "ไม้" (Wood)** ใต้ทองแดง: TeamScore/พลังแนะนำ 25-49% → หีบไม้ (เหรียญ x0.30 + วัตถุดิบธรรมดาของโซน 1 ชิ้น, ไม่มีวัตถุดิบเก่า/ไอเทม). ทองแดง 50-79%, เงิน 80-109%, ทอง 110-149%, รุ้ง 150%+ คงเดิม
+  - `Config.MinLaunchRatio` 0.50 → **0.25** (ต่ำกว่า 25% ยังส่งไม่ได้) และข้อความ LowPower เป็น 25%
+  - id ระดับเป็นข้อความเหมือนเดิม (run.LootTier, rewards.Tier) → run เก่าใช้ได้; ค่าเดียวที่เก็บเป็นเลข `ExpV2.Best` ถูกแปลงครั้งเดียว (`TierV = 2`, `Config.LegacyTierIds`)
+  - ExpeditionService: โอกาสได้ไอเทมใช้ `Config.TierIndex.Gold/Silver` แทนเลขตายตัว
+- **หีบ 3D 5 แบบตามรูป**: เทมเพลตอยู่ที่ `ServerStorage.ExpeditionChestModels.{Wood,Bronze,Silver,Gold,Rainbow}` (สร้างด้วย `tools/build_expedition_chests.luau`). ฝาโค้ง + แถบโลหะ + หมุด + กุญแจ, หีบรุ้งมีปีกขนนก 4 เส้นและอัญมณี, ข้างในมีเหรียญทอง (Treasure) เห็นตอนเปิดฝา
+  - `ExpeditionChestService` clone เทมเพลตตามระดับ (ขนาด 1.26-1.5) วางที่ทางเข้าฟาร์ม; ตอนรับ ฝาทั้งชิ้นหมุนเปิด 105° + แสงวาบ + ประกาย 30 เม็ด แล้วหีบจางหายไป (เหมือนเดิม)
+  - แก้บัก: หีบ 2 ใบซ้อนที่เดียวกัน → แต่ละใบจำช่อง `Slot` ของตัวเอง (ใบใหม่ได้ช่องว่างต่ำสุด) + ห่างกันมากขึ้น
+- **แสง/ออร่า** (เบาเครื่องสำหรับมือถือ): รุ้ง = ออร่าวงกลม + ประกาย + แสงไล่สีรุ้ง (ไล่สีฝั่ง client ใน LocalScript ใหม่ `ExpeditionChestFXClient` ที่ 20Hz); ทอง = แสงอุ่นสีทองนิดๆ + ประกายไม่กี่เม็ด; เงิน = แสงเย็นสีเงินนิดๆ + ประกายจางๆ; ทองแดง/ไม้ = ไม่มีแสง
+- **รูปไอคอน**: แถบเดินทาง (LootChest), มาตรวัดระดับ 5 ช่อง (ช่องปัจจุบันใหญ่กว่า) และป๊อปอัปรางวัล ใช้รูปหีบของเจ้าของทั้ง 5 รูป (ไม่มี emoji)
+- Hook ทดสอบ Studio เท่านั้น: `ExpeditionAction("StudioFakeRun", tier, zoneId, วินาที)` สร้าง run ปลอมไม่มีหมู; `StudioRush(runId, tier)` บังคับระดับ
+
+### ตำแหน่งในเกม
+- `ReplicatedStorage.Shared.Config.ExpeditionConfig` ↔ `src/Shared/Config/ExpeditionConfig.lua`
+- `ServerScriptService.Services.ExpeditionService` / `ExpeditionChestService` ↔ `src/Server/Services/`
+- `StarterPlayer.StarterPlayerScripts.UI.ExpeditionUI` ↔ `src/Client/UI/ExpeditionUI.client.lua`
+- `StarterPlayer.StarterPlayerScripts.ExpeditionChestFXClient` ↔ `src/Client/ExpeditionChestFXClient.client.lua` (ใหม่)
+- `ReplicatedStorage.Shared.Modules.ExpeditionCalculator` (แก้แค่คอมเมนต์)
+- `ServerStorage.ExpeditionChestModels` (เทมเพลต 5 ใบ, 479 parts) ↔ `tools/build_expedition_chests.luau`
+- ทุกไฟล์ใน repo hash ตรงกับ Studio
+
+### asset ID (รูปหีบของเจ้าของ, `assets/ui/expeditions_2026-12-17/owner_chests/asset_ids.json`)
+- ไม้ 97689496850320 · ทองแดง 107019858027988 · เงิน 128322526800556 · ทอง 110395275108427 · รุ้ง 90948272892386
+
+### สิ่งที่สำรองไว้
+- `ServerStorage.Backups.ExpeditionsChests_2026-12-18` = ExpeditionConfig, ExpeditionCalculator, ExpeditionService, ExpeditionChestService, ExpeditionUI ก่อนแก้ (Disabled)
+
+### สิ่งที่ทดสอบแล้ว (Studio Play, ฟาร์ม 1)
+- หีบ 5 ระดับขึ้นที่ทางเข้าฟาร์มคนละช่อง; รับหีบไม้ = 22 เหรียญ + Glow Cap 1 ชิ้น; รุ้ง 135 เหรียญ + rare + common 5; ทอง 105 เหรียญ + caps 5 + ยาโต Lv1; ฝาเปิด + ประกาย, หีบหายหลังรับ
+- แถบเดินทางแสดงรูปหีบทอง, มาตรวัด 5 ระดับ, ป๊อปอัปบนมือถือ (iphone_14 sim) พอดีจอ; แสงรุ้งเปลี่ยนสีจริง; Lua error 0
+- รูป: `docs/screenshots/expeditions_2026-12-18/chest_tier_*.jpg` (14 รูป)
+
+### สิ่งที่ยังค้าง
+- **ต้องให้เจ้าของยืนยัน:** การลดเกณฑ์ส่งสำรวจจาก 50% เป็น 25% (เพื่อให้มีหีบไม้) — ถ้าไม่ต้องการ ให้ตั้ง `MinLaunchRatio = 0.50` แล้วหีบไม้จะไม่ออก
+- หีบไม้ถ้า "สำเร็จอย่างยอดเยี่ยม" วัตถุดิบอาจคูณ 2 เป็น 2 ชิ้น
+- ใน Studio Edit อาจยังเปิด Device Emulator ค้างไว้ (ปิดเองได้ที่ Test → Device)
+- ยังไม่ publish
+
+### วิธีทำต่อ
+- แก้รูปทรง/สีหีบ: แก้ `tools/build_expedition_chests.luau` แล้วรันใน Studio (Edit) เพื่อสร้าง `ServerStorage.ExpeditionChestModels` ใหม่ (เทมเพลตไม่มี PrimaryPart; ใช้ WorldPivot = จุดกลางพื้น, ด้านหน้า = -Z; attr `HingeRel`, `TopY`)
+- ปรับรางวัล: `Config.Tiers` (CoinMult/MatMin/MatMax) ใน ExpeditionConfig
+
 ## 2026-12-18 (รอบ 3): แก้ "หมูลอย" บนเรือเหาะ (Studio TeamCreate v806 + Repo, ยังไม่ publish)
 
 ### สิ่งที่เปลี่ยน

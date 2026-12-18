@@ -240,7 +240,7 @@ local MSG = {
 	ZoneLocked = { "ด่านนี้ยังล็อก: เคลียร์ด่านก่อนหน้าให้ได้ระดับเงินขึ้นไป", "Zone locked: clear the previous zone with Silver or better" },
 	MaxExpeditions = { "ช่องเรือเหาะเต็มแล้ว", "All airship slots are busy" },
 	NeedTeam = { "เลือกหมูก่อน", "Pick your pigs first" },
-	LowPower = { "พลังทีมไม่พอ (ต้องได้อย่างน้อย 50% ของพลังแนะนำ)", "Team too weak (needs 50% of the recommended power)" },
+	LowPower = { "พลังทีมไม่พอ (ต้องได้อย่างน้อย 25% ของพลังแนะนำ)", "Team too weak (needs 25% of the recommended power)" }, -- [ExpeditionsChests 2026-12-18] Wood tier
 	Resting = { "หมูตัวนี้กำลังพักฟื้น", "This pig is resting" },
 	OnExpedition = { "หมูตัวนี้กำลังออกสำรวจ", "This pig is on an expedition" },
 	NotAdult = { "ต้องเป็นหมูโตเต็มวัย", "Adult pigs only" },
@@ -438,11 +438,15 @@ local function tierMeter(parent, pos, width, ratio, tierIdx)
 	local t = tierOf(tierIdx or 1)
 	local fill = frame(bar, "Fill", UDim2.new(), UDim2.new(math.clamp(ratio / maxR, 0, 1), 0, 1, 0), if tierIdx then t.Color else C.Coral)
 	corner(fill, 7)
-	for _, tt in ipairs(Config.Tiers) do
+	-- [ExpeditionsChests 2026-12-18] 5 tiers (Wood..Rainbow), owner chest pictures under each mark; current tier drawn bigger
+	for i, tt in ipairs(Config.Tiers) do
 		local x = tt.Min / maxR
 		local mk = frame(bar, "Mark_" .. tt.Id, UDim2.new(x, -1, 0, -2), UDim2.new(0, 2, 1, 4), C.White, 0.2)
 		mk.ZIndex = bar.ZIndex + 2
-		image(holder, "Tier_" .. tt.Id, UDim2.new(x, -8, 0, 18), UDim2.fromOffset(16, 16), tt.Icon)
+		local cur = tierIdx == i
+		local sz = if cur then 22 else 17
+		local ic = image(holder, "Tier_" .. tt.Id, UDim2.new(x, -sz / 2, 0, 17), UDim2.fromOffset(sz, sz), tt.Icon)
+		if tierIdx and not cur then ic.ImageTransparency = 0.35 end
 	end
 	return holder
 end
@@ -1071,7 +1075,7 @@ pctStroke.Color = Color3.fromRGB(40, 24, 12)
 pctStroke.Thickness = 1.5
 pctStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 pctStroke.Parent = pPct
-local chestIcon = image(barArea, "LootChest", UDim2.new(1, -54, 0, 19), UDim2.fromOffset(44, 44), A.chest_bronze_closed, 10)
+local chestIcon = image(barArea, "LootChest", UDim2.new(1, -54, 0, 19), UDim2.fromOffset(44, 44), A.owner_chest_bronze, 10) -- [ExpeditionsChests 2026-12-18] owner chest art
 -- kept so older code paths that set the status text keep working (shown in the pill / time slot instead)
 local flyLbl = { Text = "" }
 
@@ -1148,7 +1152,7 @@ renderStrip = function()
 		scenePan.Image = z.Scene
 	end
 	local tier = tierOf(run.LootTier)
-	chestIcon.Image = tier.Chest or A.chest_bronze_closed
+	chestIcon.Image = tier.Chest or A.owner_chest_bronze
 	buildDeck(run)
 	local idx = table.find(runs, run) or 1
 	runSwitch.Visible = #runs > 1
