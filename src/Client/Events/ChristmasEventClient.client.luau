@@ -182,12 +182,23 @@ local banner = Instance.new("ImageLabel")
 banner.Name = "WarningBanner"
 banner.AnchorPoint = Vector2.new(0.5, 0)
 banner.Position = UDim2.new(0.5, 0, 0, 114)
-banner.Size = UDim2.fromOffset(520, 58)
-banner.BackgroundTransparency = 1
+banner.Size = UDim2.fromOffset(540, 54)
+banner.BackgroundColor3 = Color3.fromRGB(132, 24, 34)
+banner.BackgroundTransparency = 0.08
+banner.BorderSizePixel = 0
+banner.ClipsDescendants = true
 banner.Image = BANNER_IMAGE
 banner.ScaleType = Enum.ScaleType.Stretch
 banner.Visible = false
 banner.Parent = gui
+local bannerCorner = Instance.new("UICorner")
+bannerCorner.CornerRadius = UDim.new(0, 14)
+bannerCorner.Parent = banner
+local bannerBorder = Instance.new("UIStroke")
+bannerBorder.Color = Color3.fromRGB(246, 198, 92)
+bannerBorder.Thickness = 2.2
+bannerBorder.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+bannerBorder.Parent = banner
 local bannerScale = Instance.new("UIScale")
 bannerScale.Parent = banner
 -- keep the warning banner directly under the (scaled) timer card and inside the screen width
@@ -195,8 +206,8 @@ local function fitBanner()
 	local cam = Workspace.CurrentCamera
 	if not cam then return end
 	local vp = cam.ViewportSize
-	bannerScale.Scale = math.clamp(math.min(1, (vp.X - 40) / 520, cardScale.Scale + 0.1), 0.5, 1)
-	banner.Position = UDim2.new(0.5, 0, 0, 6 + math.ceil(104 * cardScale.Scale) + 4)
+	bannerScale.Scale = math.clamp(math.min(1, (vp.X - 40) / 540, cardScale.Scale + 0.1), 0.5, 1)
+	banner.Position = UDim2.new(0.5, 0, 0, 6 + math.ceil(104 * cardScale.Scale) + 6)
 end
 fitBanner()
 cardScale:GetPropertyChangedSignal("Scale"):Connect(fitBanner)
@@ -204,28 +215,42 @@ cardScale:GetPropertyChangedSignal("Scale"):Connect(fitBanner)
 local bannerText = Instance.new("TextLabel")
 bannerText.Name = "BannerText"
 bannerText.BackgroundTransparency = 1
-bannerText.Position = UDim2.fromOffset(26, 10)
-bannerText.Size = UDim2.new(1, -52, 1, -18)
-bannerText.TextColor3 = Color3.fromRGB(255, 242, 212)
+bannerText.Position = UDim2.fromOffset(22, 6)
+bannerText.Size = UDim2.new(1, -44, 1, -12)
+bannerText.TextColor3 = Color3.fromRGB(255, 246, 224)
 bannerText.Font = Enum.Font.FredokaOne
 bannerText.TextScaled = true
+bannerText.TextWrapped = true
 bannerText.Text = ""
+bannerText.ZIndex = 2
 bannerText.Parent = banner
+local bannerSizeLimit = Instance.new("UITextSizeConstraint")
+bannerSizeLimit.MinTextSize = 12
+bannerSizeLimit.MaxTextSize = 22
+bannerSizeLimit.Parent = bannerText
 local bannerStroke = Instance.new("UIStroke", bannerText)
 bannerStroke.Thickness = 1.6
 bannerStroke.Color = Color3.fromRGB(72, 12, 16)
 
+local bannerSeq = 0
 local function showBanner(text: string, seconds: number)
+	bannerSeq += 1
+	local mySeq = bannerSeq
 	bannerText.Text = text
 	banner.Visible = true
+	banner.BackgroundTransparency = 0.08
 	banner.ImageTransparency = 0
+	bannerBorder.Transparency = 0
 	bannerText.TextTransparency = 0
+	bannerStroke.Transparency = 0
 	task.delay(seconds, function()
-		if bannerText.Text == text then
-			TweenService:Create(banner, TweenInfo.new(0.6), { ImageTransparency = 1 }):Play()
+		if bannerSeq == mySeq then
+			TweenService:Create(banner, TweenInfo.new(0.6), { BackgroundTransparency = 1, ImageTransparency = 1 }):Play()
+			TweenService:Create(bannerBorder, TweenInfo.new(0.6), { Transparency = 1 }):Play()
 			TweenService:Create(bannerText, TweenInfo.new(0.6), { TextTransparency = 1 }):Play()
+			TweenService:Create(bannerStroke, TweenInfo.new(0.6), { Transparency = 1 }):Play()
 			task.delay(0.6, function()
-				if bannerText.Text == text then
+				if bannerSeq == mySeq then
 					banner.Visible = false
 				end
 			end)
