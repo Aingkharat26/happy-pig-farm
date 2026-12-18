@@ -194,6 +194,33 @@ function ItemEffectInfo.Get(id: string, isEn: boolean): { Line }
 		return out
 	end
 
+	-- [Expeditions 2026-12-17] ไอเทมสำรวจ (I033-I037)
+	if spec.ExpVitalityTonic == true then
+		table.insert(out, line(I.RecoveryInstant, if isEn then "Ends expedition Resting instantly" else "ล้างเวลาพักฟื้นหลังสำรวจทันที", GOOD))
+		table.insert(out, line(I.Info, if isEn then "For pigs Resting after an expedition" else "ใช้กับหมูที่กำลังพักฟื้นหลังกลับจากสำรวจ", NOTE))
+		return out
+	end
+	if spec.ExpFocusRestat == true then
+		table.insert(out, line(I.Reroll, if isEn then "Re-rolls ONE chosen stat (min 50% of cap)" else "สุ่มใหม่ 1 ค่าที่เลือก (ขั้นต่ำ 50% ของเพดาน)", GENE))
+		table.insert(out, line(I.Info, if isEn then "Pick STR / VIT / LUK / AGI" else "เลือก STR / VIT / LUK / AGI ได้เอง", NOTE))
+		return out
+	end
+	if spec.ExpPrimeRestat == true then
+		table.insert(out, line(I.Reroll, if isEn then "Re-rolls all 4 stats (min 45% of cap)" else "สุ่มใหม่ทั้ง 4 ค่า (ขั้นต่ำ 45% ของเพดาน)", GENE))
+		table.insert(out, line(I.Info, if isEn then "No coin cost, 1 bottle per use" else "ไม่เสียเหรียญ ใช้ 1 ขวด/ครั้ง", NOTE))
+		return out
+	end
+	if spec.ExpCapReroll == true then
+		table.insert(out, line(I.GeneScore, if isEn then "Re-rolls the stat CAP (Potential stars)" else "สุ่มเพดานสเตตัสใหม่ (ดาว Potential)", GENE))
+		table.insert(out, line(I.Once, if isEn then "Secret pigs only - never drops below current-1" else "ใช้ได้กับหมู Secret เท่านั้น - ไม่ต่ำกว่าเดิม 1 ดาว", BAD))
+		return out
+	end
+	if spec.ExpSpeedTicket == true then
+		table.insert(out, line(I.GrowInstant, if isEn then "Finishes one expedition now" else "ทำให้การสำรวจ 1 รอบเสร็จทันที", TIME))
+		table.insert(out, line(I.Info, if isEn then "Use from the airship dock" else "กดใช้ที่ท่าเรือเหาะ", NOTE))
+		return out
+	end
+
 	-- ยารักษา / ยาแก้พิษ (I002)
 	if id == "I002" then
 		table.insert(out, line(I.Cure, if isEn then "Cures sickness & poison" else "หายป่วย / หายพิษทันที", BAD))

@@ -71,7 +71,6 @@ local function layoutTutorial()
 		local _, _, _, ty2 = rect(timer)
 		top = math.max(top, math.ceil(ty2) + 6)
 	end
-	-- [UIFix 2026-12-15] never stack the tutorial card on top of the WarningBanner
 	local warnBanner = find({ "ChristmasEventUI", "WarningBanner" })
 	if warnBanner and visibleChain(warnBanner) then
 		local _, _, _, wy2 = rect(warnBanner)
@@ -110,7 +109,6 @@ local function layoutTutorial()
 		width = right - left
 	end
 	local designW = math.clamp(width / k, 300, BANNER_MAX_W)
-	-- [UIFix 2026-12-15] keep the card inside the screen edges (never clip left/right)
 	local halfW = (designW * k) / 2
 	if W - GAP - halfW >= GAP + halfW then
 		cx = math.clamp(cx, GAP + halfW, W - GAP - halfW)
@@ -138,8 +136,11 @@ local PANELS: { { string } } = {
 	{ "NewSystemsUI", "Window" },
 	{ "FarmCareStation", "Trough" },
 	{ "FarmLevelUI", "InfoPanel" }, -- [FarmLevel 2026-12-15]
+	{ "ExpeditionUI", "Window" }, -- [Expeditions 2026-12-17] airship dock
+	{ "ExpeditionUI", "IncidentPopup" }, -- [Expeditions 2026-12-17]
+	{ "ExpeditionUI", "RewardPopup" }, -- [Expeditions 2026-12-17] chest rewards
 }
-local PANEL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue" }
+local PANEL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue", "CoopBoothUI" } -- [CoopBooth 2026-12-15] +CoopBoothUI
 local CHROME: { { string } } = {
 	{ "HappyPigGameHUD", "LeftIconMenu" },
 	{ "HappyPigGameHUD", "LeftCollapseWrap" },
@@ -259,6 +260,7 @@ local function hook(o: Instance)
 		Modal = true, RobuxShopWoodFrame = true, Shop = true, PiggyCollectionFrame = true,
 		RewardsModal = true, MailModal = true, AdminModal = true, Window = true, Trough = true,
 		HudWidget = true, InfoPanel = true, -- [FarmLevel 2026-12-15]
+		IncidentPopup = true, RewardPopup = true, -- [Expeditions 2026-12-17] (Window already watched)
 	}
 	local parentGui = o:FindFirstAncestorWhichIsA("ScreenGui")
 	local panelGuiChild = false

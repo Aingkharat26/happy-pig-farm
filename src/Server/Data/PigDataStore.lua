@@ -176,10 +176,18 @@ local function migrate(raw, userId)
                 record.IsBathing=false
                 record.InStorage=if entry.InStorage==true then true else nil
                 record.StoredAt=if record.InStorage and type(entry.StoredAt)=="number" then entry.StoredAt else nil
+                record.RecoveryPotionUsed=if entry.RecoveryPotionUsed==true then true else nil
                 record.IsSick=if entry.IsSick==true then true else nil
                 record.IsPoisoned=if entry.IsPoisoned==true then true else nil
+                record.GoldenStruck=if entry.GoldenStruck==true then true else nil
+                record.FoxFireBlessed=if entry.FoxFireBlessed==true then true else nil
+                record.FoxFireBonusPct=if record.FoxFireBlessed and type(entry.FoxFireBonusPct)=="number" then math.clamp(math.floor(entry.FoxFireBonusPct),35,55) elseif record.FoxFireBlessed then 45 else nil
+                record.FoxFireProdBonus=if record.FoxFireBlessed and type(entry.FoxFireProdBonus)=="number" and entry.FoxFireProdBonus>0 then math.clamp(entry.FoxFireProdBonus,0,1) else nil
                 record.Locked=if entry.Locked==true then true else nil -- [PigLock 2026-12-15] ผู้เล่นล็อกหมู (ขาย/แปรรูป/ลบไม่ได้) เซฟถาวร
+                record.IsTutorialLocked=if entry.IsTutorialLocked==true then true else nil -- [BeginnerTutorial 2026-12-16]
+                record.IsTutorialOffspring=if entry.IsTutorialOffspring==true then true else nil -- [BeginnerTutorial 2026-12-16]
                 record.ExpeditionId=if type(entry.ExpeditionId)=="string" and entry.ExpeditionId~="" then entry.ExpeditionId else nil
+                record.ExpRestUntil=if type(entry.ExpRestUntil)=="number" and entry.ExpRestUntil>os.time() then math.floor(entry.ExpRestUntil) else nil -- [Expeditions 2026-12-17] resting after a run
                 record.RerollPity=if type(entry.RerollPity)=="number" and entry.RerollPity>=0 then math.clamp(math.floor(entry.RerollPity),0,Config.Reroll.PityThreshold) else 0
                 record.State=if entry.State=="Expedition" and record.ExpeditionId then "Expedition" else PigStats.ComputeState(record)
                 records[id]=record
@@ -352,6 +360,23 @@ function Store.Open(player: Player): boolean
     economy.RedeemedCandyShopItems=if type(economy.RedeemedCandyShopItems)=="table" then economy.RedeemedCandyShopItems else {}
     local maxStLv=#EconomyConfig.StorageUpgrades
     economy.StorageLevel=if type(economy.StorageLevel)=="number" and economy.StorageLevel%1==0 and economy.StorageLevel>=1 and economy.StorageLevel<=maxStLv then economy.StorageLevel else 1
+    local okAC, AdminConfig = pcall(function() return require(game:GetService("ServerStorage").Modules.AdminConfig) end)
+    local isBetaOpen = okAC and type(AdminConfig) == "table" and AdminConfig.IS_BETA_TEST == true
+    economy.BetaTester = if (economy.BetaTester == true) or isBetaOpen then true else nil
+    economy.CustomTag = if type(economy.CustomTag) == "string" then string.sub(economy.CustomTag, 1, 24) else ""
+    economy.CustomTagStyle = if type(economy.CustomTagStyle) == "string" and economy.CustomTagStyle ~= "" then economy.CustomTagStyle else "Normal"
+    economy.CustomTagColor = if type(economy.CustomTagColor) == "string" and economy.CustomTagColor:match("^#%x%x%x%x%x%x$") then economy.CustomTagColor else "#FFD24C"
+    -- [BeginnerTutorial 2026-12-16]
+    economy.TutorialStep = if type(economy.TutorialStep) == "number" then math.clamp(math.floor(economy.TutorialStep), 0, 6) else 0
+    economy.TutorialCompleted = (economy.TutorialCompleted == true) or (economy.TutorialStep >= 6)
+    if economy.TutorialCompleted then
+        economy.TutorialStep = 6
+    end
+    economy.TutorialLockedItems = if type(economy.TutorialLockedItems) == "table" then economy.TutorialLockedItems else {}
+    economy.TutorialParentIds = if type(economy.TutorialParentIds) == "table" then economy.TutorialParentIds else {}
+    economy.TutorialOffspringId = if type(economy.TutorialOffspringId) == "string" and economy.TutorialOffspringId ~= "" then economy.TutorialOffspringId else nil
+    player:SetAttribute("TutorialStep", economy.TutorialStep)
+    player:SetAttribute("BenTutorialDone", economy.TutorialCompleted == true)
     session.Economy=economy
     session.Pregnancies=if type(result.Pregnancies)=="table" then copy(result.Pregnancies) else {}
     local validExpeditions={}
@@ -371,6 +396,10 @@ function Store.Open(player: Player): boolean
     player:SetAttribute("CandyCanes",economy.CandyCanes)
     player:SetAttribute("FarmLevel",economy.FarmLevel)
     player:SetAttribute("FactoryLevel",economy.FactoryLevel)
+    player:SetAttribute("IsBetaTester",economy.BetaTester==true)
+    player:SetAttribute("CustomTag",economy.CustomTag)
+    player:SetAttribute("CustomTagStyle",economy.CustomTagStyle)
+    player:SetAttribute("CustomTagColor",economy.CustomTagColor)
     local stSpec=EconomyConfig.StorageUpgrades[economy.StorageLevel] or EconomyConfig.StorageUpgrades[1]
     player:SetAttribute("StorageCapacity",stSpec and stSpec.Capacity or 5)
     session.Pigs=migrate(result.Pigs,userId)
@@ -521,9 +550,10 @@ end
 function Store.Remove(player, id)
     local session=ready(player)
     if not session or not session.Pigs[id] or session.Pigs[id].PregnancyId or session.Pigs[id].ExpeditionId then return false end
-    if session.Pigs[id].Locked==true then return false end -- [PigLock 2026-12-15] หมูที่ผู้เล่นล็อกไว้ ลบ/ขาย/แปรรูป/ส่งออเดอร์ไม่ได้
     -- [CoopBooth 2026-12-15] หมูที่ตั้งในซุ้มยืมพ่อแม่พันธุ์ (หรือล็อกอื่น) ลบ/ขาย/แปรรูปไม่ได้
     if PigLocks.IsLocked(id) then return false end
+    if session.Pigs[id].Locked==true then return false end -- [PigLock 2026-12-15] หมูที่ผู้เล่นล็อกไว้ ลบ/ขาย/แปรรูป/ส่งออเดอร์ไม่ได้
+    if session.Pigs[id].IsTutorialLocked==true then return false end -- [BeginnerTutorial 2026-12-16]
     local birth=session.Pigs[id].BirthPregnancyId
     if birth and session.Pregnancies[birth] then return false end
     session.Pigs[id]=nil
@@ -595,6 +625,45 @@ end
 function Store.StarterGranted(player)
     local session=ready(player)
     return session and (session.StarterGranted or next(session.Pigs)~=nil)
+end
+
+function Store.GetTutorialStep(player): number
+    local session=ready(player)
+    local e=session and session.Economy
+    return if e and type(e.TutorialStep)=="number" then e.TutorialStep else 0
+end
+
+function Store.SetTutorialStep(player, step: number)
+    local session=ready(player)
+    local e=session and session.Economy
+    if not e then return end
+    local s=math.clamp(math.floor(step), 0, 6)
+    e.TutorialStep=s
+    if s >= 6 then
+        e.TutorialCompleted=true
+        player:SetAttribute("BenTutorialDone", true)
+    end
+    player:SetAttribute("TutorialStep", s)
+end
+
+function Store.SavePlayer(player): boolean
+    local session=ready(player)
+    if not session or session.Opening or session.Closing or session.Lost then return false end
+    local expires=os.clock()+5
+    while session.Saving and os.clock()<expires do task.wait(0.05) end
+    return save(session, false)
+end
+
+function Store.ClearAllTutorialLocks(player)
+    local session=ready(player)
+    if not session then return end
+    if type(session.Economy)=="table" then
+        session.Economy.TutorialLockedItems={}
+    end
+    for _, record in session.Pigs do
+        record.IsTutorialLocked=nil
+        record.IsTutorialOffspring=nil
+    end
 end
 
 -- [OfflineProgress 2026-12-15] สรุปผลออฟไลน์ (คืนค่าได้ครั้งเดียว): nil = session ยังไม่พร้อม, false = ไม่มีอะไรแจ้ง
