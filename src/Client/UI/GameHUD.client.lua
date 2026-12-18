@@ -2216,7 +2216,7 @@ local function openUpgradeModal(requestedTab: ("Upgrade" | "Factory")?)
                     local jName = tostring(job.Name or job.BreedName or "Pig")
                     local jWeight = tonumber(job.Weight)
                     local jPayout = tonumber(job.Payout) or 0
-                    local jTitle = makeLbl(jCard, "JT", UDim2.fromOffset(56, 8), UDim2.new(1, -206, 0, 24), 15, true, C.Wood)
+                    local jTitle = makeLbl(jCard, "JT", UDim2.fromOffset(56, 8), UDim2.new(1, -286, 0, 24), 15, true, C.Wood)
                     jTitle.Text = if jWeight
                         then ("%s  •  %.1f %s"):format(jName, jWeight, if isEn then "kg" else "กก.")
                         else jName
@@ -2224,16 +2224,16 @@ local function openUpgradeModal(requestedTab: ("Upgrade" | "Factory")?)
                     fitText(jTitle, 12, 16)
 
                     makeIcon(jCard, ICONS.Coin, 16, UDim2.fromOffset(56, 46))
-                    local jPayLbl = makeLbl(jCard, "JP", UDim2.fromOffset(76, 36), UDim2.new(1, -226, 0, 22), 14, true, C.GreenDark)
+                    local jPayLbl = makeLbl(jCard, "JP", UDim2.fromOffset(76, 36), UDim2.new(1, -306, 0, 22), 14, true, C.GreenDark)
                     jPayLbl.Text = ("+%s %s"):format(formatNumber(jPayout), T("Coins"))
                     fitText(jPayLbl, 11, 15)
 
-                    local remLbl = makeLbl(jCard, "Rem", UDim2.new(1, -142, 0, 8), UDim2.fromOffset(128, 24), 15, true, C.Blue)
+                    local remLbl = makeLbl(jCard, "Rem", UDim2.new(1, -222, 0, 8), UDim2.fromOffset(128, 24), 15, true, C.Blue)
                     remLbl.TextXAlignment = Enum.TextXAlignment.Right
                     fitText(remLbl, 11, 16)
 
                     local pTrack = Instance.new("Frame")
-                    pTrack.Position = UDim2.new(1, -142, 0, 38)
+                    pTrack.Position = UDim2.new(1, -222, 0, 38)
                     pTrack.Size = UDim2.fromOffset(128, 12)
                     pTrack.BackgroundColor3 = Color3.fromRGB(214, 228, 244)
                     pTrack.BorderSizePixel = 0
@@ -2246,6 +2246,33 @@ local function openUpgradeModal(requestedTab: ("Upgrade" | "Factory")?)
                     pFill.BorderSizePixel = 0
                     pFill.Parent = pTrack
                     corner(pFill, 6)
+
+                    local cancelJobBtn = makeBtn(jCard, "CancelJob", UDim2.fromOffset(74, 40), C.Coral, 14)
+                    cancelJobBtn.Position = UDim2.new(1, -84, 0.5, -20)
+                    cancelJobBtn.Text = if isEn then "Cancel" else "ยกเลิก"
+                    fitText(cancelJobBtn, 11, 15)
+                    local cancelling = false
+                    cancelJobBtn.Activated:Connect(function()
+                        if cancelling or not rFactory or not job.JobId then return end
+                        cancelling = true
+                        cancelJobBtn.Text = "..."
+                        local cok, sok2, res2 = pcall(function() return rFactory:InvokeServer("Cancel", job.JobId) end)
+                        cancelling = false
+                        if cok and sok2 and res2 then
+                            local stored = type(res2) == "table" and res2.Stored == true
+                            showToast(if isEn
+                                then (if stored then ("Cancelled %s (returned to storage)"):format(jName) else ("Cancelled %s (returned to farm)"):format(jName))
+                                else (if stored then ("ยกเลิก %s แล้ว (ส่งเข้าคลัง)"):format(jName) else ("ยกเลิก %s แล้ว (คืนเข้าฟาร์ม)"):format(jName)), C.Wood)
+                            if modal.Visible and activeModal == "Factory" then
+                                openUpgradeModal("Factory")
+                            end
+                        else
+                            showToast(T(tostring(res2 or "Unavailable")), C.Coral)
+                            if isRenderCurrent(mySeq, myModal) then
+                                cancelJobBtn.Text = if isEn then "Cancel" else "ยกเลิก"
+                            end
+                        end
+                    end)
 
                     table.insert(jobTimers, {
                         lbl = remLbl,
