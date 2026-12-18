@@ -427,26 +427,47 @@ local function skip(s, entry, reason)
 end
 
 -- หมูกินเสร็จ → เพิ่มน้ำหนัก / ความอิ่ม / ป้าย +kg
-local function serve(s, entry)
-	if entry.Done then return end
-	entry.Done = true
-	local pig = entry.Pig
+local function applyMeal(pig, food)
 	local data, model = pig.Data, pig.Brain.Model
-	local mult = 1.0
-	local gain = math.round(s.Food.WeightGainKg * 100) / 100
+	local gain = math.round(food.WeightGainKg * 100) / 100
 	local before = data.CurrentWeight or 0
 	Progression.AddFeedWeightBonus(data, model, gain, 0)
 	data.Hunger = math.clamp((data.Hunger or 0) + Config.HungerGain, 0, 100)
 	-- [FoodHappiness 2026-12-14] ความสุขเพิ่มตามระดับอาหาร (FoodMenu[x].Happiness) — ไม่มีค่า → ใช้ Config.HappinessGain
-	local happy = tonumber(s.Food.Happiness) or Config.HappinessGain
+	local happy = tonumber(food.Happiness) or Config.HappinessGain
 	local happyBefore = data.Happiness or 80
 	data.Happiness = math.clamp(happyBefore + happy, 0, 100)
 	if hooks.Publish then hooks.Publish(pig) end
 	showGainBillboard(model, gain, happy)
-	model:SetAttribute("LastFeedFoodId", s.Food.Id)
+	model:SetAttribute("LastFeedFoodId", food.Id)
+	return gain, before, happy, happyBefore
+end
+
+local function rewardMeal(player, pigId, food, gain)
+	farmExp(player, FarmLevelConfig.FeedExp[food.Id], "Feed", pigId)
+end
+
+function FeedingManager.FeedOne(player, pig, foodId)
+	if not alive(pig) or pig.Owner ~= player then return false, "Denied" end
+	if (pig.Data.Hunger or 100) >= 50 then return false, "FeedTooFull" end
+	if FeedingManager.IsQueued(pig) or pig.Brain.ShowerReserved then return false, "CareBusy" end
+	local food = if type(foodId) == "string" then Config.Food[foodId] else nil
+	if not food then return false, "Invalid" end
+	if not takeFood(player, food, 1) then return false, "FeedNoFood" end
+	local gain = applyMeal(pig, food)
+	rewardMeal(player, pig.Data.Id, food, gain)
+	return true, "FeedSuccess"
+end
+
+local function serve(s, entry)
+	if entry.Done then return end
+	entry.Done = true
+	local pig = entry.Pig
+	local data = pig.Data
+	local gain, before, happy, happyBefore = applyMeal(pig, s.Food)
 	s.Served += 1
-	farmExp(s.Player, FarmLevelConfig.FeedExp[s.Food.Id], "Feed", data.Id) -- [FarmLevel 2026-12-15]
-	table.insert(s.Log, { PigId = data.Id, Rarity = data.Rarity, Mult = mult, Gain = gain, Before = before, After = data.CurrentWeight, Happy = happy, HappyBefore = happyBefore, HappyAfter = data.Happiness })
+	rewardMeal(s.Player, data.Id, s.Food, gain)
+	table.insert(s.Log, { PigId = data.Id, Rarity = data.Rarity, Mult = 1.0, Gain = gain, Before = before, After = data.CurrentWeight, Happy = happy, HappyBefore = happyBefore, HappyAfter = data.Happiness })
 	log("serve", data.Id, data.Rarity, gain, before, "->", data.CurrentWeight)
 	release(pig, true)
 	consume(s)

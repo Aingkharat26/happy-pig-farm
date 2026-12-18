@@ -40,6 +40,8 @@ local function publish(pig)
         local display=math.round(data[key])
         if model:GetAttribute(attribute)~=display then model:SetAttribute(attribute,display) end
     end
+    local canFeed = data.Hunger < 50
+    if model:GetAttribute("CanFeedIndividually") ~= canFeed then model:SetAttribute("CanFeedIndividually", canFeed) end
     data.IsDirty=data.Cleanliness<=Config.Threshold.Cleanliness
     model:SetAttribute("IsDirty",data.IsDirty)
     data.State=PigStats.ComputeState(data)
@@ -547,6 +549,20 @@ function Care.Step(active,now)
             end
         end
     end
+end
+
+function Care.GetIndividualFood(player, pig)
+    if pig.Data.Hunger >= 50 then return false, "FeedTooFull" end
+    if Feeding.IsQueued(pig) or pig.Brain.ShowerReserved then return false, "CareBusy" end
+    local counts = {}
+    for _, foodId in Config.FoodOrder do
+        counts[Config.FoodMenu[foodId].ItemId] = Feeding.GetOwnedFoodCount(player, Config.FoodMenu[foodId])
+    end
+    return true, counts
+end
+
+function Care.FeedOne(player, pig, foodId)
+    return Feeding.FeedOne(player, pig, foodId)
 end
 
 function Care.Pet(pig,now)
