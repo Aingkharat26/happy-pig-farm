@@ -2,6 +2,30 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-18 (รอบ 11): แท็บ REDEEM CODES ใน Admin Console (Studio TeamCreate v832 + Repo, ยังไม่ publish) `[AdminRedeemCodes 2026-12-18]`
+
+รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_REDEEM_CODES_2026-12-18.md`
+
+### สิ่งที่เปลี่ยน
+- ใหม่ `ServerScriptService.Services.RedeemCodeService`: โค้ดแลกของที่แอดมินสร้างเอง เก็บใน DataStore `RedeemCodes_v1` (Studio: `RedeemCodes_Studio_v1`) รางวัล Coins / Candy Canes / Item, MaxUses (0 = ไม่จำกัด), 1 คน 1 ครั้ง, วันเริ่ม/หมดอายุเวลาไทย, เปิด/ปิด, จองสิทธิ์ด้วย UpdateAsync + rollback ถ้าแจกพัง, MessagingService ล้าง cache ทุกเซิร์ฟเวอร์
+- `RewardsAndAdminService`: RedeemCode เช็ค DataStore ก่อน แล้ว fallback ไป `RewardsConfig.Codes`; action แอดมินใหม่ `CodesList / CodeCreate / CodeUpdate / CodeSetEnabled / CodeDelete / CodeRestoreBuiltIn`
+- ลบโค้ด built-in (WELCOME, HAPPYPIG, NINJAHOG, PRANKTIME) ได้ด้วย tombstone ใน key `__index.DeletedBuiltIn` (ปฏิเสธทันทีทุกเซิร์ฟเวอร์ ไม่ต้อง publish) และกู้คืนได้; ลบต้องกดยืนยันทุกครั้ง
+- `Localization`: `CodeExpired`, `CodeNotStarted`, `CodeUsedUp`, `CodeDisabled`, `CodeRewardFailed`, `Wait`
+- `AdminConsoleUI`: แท็บที่ 7 REDEEM CODES (รายการโค้ด + ฟอร์มแก้ไข) ใช้ได้บนมือถือ 800x360 / 667x375
+
+### Asset ID ไอคอนใหม่ (เจนใหม่ ไม่มี emoji)
+Admin_Tab_Codes 118358026465297 • Admin_Code_Uses 130220208563626 • Admin_Code_Calendar 80061395394170 • Admin_Code_Gift 116735184196526 • Admin_Code_Dice 104925716292841 • Admin_Code_Trash 122762105895877 • Admin_Code_Restore 76522457297161 • Admin_Code_Add 132906026981196
+
+### สิ่งที่สำรองไว้
+- `ServerStorage.Backups.AdminRedeemCodes_2026-12-18` (RewardsAndAdminService, AdminConsoleUI, Localization)
+
+### สิ่งที่ทดสอบแล้ว
+- แลกได้ / ใช้ซ้ำ / ใช้ครบ / หมดอายุ / ยังไม่เริ่ม / ปิดใช้ / rollback ตอนแจกพัง / โค้ดเดิม PRANKTIME ยังใช้ได้ / ลบ+กู้คืน built-in / ลบโค้ดแอดมิน / ไม่ใช่แอดมินถูกปฏิเสธทุก action / UI สร้าง-ลบผ่านปุ่มจริง / มือถือ 2 ขนาด / Console ไม่มี error
+
+### สิ่งที่ยังค้าง
+- ยังไม่ publish → ยังไม่ได้เทสข้ามเซิร์ฟเวอร์จริงและหลายผู้เล่น
+- AdminConsoleUI เดิมยังมี emoji ใน toast/tooltip (`⛔` `⏳` `⚠`) ควรแก้ในงานถัดไป
+
 ## 2026-12-18 (รอบ 10): ราคาเหรียญในโต๊ะคราฟบนมือถือ (Studio TeamCreate v826 + Repo, ยังไม่ publish) `[CraftPriceCompact 2026-12-18]`
 
 ### ปัญหา
