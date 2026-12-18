@@ -14,5 +14,6 @@
     - `🔥 Fox-Fire (+XX%) (+30% เหรียญ/ผลผลิต)`
     - Updated `SC001`/`SC002` passive descriptions to match `10% / 5%` rates.
   - Removed redundant `★ โตเต็มวัยแล้ว` (`"★ " .. tr("Mature")`) from `progressionMessage()` so `detail.Message` stays clean for buff badges on adult pigs.
+  - Lowered `detail.Message` auto-fit floor from `fitText(detail.Message, 13, 16)` to `fitText(detail.Message, 8, 16)` with `TextTruncate = Enum.TextTruncate.AtEnd` and `ClipsDescendants = true` so multiple stacked buffs scale down cleanly inside the single slot.
 - **`ServerScriptService.Services.PigService`**
   - Included `ChainStrikeCount` in the `Inspect` return table so `PigInspectController` can read it directly from `record`.
