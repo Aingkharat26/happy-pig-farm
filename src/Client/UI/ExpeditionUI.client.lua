@@ -981,13 +981,23 @@ strip.AnchorPoint = Vector2.new(0.5, 1)
 strip.Visible = false
 strip.ZIndex = 5
 corner(strip, 16)
-stroke(strip, C.Wood, 3)
 fitScale(strip, SW, SH, 300, 180)
 
-local scene = frame(strip, "Scene", UDim2.fromOffset(0, 0), UDim2.fromOffset(SW, SCH), C.Night)
+-- [ExpeditionsArt 2026-12-18] CanvasGroup clips the panning 21:9 scene image cleanly to the 16 px rounded
+-- corners of TravelStrip (Frame.ClipsDescendants only clips to a rectangle). Kept separate from sceneFg so
+-- Airship/PigDeck ViewportFrames stay outside the CanvasGroup, and a top-Z BorderOverlay draws the crisp stroke.
+local sceneClip = Instance.new("CanvasGroup")
+sceneClip.Name = "SceneClip"
+sceneClip.Size = UDim2.fromScale(1, 1)
+sceneClip.BackgroundTransparency = 1
+sceneClip.BorderSizePixel = 0
+sceneClip.ZIndex = 1
+sceneClip.Parent = strip
+corner(sceneClip, 16)
+
+local scene = frame(sceneClip, "Scene", UDim2.fromOffset(0, 0), UDim2.fromOffset(SW, SCH), C.Night)
 scene.ClipsDescendants = true
 scene.ZIndex = 1
-corner(scene, 14)
 local scenePan = image(scene, "Pan", UDim2.fromOffset(-8, -math.floor((PAN_H - SCH) * 0.45)), UDim2.fromOffset(PAN_W, PAN_H), "", 1)
 scenePan.ScaleType = Enum.ScaleType.Crop
 
@@ -1000,7 +1010,16 @@ for i = 1, 6 do
 	streaks[i] = { F = st, Y = 18 + ((i * 37) % (SCH - 50)), Speed = 38 + (i % 4) * 14, X0 = (i * 131) % SW }
 end
 
-local ship = frame(scene, "Airship", UDim2.new(0.25, 0, 0.5, 0), UDim2.fromOffset(SHIP_W, SHIP_H), C.White, 1)
+local sceneFg = frame(strip, "SceneFg", UDim2.fromOffset(0, 0), UDim2.fromOffset(SW, SCH), C.Night, 1)
+sceneFg.ClipsDescendants = true
+sceneFg.ZIndex = 2
+
+local borderOverlay = frame(strip, "BorderOverlay", UDim2.new(), UDim2.fromScale(1, 1), C.Night, 1)
+borderOverlay.ZIndex = 20
+corner(borderOverlay, 16)
+stroke(borderOverlay, C.Wood, 3)
+
+local ship = frame(sceneFg, "Airship", UDim2.new(0.25, 0, 0.5, 0), UDim2.fromOffset(SHIP_W, SHIP_H), C.White, 1)
 ship.AnchorPoint = Vector2.new(0.5, 0.5)
 ship.ZIndex = 2
 local shipImg = image(ship, "Ship", UDim2.new(), UDim2.fromScale(1, 1), A.airship_owner or A.airship_back, 2)
@@ -1019,7 +1038,7 @@ hullFront.ScaleType = Enum.ScaleType.Stretch
 hullFront.ImageRectOffset = Vector2.new(HF_X, HF_Y)
 hullFront.ImageRectSize = Vector2.new(HF_W, HF_H)
 
-local runSwitch = frame(scene, "RunSwitch", UDim2.fromOffset(10, 10), UDim2.fromOffset(118, 28), Color3.new(0, 0, 0), 0.4)
+local runSwitch = frame(sceneFg, "RunSwitch", UDim2.fromOffset(10, 10), UDim2.fromOffset(118, 28), Color3.new(0, 0, 0), 0.4)
 runSwitch.ZIndex = 10
 corner(runSwitch, 14)
 local prevRunBtn = button(runSwitch, "Prev", UDim2.fromOffset(2, 2), UDim2.fromOffset(28, 24), "<", C.WoodLight, 14)
@@ -1030,18 +1049,18 @@ local nextRunBtn = button(runSwitch, "Next", UDim2.new(1, -30, 0, 2), UDim2.from
 nextRunBtn.ZIndex = 10
 
 -- co-op party names: small pill bottom-left (info only, kept away from the landmark on the right)
-local partyTag = frame(scene, "PartyTag", UDim2.new(0, 10, 1, -36), UDim2.fromOffset(200, 26), Color3.new(0, 0, 0), 0.45)
+local partyTag = frame(sceneFg, "PartyTag", UDim2.new(0, 10, 1, -36), UDim2.fromOffset(200, 26), Color3.new(0, 0, 0), 0.45)
 partyTag.ZIndex = 10
 corner(partyTag, 13)
 local ptIcon = image(partyTag, "I", UDim2.fromOffset(3, 2), UDim2.fromOffset(22, 22), A.ui_party, 10)
 local ptLbl = label(partyTag, "T", UDim2.fromOffset(28, 1), UDim2.new(1, -32, 1, -2), "", 13, C.White)
 ptLbl.ZIndex = 10
 
--- controls: collapse (chevron) 10 px from the corner; the incident button sits left of it.
+-- controls: collapse (chevron) 12 px from the corner; the incident button sits left of it.
 -- There is no cancel-expedition action, so no corner X at all (the old X only hid the strip and read like "cancel").
-local collapseBtn = imageButton(scene, "Collapse", UDim2.new(1, -50, 0, 10), UDim2.fromOffset(40, 40), A.ui_collapse)
+local collapseBtn = imageButton(sceneFg, "Collapse", UDim2.new(1, -52, 0, 12), UDim2.fromOffset(40, 40), A.ui_collapse)
 collapseBtn.ZIndex = 10
-local incBtn = imageButton(scene, "IncidentBtn", UDim2.new(1, -100, 0, 8), UDim2.fromOffset(44, 44), A.inc_storm)
+local incBtn = imageButton(sceneFg, "IncidentBtn", UDim2.new(1, -102, 0, 10), UDim2.fromOffset(44, 44), A.inc_storm)
 incBtn.ZIndex = 10
 incBtn.Visible = false
 
