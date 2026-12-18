@@ -2,6 +2,14 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: แก้ปุ่ม < / > หน้าข้อมูลหมู กดรัวๆ แล้วหมูไม่เปลี่ยนตัว (Studio TeamCreate v863, ยังไม่ publish) `[PigInfoRapidNav 2026-12-19]`
+
+รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PIGINFO_RAPID_NAV_2026-12-19.md`
+- สาเหตุ: (1) โมเดลพรีวิว 3D ใน ViewportFrame ยังมี tag/PigId จึงถูกนับเป็นหมูในฟาร์ม (รายการซ้ำ -> เปิด clone -> ค้าง/วน) (2) server Inspect cooldown 0.35s ทำให้การกดเร็วๆ ล้ม (3) ลูปของการกดเก่าเปิดหมูทับการกดล่าสุด
+- แก้ `PigInspectController` เฉพาะจุด: `getFarmPigs` ใช้ `IsDescendantOf(workspace)`; `navTarget` ขยับทันทีทุกการกด + ลูปเดียวรอ cooldown แล้วโหลดตัวล่าสุด (ผลเก่าทิ้งด้วย ticket); เปิดจากที่อื่นยกเลิกการเลื่อน
+- สำรอง: `ServerStorage.Backups.PigInfoRapidNav_2026-12-19.PigInspectController`
+- ทดสอบ: กด `>` 15 ครั้ง/40ms และ `<` 13 ครั้ง/30ms จบที่ตัวที่คำนวณไว้ ชื่อ/Breed/โมเดล 3D ตรง viewport มีโมเดล 1 ตัว; Console ไม่มี Error
+
 ## 2026-12-19: ปรับสมดุลราคายาในร้านลิลี่ (Studio TeamCreate v861 + Repo, ยังไม่ publish) `[PotionPrices 2026-12-19]`
 
 รายละเอียดเต็ม: `docs/HANDOFF_POTION_PRICES_2026-12-19.md`
