@@ -1505,10 +1505,36 @@ local function openCraftingModal()
                 stroke(cTile, if hasCoins then Color3.fromRGB(218, 174, 72) else Color3.fromRGB(218, 160, 148), 1.2)
                 makeIcon(cTile, ICONS.Coin, 22, UDim2.new(0.5, 0, 0, 5), Vector2.new(0.5, 0), 2)
                 local cLbl = makeLbl(cTile, "CC", UDim2.new(0, 2, 1, -18), UDim2.new(1, -4, 0, 17), 13, true, if hasCoins then C.Wood else Color3.fromRGB(178, 56, 48))
-                cLbl.Text = tostring(recipe.CoinCost)
+                -- [CraftPriceCompact 2026-12-18] the 42px coin tile cut 2500/25000 to "250" on phones -> 2.5k / 25k / 1.2M
+                local cc = recipe.CoinCost
+                cLbl.Text = if cc >= 1000000 then (string.format("%.1f", cc / 1000000):gsub("%.0$", "") .. "M")
+                    elseif cc >= 1000 then (string.format("%.1f", cc / 1000):gsub("%.0$", "") .. "k")
+                    else tostring(cc)
                 cLbl.TextXAlignment = Enum.TextXAlignment.Center
                 fitText(cLbl, 10, 14)
             end
+            -- [CraftPriceCompact 2026-12-18] long recipes (Cap Reroll: 6 materials + coins) were clipped at both ends
+            -- on small phones (667x375): shrink the whole ingredient row to fit its chip
+            task.defer(function()
+                task.wait()
+                if not ingRow.Parent then return end
+                local need = ingLay.AbsoluteContentSize.X
+                local room = ingChip.AbsoluteSize.X - 8
+                if need > 0 and room > 0 and need > room then
+                    local k = math.max(0.5, room / need)
+                    local sc = Instance.new("UIScale")
+                    sc.Scale = k
+                    sc.Parent = ingRow
+                    ingRow.AnchorPoint = Vector2.new(0.5, 0.5)
+                    ingRow.Position = UDim2.fromScale(0.5, 0.5)
+                    ingRow.Size = UDim2.fromScale(1 / k, 1 / k)
+                    for _, c in ipairs(ingRow:GetDescendants()) do
+                        if c:IsA("UITextSizeConstraint") then
+                            c.MinTextSize = math.max(6, math.floor(c.MinTextSize * k)) -- let "0/15" / "25k" fit the smaller tiles
+                        end
+                    end
+                end
+            end)
 
             local flowArrow = makeLbl(rCard, "Arr", UDim2.fromScale(0.42, 0), UDim2.new(0.06, 0, 1, 0), 22, true, Color3.fromRGB(234, 152, 24))
             flowArrow.TextXAlignment = Enum.TextXAlignment.Center
