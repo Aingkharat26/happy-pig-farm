@@ -181,6 +181,7 @@ local function migrate(raw, userId)
                 record.IsSick=if entry.IsSick==true then true else nil
                 record.IsPoisoned=if entry.IsPoisoned==true then true else nil
                 record.GoldenStruck=if entry.GoldenStruck==true then true else nil
+                record.ChainStrikeCount=if type(entry.ChainStrikeCount)=="number" and entry.ChainStrikeCount>0 then math.floor(entry.ChainStrikeCount) else nil
                 record.FoxFireBlessed=if entry.FoxFireBlessed==true then true else nil
                 record.FoxFireBonusPct=if record.FoxFireBlessed and type(entry.FoxFireBonusPct)=="number" then math.clamp(math.floor(entry.FoxFireBonusPct),35,55) elseif record.FoxFireBlessed then 45 else nil
                 record.FoxFireProdBonus=if record.FoxFireBlessed and type(entry.FoxFireProdBonus)=="number" and entry.FoxFireProdBonus>0 then math.clamp(entry.FoxFireProdBonus,0,1) else nil
