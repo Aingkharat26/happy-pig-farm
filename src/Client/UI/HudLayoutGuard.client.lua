@@ -154,6 +154,8 @@ local CHROME: { { string } } = {
 	{ "ChristmasEventUI", "WarningBanner" },
 	{ "FarmerBenTutorial", "TutorialBanner" },
 	{ "FarmLevelUI", "HudWidget" }, -- [FarmLevel 2026-12-15]
+	{ "ExpeditionUI", "TravelStrip" }, -- [Expeditions 2026-12-19] hide while any modal is open
+	{ "ExpeditionUI", "TravelPill" }, -- [Expeditions 2026-12-19] hide while any modal is open
 }
 local hiddenByGuard: { [GuiObject]: boolean } = {}
 local applying = false

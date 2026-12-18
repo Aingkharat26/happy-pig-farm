@@ -1170,6 +1170,38 @@ local function currentStripRun()
 	return runs[1], runs
 end
 
+local MODAL_PANELS = {
+	{ "HappyPigGameHUD", "Modal" },
+	{ "HappyPigGameHUD", "RobuxShopWoodFrame" },
+	{ "PigMarketUI", "Shop" },
+	{ "PiggyCollectionUI", "PiggyCollectionFrame" },
+	{ "RewardsAndAdminUI", "RewardsModal" },
+	{ "RewardsAndAdminUI", "MailModal" },
+	{ "RewardsAndAdminUI", "AdminModal" },
+	{ "NewSystemsUI", "Window" },
+	{ "FarmCareStation", "Trough" },
+	{ "FarmLevelUI", "InfoPanel" },
+}
+local MODAL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue", "CoopBoothUI" }
+local function anyOtherModalOpen(): boolean
+	for _, p in ipairs(MODAL_PANELS) do
+		local g = playerGui:FindFirstChild(p[1])
+		local f = g and g:FindFirstChild(p[2])
+		if f and f:IsA("GuiObject") and f.Visible and (not g:IsA("ScreenGui") or g.Enabled) then
+			return true
+		end
+	end
+	for _, n in ipairs(MODAL_GUIS) do
+		local g = playerGui:FindFirstChild(n)
+		if g and g:IsA("ScreenGui") and g.Enabled then
+			for _, c in ipairs(g:GetChildren()) do
+				if c:IsA("GuiObject") and c.Visible then return true end
+			end
+		end
+	end
+	return false
+end
+
 renderStrip = function()
 	local run, runs = currentStripRun()
 	if not run or stripMode == "Hidden" or (run and stripDismissed[run.Id]) then
@@ -1215,8 +1247,9 @@ renderStrip = function()
 	else
 		incBtn.Visible = false
 	end
-	strip.Visible = stripMode == "Full" and not window.Visible
-	pill.Visible = stripMode == "Pill" and not window.Visible
+	local blocked = window.Visible or anyOtherModalOpen()
+	strip.Visible = stripMode == "Full" and not blocked
+	pill.Visible = stripMode == "Pill" and not blocked
 end
 
 -- legacy name kept for the test hook below; the strip has no close X any more
