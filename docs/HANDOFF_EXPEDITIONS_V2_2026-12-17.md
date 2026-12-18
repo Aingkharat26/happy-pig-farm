@@ -228,3 +228,12 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 - หน้าโบราณวัตถุ: ชิ้นที่ 1/2/3 = รูปของชุด + ป้ายเลข (`pieceBadge`), ชิ้นที่ยังไม่มี = เงามืด (`SILHOUETTE` 58,50,44); ป๊อปอัปรางวัลมีป้ายเลขชิ้น
 - Hook: `StudioFakeRun(tier, zone, a3 < 0)` → `run.StudioForceRelic` ได้ชิ้นที่ยังขาดแน่นอน (ใช้ได้เฉพาะใน Studio)
 - สำรอง: `ServerStorage.Backups.ExpeditionsRelics_2026-12-18`; ทดสอบ desktop + 800x360, 0 error; รูป `relic_*.jpg`; Studio TeamCreate v813 (ไม่ publish)
+## 14. อัปเดต 2026-12-18 (รอบ 6): ไอคอนวัตถุดิบ + ไอเทมสำรวจของเจ้าของ `[ExpeditionsMaterials 2026-12-18]` `[ExpeditionsItems 2026-12-18]`
+- MaterialRegistry: เปลี่ยนไอคอน M101-M116 เป็นรูปของเจ้าของ (`owner_materials/asset_ids.json`) ส่วน M117-M120 ยังเป็นรูปเดิม (รอเจ้าของแนบไฟล์)
+- ItemRegistry: เปลี่ยนไอคอน I033-I037 เป็นรูปของเจ้าของ (`owner_items/asset_ids.json`)
+- กระเป๋า (GameHUD):
+  - แท็บวัตถุดิบแสดง M101-M120 แล้ว (ก่อนหน้านี้นับจำนวนแต่ไม่แสดง)
+  - แท็บยาแสดง I033-I037 แล้ว
+- Hook ทดสอบ: `StudioBagPickTest="CRAFT"` (มีแค่ใน Studio)
+- Studio TeamCreate v820; repo มี MaterialRegistry.lua และ ItemRegistry.lua เป็นไฟล์ใหม่
+- ทดสอบ desktop และจอ 800x360 แล้ว ไม่มี Lua error; รูปอยู่ใน `docs/screenshots/expeditions_2026-12-18/`

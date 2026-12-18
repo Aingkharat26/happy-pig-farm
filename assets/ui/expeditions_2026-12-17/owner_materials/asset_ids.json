@@ -1,0 +1,21 @@
+{
+  "source": "owner-supplied PNGs 2026-12-18 (originals in this folder; icon512/ = cropped to content + 512x512, the uploaded version). M117-M120 not received yet (old icons kept).",
+  "materials": {
+    "M101": { "file": "M101_GlowcapMushroom.png",      "asset": "rbxassetid://86902862770403" },
+    "M102": { "file": "M102_FairyClover.png",          "asset": "rbxassetid://134477149054540" },
+    "M103": { "file": "M103_PirateDoubloon.png",       "asset": "rbxassetid://140274496953500" },
+    "M104": { "file": "M104_TreasureMapFragment.png",  "asset": "rbxassetid://77193913269925" },
+    "M105": { "file": "M105_SakuraPetal.png",          "asset": "rbxassetid://129517377779989" },
+    "M106": { "file": "M106_SpiritLanternSpark.png",   "asset": "rbxassetid://106015263920184" },
+    "M107": { "file": "M107_SeaPearl.png",             "asset": "rbxassetid://108195997589438" },
+    "M108": { "file": "M108_AbyssalCoral.png",         "asset": "rbxassetid://77964246834340" },
+    "M109": { "file": "M109_IceShard.png",             "asset": "rbxassetid://122381798678932" },
+    "M110": { "file": "M110_AuroraCrystal.png",        "asset": "rbxassetid://127292985407784" },
+    "M111": { "file": "M111_LavaOre.png",              "asset": "rbxassetid://93802324004396" },
+    "M112": { "file": "M112_DragonScale.png",          "asset": "rbxassetid://135744572238076" },
+    "M113": { "file": "M113_GoldenSand.png",           "asset": "rbxassetid://82727657694579" },
+    "M114": { "file": "M114_GoldenScarab.png",         "asset": "rbxassetid://132141309719020" },
+    "M115": { "file": "M115_BrassGear.png",            "asset": "rbxassetid://88523032354456" },
+    "M116": { "file": "M116_CloudPowerCore.png",       "asset": "rbxassetid://133370194078127" }
+  }
+}

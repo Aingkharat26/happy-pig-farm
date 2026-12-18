@@ -5162,6 +5162,18 @@ local function openInventory()
         end
     end
     local allOrder = { "I001", "I016", "I017", "I018", "I019", "I020", "I021", "I022", "I023", "I024", "I025", "I002", "I004", "I007", "I008", "I009", "I010", "I011", "I012", "I013" }
+    -- [ExpeditionsItems 2026-12-18] expedition items I033-I037 (owner icons from ItemRegistry) were counted but never listed
+    local EXP_BAG_TAGS = {
+        I033 = { "ยา (ฟื้นพลังสำรวจ)", "Vitality Tonic" }, I034 = { "ยา (รีสเตตัสเจาะจง)", "Focus Re-stat" },
+        I035 = { "ยา (รีสเตตัสพรีเมียม)", "Prime Re-stat" }, I036 = { "ยา (รีเพดาน)", "Cap Reroll" }, I037 = { "ตั๋วเร่งเรือเหาะ", "Speed Ticket" },
+    }
+    for _, eid in ipairs({ "I033", "I034", "I035", "I036", "I037" }) do
+        local espec = ItemRegistry[eid]
+        if espec then
+            itemMeta[eid] = { icon = espec.Icon, cat = "Medicine", tagTH = EXP_BAG_TAGS[eid][1], tagEN = EXP_BAG_TAGS[eid][2], col = espec.Accent or Color3.fromRGB(96, 200, 110) }
+            table.insert(allOrder, eid)
+        end
+    end
 
     -- Compute category totals
     local totalOwned = 0
@@ -5277,6 +5289,8 @@ local function openInventory()
 
     if bagCategory == "Materials" then
         local matOrder = { "M001", "M004", "M002", "M005", "M003", "M006" }
+        -- [ExpeditionsMaterials 2026-12-18] expedition materials M101-M120 were counted in the tab but never listed
+        for mi = 101, 120 do table.insert(matOrder, "M" .. mi) end
         local shownMats = 0
         for _, matId in ipairs(matOrder) do
             local spec = MaterialRegistry[matId]
