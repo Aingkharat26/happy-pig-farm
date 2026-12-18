@@ -401,8 +401,12 @@ local function pigListRow(parent: Instance, row: any, selected: boolean, onPick:
 	local gIcon = if row.Gender == "Male" then "Male" elseif row.Gender == "Female" then "Female" else nil
 	iconLabel(b, "Name", gIcon, tostring(row.Name or "Pig"), UDim2.fromOffset(18, 4), UDim2.new(0.6, -18, 0, 22), C.Text, Enum.Font.GothamBlack, 16)
 	iconLabel(b, "Rarity", if row.Limited then nil else "Gene", rarityName(row.Rarity) .. (if row.Limited then "" else (" " .. tostring(row.Gene))), UDim2.new(0.6, 0, 0, 4), UDim2.new(0.4, -8, 0, 22), rarityColor(row.Rarity), Enum.Font.GothamBlack, 14, Enum.TextXAlignment.Left)
-	local sub = if row.Reason then reasonText(row.Reason) else breedName(row.BreedId)
-	if row.Reason == "BreedCooldown" and row.Cooldown and row.Cooldown > 0 then
+	local sub = if row.Reason
+		then (if row.Reason == "BreedReserved" and row.Gender == "Male"
+			then (if isEn() then "Recently bred (mate pregnant)" else "เพิ่งผสมพันธุ์ (รอคู่คลอด)")
+			else reasonText(row.Reason))
+		else breedName(row.BreedId)
+	if (row.Reason == "BreedCooldown" or (row.Reason == "BreedReserved" and row.Gender == "Male")) and row.Cooldown and row.Cooldown > 0 then
 		sub ..= " " .. mmss(row.Cooldown)
 	end
 	label(b, "Sub", sub, UDim2.fromOffset(18, 26), UDim2.new(1, -26, 0, 18), if row.Reason then C.Red else C.Text2, Enum.Font.GothamBold, 13)
