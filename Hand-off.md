@@ -2,6 +2,15 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: ปุ่ม < / > หน้าข้อมูลหมู เปลี่ยนเป็นรูปที่เจนใหม่ (Studio TeamCreate v864, ยังไม่ publish) `[PigInfoNavArrows 2026-12-19]`
+
+รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PIGINFO_NAV_ARROWS_2026-12-19.md`
+- รูปใหม่ (สติกเกอร์ปุ่มกลมส้ม ลูกศรครีม + จมูกหมู): `tools/gen_pig_nav_arrow_icons.py` -> `assets/ui/pig_nav_arrows/`
+- Asset: PigNavPrev `rbxassetid://85841453613208`, PigNavNext `rbxassetid://116609129785102` (เพิ่มใน `GameIcons`)
+- `PigInspectController`: PrevPigBtn/NextPigBtn เป็น ImageButton 68px (hover/press สี + bounce) แทน TextButton `<` `>`
+- สำรอง: `ServerStorage.Backups.PigInfoNavArrows_2026-12-19` (PigInspectController + GameIcons)
+- ทดสอบ: รูปโหลดได้ แสดงผลทั้ง 2 ข้าง, คลิกรัวๆ 7 ครั้งยังไปจบตัวที่ถูก, Console ไม่มี Error; ภาพ `docs/screenshots/piginfo_nav_arrows_2026-12-19/`
+
 ## 2026-12-19: แก้ปุ่ม < / > หน้าข้อมูลหมู กดรัวๆ แล้วหมูไม่เปลี่ยนตัว (Studio TeamCreate v863, ยังไม่ publish) `[PigInfoRapidNav 2026-12-19]`
 
 รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PIGINFO_RAPID_NAV_2026-12-19.md`
