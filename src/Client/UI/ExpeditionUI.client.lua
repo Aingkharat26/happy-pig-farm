@@ -707,6 +707,17 @@ local function renderTrips()
 end
 
 -- ------------------------------------------------------------ RELICS tab
+-- [ExpeditionsRelics 2026-12-18] owner set pictures; each of the 3 pieces = the set picture + number badge,
+-- pieces not found yet are a dark silhouette
+local SILHOUETTE = Color3.fromRGB(58, 50, 44)
+local function pieceBadge(parent: GuiObject, k: number, owned: boolean, sz: number, z: number?)
+	local b = frame(parent, "Badge", UDim2.new(1, -sz + 3, 1, -sz + 3), UDim2.fromOffset(sz, sz), if owned then C.Gold else Color3.fromRGB(150, 140, 130))
+	corner(b, sz)
+	stroke(b, C.White, 1.5)
+	local t = label(b, "N", UDim2.new(), UDim2.fromScale(1, 1), tostring(k), sz - 3, C.White, Enum.Font.FredokaOne, Enum.TextXAlignment.Center)
+	if z then b.ZIndex = z t.ZIndex = z + 1 end
+	return b
+end
 local function renderRelics()
 	local grid = Instance.new("ScrollingFrame")
 	grid.Name = "Relics"
@@ -733,14 +744,16 @@ local function renderRelics()
 		card.LayoutOrder = i
 		corner(card, 12)
 		stroke(card, if done then C.Green else C.Parchment, if done then 3 else 1.5)
-		local ic = image(card, "Icon", UDim2.new(0.5, -30, 0, 4), UDim2.fromOffset(60, 60), z and z.Relic or "")
-		ic.ImageTransparency = if n == 0 then 0.65 else 0
-		label(card, "Name", UDim2.fromOffset(4, 64), UDim2.new(1, -8, 0, 20), if isEn() then r.EN else r.TH, 14, C.Wood, nil, Enum.TextXAlignment.Center)
+		local ic = image(card, "Icon", UDim2.new(0.5, -29, 0, 3), UDim2.fromOffset(58, 58), z and z.Relic or "")
+		if n == 0 then ic.ImageColor3 = SILHOUETTE ic.ImageTransparency = 0.25 end
+		label(card, "Name", UDim2.fromOffset(4, 60), UDim2.new(1, -8, 0, 18), if isEn() then r.EN else r.TH, 14, C.Wood, nil, Enum.TextXAlignment.Center)
 		for k = 1, Config.RelicPieces do
-			local dot = frame(card, "P" .. k, UDim2.new(0.5, -33 + (k - 1) * 24, 0, 88), UDim2.fromOffset(18, 10), if set["p" .. k] then C.Gold else C.Grey)
-			corner(dot, 5)
+			local owned = set["p" .. k] == true
+			local p = image(card, "P" .. k, UDim2.new(0.5, -47 + (k - 1) * 34, 0, 80), UDim2.fromOffset(26, 26), z and z.Relic or "")
+			if not owned then p.ImageColor3 = SILHOUETTE p.ImageTransparency = 0.35 end
+			pieceBadge(p, k, owned, 13)
 		end
-		label(card, "Buff", UDim2.fromOffset(4, 102), UDim2.new(1, -8, 0, 44), if isEn() then r.BuffEN else r.BuffTH, 12, if done then C.Green else C.WoodLight, nil, Enum.TextXAlignment.Center)
+		label(card, "Buff", UDim2.fromOffset(4, 110), UDim2.new(1, -8, 0, 38), if isEn() then r.BuffEN else r.BuffTH, 12, if done then C.Green else C.WoodLight, nil, Enum.TextXAlignment.Center)
 	end
 end
 
@@ -1325,7 +1338,8 @@ local function showRewards(payload)
 		corner(cell, 10)
 		local rar = r.Rarity
 		stroke(cell, if r.Kind == "Relic" then C.Gold elseif rar == "Legendary" or rar == "Epic" then Color3.fromRGB(170, 100, 230) elseif rar == "Rare" then C.Blue else C.Parchment, 2)
-		image(cell, "I", UDim2.new(0.5, -20, 0, 2), UDim2.fromOffset(40, 40), rewardIcon(r), 47)
+		local ri = image(cell, "I", UDim2.new(0.5, -20, 0, 2), UDim2.fromOffset(40, 40), rewardIcon(r), 47)
+		if r.Kind == "Relic" and tonumber(r.Piece) then pieceBadge(ri, tonumber(r.Piece) :: number, true, 16, 48) end -- [ExpeditionsRelics 2026-12-18]
 		local nm = if r.Kind == "Coins" then tx("เหรียญ", "Coins") else (if isEn() then (r.Name or r.Id) else (r.TH or r.Name or r.Id))
 		local ql = label(cell, "Q", UDim2.fromOffset(2, 42), UDim2.new(1, -4, 0, 20), ("%s x%d"):format(nm, r.Qty or 1), 12, C.Wood, nil, Enum.TextXAlignment.Center)
 		ql.ZIndex = 47

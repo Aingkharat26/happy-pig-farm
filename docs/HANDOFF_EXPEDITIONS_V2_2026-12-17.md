@@ -223,3 +223,8 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 - UI: LootChest/มาตรวัด 5 ช่อง/ป๊อปอัปรางวัลใช้รูป `owner_chest_*` (asset: wood 97689496850320, bronze 107019858027988, silver 128322526800556, gold 110395275108427, rainbow 90948272892386)
 - Hook Studio: `StudioFakeRun(tier, zoneId, secs)`, `StudioRush(runId, tier)`
 - สำรอง: `ServerStorage.Backups.ExpeditionsChests_2026-12-18`; ทดสอบ Play 5 ระดับ + iphone_14 sim, 0 error; รูป `docs/screenshots/expeditions_2026-12-18/chest_tier_*.jpg`; Studio TeamCreate v812 (ไม่ publish)
+## 13. อัปเดต 2026-12-18 (รอบ 5): รูปโบราณวัตถุของเจ้าของ `[ExpeditionsRelics 2026-12-18]`
+- `Zones[].Relic` ทั้ง 10 โซน = รูปของเจ้าของ (`assets/ui/expeditions_2026-12-17/owner_relics/`, ตัดขอบแล้วย่อเป็น 512 ใน `icon512/`, ดู asset_ids.json)
+- หน้าโบราณวัตถุ: ชิ้นที่ 1/2/3 = รูปของชุด + ป้ายเลข (`pieceBadge`), ชิ้นที่ยังไม่มี = เงามืด (`SILHOUETTE` 58,50,44); ป๊อปอัปรางวัลมีป้ายเลขชิ้น
+- Hook: `StudioFakeRun(tier, zone, a3 < 0)` → `run.StudioForceRelic` ได้ชิ้นที่ยังขาดแน่นอน (ใช้ได้เฉพาะใน Studio)
+- สำรอง: `ServerStorage.Backups.ExpeditionsRelics_2026-12-18`; ทดสอบ desktop + 800x360, 0 error; รูป `relic_*.jpg`; Studio TeamCreate v813 (ไม่ publish)

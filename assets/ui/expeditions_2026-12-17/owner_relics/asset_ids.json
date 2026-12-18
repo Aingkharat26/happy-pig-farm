@@ -1,0 +1,15 @@
+{
+  "source": "owner-supplied PNGs 2026-12-18 (originals in this folder; icon512/ = cropped to content + 512x512, the uploaded version)",
+  "relics": {
+    "mushroom_woods":  { "file": "Relic_01_MagicMushroom.png",      "asset": "rbxassetid://134652279668756" },
+    "treasure_island": { "file": "Relic_02_PirateTreasure.png",     "asset": "rbxassetid://91131765912347" },
+    "sakura_valley":   { "file": "Relic_03_SakuraSpirit.png",       "asset": "rbxassetid://114429720195170" },
+    "abyssal_trench":  { "file": "Relic_04_AbyssalOcean.png",       "asset": "rbxassetid://130139274182130" },
+    "crystal_cavern":  { "file": "Relic_05_IceCrystal.png",         "asset": "rbxassetid://125080036950614" },
+    "volcano_forge":   { "file": "Relic_06_DragonForge.png",        "asset": "rbxassetid://100522784150143" },
+    "candy_cloud":     { "file": "Relic_07_GoldenPharaoh.png",      "asset": "rbxassetid://106291288456385" },
+    "clockwork_city":  { "file": "Relic_08_Clockwork.png",          "asset": "rbxassetid://95824719762400" },
+    "cosmic_ruins":    { "file": "Relic_09_CosmicSpace.png",        "asset": "rbxassetid://125310437468070" },
+    "star_palace":     { "file": "Relic_10_CelestialStarlight.png", "asset": "rbxassetid://115346646008974" }
+  }
+}

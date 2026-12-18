@@ -446,7 +446,8 @@ local function computeRewards(player: Player, run: any)
 	-- relic piece (Gold / Rainbow)
 	local relic = nil
 	local rc = D.RelicChance[tier.Id]
-	if rc and rng:NextNumber() < rc + luk * D.RelicLukBonus then
+	-- [ExpeditionsRelics 2026-12-18] StudioForceRelic: Studio-only fake runs (StudioFakeRun a3 < 0) always drop a missing piece
+	if run.StudioForceRelic == true or (rc and rng:NextNumber() < rc + luk * D.RelicLukBonus) then
 		local d = expData(player)
 		local set = d and d.Relics[zone.Id] or {}
 		local missing = {}
@@ -1070,10 +1071,11 @@ function ExpeditionService.Start()
 			local zone = Config.ZonesById[if type(a2) == "string" then a2 else ""] or Config.Zones[1]
 			if not all then return false, "Unavailable" end
 			local t = now()
-			local dur = math.clamp(tonumber(a3) or 1, 1, 3600) -- a3 = seconds still travelling (travel-strip tests)
+			local forceRelic = (tonumber(a3) or 0) < 0 -- [ExpeditionsRelics 2026-12-18] negative a3 = finished run that always drops a relic piece
+			local dur = math.clamp(math.abs(tonumber(a3) or 1), 1, 3600) -- a3 = seconds still travelling (travel-strip tests)
 			local run = { V = 2, Id = HttpService:GenerateGUID(false), ZoneId = zone.Id, Mode = "Solo", PlayerCount = 1, PigIds = {}, PigBreeds = { "C001" }, PartyPigs = {},
 				TeamScore = 0, MyScore = 0, PersonalFactor = 1, AvgLUK = 0, AvgVIT = 0, AvgAGI = 0, ThemeCount = 0, GreatRate = 0,
-				LootTier = tierId, StartedAt = t - 1, Duration = dur, EndsAt = t - 1 + dur, Returned = false, StudioFake = true, Incident = { Id = "none", Resolved = true } }
+				LootTier = tierId, StartedAt = t - 1, Duration = dur, EndsAt = t - 1 + dur, Returned = false, StudioFake = true, StudioForceRelic = forceRelic or nil, Incident = { Id = "none", Resolved = true } }
 			all[run.Id] = run
 			return true, run.Id
 		end

@@ -100,44 +100,44 @@ local function Z(t) return t end
 Config.Zones = {
 	Z({ Id = "mushroom_woods", Order = 1, NameTH = "ป่าเห็ดและทุ่งหญ้า", Name = "Mushroom Woods", Minutes = 15, RecommendedPower = 120, RestMinutes = 10,
 		Tags = { "Farm", "Nature" }, Common = "M101", Rare = "M102", Legacy = { "M001", "M004" }, Items = { "I004" }, BaseCoins = 60,
-		Accent = Color3.fromRGB(96, 186, 92), Scene = "rbxassetid://105537234495343", Thumb = "rbxassetid://138980794476385", Relic = "rbxassetid://76111079460421",
+		Accent = Color3.fromRGB(96, 186, 92), Scene = "rbxassetid://105537234495343", Thumb = "rbxassetid://138980794476385", Relic = "rbxassetid://134652279668756",
 		DescTH = "ทุ่งหญ้าปลอดภัยสำหรับมือใหม่ เก็บเห็ดหมวกเรืองแสงไปทำน้ำยารีสเตตัส", Desc = "A safe meadow for new teams. Glow caps here brew Re-stat Potions." }),
 	Z({ Id = "treasure_island", Order = 2, NameTH = "เกาะมหาสมบัติ", Name = "Treasure Island", Minutes = 30, RecommendedPower = 220, RestMinutes = 15,
 		Tags = { "Pirate", "Adventurer" }, Common = "M103", Rare = "M104", Legacy = { "M002", "M005" }, Items = { "I004", "I007" }, BaseCoins = 170,
-		Accent = Color3.fromRGB(52, 176, 214), Scene = "rbxassetid://135779535969079", Thumb = "rbxassetid://97170916002516", Relic = "rbxassetid://140624389593220",
+		Accent = Color3.fromRGB(52, 176, 214), Scene = "rbxassetid://135779535969079", Thumb = "rbxassetid://97170916002516", Relic = "rbxassetid://91131765912347",
 		DescTH = "เกาะโจรสลัดกลางทะเล ขุดเหรียญโจรสลัดและเศษแผนที่สมบัติ", Desc = "Pirate isles full of doubloons and treasure-map scraps." }),
 	Z({ Id = "sakura_valley", Order = 3, NameTH = "หุบเขาภูตซากุระ", Name = "Sakura Spirit Valley", Minutes = 45, RecommendedPower = 360, RestMinutes = 20,
 		Tags = { "Sakura", "Spirit" }, Common = "M105", Rare = "M106", Legacy = { "M002", "M005" }, Items = { "I007" }, BaseCoins = 310,
-		Accent = Color3.fromRGB(240, 140, 190), Scene = "rbxassetid://135971842926538", Thumb = "rbxassetid://84694709523779", Relic = "rbxassetid://104851595485007",
+		Accent = Color3.fromRGB(240, 140, 190), Scene = "rbxassetid://135971842926538", Thumb = "rbxassetid://84694709523779", Relic = "rbxassetid://114429720195170",
 		DescTH = "หุบเขากลีบซากุระและโคมภูต หมูสายซากุระ/ภูตได้โบนัส", Desc = "Petal valley of spirit lanterns. Sakura and spirit pigs shine here." }),
 	Z({ Id = "abyssal_trench", Order = 4, NameTH = "ร่องสมุทรลึก", Name = "Abyssal Trench", Minutes = 60, RecommendedPower = 520, RestMinutes = 25,
 		Tags = { "Ocean", "Diver" }, Common = "M107", Rare = "M108", Legacy = { "M005" }, Items = { "I033", "I007" }, BaseCoins = 480,
-		Accent = Color3.fromRGB(40, 110, 200), Scene = "rbxassetid://81315310113806", Thumb = "rbxassetid://133965462722156", Relic = "rbxassetid://119743958453236",
+		Accent = Color3.fromRGB(40, 110, 200), Scene = "rbxassetid://81315310113806", Thumb = "rbxassetid://133965462722156", Relic = "rbxassetid://130139274182130",
 		DescTH = "ดำดิ่งใต้ทะเลลึก เก็บไข่มุกและปะการังห้วงลึก (วัตถุดิบยาฟื้นพลัง)", Desc = "Dive deep for pearls and abyss coral (Vitality Tonic ingredients)." }),
 	Z({ Id = "crystal_cavern", Order = 5, NameTH = "ถ้ำผลึกน้ำแข็ง", Name = "Crystal Ice Cavern", Minutes = 90, RecommendedPower = 720, RestMinutes = 35,
 		Tags = { "Ice", "Crystal" }, Common = "M109", Rare = "M110", Legacy = { "M003", "M006" }, Items = { "I026", "I033" }, BaseCoins = 670,
-		Accent = Color3.fromRGB(120, 190, 250), Scene = "rbxassetid://70878310044529", Thumb = "rbxassetid://139824305991941", Relic = "rbxassetid://112867661573054",
+		Accent = Color3.fromRGB(120, 190, 250), Scene = "rbxassetid://70878310044529", Thumb = "rbxassetid://139824305991941", Relic = "rbxassetid://125080036950614",
 		DescTH = "ถ้ำน้ำแข็งใต้แสงออโรร่า ผลึกที่นี่ใช้ทำน้ำยารีสเตตัสเจาะจง", Desc = "Aurora-lit ice caves. Their crystals brew the Focus Re-stat Potion." }),
 	Z({ Id = "volcano_forge", Order = 6, NameTH = "โรงตีเหล็กภูเขาไฟ", Name = "Volcano Forge", Minutes = 120, RecommendedPower = 950, RestMinutes = 45,
 		Tags = { "Fire", "Dragon" }, Common = "M111", Rare = "M112", Legacy = { "M006" }, Items = { "I008", "I026" }, BaseCoins = 880,
-		Accent = Color3.fromRGB(236, 96, 48), Scene = "rbxassetid://77387215460997", Thumb = "rbxassetid://119835475520301", Relic = "rbxassetid://118733372779374",
+		Accent = Color3.fromRGB(236, 96, 48), Scene = "rbxassetid://77387215460997", Thumb = "rbxassetid://119835475520301", Relic = "rbxassetid://100522784150143",
 		DescTH = "ภูเขาไฟร้อนระอุ แร่ลาวาและเกล็ดมังกร หมูสายไฟ/มังกรได้โบนัส", Desc = "A blazing forge of lava ore and dragon scales." }),
 	-- [ExpeditionsArt 2026-12-18] zone 7 is now the Golden Pyramid Desert (Id kept "candy_cloud" so saved runs/unlocks stay valid)
 	Z({ Id = "candy_cloud", Order = 7, NameTH = "ทะเลทรายพีระมิดทอง", Name = "Golden Pyramid Desert", Minutes = 180, RecommendedPower = 1200, RestMinutes = 55,
 		Tags = { "Desert", "Ancient", "Adventurer" }, Common = "M113", Rare = "M114", Legacy = {}, Items = { "I010", "I008" }, BaseCoins = 1110,
-		Accent = Color3.fromRGB(236, 178, 72), Scene = "rbxassetid://78848911946162", Thumb = "rbxassetid://73606314603005", Relic = "rbxassetid://139855776886383",
+		Accent = Color3.fromRGB(236, 178, 72), Scene = "rbxassetid://78848911946162", Thumb = "rbxassetid://73606314603005", Relic = "rbxassetid://106291288456385",
 		DescTH = "ทะเลทรายทองคำกับพีระมิดโบราณ ร่อนทรายทองและตามหาด้วงสคารับทอง หมูสายนักผจญภัย/โบราณได้โบนัส", Desc = "Golden dunes and ancient pyramids. Sift gold sand and hunt the golden scarab. Adventurer pigs get the theme bonus." }),
 	Z({ Id = "clockwork_city", Order = 8, NameTH = "นครฟ้าจักรกล", Name = "Clockwork Sky City", Minutes = 240, RecommendedPower = 1500, RestMinutes = 65,
 		Tags = { "Tech", "Mecha" }, Common = "M115", Rare = "M116", Legacy = {}, Items = { "I011", "I037" }, BaseCoins = 1360,
-		Accent = Color3.fromRGB(226, 170, 70), Scene = "rbxassetid://107889922796114", Thumb = "rbxassetid://100323901927880", Relic = "rbxassetid://85646896957665",
+		Accent = Color3.fromRGB(226, 170, 70), Scene = "rbxassetid://107889922796114", Thumb = "rbxassetid://100323901927880", Relic = "rbxassetid://95824719762400",
 		DescTH = "เมืองเฟืองลอยฟ้า แกนพลังเมฆา (หายาก) ใช้ทำน้ำยารีเพดาน", Desc = "Floating gear city. Its Sky Cores are needed for the Cap Reroll Potion." }),
 	Z({ Id = "cosmic_ruins", Order = 9, NameTH = "วิหารห้วงอวกาศ", Name = "Astro Cosmic Ruins", Minutes = 300, RecommendedPower = 1850, RestMinutes = 75,
 		Tags = { "Cosmic", "Star" }, Common = "M117", Rare = "M118", Legacy = {}, Items = { "I011", "I012" }, BaseCoins = 1620,
-		Accent = Color3.fromRGB(150, 100, 230), Scene = "rbxassetid://105738465276730", Thumb = "rbxassetid://75168003221039", Relic = "rbxassetid://83579419229973",
+		Accent = Color3.fromRGB(150, 100, 230), Scene = "rbxassetid://105738465276730", Thumb = "rbxassetid://75168003221039", Relic = "rbxassetid://125310437468070",
 		DescTH = "ซากวิหารกลางอวกาศ ละอองดาวและแก่นเนบิวลา (หายาก)", Desc = "Space ruins of stardust and rare nebula essence." }),
 	Z({ Id = "star_palace", Order = 10, NameTH = "พระราชวังดาราสวรรค์", Name = "Celestial Star Palace", Minutes = 360, RecommendedPower = 2300, RestMinutes = 90,
 		Tags = { "Celestial", "Royal", "Mythic" }, Common = "M119", Rare = "M120", Legacy = {}, Items = { "I012", "I037" }, BaseCoins = 1900,
-		Accent = Color3.fromRGB(255, 206, 90), Scene = "rbxassetid://73210011334866", Thumb = "rbxassetid://116152538603385", Relic = "rbxassetid://126890081775984",
+		Accent = Color3.fromRGB(255, 206, 90), Scene = "rbxassetid://73210011334866", Thumb = "rbxassetid://116152538603385", Relic = "rbxassetid://115346646008974",
 		DescTH = "ด่านสุดท้าย พระราชวังบนเมฆ หัวใจดารา (หายากสุด) ใช้ทำน้ำยารีเพดาน", Desc = "The final palace in the clouds. Heart of Stars is the rarest drop." }),
 }
 Config.ZonesById = {}
@@ -183,6 +183,8 @@ Config.IncidentsById = {}
 for _, inc in ipairs(Config.Incidents) do Config.IncidentsById[inc.Id] = inc end
 
 -- ---------------------------------------------------------------- relics (3 pieces per zone set)
+-- [ExpeditionsRelics 2026-12-18] Zones[].Relic = owner-painted set pictures (assets/ui/expeditions_2026-12-17/owner_relics);
+-- every piece of a set shows the set picture with a 1/2/3 number badge
 Config.RelicPieces = 3
 Config.Relics = {
 	{ Zone = "mushroom_woods", TH = "ชุดเห็ดวิเศษ", EN = "Mushroom Set", BuffTH = "เหรียญจากการสำรวจ +5%", BuffEN = "+5% expedition coins", Buff = "Coins", Value = 0.05 },
