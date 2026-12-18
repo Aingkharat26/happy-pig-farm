@@ -2478,19 +2478,36 @@ local function openUpgradeModal(requestedTab: ("Upgrade" | "Factory")?)
                 pGrad.Parent = icoBg
 
                 local worldModel = modelsById[pig.Id]
+                local previewSource = worldModel
+                if not previewSource then
+                    local bId = tostring(pig.BreedId or "C001")
+                    local assetsFolder = ReplicatedStorage:FindFirstChild("Assets")
+                    local breedModels = assetsFolder and assetsFolder:FindFirstChild("BreedModels")
+                    local cand = breedModels and breedModels:FindFirstChild(bId)
+                    if cand and cand:IsA("Model") then
+                        previewSource = cand
+                    else
+                        for _, m in ipairs(CollectionService:GetTagged(PigTag)) do
+                            if m:IsA("Model") and m:GetAttribute("BreedId") == bId then
+                                previewSource = m
+                                break
+                            end
+                        end
+                    end
+                end
                 local mounted = false
-                if worldModel and worldModel.PrimaryPart then
+                if previewSource then
                     local vp = Instance.new("ViewportFrame")
                     vp.Size = UDim2.fromScale(1, 1)
                     vp.BackgroundTransparency = 1
                     vp.Parent = icoBg
-                    mounted = PigPortrait3D.Mount(vp, worldModel, {
+                    mounted = PigPortrait3D.Mount(vp, previewSource, {
                         ShowPedestal = false,
                         InitialAngle = -0.52,
                         Pitch = 0.22,
                         FOV = 32,
                         FillFactor = 1.92,
-                    })
+                    }) ~= nil
                 end
                 if not mounted then
                     local ico = Instance.new("ImageLabel")
@@ -2503,23 +2520,25 @@ local function openUpgradeModal(requestedTab: ("Upgrade" | "Factory")?)
                     ico.Parent = icoBg
                 end
 
+                local isPregnant = (pig.IsPregnant == true) or (worldModel ~= nil and worldModel:GetAttribute("IsPregnant") == true)
                 local bName = if isEn then pig.BreedName else pig.BreedNameTH
                 local fn = makeLbl(row, "N", UDim2.fromOffset(118, 8), UDim2.new(1, -286, 0, 24), 17, true, C.Wood)
                 fn.Font = Enum.Font.GothamBlack
-                fn.Text = pig.Name .. " (" .. bName .. ")"
+                fn.Text = pig.Name .. " (" .. bName .. ")" .. (if isPregnant then (if isEn then "  [Pregnant]" else "  [ตั้งท้องอยู่]") else "")
                 fn.TextTruncate = Enum.TextTruncate.AtEnd
                 fitText(fn, 13, 18)
 
                 local weightKg = tonumber(pig.Weight) or 0
                 local weightMult = tonumber(pig.WeightMult) or 1
                 local rarityMult = tonumber(pig.RarityMult) or 1
-                local rLbl = makeLbl(row, "R", UDim2.fromOffset(118, 34), UDim2.new(1, -286, 0, 22), 13, true, rCol)
-                rLbl.Text = ("%s (×%.2f)  •  %.1f %s (×%.2f)"):format(
+                local rLbl = makeLbl(row, "R", UDim2.fromOffset(118, 34), UDim2.new(1, -286, 0, 22), 13, true, if isPregnant then Color3.fromRGB(216, 68, 126) else rCol)
+                rLbl.Text = ("%s (×%.2f)  •  %.1f %s (×%.2f)%s"):format(
                     pig.Rarity,
                     rarityMult,
                     weightKg,
                     if isEn then "kg" else "กก.",
-                    weightMult
+                    weightMult,
+                    if isPregnant then (if isEn then "  •  Pregnant" else "  •  กำลังตั้งท้อง") else ""
                 )
                 fitText(rLbl, 10, 14)
 
