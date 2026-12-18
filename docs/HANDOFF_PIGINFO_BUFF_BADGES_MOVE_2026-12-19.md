@@ -13,5 +13,6 @@
     - `🌩️ Chain Strike ×N` (when `ChainStrikeCount > 0`)
     - `🔥 Fox-Fire (+XX%) (+30% เหรียญ/ผลผลิต)`
     - Updated `SC001`/`SC002` passive descriptions to match `10% / 5%` rates.
+  - Removed redundant `★ โตเต็มวัยแล้ว` (`"★ " .. tr("Mature")`) from `progressionMessage()` so `detail.Message` stays clean for buff badges on adult pigs.
 - **`ServerScriptService.Services.PigService`**
   - Included `ChainStrikeCount` in the `Inspect` return table so `PigInspectController` can read it directly from `record`.
