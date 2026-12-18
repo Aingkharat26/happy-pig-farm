@@ -137,7 +137,9 @@ end
 local function isUnlocked(player: Player): (boolean, number, number)
 	local c = coopData(player)
 	local home = if c then c.HomeBreeds else 0
-	local level = math.floor(tonumber(player:GetAttribute("FarmLevel")) or 1)
+	local expLevel = math.floor(tonumber(player:GetAttribute("FarmExpLevel")) or 1)
+	local upgradeLevel = math.floor(tonumber(player:GetAttribute("FarmLevel")) or 1)
+	local level = math.max(expLevel, upgradeLevel)
 	return home >= Config.UnlockHomeBreeds or level >= Config.UnlockFarmLevel, home, level
 end
 
