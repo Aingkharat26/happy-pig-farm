@@ -2,6 +2,36 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-18 (รอบ 9): ย้ายปุ่ม "People (N)" บนมือถือขึ้นไปแถวบนสุด มุมขวา (Studio TeamCreate v824 + Repo, ยังไม่ publish) `[PeopleButton 2026-12-18]`
+
+### ปัญหา
+- บนมือถือ ปุ่ม "People (1)" บังปุ่มปิด (X) ของหน้าต่างโต๊ะคราฟ และหน้าต่างอื่นๆ ใน HappyPigGameHUD
+- ปุ่มนี้เป็น UI ของเกมเราเอง (`StarterPlayerScripts.UI.CustomPlayerList` → `PlayerGui.CustomPlayerListGui.OpenPlayerListBtn`) ไม่ใช่ CoreGui ของ Roblox
+
+### สิ่งที่เปลี่ยน
+- บนมือถือ ย้ายปุ่มขึ้นไปอยู่ในแถว top bar ของ Roblox ชิดขวาสุด
+  - คำนวณจาก `GuiService.TopbarInset` ลบด้วย `GetGuiInset()`
+  - คำนวณใหม่เมื่อ TopbarInset เปลี่ยน
+- ตอนเปิดหน้าต่างท่าเรือสำรวจ (`ExpeditionUI.Window` ซึ่งเต็มจอถึงแถวบน) ปุ่มจะซ่อน เพื่อไม่ให้บังตัวนับ "ช่องเรือ" และปิดหน้าต่างแล้วปุ่มก็กลับมา
+- PC ไม่เปลี่ยน (PC ไม่มีปุ่มนี้ ใช้ Tab)
+- ตัวรายชื่อผู้เล่นตอนเปิดยังอยู่ที่เดิม (ใต้ top bar มุมขวา)
+
+### สิ่งที่สำรองไว้
+- `ServerStorage.Backups.PeopleButton_2026-12-18.CustomPlayerList`
+
+### Repo
+- `src/Client/UI/CustomPlayerList.client.lua` เป็นไฟล์ใหม่ (ก่อนหน้านี้ไม่มีใน repo) hash ตรงกับ Studio
+
+### สิ่งที่ทดสอบแล้ว
+- จอ 800x360, 667x375 และ iPhone 14 แนวนอน: ปุ่มอยู่บนแถวบนสุดมุมขวา และปุ่มปิดของโต๊ะคราฟไม่โดนบัง
+- กดปุ่มแล้วเปิดรายชื่อได้
+- ปุ่มซ่อนตอนเปิดท่าเรือ และกลับมาตอนปิด
+- Console ไม่มี error
+- รูป: `docs/screenshots/expeditions_2026-12-18/people_button_*.jpg` (`people_button_before_800x360.jpg` คือก่อนแก้)
+
+### หมายเหตุ
+- บนมือถือ RightResourceBars ยังเลื่อนลงที่ y=42 แบบเดิม (เดิมเว้นที่ไว้ให้ปุ่ม People) ตอนนี้ขยับขึ้นได้ถ้าต้องการ
+- user_mouse_input ใน Device Simulator: พิกัดเป็นพิกัด GUI (ใต้ top bar) และแกน x อาจเลื่อนตาม letterbox; จะกดของในแถว top bar ใช้ y ติดลบ
 ## 2026-12-18 (รอบ 8): ไอคอน M117-M120 เป็นรูปของเจ้าของ (Studio TeamCreate v822 + Repo, ยังไม่ publish) `[ExpeditionsMaterials 2026-12-18]`
 
 ### สิ่งที่เปลี่ยน
