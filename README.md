@@ -1,4 +1,4 @@
-# Happy Pig Farm — 3D Remodel Assets & Pipeline
+# Raise a Piggy! (formerly Happy Pig Farm) — 3D Remodel Assets & Pipeline
 
 3D stylized asset library, Blender 5.3 headless generation scripts, PBR baked textures, glTF/GLB exports, and Roblox Studio remodel documentation for **`[BETA TEST] HAPPY PIG FARM`** (`Place ID: 117448148254928`, `Universe ID: 10780225925`).
 
@@ -7,7 +7,7 @@
 ## Project Structure
 
 ```text
-happy-pig-farm/
+raise-a-piggy/
 ├── README.md
 ├── .gitignore
 ├── docs/
