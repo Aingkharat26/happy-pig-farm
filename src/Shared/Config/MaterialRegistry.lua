@@ -16,7 +16,7 @@ export type MaterialSpec = {
 local Materials: {[string]: MaterialSpec} = {
     -- [RemoveLegacyMats 2026-12-18] old materials M001-M006 removed (saved data is converted by LegacyMaterialMap)
     -- [Expeditions 2026-12-17] วัตถุดิบจากการสำรวจ 10 โซน (ใช้คราฟที่โต๊ะคราฟ/โรงงานแปรรูป) ไอคอนเจนใหม่ทั้งหมด
-    -- [ExpeditionsMaterials 2026-12-18] M101-M116 icons = owner pictures (assets/ui/expeditions_2026-12-17/owner_materials); M117-M120 still the old icons
+    -- [ExpeditionsMaterials 2026-12-18] M101-M120 icons = owner pictures (assets/ui/expeditions_2026-12-17/owner_materials)
     M101 = table.freeze({
         Id = "M101", Name = "Glow Cap", TH = "เห็ดหมวกเรืองแสง", Rarity = "Common",
         Emoji = "", Icon = "rbxassetid://86902862770403", Accent = Color3.fromRGB(232, 70, 74), Zone = 1,
@@ -131,28 +131,28 @@ local Materials: {[string]: MaterialSpec} = {
     }),
     M117 = table.freeze({
         Id = "M117", Name = "Stardust", TH = "ละอองดาว", Rarity = "Rare",
-        Emoji = "", Icon = "rbxassetid://133438691541360", Accent = Color3.fromRGB(255, 220, 110), Zone = 9,
+        Emoji = "", Icon = "rbxassetid://74605956538920", Accent = Color3.fromRGB(255, 220, 110), Zone = 9,
         Desc = "Rare material from Astro Cosmic Ruins (Expedition zone 9). Craft potions at the crafting table.",
         DescTH = "วัตถุดิบหายากจากโซนสำรวจ 9 วิหารห้วงอวกาศ ใช้คราฟยาที่โต๊ะคราฟ",
         MaxStack = 9999,
     }),
     M118 = table.freeze({
         Id = "M118", Name = "Nebula Essence", TH = "แก่นเนบิวลา", Rarity = "Legendary",
-        Emoji = "", Icon = "rbxassetid://130185801453965", Accent = Color3.fromRGB(180, 110, 240), Zone = 9,
+        Emoji = "", Icon = "rbxassetid://122058130122290", Accent = Color3.fromRGB(180, 110, 240), Zone = 9,
         Desc = "Rare material from Astro Cosmic Ruins (Expedition zone 9). Craft potions at the crafting table.",
         DescTH = "วัตถุดิบหายากจากโซนสำรวจ 9 วิหารห้วงอวกาศ ใช้คราฟยาที่โต๊ะคราฟ",
         MaxStack = 9999,
     }),
     M119 = table.freeze({
         Id = "M119", Name = "Celestial Feather", TH = "ขนนกสวรรค์", Rarity = "Rare",
-        Emoji = "", Icon = "rbxassetid://92775786730743", Accent = Color3.fromRGB(240, 226, 200), Zone = 10,
+        Emoji = "", Icon = "rbxassetid://122706222836794", Accent = Color3.fromRGB(240, 226, 200), Zone = 10,
         Desc = "Rare material from Celestial Star Palace (Expedition zone 10). Craft potions at the crafting table.",
         DescTH = "วัตถุดิบหายากจากโซนสำรวจ 10 พระราชวังดาราสวรรค์ ใช้คราฟยาที่โต๊ะคราฟ",
         MaxStack = 9999,
     }),
     M120 = table.freeze({
         Id = "M120", Name = "Heart of Stars", TH = "หัวใจดารา", Rarity = "Legendary",
-        Emoji = "", Icon = "rbxassetid://125286520973209", Accent = Color3.fromRGB(255, 170, 80), Zone = 10,
+        Emoji = "", Icon = "rbxassetid://76186262389509", Accent = Color3.fromRGB(255, 170, 80), Zone = 10,
         Desc = "Rare material from Celestial Star Palace (Expedition zone 10). Craft potions at the crafting table.",
         DescTH = "วัตถุดิบหายากจากโซนสำรวจ 10 พระราชวังดาราสวรรค์ ใช้คราฟยาที่โต๊ะคราฟ",
         MaxStack = 9999,

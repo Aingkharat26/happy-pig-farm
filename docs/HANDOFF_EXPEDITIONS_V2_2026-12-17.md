@@ -249,3 +249,7 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 - ExpeditionConfig: ลบ `Legacy` ของทุกโซน และตั้ง `LegacyMatChance=0`
 - PigConfig, DailyQuest, Coop, LiveOps เปลี่ยน id ตามตารางเดียวกัน
 - Studio v821; โฟลเดอร์สำรอง `ServerStorage.Backups.RemoveLegacyMats_2026-12-18`
+## 16. อัปเดต 2026-12-18 (รอบ 8): ไอคอน M117-M120 ของเจ้าของ
+- M117 74605956538920 · M118 122058130122290 · M119 122706222836794 · M120 76186262389509
+- วัตถุดิบสำรวจ M101-M120 ใช้รูปของเจ้าของครบทุกตัวแล้ว
+- Studio v822
