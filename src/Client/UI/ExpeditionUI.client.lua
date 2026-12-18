@@ -944,35 +944,61 @@ local function openWindow(which)
 end
 
 -- ============================================================ TRAVEL STRIP (preview while flying)
-local SW, SH = 540, 182
+-- [ExpeditionsArt 2026-12-18] rebuilt around the owner's paintings: a 21:9 zone scene that pans left -> right
+-- with the trip progress (the destination landmark on the right comes into view on arrival) plus a slow drift,
+-- the owner's airship at ~60% of the scene height moving X 0.08 -> 0.78, pigs standing on its open deck
+-- (PigDeck), only controls over the scene (collapse chevron, incident, run switch), and a brighter bottom bar
+-- (gold zone name + theme badge, cream-stroked progress bar with the % on the bar, loot-tier chest at its end).
+-- ZIndex: scene 1, airship 2, pigs 3, controls 10.
+local SW, SCH, BH = 560, 180, 60 -- strip width, scene height, bottom bar height
+local SH = SCH + BH
+local PAN_W = 660 -- scene image is wider than the window so it can pan (21:9 kept)
+local PAN_H = math.floor(PAN_W * 1280 / 2986 + 0.5)
+local PAN_RANGE = PAN_W - SW - 16 -- 8 px drift margin on both sides
+local SHIP_H = math.floor(SCH * 0.6 + 0.5) -- 55-65% of the scene height
+local SHIP_W = math.floor(SHIP_H * 1024 / 578 + 0.5) -- owner airship (cropped) aspect
+local GOLD_TXT = Color3.fromRGB(255, 213, 79) -- #FFD54F
+
 local strip = frame(gui, "TravelStrip", UDim2.new(0.5, 0, 1, -10), UDim2.fromOffset(SW, SH), C.Night)
 strip.AnchorPoint = Vector2.new(0.5, 1)
 strip.Visible = false
 strip.ZIndex = 5
 corner(strip, 16)
 stroke(strip, C.Wood, 3)
-fitScale(strip, SW, SH, 300, 120)
+fitScale(strip, SW, SH, 300, 180)
 
-local scene = image(strip, "Scene", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 134), "", 5)
-scene.ScaleType = Enum.ScaleType.Crop
+local scene = frame(strip, "Scene", UDim2.fromOffset(0, 0), UDim2.fromOffset(SW, SCH), C.Night)
 scene.ClipsDescendants = true
+scene.ZIndex = 1
 corner(scene, 14)
+local scenePan = image(scene, "Pan", UDim2.fromOffset(-8, -math.floor((PAN_H - SCH) * 0.45)), UDim2.fromOffset(PAN_W, PAN_H), "", 1)
+scenePan.ScaleType = Enum.ScaleType.Crop
 
-local ship = frame(scene, "Airship", UDim2.new(0.1, 0, 0, -16), UDim2.fromOffset(212, 159), C.White, 1)
-ship.ZIndex = 6
-local shipBack = image(ship, "Back", UDim2.new(), UDim2.fromScale(1, 1), A.airship_back, 6)
-local deck = frame(ship, "Deck", UDim2.new(0.2, 0, 0.4, 0), UDim2.new(0.6, 0, 0.38, 0), C.White, 1)
-deck.ZIndex = 7
+-- soft wind streaks drifting past (plain UI shapes, no art) so the scene never looks frozen
+local streaks = {}
+for i = 1, 6 do
+	local st = frame(scene, "Wind" .. i, UDim2.fromOffset(0, 0), UDim2.fromOffset(26 + (i % 3) * 10, 3), C.White, 0.55)
+	st.ZIndex = 1
+	corner(st, 2)
+	streaks[i] = { F = st, Y = 18 + ((i * 37) % (SCH - 50)), Speed = 38 + (i % 4) * 14, X0 = (i * 131) % SW }
+end
+
+local ship = frame(scene, "Airship", UDim2.new(0.25, 0, 0.5, 0), UDim2.fromOffset(SHIP_W, SHIP_H), C.White, 1)
+ship.AnchorPoint = Vector2.new(0.5, 0.5)
+ship.ZIndex = 2
+local shipImg = image(ship, "Ship", UDim2.new(), UDim2.fromScale(1, 1), A.airship_owner or A.airship_back, 2)
+-- the open deck of the owner's airship (between the rear rail and the cabin, under the balloon)
+local deck = frame(ship, "PigDeck", UDim2.fromScale(0.24, 0.47), UDim2.fromScale(0.36, 0.25), C.White, 1)
+deck.ZIndex = 3
 local deckLayout = Instance.new("UIListLayout")
 deckLayout.FillDirection = Enum.FillDirection.Horizontal
 deckLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 deckLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-deckLayout.Padding = UDim.new(0, -6)
+deckLayout.Padding = UDim.new(0, 0)
 deckLayout.Parent = deck
-local shipFront = image(ship, "Front", UDim2.new(), UDim2.fromScale(1, 1), A.airship_front, 8)
 
-local runSwitch = frame(scene, "RunSwitch", UDim2.fromOffset(8, 8), UDim2.fromOffset(118, 28), Color3.new(0, 0, 0), 0.4)
-runSwitch.ZIndex = 9
+local runSwitch = frame(scene, "RunSwitch", UDim2.fromOffset(10, 10), UDim2.fromOffset(118, 28), Color3.new(0, 0, 0), 0.4)
+runSwitch.ZIndex = 10
 corner(runSwitch, 14)
 local prevRunBtn = button(runSwitch, "Prev", UDim2.fromOffset(2, 2), UDim2.fromOffset(28, 24), "<", C.WoodLight, 14)
 prevRunBtn.ZIndex = 10
@@ -981,45 +1007,68 @@ runIdxLbl.ZIndex = 10
 local nextRunBtn = button(runSwitch, "Next", UDim2.new(1, -30, 0, 2), UDim2.fromOffset(28, 24), ">", C.WoodLight, 14)
 nextRunBtn.ZIndex = 10
 
-local partyTag = frame(scene, "PartyTag", UDim2.new(0, 8, 1, -34), UDim2.fromOffset(200, 28), Color3.new(0, 0, 0), 0.4)
-partyTag.ZIndex = 9
-corner(partyTag, 14)
-local ptIcon = image(partyTag, "I", UDim2.fromOffset(3, 2), UDim2.fromOffset(24, 24), A.ui_party, 10)
-local ptLbl = label(partyTag, "T", UDim2.fromOffset(30, 1), UDim2.new(1, -34, 1, -2), "", 13, C.White)
+-- co-op party names: small pill bottom-left (info only, kept away from the landmark on the right)
+local partyTag = frame(scene, "PartyTag", UDim2.new(0, 10, 1, -36), UDim2.fromOffset(200, 26), Color3.new(0, 0, 0), 0.45)
+partyTag.ZIndex = 10
+corner(partyTag, 13)
+local ptIcon = image(partyTag, "I", UDim2.fromOffset(3, 2), UDim2.fromOffset(22, 22), A.ui_party, 10)
+local ptLbl = label(partyTag, "T", UDim2.fromOffset(28, 1), UDim2.new(1, -32, 1, -2), "", 13, C.White)
 ptLbl.ZIndex = 10
 
-local incBtn = imageButton(scene, "IncidentBtn", UDim2.new(1, -138, 0, 6), UDim2.fromOffset(44, 44), A.inc_storm)
+-- controls: collapse (chevron) 10 px from the corner; the incident button sits left of it.
+-- There is no cancel-expedition action, so no corner X at all (the old X only hid the strip and read like "cancel").
+local collapseBtn = imageButton(scene, "Collapse", UDim2.new(1, -50, 0, 10), UDim2.fromOffset(40, 40), A.ui_collapse)
+collapseBtn.ZIndex = 10
+local incBtn = imageButton(scene, "IncidentBtn", UDim2.new(1, -100, 0, 8), UDim2.fromOffset(44, 44), A.inc_storm)
 incBtn.ZIndex = 10
 incBtn.Visible = false
-local collapseBtn = imageButton(scene, "Collapse", UDim2.new(1, -90, 0, 6), UDim2.fromOffset(40, 40), A.ui_collapse)
-collapseBtn.ZIndex = 10
-local stripCloseBtn = imageButton(scene, "Close", UDim2.new(1, -46, 0, 6), UDim2.fromOffset(40, 40), A.ui_close)
-stripCloseBtn.ZIndex = 10
 
-local barArea = frame(strip, "BottomBar", UDim2.new(0, 0, 0, 134), UDim2.new(1, 0, 0, 48), C.Night, 1)
+-- bottom bar: row 1 = zone name + theme badge + time, row 2 = progress bar (% on the bar) + loot chest
+local barArea = frame(strip, "BottomBar", UDim2.fromOffset(0, SCH), UDim2.fromOffset(SW, BH), C.Night, 1)
 barArea.ZIndex = 6
-image(barArea, "Dock", UDim2.fromOffset(6, 4), UDim2.fromOffset(40, 40), A.ui_dock, 7)
-local flyLbl = label(barArea, "Flying", UDim2.fromOffset(50, 2), UDim2.fromOffset(150, 22), "", 15, C.White, Enum.Font.FredokaOne)
-flyLbl.ZIndex = 7
-local zoneLbl = label(barArea, "Zone", UDim2.fromOffset(50, 24), UDim2.fromOffset(150, 20), "", 13, Color3.fromRGB(255, 226, 170))
+image(barArea, "Dock", UDim2.fromOffset(8, 8), UDim2.fromOffset(44, 44), A.ui_dock_gold or A.ui_dock, 7)
+local zoneLbl = label(barArea, "Zone", UDim2.fromOffset(58, 0), UDim2.fromOffset(198, 32), "", 22, GOLD_TXT, Enum.Font.FredokaOne)
+-- fixed size (TextScaled shrinks Thai glyphs a lot); ~25% larger than the old 15-16 px
+zoneLbl.TextScaled = false
+zoneLbl.TextWrapped = false
+zoneLbl.TextSize = 20
+zoneLbl.TextTruncate = Enum.TextTruncate.AtEnd
 zoneLbl.ZIndex = 7
-local pBar = frame(barArea, "Progress", UDim2.fromOffset(206, 10), UDim2.new(1, -420, 0, 16), C.Bar)
-pBar.ZIndex = 7
-corner(pBar, 8)
-local pFill = frame(pBar, "Fill", UDim2.new(), UDim2.new(0, 0, 1, 0), C.Gold)
-pFill.ZIndex = 8
-corner(pFill, 8)
-local pPct = label(barArea, "Pct", UDim2.fromOffset(206, 27), UDim2.new(1, -420, 0, 18), "", 12, C.White, nil, Enum.TextXAlignment.Center)
-pPct.ZIndex = 7
-image(barArea, "Clock", UDim2.new(1, -208, 0, 12), UDim2.fromOffset(24, 24), A.ui_clock, 7)
-local timeLbl = label(barArea, "Time", UDim2.new(1, -182, 0, 8), UDim2.fromOffset(74, 32), "", 17, C.White, Enum.Font.FredokaOne)
-timeLbl.ZIndex = 7
-local themeChip = frame(barArea, "Theme", UDim2.new(1, -104, 0, 8), UDim2.fromOffset(98, 32), Color3.fromRGB(80, 60, 30))
+local themeChip = frame(barArea, "Theme", UDim2.fromOffset(260, 4), UDim2.fromOffset(166, 24), Color3.fromRGB(96, 66, 22))
 themeChip.ZIndex = 7
-corner(themeChip, 16)
-image(themeChip, "I", UDim2.fromOffset(3, 4), UDim2.fromOffset(24, 24), A.ui_theme, 8)
-local themeLbl = label(themeChip, "T", UDim2.fromOffset(28, 2), UDim2.new(1, -30, 1, -4), "", 12, Color3.fromRGB(255, 226, 120))
+corner(themeChip, 12)
+local themeStroke = stroke(themeChip, GOLD_TXT, 1.5)
+themeStroke.Transparency = 0.2
+image(themeChip, "I", UDim2.fromOffset(3, 1), UDim2.fromOffset(22, 22), A.ui_theme, 8)
+local themeLbl = label(themeChip, "T", UDim2.fromOffset(27, -1), UDim2.new(1, -31, 1, 2), "", 19, GOLD_TXT, Enum.Font.FredokaOne)
+themeLbl.TextScaled = false
+themeLbl.TextWrapped = false
+themeLbl.TextSize = 16
 themeLbl.ZIndex = 8
+image(barArea, "Clock", UDim2.new(1, -128, 0, 5), UDim2.fromOffset(22, 22), A.ui_clock, 7)
+local timeLbl = label(barArea, "Time", UDim2.new(1, -104, 0, 3), UDim2.fromOffset(98, 26), "", 19, C.White, Enum.Font.FredokaOne)
+timeLbl.ZIndex = 7
+local pBar = frame(barArea, "Progress", UDim2.fromOffset(58, 33), UDim2.new(1, -112, 0, 20), Color3.fromRGB(44, 34, 30))
+pBar.ZIndex = 7
+corner(pBar, 10)
+local pStroke = stroke(pBar, Color3.fromRGB(255, 240, 210), 2)
+pStroke.Transparency = 0.25
+local pFill = frame(pBar, "Fill", UDim2.new(), UDim2.new(0, 0, 1, 0), Color3.fromRGB(255, 196, 40))
+pFill.ZIndex = 8
+corner(pFill, 10)
+local pGrad = Instance.new("UIGradient")
+pGrad.Color = ColorSequence.new(Color3.fromRGB(255, 226, 90), Color3.fromRGB(120, 214, 80))
+pGrad.Parent = pFill
+local pPct = label(pBar, "Pct", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), "", 15, C.White, Enum.Font.FredokaOne, Enum.TextXAlignment.Center)
+pPct.ZIndex = 9
+local pctStroke = Instance.new("UIStroke")
+pctStroke.Color = Color3.fromRGB(40, 24, 12)
+pctStroke.Thickness = 1.5
+pctStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+pctStroke.Parent = pPct
+local chestIcon = image(barArea, "LootChest", UDim2.new(1, -54, 0, 19), UDim2.fromOffset(44, 44), A.chest_bronze_closed, 10)
+-- kept so older code paths that set the status text keep working (shown in the pill / time slot instead)
+local flyLbl = { Text = "" }
 
 -- pill (collapsed)
 local PW, PH = 230, 46
@@ -1055,13 +1104,18 @@ local function buildDeck(run)
 	if key == shownBreeds then return end
 	shownBreeds = key
 	clear(deck)
-	local n = math.max(1, #breeds)
+	-- [ExpeditionsArt 2026-12-18] 1-4 pigs side by side on the deck, never taller than the deck (no balloon overlap)
+	local n = math.clamp(#breeds, 1, 4)
 	for i, b in ipairs(breeds) do
 		if i > 4 then break end
-		local slot = frame(deck, "Pig" .. i, UDim2.new(), UDim2.new(1 / math.min(n, 4), 8, 1.3, 0), C.White, 1)
+		local slot = frame(deck, "Pig" .. i, UDim2.new(), UDim2.fromScale(math.min(1 / n, 0.34), 1), C.White, 1)
 		slot.LayoutOrder = i
-		slot.ZIndex = 7
-		pigPortrait(slot, b, -1.35, 1.05)
+		slot.ZIndex = 3
+		local ar = Instance.new("UIAspectRatioConstraint")
+		ar.AspectRatio = 1
+		ar.DominantAxis = Enum.DominantAxis.Height
+		ar.Parent = slot
+		pigPortrait(slot, b, 1.35, 1.45)
 	end
 end
 
@@ -1085,8 +1139,10 @@ renderStrip = function()
 	local z = Config.ZonesById[run.ZoneId] or Config.Zones[1]
 	if shownRunId ~= run.Id then
 		shownRunId = run.Id
-		scene.Image = z.Scene
+		scenePan.Image = z.Scene
 	end
+	local tier = tierOf(run.LootTier)
+	chestIcon.Image = tier.Chest or A.chest_bronze_closed
 	buildDeck(run)
 	local idx = table.find(runs, run) or 1
 	runSwitch.Visible = #runs > 1
@@ -1121,6 +1177,9 @@ renderStrip = function()
 	pill.Visible = stripMode == "Pill" and not window.Visible
 end
 
+-- legacy name kept for the test hook below; the strip has no close X any more
+local stripCloseBtn = nil
+
 local function prevNext(d)
 	local runs = travellingRuns()
 	if #runs <= 1 then return end
@@ -1139,11 +1198,6 @@ end)
 pill.Activated:Connect(function()
 	stripMode = "Full"
 	renderStrip()
-end)
-stripCloseBtn.Activated:Connect(function()
-	if stripRunId then stripDismissed[stripRunId] = true end
-	renderStrip()
-	showToast(tx("ปิดหน้าต่างแล้ว เรือยังบินต่อ (ดูได้ที่ท่าเรือเหาะ > เรือที่กำลังบิน)", "Closed - the airship keeps flying (see Dock > Trips)"), C.Blue)
 end)
 
 -- ============================================================ INCIDENT POPUP
@@ -1329,6 +1383,27 @@ local function updateBadges()
 end
 
 -- ============================================================ live ticker (progress, timers)
+-- [ExpeditionsArt 2026-12-18] per-frame motion is only a handful of property writes and runs only while the strip is open
+local stripFrac = 0
+local shownFrac = 0
+local SHIP_HALF = SHIP_W / 2 / SW
+local function animateStrip(dt)
+	if not strip.Visible then return end
+	shownFrac += (stripFrac - shownFrac) * math.min(1, dt * 3) -- ease toward the real progress (smooth jumps)
+	local t = os.clock()
+	-- scene pans left -> right with the progress, plus a slow drift so it never looks static
+	local drift = math.sin(t * 0.35) * 6
+	scenePan.Position = UDim2.fromOffset(math.floor(-8 - PAN_RANGE * shownFrac + drift), scenePan.Position.Y.Offset)
+	-- airship: left edge at X 0.08 at 0%, centre at X 0.78 on arrival; gentle bob and sway
+	local cx = (0.08 + SHIP_HALF) + (0.78 - 0.08 - SHIP_HALF) * shownFrac
+	ship.Position = UDim2.new(cx, 0, 0.5, math.sin(t * 2.0) * 4)
+	ship.Rotation = math.sin(t * 1.3) * 1.5
+	for _, st in ipairs(streaks) do
+		local x = (st.X0 - t * st.Speed) % (SW + 60) - 40
+		st.F.Position = UDim2.fromOffset(x, st.Y + math.sin(t * 0.8 + st.X0) * 3)
+	end
+end
+
 local function tick()
 	if strip.Visible or pill.Visible then
 		local run = currentStripRun()
@@ -1336,15 +1411,15 @@ local function tick()
 			local t = now()
 			local span = math.max(1, (run.EndsAt or 0) - (run.StartedAt or 0))
 			local frac = if run.Returned then 1 else math.clamp((t - (run.StartedAt or t)) / span, 0, 1)
+			if RunService:IsStudio() and type(Workspace:GetAttribute("ExpeditionUIProgress")) == "number" then
+				frac = math.clamp(Workspace:GetAttribute("ExpeditionUIProgress"), 0, 1) -- Studio-only visual test override
+			end
+			stripFrac = frac
 			pFill.Size = UDim2.new(frac, 0, 1, 0)
 			pPct.Text = ("%d%%"):format(math.floor(frac * 100))
 			local left = math.max(0, (run.EndsAt or 0) - t)
 			timeLbl.Text = if run.Returned then tx("ถึงแล้ว", "Home") else Calc.FormatTime(left)
 			pillLbl.Text = if run.Returned then tx("ถึงแล้ว!", "Home!") else (zoneName(Config.ZonesById[run.ZoneId] or Config.Zones[1]) .. " " .. Calc.FormatTime(left))
-			-- the airship drifts across the scene as the trip progresses, with a gentle bob
-			local bob = math.sin(os.clock() * 2.2) * 4
-			ship.Position = UDim2.new(0.03 + 0.5 * frac, 0, 0, -16 + bob)
-			ship.Rotation = math.sin(os.clock() * 1.3) * 2
 		end
 	end
 	if window.Visible and tab == "Solo" then
@@ -1459,6 +1534,7 @@ end)
 
 local acc, acc2 = 0, 0
 RunService.Heartbeat:Connect(function(dt)
+	animateStrip(dt)
 	acc += dt
 	acc2 += dt
 	if acc >= 0.1 then

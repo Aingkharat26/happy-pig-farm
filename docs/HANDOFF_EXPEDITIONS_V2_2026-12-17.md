@@ -180,3 +180,30 @@ ExpeditionService (เดิม), ExpeditionConfig (เดิม), CoopBossServi
 - **เรียก service จริงระหว่าง Play** ต้องใช้ Script ชั่วคราวใน ServerScriptService แล้วเขียนผลลง attribute ของ workspace
   - ห้ามใช้ require ใน execute_luau ตรง ๆ เพราะได้ module คนละ instance
 - ปิด popup เข้าเกมก่อนถ่ายภาพ: HappyPigLoadingScreen, RewardsAndAdminUI, NewSystemsUI.Window
+
+## 10. อัปเดต 2026-12-18: แถบเดินทางใช้รูปของเจ้าของ + ฉากเลื่อน `[ExpeditionsArt 2026-12-18]`
+
+Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Backups.ExpeditionsArt_2026-12-18`
+
+**เจ้าของเกมส่งรูปมาเอง** (ฉาก 10 โซนขนาด ~2986x1280 แบบ 21:9 + `airship.png` พื้นโปร่งใส) จึงไม่ได้เจนฉาก/เรือใหม่ ใช้รูปนั้นโดยตรง:
+- ต้นฉบับ: `assets/ui/expeditions_2026-12-17/owner_art/` • ไฟล์ที่ย่อแล้ว (กว้าง 1024 คง 21:9, เรือตัดขอบโปร่งใสออก 1024x578): `owner_art/processed/` • สคริปต์ `tools/gen_expeditions_owner_art.py` • ID: `owner_art/asset_ids.json`
+
+**แถบเดินทาง (TravelStrip) ใหม่** ขนาดออกแบบ 560x240 (ฉาก 560x180 + แถบล่าง 60), UIScale ย่อตามจอ (`fitScale(strip, 560, 240, 300, 180)`)
+- `Scene` (Frame, ClipsDescendants, ZIndex 1) → `Pan` (ImageLabel 660x283, Crop) เลื่อน X จาก -8 ถึง -92 ตาม % (ease ไปหาค่าจริง) + drift ±6 px + `Wind1..6` เส้นลม
+- `Scene.Airship` (ZIndex 2) สูง 108 (60% ของฉาก) กว้าง 191, AnchorPoint 0.5; กลางเรือ X = 0.25 → 0.78 (ขอบซ้าย 0.08 ตอน 0%), bob ±4 px, หมุน ±1.5°
+- `Scene.Airship.PigDeck` (ZIndex 3) Position (0.24, 0.47) Size (0.36, 0.25) ของรูปเรือ = ช่องดาดฟ้ากลางลำ, หมูแต่ละตัว aspect 1:1 สูงเท่าดาดฟ้า, กว้างสูงสุด 1/n
+- ปุ่มบนฉาก (ZIndex 10): `Collapse` (ui_collapse) มุมขวาบนห่าง 10 px, `IncidentBtn` ซ้ายของปุ่มพับ, `RunSwitch` ซ้ายบน, `PartyTag` ซ้ายล่าง (โหมดปาร์ตี้) — **ไม่มีปุ่ม X ปิดแล้ว** (ไม่มี action ยกเลิกการสำรวจในระบบ)
+- `BottomBar`: `Dock` (ui_dock_gold), `Zone` #FFD54F 20px, `Theme` ชิป (ตัวทอง 16px ขอบทอง), `Clock` + `Time`, `Progress` (UIStroke ครีม, Fill ไล่สีทอง→เขียว, `Pct` กลางหลอด), `LootChest` = `Config.Tiers[run.LootTier].Chest`
+- ตัวแปร Studio-only: workspace attribute `ExpeditionUIProgress` (0..1) บังคับ % เพื่อทดสอบภาพ
+
+**โซน 7 → ทะเลทรายพีระมิดทอง** (Id `candy_cloud` คงไว้): ตารางข้อ 2 แถว 7 ตอนนี้คือ
+
+| 7 | candy_cloud | ทะเลทรายพีระมิดทอง | 180 นาที | 1200 | 55 นาที | Desert, Ancient, Adventurer | M113 ทรายทองคำ / M114 ด้วงสคารับทอง | 1110 |
+
+ชุดโบราณวัตถุโซน 7 = ชุดฟาโรห์ทองคำ (บัฟ Rare +5% เดิม). BreedTags: E007 + Desert, E004 + Ancient.
+
+**การ์ดโซน/แบนเนอร์ในท่าเรือ:** `Thumb` ทุกโซน = รูปย่อจากรูปของเจ้าของ, แบนเนอร์ใช้ `Scene` ใหม่อยู่แล้ว
+
+**วิธีทดสอบที่ใช้:** temp Script `_ExpArtTest` ใน ServerScriptService (ลบแล้วก่อน Save) ฟัง workspace attr `ExpArtInject` = zoneId แล้วใส่ run ปลอม (`_ArtTest=true`, 1-4 breeds, LootTier, ThemeCount, Coop) ลง `PigDataStore.Expeditions(player)`; ฝั่ง client ตั้ง `ExpeditionUIProgress` + `ExpeditionUITest=strip|pill`; มือถือใช้ `StudioDeviceSimulatorService` (samsung_galaxy_a06 + `SetResolutionAsync(667,375)` / `(800,360)`). ก่อนถ่ายภาพปิด `NewSystemsUI` (มี Backdrop มืด), `OfflineProgressToast`, `HappyPigLoadingScreen`, `RewardsAndAdminUI`.
+
+ภาพ: `docs/screenshots/expeditions_2026-12-18/` (desktop โซน 1/4/7/10 ที่ 0/50/100%, แบบพับ, การ์ดโซน, มือถือ 667x375 + 800x360)
