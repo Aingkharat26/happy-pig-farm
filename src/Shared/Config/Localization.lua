@@ -231,12 +231,12 @@ Localization.Strings = {
     -- === SECRET ASTRAL THUNDER PIG PASSIVE [SC001 2026-12-16] ===
     GoldenStruckToast = { th = "⚡ สายฟ้าทองผ่าลงบน %s! มูลค่าเพิ่มขึ้น +55%%", en = "⚡ Golden lightning struck %s! Sale value +55%%!" },
     GoldenStruckBadge = { th = "⚡ ต้องอัสนีทอง (+55%)", en = "⚡ Golden-Struck (+55%)" },
-    SC001PassiveTag = { th = "สกิลติดตัว (วัยโตเต็มวัย): อัสนีประทานพร — ทุก 10 นาที • โอกาส 2% ติด +55% มูลค่า • และมีโอกาส 1% ติด Chain Strike ชิ่งสูงสุด 3 ตัว (+15% น้ำหนัก kg ซ้ำได้!)", en = "Passive (Adult): Divine Thunderstrike — Every 10m • 2% chance +55% value • 1% Chain Strike up to 3 pigs (+15% kg repeatable!)" },
+    SC001PassiveTag = { th = "สกิลติดตัว (วัยโตเต็มวัย): อัสนีประทานพร — ทุก 10 นาที • โอกาส 10% ติด +55% มูลค่า • และมีโอกาส 5% ติด Chain Strike ชิ่งสูงสุด 3 ตัว (+15% น้ำหนัก kg ซ้ำได้!)", en = "Passive (Adult): Divine Thunderstrike — Every 10m • 10% chance +55% value • 5% Chain Strike up to 3 pigs (+15% kg repeatable!)" },
 
     -- === SECRET NINE-TAIL FOX PIG PASSIVE [SC002 2026-12-16] ===
     FoxFireToast = { th = "🔥 [SECRET] สกิล Fox-Fire ทำงาน! ลูกไฟจิ้งจอกพุ่งล็อกเป้าหมายหมู %d ตัว!", en = "🔥 [SECRET] Fox-Fire triggered! Fox-Fire orbs locked onto %d pigs!" },
     FoxFireBadge = { th = "🔥 Fox-Fire (+%d%%)", en = "🔥 Fox-Fire (+%d%%)" },
-    SC002PassiveTag = { th = "สกิลติดตัว (วัยโตเต็มวัย): Fox-Fire — ทุก 10 นาที • โอกาส 1% ยิงลูกไฟ 3 ดวง (+35%–55% มูลค่า • วิ่ง +50% • ลดเวลาโต/ท้อง 20%)", en = "Passive (Adult): Fox-Fire — Every 10m • 1% chance to fire 3 orbs (+35%–55% value • +50% speed • -20% grow/preg)" },
+    SC002PassiveTag = { th = "สกิลติดตัว (วัยโตเต็มวัย): Fox-Fire — ทุก 10 นาที • โอกาส 10% ยิงลูกไฟ 1 ดวง และต่อขั้นสอง 5% ยิง 3 ดวง (+35%–55% มูลค่า • วิ่ง +50% • ลดเวลาโต/ท้อง 20%)", en = "Passive (Adult): Fox-Fire — Every 10m • 10% chance 1 orb, +5% step 2 for 3 orbs (+35%–55% value • +50% speed • -20% grow/preg)" },
 }
 
 function Localization.GetLanguage(player: Player?): string
