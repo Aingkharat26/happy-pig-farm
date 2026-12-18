@@ -1022,6 +1022,52 @@ local function resetMechaTigerV2(mt: any)
     end
 end
 
+-- SP003 uses the shared embedded Blender tracks. Keep its effects client-side.
+local function bindFrostAura(visual: Model)
+    if not visual:GetAttribute("FrostAura") then return nil end
+    local state: any = {time=0, particles={}, beams={}, fired=false}
+    for _, obj in visual:GetDescendants() do
+        if obj.Name == "SP003_Spin" and obj:IsA("Motor6D") then state.spin=obj
+        elseif obj.Name == "SP003_Runes" and obj:IsA("ImageLabel") then state.runes=obj
+        elseif obj.Name == "SP003_Aurora" and obj:IsA("PointLight") then state.light=obj
+        elseif obj.Name == "SP003_Ribbon" and obj:IsA("Beam") then table.insert(state.beams,obj)
+        elseif obj:IsA("ParticleEmitter") and obj.Name:match("^SP003_") then
+            if obj.Name=="SP003_Hearts" then state.hearts=obj end
+            table.insert(state.particles,obj)
+        end
+    end
+    return state
+end
+
+local function stepFrostAura(skin: any, dt: number, reset: boolean?)
+    local fx=skin.frost
+    local on=not reset and Workspace:GetAttribute("PigSpecialEffects")~=false
+    if on~=fx.enabled then
+        fx.enabled=on
+        for _,p in fx.particles do
+            p.Enabled=on
+            if not on then p:Clear() end
+        end
+        for _,beam in fx.beams do beam.Enabled=on end
+        if fx.light then fx.light.Enabled=on end
+        if fx.runes then fx.runes.ImageTransparency=if on then .12 else 1 end
+    end
+    if not on then
+        fx.fired=false
+        if fx.spin then fx.spin.Transform=CFrame.identity end
+        return
+    end
+    fx.time+=dt
+    local t=if skin.currentTrack then skin.currentTrack.TimePosition else 0
+    local lift=if skin.currentName=="01_Idle" then math.max(0,1-math.abs(t-3.1)/1.14) else 0
+    if fx.spin then fx.spin.Transform=CFrame.Angles(0,fx.time*.33+.16*lift,0) end
+    if fx.light then fx.light.Brightness=.69+.13*math.sin(fx.time*3)+lift*.72 end
+    if fx.runes then fx.runes.ImageTransparency=.17+.05*math.sin(fx.time*3)-lift*.1 end
+    local play=skin.currentName=="06_HappyJump" and t>=.68
+    if play and not fx.fired and fx.hearts then fx.hearts:Emit(3) end
+    fx.fired=play
+end
+
 local function bindKeyframeRig(model: Model, visual: Model)
     local ac = visual:FindFirstChildOfClass("AnimationController")
     if not ac then
@@ -1082,6 +1128,7 @@ local function bindKeyframeRig(model: Model, visual: Model)
         phase = 0,
         amount = 0,
         faceTime = 0,
+        frost = bindFrostAura(visual),
         sleigh = if tracks["Transform_ToSleigh"] and tracks["Sleigh_Fly"] then bindSleigh(visual, bones, animSaves) else nil,
         mechaTiger = if tracks["Transform_Pig_To_Tiger"] and tracks["Transform_Tiger_To_Pig"] then (if visual:GetAttribute("MechaTigerVersion") == 2 then bindMechaTigerV2(visual, bones) else bindMechaTiger(visual, bones)) else nil,
     }
@@ -1322,6 +1369,7 @@ function Skin.Reset(skin)
             skin.currentTrack = nil
         end
         skin.currentName = ""
+        if skin.frost then stepFrostAura(skin, 0, true) end
         skin.aeroJetIndex, skin.aeroShowActive = nil, nil
         if skin.sleigh then
             sleighApplyForm(skin.sleigh, "Pig")
@@ -1499,6 +1547,7 @@ function Skin.Step(skin, clip, pose, speed, time, dt, seed, level)
             end
             local activeTrack = skin.currentTrack
             if type(activeTrack) == "table" then activeTrack:Step(dt) end
+            if skin.frost then stepFrostAura(skin, dt) end
             if isAero then updateAeroExhaust(skin, skin.currentName) end
             ShowFX.Step(skin, dt) -- [Limited FX+SFX 2026-12-09]
             return

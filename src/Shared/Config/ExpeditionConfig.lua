@@ -159,7 +159,7 @@ Config.BreedTags = {
 	E005 = { "Dessert", "Sweet" }, E006 = { "Nature", "Farm" }, E007 = { "Adventurer", "Pirate", "Desert" }, E008 = { "Crystal", "Tech" },
 	L001 = { "Fire", "Celestial" }, L002 = { "Celestial", "Royal" }, L003 = { "Fire", "Dragon" }, L004 = { "Cosmic", "Star" },
 	LM001 = { "Tech", "Mecha" }, LM002 = { "Ice", "Celestial" }, LM003 = { "Tech", "Mecha" },
-	SP001 = { "Cosmic", "Star", "Royal" }, SP002 = { "Celestial", "Mythic" },
+	SP001 = { "Cosmic", "Star", "Royal" }, SP002 = { "Celestial", "Mythic" }, SP003 = { "Ice", "Royal", "Crystal" },
 	SC001 = { "Dragon", "Fire", "Mythic" }, SC002 = { "Spirit", "Mythic" },
 }
 

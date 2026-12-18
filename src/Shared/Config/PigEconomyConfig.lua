@@ -2,7 +2,7 @@
 return table.freeze({
  StartingCoins=1000, MaxCoins=1000000000, FarmCapacity=5, ProtectLastPig=true,
  MaxPurchase=20, MaxStack=999, ShopDistance=14, QuoteSeconds=12, HistoryLimit=32,
- PigPrices=table.freeze({P001=200, P002=450, P003=250, P004=250, P005=300, P006=300, P007=500, P008=500, P009=550, P010=550, P011=1200, P012=1400, P013=1500, P014=1600, P015=3500, P016=3800, P017=4200, P018=4500, P019=8000, P020=9000, P021=18000, P022=10000, P024=12000}),
+ PigPrices=table.freeze({P001=200, P002=450, P003=250, P004=250, P005=300, P006=300, P007=500, P008=500, P009=550, P010=550, P011=1200, P012=1400, P013=1500, P014=1600, P015=3500, P016=3800, P017=4200, P018=4500, P019=8000, P020=9000, P021=18000, SP003=20000, P022=10000, P024=12000}),
  BaseOverrides=table.freeze({}),
  SaleBase=.5, SaleGrowth=1.3, FactoryBonusBase=1.25,
  FactoryRarityMultipliers=table.freeze({
