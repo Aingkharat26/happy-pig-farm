@@ -207,3 +207,10 @@ Studio TeamCreate v801 (ไม่ publish) • สำรอง `ServerStorage.Ba
 **วิธีทดสอบที่ใช้:** temp Script `_ExpArtTest` ใน ServerScriptService (ลบแล้วก่อน Save) ฟัง workspace attr `ExpArtInject` = zoneId แล้วใส่ run ปลอม (`_ArtTest=true`, 1-4 breeds, LootTier, ThemeCount, Coop) ลง `PigDataStore.Expeditions(player)`; ฝั่ง client ตั้ง `ExpeditionUIProgress` + `ExpeditionUITest=strip|pill`; มือถือใช้ `StudioDeviceSimulatorService` (samsung_galaxy_a06 + `SetResolutionAsync(667,375)` / `(800,360)`). ก่อนถ่ายภาพปิด `NewSystemsUI` (มี Backdrop มืด), `OfflineProgressToast`, `HappyPigLoadingScreen`, `RewardsAndAdminUI`.
 
 ภาพ: `docs/screenshots/expeditions_2026-12-18/` (desktop โซน 1/4/7/10 ที่ 0/50/100%, แบบพับ, การ์ดโซน, มือถือ 667x375 + 800x360)
+
+## 11. อัปเดต 2026-12-18 (รอบ 3): หมูยืนบนดาดฟ้า (แก้ "หมูลอย")
+- PigDeck = ช่วงดาดฟ้าที่วัดจากรูปเรือจริง (x 379-558 / 1024, y 0.46-0.75); เท้าหมูอยู่ใต้เส้นกราบเรือ (y 0.715)
+- HullFront = รูปเรือเดียวกัน crop (300,295,380,185) วางทับหมู ZIndex 4 → ราว/ตัวเรือบังขาหมู
+- เรือ 65% ของความสูงฉาก, ไม่มี Rotation (Rotation บน ancestor ทำให้ ViewportFrame ไม่ render)
+- ทดสอบ 1/2/3/4 หมู desktop + 667x375 + 800x360, 0 error; รูป `docs/screenshots/expeditions_2026-12-18/pigs_on_deck_*.jpg`
+- Studio TeamCreate v806 (ไม่ publish)

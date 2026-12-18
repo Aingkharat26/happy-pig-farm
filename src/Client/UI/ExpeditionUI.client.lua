@@ -955,7 +955,7 @@ local SH = SCH + BH
 local PAN_W = 660 -- scene image is wider than the window so it can pan (21:9 kept)
 local PAN_H = math.floor(PAN_W * 1280 / 2986 + 0.5)
 local PAN_RANGE = PAN_W - SW - 16 -- 8 px drift margin on both sides
-local SHIP_H = math.floor(SCH * 0.6 + 0.5) -- 55-65% of the scene height
+local SHIP_H = math.floor(SCH * 0.65 + 0.5) -- 55-65% of the scene height ([ExpeditionsArt 2026-12-18] deck fix: 65% so the pigs can be bigger)
 local SHIP_W = math.floor(SHIP_H * 1024 / 578 + 0.5) -- owner airship (cropped) aspect
 local GOLD_TXT = Color3.fromRGB(255, 213, 79) -- #FFD54F
 
@@ -987,15 +987,20 @@ local ship = frame(scene, "Airship", UDim2.new(0.25, 0, 0.5, 0), UDim2.fromOffse
 ship.AnchorPoint = Vector2.new(0.5, 0.5)
 ship.ZIndex = 2
 local shipImg = image(ship, "Ship", UDim2.new(), UDim2.fromScale(1, 1), A.airship_owner or A.airship_back, 2)
--- the open deck of the owner's airship (between the rear rail and the cabin, under the balloon)
-local deck = frame(ship, "PigDeck", UDim2.fromScale(0.24, 0.47), UDim2.fromScale(0.36, 0.25), C.White, 1)
+-- [ExpeditionsArt 2026-12-18] deck fix (owner: "pigs are floating"). Measured on the airship image (1024x578):
+-- balloon bottom y~291, gunwale (top edge of the hull) in the open mid-ship deck y~413 (0.715) for x~379-558.
+-- PigDeck bottom sits below the gunwale (y 0.75) so the pigs stand inside the hull, and HullFront (the same
+-- image cropped to x 300-680, y 295-480, pixel-aligned) is drawn over the pigs: rail, hull and ropes hide their
+-- feet, so they read as standing on the deck. Both are children of the ship, so the pigs bob with it.
+local DECK_X0, DECK_X1 = 379 / 1024, 558 / 1024
+local DECK_TOP, DECK_BOTTOM = 0.46, 0.75
+local deck = frame(ship, "PigDeck", UDim2.fromScale(DECK_X0, DECK_TOP), UDim2.fromScale(DECK_X1 - DECK_X0, DECK_BOTTOM - DECK_TOP), C.White, 1)
 deck.ZIndex = 3
-local deckLayout = Instance.new("UIListLayout")
-deckLayout.FillDirection = Enum.FillDirection.Horizontal
-deckLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-deckLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-deckLayout.Padding = UDim.new(0, 0)
-deckLayout.Parent = deck
+local HF_X, HF_Y, HF_W, HF_H = 300, 295, 380, 185
+local hullFront = image(ship, "HullFront", UDim2.fromScale(HF_X / 1024, HF_Y / 578), UDim2.fromScale(HF_W / 1024, HF_H / 578), A.airship_owner or A.airship_back, 4)
+hullFront.ScaleType = Enum.ScaleType.Stretch
+hullFront.ImageRectOffset = Vector2.new(HF_X, HF_Y)
+hullFront.ImageRectSize = Vector2.new(HF_W, HF_H)
 
 local runSwitch = frame(scene, "RunSwitch", UDim2.fromOffset(10, 10), UDim2.fromOffset(118, 28), Color3.new(0, 0, 0), 0.4)
 runSwitch.ZIndex = 10
@@ -1104,13 +1109,14 @@ local function buildDeck(run)
 	if key == shownBreeds then return end
 	shownBreeds = key
 	clear(deck)
-	-- [ExpeditionsArt 2026-12-18] 1-4 pigs side by side on the deck, never taller than the deck (no balloon overlap)
+	-- [ExpeditionsArt 2026-12-18] 1-4 pigs standing side by side on the deck (feet on the deck bottom, slight overlap
+	-- when crowded), never taller than the deck so they stay under the balloon
 	local n = math.clamp(#breeds, 1, 4)
 	for i, b in ipairs(breeds) do
 		if i > 4 then break end
-		local slot = frame(deck, "Pig" .. i, UDim2.new(), UDim2.fromScale(math.min(1 / n, 0.34), 1), C.White, 1)
-		slot.LayoutOrder = i
-		slot.ZIndex = 3
+		local slot = frame(deck, "Pig" .. i, UDim2.fromScale((i - 0.5) / n, 1), UDim2.fromScale(1, if n >= 4 then 0.86 else 1), C.White, 1)
+		slot.AnchorPoint = Vector2.new(0.5, 1)
+		slot.ZIndex = 3 + (n - i) -- front pig (towards the bow) drawn first, pigs behind overlap less
 		local ar = Instance.new("UIAspectRatioConstraint")
 		ar.AspectRatio = 1
 		ar.DominantAxis = Enum.DominantAxis.Height
@@ -1397,7 +1403,7 @@ local function animateStrip(dt)
 	-- airship: left edge at X 0.08 at 0%, centre at X 0.78 on arrival; gentle bob and sway
 	local cx = (0.08 + SHIP_HALF) + (0.78 - 0.08 - SHIP_HALF) * shownFrac
 	ship.Position = UDim2.new(cx, 0, 0.5, math.sin(t * 2.0) * 4)
-	ship.Rotation = math.sin(t * 1.3) * 1.5
+	-- no Rotation: a rotated ancestor stops ViewportFrames (the pig portraits) from rendering
 	for _, st in ipairs(streaks) do
 		local x = (st.X0 - t * st.Speed) % (SW + 60) - 40
 		st.F.Position = UDim2.fromOffset(x, st.Y + math.sin(t * 0.8 + st.X0) * 3)
