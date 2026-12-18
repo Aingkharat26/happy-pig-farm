@@ -466,11 +466,11 @@ local function pigCard(parent, p, zone, selected, order, onClick)
 	local por = frame(card, "Portrait", UDim2.fromOffset(4, 4), UDim2.new(1, -8, 0, 70), Color3.fromRGB(200, 232, 255))
 	corner(por, 10)
 	pigPortrait(por, p.BreedId, -0.9)
-	local score, power, wb, mult, kind = Calc.PigScore(p, zone)
+	local score, _, _, _, kind = Calc.PigScore(p, zone)
 	local nm = label(card, "Name", UDim2.fromOffset(5, 76), UDim2.new(1, -10, 0, 18), tostring(p.Name), 14, C.Wood)
 	nm.TextTruncate = Enum.TextTruncate.AtEnd
 	image(card, "PwrIcon", UDim2.fromOffset(4, 96), UDim2.fromOffset(16, 16), A.ui_power)
-	label(card, "Power", UDim2.fromOffset(22, 95), UDim2.new(1, -26, 0, 18), (tx("พลัง %d", "Pwr %d")):format(score), 13, C.WoodLight)
+	label(card, "Power", UDim2.fromOffset(22, 95), UDim2.new(1, -26, 0, 18), (tx("คะแนน %d", "Score %d")):format(score), 13, C.WoodLight)
 	if kind == "Theme" or kind == "Secret" then
 		local th = image(card, "Theme", UDim2.new(1, -28, 0, 6), UDim2.fromOffset(24, 24), A.ui_theme)
 		th.ZIndex = por.ZIndex + 3
@@ -572,7 +572,7 @@ local function renderSolo()
 
 	-- pig picker
 	label(right, "PickHead", UDim2.fromOffset(2, 96), UDim2.new(1, -4, 0, 20),
-		(tx("เลือกหมูขึ้นเรือ (%d/%d) - หมูตรงธีมได้ +25%%, Secret +15%%", "Pick pigs (%d/%d) - theme pigs +25%%, Secret +15%%")):format(#selPigs, Config.MaxTeamSize), 14, C.Wood)
+		(tx("เลือกหมูขึ้นเรือ (%d/%d) • คะแนนรวมโบนัสน้ำหนักและธีมแล้ว", "Pick pigs (%d/%d) • Score includes weight and theme bonuses")):format(#selPigs, Config.MaxTeamSize), 14, C.Wood)
 	local picker = scroller(right, "Picker", UDim2.fromOffset(0, 116), UDim2.new(1, 0, 0, 142), true)
 	local pigs = sortedPigs(zone)
 	if #pigs == 0 then
@@ -609,8 +609,12 @@ local function renderSolo()
 	local calc = Calc.Team(team, zone, 1, data and data.Buffs)
 	local tIdx = calc.Tier
 	image(bottom, "TierIcon", UDim2.fromOffset(6, 8), UDim2.fromOffset(48, 48), if tIdx then tierOf(tIdx).Icon else A.ui_lock)
-	label(bottom, "Score", UDim2.fromOffset(60, 3), UDim2.fromOffset(250, 22),
-		(tx("คะแนนทีม %d / %d  %s", "Team %d / %d  %s")):format(calc.TeamScore, zone.RecommendedPower,
+	local relicBonus = calc.TeamScore - calc.RawScore
+	local scoreText = if relicBonus > 0
+		then (tx("%d (รวมโบนัสเซ็ต +%d)", "%d (incl. set +%d)")):format(calc.TeamScore, relicBonus)
+		else tostring(calc.TeamScore)
+	label(bottom, "Score", UDim2.fromOffset(60, 3), UDim2.fromOffset(234, 22),
+		(tx("คะแนนทีม %s / %d  %s", "Team %s / %d  %s")):format(scoreText, zone.RecommendedPower,
 			if tIdx then ("(" .. (if isEn() then tierOf(tIdx).EN else tierOf(tIdx).TH) .. ")") else tx("(ไม่พอ)", "(too low)")), 14, C.Wood)
 	tierMeter(bottom, UDim2.fromOffset(60, 26), 230, calc.Ratio, tIdx)
 	image(bottom, "Clock", UDim2.fromOffset(298, 6), UDim2.fromOffset(22, 22), A.ui_clock)
