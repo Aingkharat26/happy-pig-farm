@@ -1796,7 +1796,7 @@ pageBuilders.Players = function(pg: Frame)
 	-- Quick Preset Tags
 	local presetLbl = label(tagBox, "Tag แนะนำ:", 16, 146, 100, 22, 14, COL.Gold, Enum.Font.FredokaOne)
 	presetLbl.ZIndex = 92
-	local presets = { "VIP", "Mod", "Supporter", "MVP", "King", "Beta Tester", "Dev" }
+	local presets = { "VIP", "Mod", "Supporter", "MVP", "King", "Beta Test", "Dev" }
 	for i, pTxt in ipairs(presets) do
 		local pb = button(tagBox, pTxt, 16 + (i - 1) * 78, 170, 74, 28, COL.Wood, { textSize = 13, font = Enum.Font.GothamBold })
 		pb.ZIndex = 92

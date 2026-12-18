@@ -26,3 +26,6 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Player data exports (DataStore backups) - keep local, never push
+backups/player_data/

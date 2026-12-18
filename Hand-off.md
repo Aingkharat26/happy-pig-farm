@@ -2,6 +2,13 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-18 (รอบ 12): สำรองข้อมูลผู้เล่นทั้งหมด + Tag "Beta Test" (Studio TeamCreate v833, ยังไม่ publish)
+
+รายละเอียดเต็ม: `docs/HANDOFF_BETA_TAG_PLAYER_BACKUP_2026-12-18.md`
+- อ่าน `OwnedPigs_v1` ครบ 17 คน (read-only) เก็บไว้ในเครื่องที่ `backups/player_data/` (JSON เต็ม + CSV สรุป) — ไม่ push (อยู่ใน .gitignore)
+- Tag แสดงผล "Beta Tester" -> "Beta Test" ใน ChristmasEventServer / ChatStyler / CustomPlayerList / AdminConsoleUI preset; สำรองที่ `ServerStorage.Backups.BetaTestTag_2026-12-18`
+- **ยังไม่รีเซ็ตของ** — รอเจ้าของยืนยันการใช้ `LaunchResetConfig.ResetEnabled = true` (ย้ายไป `OwnedPigs_v2`, v1 ไม่ถูกลบ) และเรื่องคืนของ/ของขวัญ Beta
+
 ## 2026-12-18 (รอบ 11): แท็บ REDEEM CODES ใน Admin Console (Studio TeamCreate v832 + Repo, ยังไม่ publish) `[AdminRedeemCodes 2026-12-18]`
 
 รายละเอียดเต็ม: `docs/HANDOFF_ADMIN_REDEEM_CODES_2026-12-18.md`

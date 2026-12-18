@@ -2,7 +2,7 @@
 --[[
     CustomPlayerList (LocalScript, StarterPlayerScripts.UI)
     Replaces default CoreGui PlayerList with a clean top-right list supporting:
-      - Role tags in front of player name: [ Dev ] (gold) / [ Beta Tester ] (sky blue)
+      - Role tags in front of player name: [ Dev ] (gold) / [ Beta Test ] (sky blue)
       - Columns: People | Level | Money
       - Tab key + collapse button toggle
 ]]
@@ -294,14 +294,15 @@ local function getRoleInfo(p: Player): (string, string, string, number)
     if type(custom) == "string" and custom ~= "" then
         local st = tostring(p:GetAttribute("CustomTagStyle") or "Normal")
         local col = tostring(p:GetAttribute("CustomTagColor") or "#FFD24C")
+        if custom == "Beta Tester" then custom = "Beta Test" end
         return custom, st, col, 0
     end
     local tag = p:GetAttribute("PlayerRoleTag")
     if tag == "Dev" or (tag == nil and p:GetAttribute("IsGameAdmin") == true) then
         return "Dev", "Normal", "#FFD24C", 0
     end
-    if tag == "Beta Tester" or (tag == nil and p:GetAttribute("IsBetaTester") == true) then
-        return "Beta Tester", "Normal", "#6EE2FF", 1000000
+    if tag == "Beta Test" or tag == "Beta Tester" or (tag == nil and p:GetAttribute("IsBetaTester") == true) then
+        return "Beta Test", "Normal", "#6EE2FF", 1000000
     end
     if type(tag) == "string" and tag ~= "" then
         return tag, "Normal", "#A8EEB2", 1500000
