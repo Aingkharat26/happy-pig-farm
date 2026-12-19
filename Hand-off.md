@@ -2,6 +2,15 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19 — รีแมพ ForageMap_1_Meadow ใหม่หมด: ปั้นโมเดลใน Blender ทั้งแมพ (Studio TeamCreate v908, ยังไม่ publish) `[ForageMap 2026-12-19 v2]`
+- **สิ่งที่เปลี่ยน:** owner สั่งรีแมพใหม่ อ้างอิงสไตล์ `workspace.World` และห้ามปั้นจาก Part ของ Roblox → ทุกอย่างที่มองเห็นเป็น MeshPart ที่ปั้นด้วยสคริปต์ Blender 5.3 (headless) แล้วอัปโหลดเป็น Model: พื้น/เนิน 64 แผ่น, ทางหินแผ่นสีทราย + ขอบหินครีม 628 ก้อน, บึง+ลำธาร, ภูเขาเขียว 8 ส่วน, ป่าสน 365 ต้น, กังหันลม (ใบพัดหมุนฝั่ง client), แปลงร้าง/รั้ว/หุ่นไล่กา, สะพาน/ท่าน้ำ/เรือพาย, ลานเรือบิน + ท่าจอด + เรือบินบอลลูนลายชมพูหัวหมูทอง, ซุ้มร้านรับซื้อ, 35 จุดเก็บของ. Part ของ Roblox เหลือแค่ของล่องหน (InvisibleWall x4, TeleportTarget, ที่วาง Prompt/ข้อความป้าย)
+- **ตำแหน่งในเกม:** `workspace.ForageMap_1_Meadow` (ศูนย์ 8000,0,0) · สร้างด้วย `ServerScriptService.World.BuildForageMap_Meadow` + ข้อมูล `MeadowMapData` · โมเดลต้นแบบเก็บที่ `ServerStorage.ForageMapAssets.Meadow`
+- **Asset ID (Model):** Kit 113874229597343 · Terrain 76735139398566 · Scenery 115480027799074 · Detail 91550526506480 (เวอร์ชันแรกที่ไม่ใช้แล้ว: Terrain 136415469414266, Scenery 85923583189267, ทดสอบ pipeline 136856611742285)
+- **สิ่งที่สำรองไว้:** แมพ Part เดิมย้ายไป `ServerStorage.Backups.ForageMap_PartBuilt_2026-12-19` (ถอด tag ForageNode เก็บใน attribute `BackupTag`, ปิดสคริปต์)
+- **สิ่งที่ทดสอบแล้ว:** Validate 0 issue (35 nodes: 11/11/11/2, 293 MeshParts, ไม่มี Part ที่มองเห็น, กำแพง 4), Play: วาร์ปลง TeleportTarget หันเข้าแมพ, เก็บครบ 4 ชนิด, กำแพงกันที่ 251.4 ทั้งตะวันออก/ใต้, ร้านเปิด, ป้ายกลับฟาร์มวาร์ปกลับ, จำลอง iPhone 14, ไม่มี Script Error; แมพมี 427 instance (เดิม ~11k)
+- **สิ่งที่ยังค้าง:** ยังไม่ publish; console มีเตือน ContentId ของ texture Kit "No asset content representation" (ภาพขึ้นปกติ); ปุ่ม X ปิดร้านกดจากเครื่องมือทดสอบไม่ติด (UI เดิม ไม่เกี่ยวกับแมพ ควรเช็คด้วยมือ)
+- **วิธีทำต่อ:** แก้โมเดลใน `assets/forage_maps/meadow/scripts` → `blender -b --factory-startup --python meadow_build.py` → อัปโหลด glb → แก้ `export/asset_ids.json` → `python meadow_to_luau.py` → วาง `MeadowMapData.lua` ลง Studio → Build/Validate. รายละเอียด: `docs/HANDOFF_FORAGE_MAP_MEADOW_2026-12-19.md` (ส่วน v2)
+
 ## 2026-12-19 — ไอคอนรูปของ owner: วัตถุดิบหาของป่า 16 + เมนูอาหาร 30 (Studio TeamCreate v904, ยังไม่ publish) `[Forage 2026-12-19]`
 - **สิ่งที่เปลี่ยน**: ตัดรูป 6 ชีตของ owner (ไม่วาดใหม่) เป็น PNG โปร่งใส 46 รูป + pixelfix + อัปโหลด; ใส่ `Icon` ให้ ING_* 16 ตัว; โมดูลใหม่ `ForageIconIds` (Ingredients + Foods F001–F030 สำหรับก้อน 2)
 - **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.MaterialRegistry`, `ReplicatedStorage.Shared.Config.ForageIconIds`; ใช้ในกระเป๋าแท็บวัตถุดิบ, ร้านรับซื้อของป่า, หน้าเลือกโซน, toast ตอนเก็บ

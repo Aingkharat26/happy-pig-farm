@@ -1,5 +1,47 @@
 # HANDOFF — แมพหาของป่าที่ 1 "ทุ่งหญ้าชนบท" (ForageMap_1_Meadow) — 2026-12-19 `[ForageMap 2026-12-19]`
 
+> **v2 (ล่าสุด, Studio TeamCreate v908):** owner สั่ง "รี Map ใหม่หมด อ้างอิง World ใน Roblox Studio ห้ามปั้นจาก Roblox ให้ปั้นโมเดลจากข้างนอกเท่านั้น" → แมพทั้งหมดถูกปั้นใหม่ใน Blender. เนื้อหาเวอร์ชัน Part (v1) ด้านล่างเก็บไว้เป็นประวัติ — แมพ v1 อยู่ที่ `ServerStorage.Backups.ForageMap_PartBuilt_2026-12-19`
+
+## v2 — แมพจากโมเดล Blender
+
+### Pipeline
+| ขั้น | ไฟล์ / คำสั่ง |
+|---|---|
+| ปั้นโมเดล + จัดวาง + export | `assets/forage_maps/meadow/scripts/meadow_build.py` (ใช้ `meadow_common.py` = palette/เรขาคณิต/เลย์เอาต์, `meadow_props.py` = พร็อพ 35 แบบ) → `E:\...\blender.exe -b --factory-startup --python meadow_build.py` |
+| ผลลัพธ์ (นอก git) | `D:\ModelPigHappyPigFarm\ForageMaps\Meadow\Meadow.blend`, `export\ForageMeadow_{Kit,Terrain,Scenery,Detail}.glb`, `export\meadow_manifest.json` (สำเนาใน `assets/forage_maps/meadow/`) |
+| ภาพตรวจ | `meadow_render.py` (Workbench) → `assets/forage_maps/meadow/renders/*.jpg` |
+| อัปโหลด | Open Cloud `POST /assets/v1/assets` (Model, creator userId 1224025393) |
+| ข้อมูล Luau | ใส่ id ใน `export/asset_ids.json` → `python meadow_to_luau.py` → `src/Server/World/MeadowMapData.lua` |
+| สร้างใน Studio | `ServerScriptService.World.BuildForageMap_Meadow` `.Build()` / `.Validate()` (โหลด asset ไปเก็บ `ServerStorage.ForageMapAssets.Meadow` ครั้งแรก) — ถ้าแก้ Source ใน Studio ให้ clone ทั้ง builder+data ไปโฟลเดอร์ชั่วคราวก่อน require (กัน cache) |
+
+แกนพิกัด: เขียนโมเดลในพิกัด Roblox (R) แล้วแปลงเป็น Blender ด้วย `CONV` (−x, z, y) เพราะ Roblox import glTF หมุนฉาก 180° — 1 unit = 1 stud. MeshPart แต่ละชิ้นใช้ texture palette 1024px (ไล่สี 8x8 ช่อง) ทางเดินใช้ texture หินแผ่น tileable
+
+### Asset ID (Model)
+| ชุด | Asset | เนื้อหา |
+|---|---|---|
+| Kit | 113874229597343 | พร็อพ 35 แบบ (กังหันลม, ใบพัด, รั้ว 3 แบบ, โคมไฟ, ม้านั่ง, ถัง/ลัง/กระสอบ, ฟาง 4 แบบ, เกวียน, หุ่นไล่กา, รถเข็น, แปลงดิน, สะพาน, ท่าน้ำ, เรือพาย, กก, หินใหญ่, พุ่มไม้, ต้นสน 2 แบบ, ต้นไม้กลม, ลานเรือบิน, ท่าจอด, เรือบิน, ซุ้มร้าน, ป้าย, node 4 แบบ) |
+| Terrain | 76735139398566 | พื้น 64 แผ่น, ทางเดิน, น้ำ |
+| Scenery | 115480027799074 | ภูเขา 8 ส่วน, ป่า 16 ส่วน |
+| Detail | 91550526506480 | ขอบหิน 4 ส่วน, ของประดับ (หญ้า 420, ดอกไม้ 230, พุ่ม 46, หิน 50, บัว, กก), ขั้นบันไดเนิน, เมฆ |
+ไม่ใช้แล้ว: Terrain v1 136415469414266, Scenery v1 85923583189267 (หินภูเขาสีอ่อนดูเหมือนหิมะ → ปรับเป็นสีหินอุ่น), pipeline test 136856611742285
+
+### ตัวเลข
+- โพลีรวม ~258k tri (chunk ใหญ่สุด 13.7k, พร็อพใหญ่สุด เรือบิน 6.1k) · แมพ 427 instance: 293 MeshPart, 8 Part ล่องหน, 22 PointLight, 35 node
+- Collision: พื้น/ทางเดิน/พร็อพใหญ่ PreciseConvexDecomposition, ภูเขา/ต้นไม้ Hull, รั้ว/โคม Box, ของประดับ/node/ขอบหิน/ป่าไกล CanCollide=false
+
+### โครงสร้าง (`workspace.ForageMap_1_Meadow`)
+`Ground` `Paths` `Water` `Mountains` `Forest` `Landmarks` (Windmill > Blades[Hub + SpinBlades client]) `Lamps` `Decor` `Sky` `AirshipDock` (AirshipLandingPad, TeleportTarget, ReturnSign[Board: SurfaceGui "กลับฟาร์ม / Back to Farm" + ForageReturnPrompt], ForageStall[Counter: ForageShopPrompt, SignText], MooringDeck, Airship) `ForageNodes` (35 Model, PrimaryPart "Node", tag ForageNode, NodeType/Cooldown/ZoneId/NodeId, Golden = Secret + แสง + ประกาย) `InvisibleWalls`
+
+### ทดสอบ (v908)
+- Validate: 0 issue · Play: วาร์ปด้วย ForageAction "Warp" ลง (8000, 3.7, 199) หัน −Z; เก็บ BerryBush/CarrotPatch/HoneyHive/GoldenBerryBush ได้ event Collected ครบ; เดินชนกำแพงหยุด x=8251.4 / z=251.4; ForageShopPrompt เปิดร้าน (เห็นของ 4 ชนิด); ForageReturnPrompt วาร์ปกลับฟาร์ม; จำลอง iPhone 14; ไม่มี Script Error (มีเตือน ContentId texture Kit "No asset content representation" แต่ภาพขึ้นปกติ)
+- ภาพ: `docs/screenshots/forage_map_meadow_v2_2026-12-19/` (overview, dock, windmill, secret edge, farm, play landing, shop, phone) + render Blender `assets/forage_maps/meadow/renders/`
+
+### ค้าง
+- ยังไม่ publish
+- ปุ่ม X ปิด ShopModal กดผ่านเครื่องมือทดสอบไม่ติด (UI เดิม) — เช็คด้วยมือ
+
+---
+
 แทนที่เกาะลอยฟ้า placeholder ของโซน Meadow (จากงาน `[Forage 2026-12-19]`) ด้วยแมพเต็มขนาด 550x550 ตามกฎเหล็ก 4 ข้อของ owner
 
 ## สิ่งที่เปลี่ยน
