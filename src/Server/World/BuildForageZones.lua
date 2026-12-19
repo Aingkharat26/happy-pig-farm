@@ -17,7 +17,7 @@ local Config = require(ReplicatedStorage.Shared.Config.ForageConfig)
 local Builder = {}
 
 -- จุดวาง Hub เทียบกับ CommunityPlaza (studs) — ปรับได้ถ้าชนของในลาน
-Builder.HubOffset = Vector3.new(46, 0, -30)
+Builder.HubOffset = Vector3.new(52, 0, -40) -- ตรวจใน Studio แล้ว: บนลานหญ้า VillageGreen ไม่ชนต้นไม้/อาคาร
 
 local WOOD = Color3.fromRGB(132, 74, 34)
 local CREAM = Color3.fromRGB(255, 246, 224)
@@ -326,6 +326,10 @@ function Builder.Hub(root: Instance): Model?
 		local sp = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
 		base = sp and sp.CFrame or CFrame.new()
 	end
+	-- pivot ของ CommunityPlaza เอียง (แกน X ชี้ขึ้น) -> ใช้แค่ทิศหัน (yaw) บนพื้นราบ
+	local look = Vector3.new(base.LookVector.X, 0, base.LookVector.Z)
+	if look.Magnitude < 0.1 then look = Vector3.new(0, 0, -1) end
+	base = CFrame.lookAt(base.Position, base.Position + look.Unit)
 	-- หาพื้นใต้จุดวาง
 	local pos = (base * CFrame.new(Builder.HubOffset)).Position
 	local hit = workspace:Raycast(pos + Vector3.new(0, 60, 0), Vector3.new(0, -200, 0))

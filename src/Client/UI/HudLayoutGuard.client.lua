@@ -139,6 +139,8 @@ local PANELS: { { string } } = {
 	{ "ExpeditionUI", "Window" }, -- [Expeditions 2026-12-17] airship dock
 	{ "ExpeditionUI", "IncidentPopup" }, -- [Expeditions 2026-12-17]
 	{ "ExpeditionUI", "RewardPopup" }, -- [Expeditions 2026-12-17] chest rewards
+	{ "ForageUI", "ZoneModal" }, -- [Forage 2026-12-19] zone picker
+	{ "ForageUI", "ShopModal" }, -- [Forage 2026-12-19] forage buyer
 }
 local PANEL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue", "CoopBoothUI" } -- [CoopBooth 2026-12-15] +CoopBoothUI
 local CHROME: { { string } } = {
@@ -156,6 +158,7 @@ local CHROME: { { string } } = {
 	{ "FarmLevelUI", "HudWidget" }, -- [FarmLevel 2026-12-15]
 	{ "ExpeditionUI", "TravelStrip" }, -- [Expeditions 2026-12-19] hide while any modal is open
 	{ "ExpeditionUI", "TravelPill" }, -- [Expeditions 2026-12-19] hide while any modal is open
+	{ "ForageUI", "HudButton" }, -- [Forage 2026-12-19] hide while any modal is open
 }
 local hiddenByGuard: { [GuiObject]: boolean } = {}
 local applying = false
@@ -263,6 +266,7 @@ local function hook(o: Instance)
 		RewardsModal = true, MailModal = true, AdminModal = true, Window = true, Trough = true,
 		HudWidget = true, InfoPanel = true, -- [FarmLevel 2026-12-15]
 		IncidentPopup = true, RewardPopup = true, -- [Expeditions 2026-12-17] (Window already watched)
+		ZoneModal = true, ShopModal = true, HudButton = true, -- [Forage 2026-12-19]
 	}
 	local parentGui = o:FindFirstAncestorWhichIsA("ScreenGui")
 	local panelGuiChild = false

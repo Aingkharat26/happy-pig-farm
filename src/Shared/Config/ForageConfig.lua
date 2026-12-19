@@ -7,7 +7,7 @@
   - จุดเก็บ (Tag "ForageNode") คูลดาวน์แยกตามผู้เล่น, หมูติดตาม +1 ชิ้น 20%, จุดวิบวับ x3
   - ร้านรับซื้อ + Hot Item ประจำชั่วโมง (สุ่มจากเลขชั่วโมง ตรงกันทุกเซิร์ฟ) x1.5–2.0
 
-  ไอคอน: ห้าม emoji — ใช้รูปที่เจนใหม่ใน assets/ui/forage_2026-12-19 (อัปโหลดแล้วใส่ id ใน Icons / MaterialRegistry)
+  ไอคอน: ห้าม emoji — owner จะส่งรูปให้เอง (อัปโหลดแล้วใส่ id ใน Icons / MaterialRegistry) ห้ามเจนเอง
 ]]
 
 local Config = {}
@@ -222,7 +222,7 @@ function Config.SellPrice(id: string, hourKey: number): number
 end
 
 -- ============================================================ ไอคอน UI (รูปเจนใหม่, ห้าม emoji)
--- ไฟล์: assets/ui/forage_2026-12-19/*.png (tools/gen_forage_icons.py) — อัปโหลดแล้วใส่ id
+-- รูปจาก owner (ยังไม่ส่ง) — อัปโหลดแล้วใส่ id; ว่าง = ปุ่มแสดงข้อความแทน
 Config.Icons = {
 	Forage = "",        -- ปุ่ม HUD "หาของป่า" (ตะกร้า)
 	ReturnHome = "",    -- ปุ่มวาร์ปกลับฟาร์ม

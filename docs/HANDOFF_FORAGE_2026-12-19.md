@@ -37,11 +37,31 @@ Remotes (server สร้างเอง): `ReplicatedStorage.Remotes.ForageActi
 - EXP ฟาร์ม: เก็บ +2 (วิบวับ +6) นับเพดานรายวันเดิม
 
 ## สิ่งที่สำรองไว้
-- ก่อนแก้ใน Studio: `ServerStorage.Backups.Forage_2026-12-19` (MaterialRegistry, FarmLevelConfig, Main, GameHUD — Disabled)
+- ก่อนแก้ใน Studio: `ServerStorage.Backups.Forage_2026-12-19` (MaterialRegistry, FarmLevelConfig, Main, GameHUD, HudLayoutGuard — Disabled)
 
-## สิ่งที่ทดสอบแล้ว
-- ในคอนเทนเนอร์: `luau-compile` ผ่านทุกไฟล์ที่แก้/เพิ่ม (ไม่มี syntax error)
-- Studio Play Mode: ดูผลในส่วน "ผลติดตั้ง Studio" ด้านล่าง (เติมหลังติดตั้ง)
+## ผลติดตั้ง Studio (2026-12-19, TeamCreate **v888**)
+- สร้าง: `ForageConfig`, `ForagingService`, `World.BuildForageZones`, `UI.ForageUI`; แก้: MaterialRegistry (+16 ING_*), FarmLevelConfig (+Forage), Main (+ForagingService.Start), GameHUD (matOrder), HudLayoutGuard
+- รัน `BuildForageZones.All()` แล้ว → `workspace.World.ForageZones` 4 เกาะ + Hub, 37 จุดเก็บ (tag `ForageNode`), 638 parts
+- สคริปต์ใน Studio ตรงกับ repo ทุกไฟล์ (เช็ค hash แล้ว)
+- แก้ระหว่างติดตั้ง (ตรวจกับ API จริง):
+  - `homeCFrame` ใช้ `rec.FarmModel` (FarmRegistry ไม่มี field Model)
+  - ชื่อหมูใช้ `breed.DisplayNameTH / DisplayName`
+  - ขายใช้ `InventoryService.RemoveMaterial` (คืน boolean) ตรง ๆ
+  - Hub: ใช้แค่ yaw ของ CommunityPlaza (pivot เอียง) + `HubOffset = (52,0,-40)` วางบนลานหญ้า ไม่ชนต้นไม้/อาคาร
+  - HudLayoutGuard: ลงทะเบียน `ZoneModal`/`ShopModal` (ซ่อน HUD ตอนเปิด) + `HudButton` เป็น chrome
+  - ปุ่ม HUD "หาของป่า": มือถือวางซ้ายวิดเจ็ตเลเวลฟาร์ม (ไม่ทับปุ่มกระโดด), คอมวางใต้วิดเจ็ต
+  - ปุ่มเลือกหมูอ่านง่ายขึ้น (เอา stroke ออกตอนไม่ได้เลือก)
+
+## สิ่งที่ทดสอบแล้ว (Play Mode, ไม่มี Script Error ใน Console)
+- ปุ่ม HUD → หน้าต่างโซน 4 โซน + เลือกหมูไปด้วย
+- วาร์ป Meadow: คัตซีนบอลลูนชั่วคราวเล่น → ลงเกาะ, `ForageZone=Meadow`, หมูเดินตาม
+- กด E ค้างที่ BerryBush: "+2 เบอร์รีแดง", EXP ฟาร์ม +2, จุดเก็บซ่อน+นับถอยหลัง, ของเข้ากระเป๋าแท็บวัตถุดิบ
+- โซนล็อก (EmberPeak / CrystalCreek ที่ฟาร์ม Lv8) → Locked
+- ปุ่ม "กลับฟาร์ม" → กลับบ้าน, เคลียร์โซน+หมู
+- ร้านรับซื้อที่ลาน (E): แบนเนอร์ Hot Item x1.5 + นับถอยหลัง, ขาย 1 ชิ้น +25 coins, "ขายทั้งหมด" ถูกต้อง
+- ป้ายวาร์ปที่ลาน (E) เปิดหน้าต่างโซน
+- วิบวับ: highlight + ป้าย "วิบวับ x3!" แสดงถูก (ยังไม่ได้เทส loot x3 จริงขณะรัน)
+- มือถือ (iPhone 14 sim 749x388): หน้าต่างพอดีจอ, ปุ่มไม่ทับกัน
 
 ## สิ่งที่ยังค้าง
 - **รูปจาก owner**: ไอคอนวัตถุดิบ 16 ชิ้น + ไอคอน UI (`ForageConfig.Icons`: Forage, ReturnHome, SellShop, Hot, Sparkle, Alert, Companion, Lock, Timer, Zone_* x4) + ภาพคัตซีน → อัปโหลด (Studio MCP `upload_image`) แล้วใส่ id

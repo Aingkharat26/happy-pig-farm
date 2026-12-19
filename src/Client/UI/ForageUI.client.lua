@@ -145,10 +145,11 @@ local function button(parent: Instance, name: string, text: string, size: UDim2,
 	vgrad(b, top or GREEN_T, bottom or GREEN_B)
 	local s = stroke(b, WOOD_DARK, 2.5)
 	s.Transparency = 0.2
-	local ts = Instance.new("UIStroke") -- เส้นขอบตัวอักษร
+	local ts = Instance.new("UIStroke") -- เส้นขอบตัวอักษร (บาง ๆ ให้อ่านภาษาไทยออก)
+	ts.Name = "TextStroke"
 	ts.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 	ts.Color = WOOD_DARK
-	ts.Thickness = 1.6
+	ts.Thickness = 1
 	ts.Parent = b
 	return b
 end
@@ -439,6 +440,7 @@ local function renderZoneModal()
 		b.LayoutOrder = i
 		b.TextColor3 = if sel then WHITE else WOOD_DARK
 		b.TextSize = 16
+		if not sel then b.TextStroke:Destroy() end -- ตัวอักษรสีเข้มบนพื้นขาว ไม่ต้องมีขอบ
 		b.MouseButton1Click:Connect(function()
 			selectedCompanion = p.Id
 			renderZoneModal()
@@ -637,6 +639,33 @@ local function refreshHud()
 	hudLbl.Visible = hudBtn.Image ~= ""
 end
 refreshHud()
+
+-- จัดตำแหน่งปุ่มตามวิดเจ็ตเลเวลฟาร์ม (FarmLevelUI.HudWidget) ไม่ให้ทับกัน
+--   มือถือ: วางซ้ายมือของวิดเจ็ต (ขวาล่างมีปุ่มกระโดด)   คอม: วางใต้วิดเจ็ต
+local UserInputService = game:GetService("UserInputService")
+local function layoutHudButton()
+	local s = uiScale.Scale
+	local flu = playerGui:FindFirstChild("FarmLevelUI")
+	local widget = flu and flu:FindFirstChild("HudWidget", true)
+	local hasWidget = widget and widget:IsA("GuiObject") and widget.AbsoluteSize.Y > 0
+	if hasWidget and UserInputService.TouchEnabled then
+		local x = widget.AbsolutePosition.X - hudBtn.AbsoluteSize.X - 8
+		local y = widget.AbsolutePosition.Y + (widget.AbsoluteSize.Y - hudBtn.AbsoluteSize.Y) / 2
+		hudBtn.Position = UDim2.new(0, (x - gui.AbsolutePosition.X) / s, 0, (y - gui.AbsolutePosition.Y) / s)
+		return
+	end
+	local wantY = gui.AbsolutePosition.Y + gui.AbsoluteSize.Y * 0.5 + 40 * s
+	if hasWidget then
+		wantY = math.max(wantY, widget.AbsolutePosition.Y + widget.AbsoluteSize.Y + 8)
+	end
+	hudBtn.Position = UDim2.new(1, -96, 0, (wantY - gui.AbsolutePosition.Y) / s)
+end
+task.spawn(function()
+	while gui.Parent do
+		pcall(layoutHudButton)
+		task.wait(1)
+	end
+end)
 player:GetAttributeChangedSignal("ForageZone"):Connect(refreshHud)
 player:GetAttributeChangedSignal("Language"):Connect(refreshHud)
 hudBtn.MouseButton1Click:Connect(function()
@@ -862,7 +891,7 @@ task.spawn(function()
 	while true do
 		task.wait(1)
 		if shopModal.Visible and hotCountdownLabel and state and state.Hot then
-			local left = (state.Hot.EndsAt or 0) - os.time()
+			local left = math.floor((state.Hot.EndsAt or 0) - serverNow())
 			if left <= 0 then
 				fetchState()
 				renderShop()

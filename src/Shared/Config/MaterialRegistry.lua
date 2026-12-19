@@ -158,7 +158,7 @@ local Materials: {[string]: MaterialSpec} = {
         MaxStack = 9999,
     }),
     -- [Forage 2026-12-19] วัตถุดิบหาของป่า/ทำอาหาร ING_* 16 ชนิด (Forage=true, ForageZone 0=ร้านฟาร์ม 1-4=โซนหาของป่า)
-    -- Icon = รูปเจนใหม่ assets/ui/forage_2026-12-19/ing_*.png (ใส่ id หลังอัปโหลด; ว่าง = ใช้ไอคอนกระเป๋าเดิมชั่วคราว)
+    -- Icon = รูปที่ owner ส่งให้ (อัปโหลดแล้วใส่ id; ห้ามเจนเอง, ห้าม emoji)
     ING_WILD_BERRY = table.freeze({
         Id = "ING_WILD_BERRY", Name = "Red Wild Berry", TH = "เบอร์รีแดง", Rarity = "Common",
         Emoji = "", Icon = "", Accent = Color3.fromRGB(220, 52, 72), Forage = true, ForageZone = 1,

@@ -102,26 +102,10 @@ local function materialsOf(player: Player): { [string]: number }
 	return if type(mats) == "table" then mats else {}
 end
 
--- ลบวัตถุดิบ: ใช้ InventoryService.RemoveMaterial ถ้ามี ไม่งั้นแก้ Economy.Materials ตรง ๆ แล้ว sync
+-- ลบวัตถุดิบ: InventoryService.RemoveMaterial (ตรวจใน Studio แล้ว — กระเป๋าดึง Snapshot ใหม่ตอนเปิด ไม่ต้อง push)
 local function removeMaterial(player: Player, id: string, qty: number): boolean
-	local inv = InventoryService :: any
-	if type(inv.RemoveMaterial) == "function" then
-		local ok, res = pcall(inv.RemoveMaterial, player, id, qty)
-		return ok and res ~= false
-	end
-	local econ = PigDataStore.Economy(player)
-	if not econ or type(econ.Materials) ~= "table" then return false end
-	local have = tonumber(econ.Materials[id]) or 0
-	if have < qty then return false end
-	local left = have - qty
-	econ.Materials[id] = if left > 0 then left else nil
-	for _, fnName in ipairs({ "Sync", "SyncPlayer", "PushSnapshot", "Publish" }) do
-		if type(inv[fnName]) == "function" then
-			pcall(inv[fnName], player)
-			break
-		end
-	end
-	return true
+	local ok, res = pcall(InventoryService.RemoveMaterial, player, id, qty)
+	return ok and res == true
 end
 
 local function addExp(player: Player, amount: number)
@@ -146,7 +130,7 @@ local function homeCFrame(player: Player): CFrame?
 		for farmId = 1, 6 do
 			local ok, rec = pcall(FarmRegistry.Get, farmId)
 			if ok and rec and rec.OwnerUserId == player.UserId then
-				local farmModel = rec.Model or rec.Farm
+				local farmModel = rec.FarmModel
 				local kitchen = farmModel and typeof(farmModel) == "Instance" and farmModel:FindFirstChild("KitchenReturnPoint", true)
 				if kitchen and kitchen:IsA("BasePart") then return kitchen.CFrame end
 				if rec.SpawnPoint then return rec.SpawnPoint.CFrame end
@@ -323,9 +307,9 @@ local function eligiblePigs(player: Player): { any }
 			if stage == "Adult" then
 				local breed = BreedRegistry.ById[pig.BreedId or "C001"]
 				table.insert(out, {
-					Id = id, Name = pig.Name or (breed and breed.Name) or id,
+					Id = id, Name = pig.Name or (breed and (breed.DisplayNameTH or breed.DisplayName)) or id,
 					BreedId = pig.BreedId, Rarity = breed and breed.Rarity or "Common",
-					BreedTH = breed and (breed.TH or breed.NameTH) or nil, BreedEN = breed and breed.Name or nil,
+					BreedTH = breed and breed.DisplayNameTH or nil, BreedEN = breed and breed.DisplayName or nil,
 				})
 			end
 		end
