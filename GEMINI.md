@@ -54,3 +54,9 @@ Every UI modal, panel, or HUD created or updated in this repository **MUST** fol
    - Never put emoji (🐷 🧬 💰 ⚡ ⏳ 🔔 🎉 ✅ ⭐ ♂ ♀ …) in any in-game text: GUIs, buttons, billboards, SurfaceGuis, toasts, announcements, chat/system messages.
    - Every icon must be a **newly generated image** in the Cozy Valley sticker style (cream outer border, thick dark-brown outline, flat two-tone fill, soft white highlight — see `HappyPigFarm_UI_Assets/icons`, `AdminUI_Icons`, `assets/ui/coop_booth`), uploaded to Roblox and shown with `ImageLabel`/`ImageButton` + `rbxassetid://`.
    - Save the PNGs under `assets/ui/<feature>/`, keep the generator script in `tools/`, and list every asset ID in the Hand-off entry.
+
+## Modelling rule (owner, 2026-12-20)
+
+กฎ: **ห้ามปั้นโมเดลจาก Roblox** (ห้ามประกอบของที่มองเห็นในเกมจาก Part / Union / WedgePart / CSG ใน Studio) — **ให้ปั้นโมเดลจากข้างนอกเท่านั้น** (Blender หรือโปรแกรม 3D ภายนอก) แล้ว export (glb/fbx) อัปโหลดเป็น MeshPart/Model เข้าเกม และเก็บสคริปต์/ไฟล์ต้นฉบับไว้ใน repo.
+
+Rule: never build visible in-game models out of Roblox Parts/Unions/CSG in Studio. Model every visible asset outside Roblox (Blender or another external 3D tool), export it and import it as MeshParts. Roblox Parts are allowed only for invisible helpers (InvisibleWall, TeleportTarget, prompt/SurfaceGui holders, hitboxes). Keep the build script or source file in the repo.

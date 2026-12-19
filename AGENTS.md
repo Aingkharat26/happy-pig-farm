@@ -9,3 +9,9 @@ For Studio changes, test Play Mode, inspect Client and Server Console errors, an
 บันทึกเข้า Roblox Studio แล้ว (version <XXX>) และทดสอบ Play Mode ไม่มี Script Error ใน Console
 
 บันทึก Hand-off และ Push ขึ้น GitHub สาขา DrNeet-DEV (<short_sha>) แล้ว: <HANDOFF_FILE.md>
+
+## Modelling rule (owner, 2026-12-20)
+
+กฎ: **ห้ามปั้นโมเดลจาก Roblox** (ห้ามประกอบของที่มองเห็นในเกมจาก Part / Union / WedgePart / CSG ใน Studio) — **ให้ปั้นโมเดลจากข้างนอกเท่านั้น** (Blender หรือโปรแกรม 3D ภายนอก) แล้ว export (glb/fbx) อัปโหลดเป็น MeshPart/Model เข้าเกม และเก็บสคริปต์/ไฟล์ต้นฉบับไว้ใน repo.
+
+Rule: never build visible in-game models out of Roblox Parts/Unions/CSG in Studio. Model every visible asset outside Roblox (Blender or another external 3D tool), export it and import it as MeshParts. Roblox Parts are allowed only for invisible helpers (InvisibleWall, TeleportTarget, prompt/SurfaceGui holders, hitboxes). Keep the build script or source file in the repo.
