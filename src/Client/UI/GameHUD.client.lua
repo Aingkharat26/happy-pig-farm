@@ -5363,6 +5363,11 @@ local function openInventory()
         -- [RemoveLegacyMats 2026-12-18] only the expedition materials M101-M120 (old M001-M006 removed)
         local matOrder = {}
         for mi = 101, 120 do table.insert(matOrder, "M" .. mi) end
+        -- [Forage 2026-12-19] วัตถุดิบหาของป่า/ทำอาหาร ING_* (ลำดับตาม ForageConfig.IngredientOrder)
+        local okForage, ForageCfg = pcall(require, Shared.Config.ForageConfig)
+        if okForage and ForageCfg then
+            for _, ingId in ipairs(ForageCfg.IngredientOrder) do table.insert(matOrder, ingId) end
+        end
         local shownMats = 0
         for _, matId in ipairs(matOrder) do
             local spec = MaterialRegistry[matId]

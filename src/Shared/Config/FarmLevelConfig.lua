@@ -85,12 +85,15 @@ Config.Sources = {
 		TH = "ขายหมู", EN = "Sell a pig", HowTH = "ขายหมูที่ตลาด (+10)", HowEN = "Sell a pig at the market (+10)" },
 	DailyLogin = { Exp = 50, Icon = "Login",
 		TH = "ล็อกอินรายวัน", EN = "Daily login", HowTH = "รับรางวัลล็อกอินรายวัน (+50)", HowEN = "Claim the daily login reward (+50)" },
+	-- [Forage 2026-12-19] เก็บของป่า +2 (จุดวิบวับ +6) นับรวมเพดานรายวัน
+	Forage     = { Exp = 2, Daily = true, Icon = "Feed",
+		TH = "หาของป่า", EN = "Foraging", HowTH = "เก็บวัตถุดิบในโซนหาของป่า (+2, จุดวิบวับ +6)", HowEN = "Gather in forage zones (+2, sparkling +6)" },
 	Admin      = { Exp = 0, Icon = "ExpOrb", TH = "แอดมิน", EN = "Admin" },
 }
 
 -- ลำดับที่แสดงในหน้าต่าง "วิธีได้ EXP" (เฉพาะ source ที่มี HowTH)
 Config.HowToOrder = { "Feed", "Water", "Bath", "Pet", "GrowJuvenile", "Breed", "Adventure", "Expedition",
-	"CoopExpedition", "NPCOrder", "FactoryPig", "SellPig", "DailyLogin" }
+	"CoopExpedition", "NPCOrder", "Forage", "FactoryPig", "SellPig", "DailyLogin" }
 
 -- เพดาน EXP ต่อวัน (เวลาไทย, Store.Daily) จาก action เล็กที่ทำซ้ำได้ (Daily=true): Feed/Water/Bath/Pet/BossHit
 Config.DailyCareCap = 2500

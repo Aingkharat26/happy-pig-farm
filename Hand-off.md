@@ -2,6 +2,15 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19 — ระบบหาของป่า + วาร์ปโซน (คัตซีนบิน) + ร้านรับซื้อของป่า / Hot Item (ก้อนที่ 1) `[Forage 2026-12-19]`
+- **สิ่งที่เปลี่ยน**: 4 โซนหาของป่าเป็นเกาะลอยฟ้าในแมพเดิม (ทุ่งหญ้า/ป่าสน/ลำธารคริสตัล/เนินเพลิง) วาร์ปผ่านป้ายที่ลานหรือปุ่ม HUD พร้อมคัตซีนบิน (ภาพชั่วคราว รอรูป owner), จุดเก็บคูลดาวน์แยกผู้เล่น 60–180 วิ, หมูติดตาม +1 ชิ้น 20%, จุดวิบวับ x3, ปุ่มกลับฟาร์ม, ร้านรับซื้อ + Hot Item รายชั่วโมง x1.5–2.0, วัตถุดิบ ING_* 16 ชนิดเข้ากระเป๋าแท็บวัตถุดิบเดิม, EXP ฟาร์ม source `Forage`
+- **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.ForageConfig`, `ServerScriptService.Services.ForagingService` (Start ใน Main), `ServerScriptService.World.BuildForageZones`, `StarterPlayerScripts.UI.ForageUI`, `workspace.World.ForageZones`, `Remotes.ForageAction/ForageEvent`; แก้ MaterialRegistry, FarmLevelConfig, GameHUD, Main
+- **Asset ID**: ยังไม่มี — owner จะส่งรูปไอคอน/คัตซีนเอง (ช่องว่างไว้ใน `ForageConfig.Icons`, `MaterialRegistry.ING_*.Icon`, `ForageConfig.Warp.Cutscene`) ไม่มี emoji
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.Forage_2026-12-19`
+- **สิ่งที่ทดสอบแล้ว**: luau-compile ผ่านทุกไฟล์; Studio Play Mode ดูใน `docs/HANDOFF_FORAGE_2026-12-19.md`
+- **สิ่งที่ยังค้าง**: รูปจาก owner, โมเดลเกาะจริง, ก้อน 2 (หม้อต้ม/สูตร F001–F030/Bond), owner publish
+- **วิธีทำต่อ / รายละเอียด**: `docs/HANDOFF_FORAGE_2026-12-19.md`
+
 ## 2026-12-19: แก้ขอบดำจางๆ รอบ UI ทุกอัน (alpha bleed + ขอบ default) (Studio TeamCreate v879, ยังไม่ publish) `[UIAlphaBleed 2026-12-19]`
 
 รายละเอียดเต็ม: `docs/HANDOFF_UI_ALPHA_BLEED_2026-12-19.md` ; ตาราง id: `docs/UI_ALPHA_BLEED_ID_MAP_2026-12-19.json`
