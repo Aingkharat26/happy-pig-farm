@@ -74,3 +74,82 @@ Remotes (server สร้างเอง): `ReplicatedStorage.Remotes.ForageActi
 - ปรับตำแหน่งป้าย/ร้าน: `BuildForageZones.HubOffset` แล้ว `BuildForageZones.Hub(workspace.World.ForageZones)`
 - ใส่รูปคัตซีน: `ForageConfig.Warp.Cutscene.VehicleImage = "rbxassetid://..."` ฯลฯ (ถ้ามี VehicleImage บอลลูนชั่วคราวจะซ่อนเอง)
 - `InventoryService.RemoveMaterial` ถ้าไม่มี ForagingService จะลบจาก `Economy.Materials` ตรง ๆ แล้วเรียก Sync/SyncPlayer/PushSnapshot/Publish ตัวที่มี
+
+## ไอคอนรูปของ owner: วัตถุดิบ 16 + เมนูอาหาร 30 (2026-12-19, Studio TeamCreate **v904**) `[Forage 2026-12-19]`
+- **ที่มา**: รูปของ owner 6 ชีต (Gemini_Generated_Image (20)-(25), 2688x1512) **ไม่ได้วาด/เจนใหม่** ตัดพื้นหลังออกอย่างเดียว ไม่มี emoji
+  - เก็บต้นฉบับไว้ที่ `assets/ui/forage_2026-12-19/owner_sheets/` (20→ingredients_1, 21→ingredients_2, 24→foods_F001_F008, 25→foods_F009_F016, 22→foods_F017_F023, 23→foods_F024_F030) ตรวจด้วยตาแล้วว่าตรงกับรายการ
+- **เครื่องมือ**: `tools/cut_forage_owner_icons.py` → PNG 512x512 โปร่งใส `assets/ui/forage_2026-12-19/ingredients/ING_*.png` + `foods/F001..F030.png` แล้ว `tools/pixelfix_alpha_bleed.py` ทั้งหมด (กันขอบดำ) ก่อนอัปโหลด
+  - ชีตพื้นขาว: ตัดพื้นขาวที่ต่อกับขอบภาพ
+  - ชีตพื้นดำ (อาหาร): ควัน/แสงเรืองเป็น "แสงทับพื้นมืด" → ทำเป็นโปร่งแสง (ไม่เหลือกล่องดำ/เงาดำรอบควัน); ตัวชามหินสีเข้มที่สีเท่าพื้นหลังเติมทึบจากเส้นขอบดำด้านล่างของวัตถุ; มีค่าปรับรายรูปใน `LOWER_FRAC_OVERRIDE` / `DIM_FULL` / `DARK_NEAR_OFF` ถ้ารูปไหนเพี้ยนแก้ตรงนั้นแล้วรันใหม่
+  - ภาพรวมบนพื้นครีม: `docs/screenshots/forage_icons_2026-12-19/icons_contact_sheet.png`
+- **อัปโหลด**: Studio MCP `upload_image` (เสิร์ฟผ่าน `python -m http.server`) → `assets/ui/forage_2026-12-19/asset_ids.json`
+- **ติดตั้ง (Studio + repo ตรงกัน เช็ค hash แล้ว)**:
+  - `ReplicatedStorage.Shared.Config.MaterialRegistry` (`src/Shared/Config/MaterialRegistry.lua`): `Icon` ของ ING_* 16 ตัว
+  - ใหม่ `ReplicatedStorage.Shared.Config.ForageIconIds` (`src/Shared/Config/ForageIconIds.lua`): `{ Ingredients = ING_* x16, Foods = F001..F030 }` — Foods สำหรับก้อน 2 (หม้อต้ม / RecipeConfig) ยังไม่มีระบบเรียกใช้
+  - สำรอง: `ServerStorage.Backups.ForageIcons_2026-12-19.MaterialRegistry` (ModuleScript ใน ServerStorage ไม่รัน)
+  - ไม่ได้แตะ ForageConfig Zones/LootTables / ForagingService (อีกเธรดกำลังแก้แมพ)
+
+### Asset ID วัตถุดิบ
+| Id | Asset |
+|---|---|
+| ING_FLOUR | `rbxassetid://101231147867068` |
+| ING_MILK | `rbxassetid://117875871443988` |
+| ING_WILD_BERRY | `rbxassetid://110284798406327` |
+| ING_WILD_CARROT | `rbxassetid://93307179961690` |
+| ING_HONEY | `rbxassetid://73353241799829` |
+| ING_GOLDEN_BERRY | `rbxassetid://131402595301913` |
+| ING_WHITE_MUSHROOM | `rbxassetid://136437471834983` |
+| ING_ACORN | `rbxassetid://95530428943945` |
+| ING_HERB | `rbxassetid://97111680530795` |
+| ING_BLACK_TRUFFLE | `rbxassetid://75998295591967` |
+| ING_LOTUS_LEAF | `rbxassetid://97233491370090` |
+| ING_COOL_MINT | `rbxassetid://95893515341124` |
+| ING_CRYSTAL_DEW | `rbxassetid://132146299122514` |
+| ING_SUN_CHILI | `rbxassetid://119956012857876` |
+| ING_CLOUD_PEACH | `rbxassetid://78947734456473` |
+| ING_PHOENIX_FRUIT | `rbxassetid://132526684090050` |
+
+### Asset ID เมนูอาหาร
+| Id | Asset |
+|---|---|
+| F001 | `rbxassetid://103919648601927` |
+| F002 | `rbxassetid://94697022544554` |
+| F003 | `rbxassetid://125917371201898` |
+| F004 | `rbxassetid://76476975589286` |
+| F005 | `rbxassetid://94266527047654` |
+| F006 | `rbxassetid://128565544013975` |
+| F007 | `rbxassetid://76587202706719` |
+| F008 | `rbxassetid://72488748908191` |
+| F009 | `rbxassetid://103971504599437` |
+| F010 | `rbxassetid://130030090866742` |
+| F011 | `rbxassetid://125737515515413` |
+| F012 | `rbxassetid://123438924715671` |
+| F013 | `rbxassetid://75516953588055` |
+| F014 | `rbxassetid://88372944234037` |
+| F015 | `rbxassetid://84910757317675` |
+| F016 | `rbxassetid://129305048503510` |
+| F017 | `rbxassetid://130899327400548` |
+| F018 | `rbxassetid://85056743893763` |
+| F019 | `rbxassetid://131988902640340` |
+| F020 | `rbxassetid://139221542303849` |
+| F021 | `rbxassetid://107482117228182` |
+| F022 | `rbxassetid://81832909230108` |
+| F023 | `rbxassetid://103309980070344` |
+| F024 | `rbxassetid://98844852564597` |
+| F025 | `rbxassetid://102753286417248` |
+| F026 | `rbxassetid://76012423089375` |
+| F027 | `rbxassetid://72204683639297` |
+| F028 | `rbxassetid://108009138743553` |
+| F029 | `rbxassetid://132901403697908` |
+| F030 | `rbxassetid://125752779011698` |
+
+### ทดสอบแล้ว (Play Mode, v904)
+- เสก ING_* x5 ทุกชนิดด้วย Script ชั่วคราว (ลบแล้ว; Studio ไม่เซฟข้อมูล)
+- มือถือ (iPhone 14 sim 749x388) + คอม (1727x635): หน้าเลือกโซน (ชิปวัตถุดิบ 14 ไอคอน — แป้ง/นมเป็นของร้านฟาร์ม ไม่อยู่ในโซน), ร้านรับซื้อ (Hot Item + รายการ 16 ไอคอน), กระเป๋าแท็บวัตถุดิบ (16 ไอคอนครบ), toast ตอนเก็บ (ยิง `ForageEvent` "Collected" ทดสอบ) — ภาพใน `docs/screenshots/forage_icons_2026-12-19/`
+- Console ไม่มี Script Error จากเกม
+- หมายเหตุทดสอบ: `user_mouse_input` ใช้ไม่ได้ตอนเปิด device sim → ใช้ prompt `InputHoldBegin/End` ฝั่ง client หรือปิด sim ด้วย `StudioDeviceSimulatorService:SetDeviceAsync("default")` (เปิดกลับ `"iphone_14"`)
+
+### ยังค้าง
+- ไอคอน UI ของระบบหาของป่า (`ForageConfig.Icons`: ปุ่ม HUD "หาของป่า" ยังไม่มีรูป ฯลฯ) + ภาพคัตซีน → รอรูป owner
+- ก้อน 2 ใช้ `ForageIconIds.Foods` ใน RecipeConfig/หม้อต้ม
+- owner Publish เอง

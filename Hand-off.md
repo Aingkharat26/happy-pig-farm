@@ -2,6 +2,15 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19 — ไอคอนรูปของ owner: วัตถุดิบหาของป่า 16 + เมนูอาหาร 30 (Studio TeamCreate v904, ยังไม่ publish) `[Forage 2026-12-19]`
+- **สิ่งที่เปลี่ยน**: ตัดรูป 6 ชีตของ owner (ไม่วาดใหม่) เป็น PNG โปร่งใส 46 รูป + pixelfix + อัปโหลด; ใส่ `Icon` ให้ ING_* 16 ตัว; โมดูลใหม่ `ForageIconIds` (Ingredients + Foods F001–F030 สำหรับก้อน 2)
+- **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.MaterialRegistry`, `ReplicatedStorage.Shared.Config.ForageIconIds`; ใช้ในกระเป๋าแท็บวัตถุดิบ, ร้านรับซื้อของป่า, หน้าเลือกโซน, toast ตอนเก็บ
+- **Asset ID**: ทั้ง 46 ตัวใน `assets/ui/forage_2026-12-19/asset_ids.json` และตารางใน doc
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.ForageIcons_2026-12-19` (MaterialRegistry); ต้นฉบับชีต `assets/ui/forage_2026-12-19/owner_sheets/`
+- **สิ่งที่ทดสอบแล้ว**: Play Mode มือถือ (iPhone 14 sim) + คอม: 4 หน้าแสดงไอคอนครบ, Console ไม่มี error
+- **สิ่งที่ยังค้าง**: ไอคอน UI ระบบหาของป่า + ภาพคัตซีน (รอ owner), ก้อน 2 ใช้ Foods, owner publish
+- **วิธีทำต่อ / รายละเอียด**: `docs/HANDOFF_FORAGE_2026-12-19.md` (หัวข้อ "ไอคอนรูปของ owner"), ตัดใหม่ `python tools/cut_forage_owner_icons.py`
+
 ## 2026-12-19 — แมพหาของป่าที่ 1 "ทุ่งหญ้าชนบท" ForageMap_1_Meadow (Studio TeamCreate v904, ยังไม่ publish) `[ForageMap 2026-12-19]`
 - **สิ่งที่เปลี่ยน**: แทนเกาะลอยฟ้าของโซน Meadow ด้วยแมพเต็ม 550x550 ที่ (8000,0,0) ล้อมภูเขาเขียว 2 ชั้น + ป่าสน 360° + InvisibleWall 4 ด้าน; กังหันลมไม้ (ใบพัดหมุน, ระเบียง), แปลงเกษตรร้าง, กองฟาง, รั้ว, บึง+ลำธาร+สะพาน, ทางเดินหินขอบครีม, AirshipDock (TeleportTarget, ป้าย "กลับฟาร์ม", ซุ้มรับซื้อ, เรือบินจอด); ForageNodes 35 จุด (Wild Berry Bush / Wild Carrot Patch / Wild Honey Hive อย่างละ 11, Golden Berry Bush 2 จุดลับหลังกังหัน + ยอด SecretHill); สไตล์ต้นสน/ทางเดิน/กังหันตามภาพแมพหลักของ owner; ForageConfig (MapName/LeaveRadius/Center + loot HoneyHive/GoldenBerryBush), ForagingService วาร์ปลง TeleportTarget, BuildForageZones ข้ามโซนที่มีแมพ
 - **ตำแหน่งในเกม**: `workspace.ForageMap_1_Meadow`, `ServerScriptService.World.BuildForageMap_Meadow` (สร้างใหม่ด้วย `.Build()` / ตรวจ `.Validate()`), `ReplicatedStorage.Shared.Config.ForageConfig`, `ServerScriptService.Services.ForagingService`, `ServerScriptService.World.BuildForageZones`
