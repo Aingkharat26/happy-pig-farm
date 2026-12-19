@@ -210,11 +210,15 @@ function Breeding.Begin(player,a,b,sequence,geneItemId)
   if not breed or not breed.IsProductionEnabled then return false,"BreedUnavailable" end
   local children={outcome}
   for i=2,Config.OffspringCount do children[i]=Breeding.ResolveOffspring(father,mother,geneTier,hasLuckyPass) end
+  local pregDuration = Config.Duration
+  if mother.FoxFireBlessed == true or father.FoxFireBlessed == true then
+   pregDuration = math.max(1, math.floor(pregDuration * 0.80 + 0.5))
+  end
   pregnancies[id]={
    Id=id,Status="Pregnant",MotherId=mother.Id,FatherId=father.Id,
    MotherBreedId=mother.BreedId,FatherBreedId=father.BreedId,
    MotherName=mother.Name,FatherName=father.Name,
-   Remaining=Config.Duration,Duration=Config.Duration,Reserved=#children,Children=children,
+   Remaining=pregDuration,Duration=pregDuration,Reserved=#children,Children=children,
    Sequence=sequence,
   }
   father.PregnancyId,mother.PregnancyId=id,id
@@ -233,6 +237,7 @@ function Breeding.Status(player,data)
  local isMother=row~=nil and row.MotherId==data.Id and row.Status=="Pregnant"
  return {
   Pregnant=isMother,Reserved=data.PregnancyId~=nil,
+  Ready=isMother and (row.Remaining or 0)<=0, -- [PlayerBirth 2026-12-19]
   Remaining=if isMother then math.max(0,math.ceil(row.Remaining)) else 0,
   Duration=if isMother then row.Duration else Config.Duration,
   FatherName=if isMother then row.FatherName else nil,
@@ -243,7 +248,9 @@ end
 function Breeding.Publish(player,data,model)
  local s=Breeding.Status(player,data)
  local attrs={IsPregnant=s.Pregnant,BreedingReserved=s.Reserved,PregnancyRemaining=s.Remaining,
-  PregnancyDuration=s.Duration,PregnancyFather=s.FatherName or "",BreedingCooldown=s.Cooldown,BreedingReason=s.Reason or "BreedEligible"}
+  PregnancyDuration=s.Duration,PregnancyFather=s.FatherName or "",BreedingCooldown=s.Cooldown,BreedingReason=s.Reason or "BreedEligible",
+  RecoveryPotionUsed=(data.RecoveryPotionUsed==true),
+  ReadyToBirth=(s.Ready==true)} -- [PlayerBirth 2026-12-19] ครบกำหนดแล้ว รอผู้เล่นกดคลอด
  for k,v in attrs do if model:GetAttribute(k)~=v then model:SetAttribute(k,v) end end
 end
 
@@ -283,12 +290,47 @@ local function grant(player,row,records)
  row.Status,row.Reserved="PendingSpawn",0
  for _,parent in {first,second} do
   parent.PregnancyId=nil
-  parent.BreedingCooldownRemaining=Config.Cooldown
+  local cd = Config.Cooldown
+  if parent.FoxFireBlessed == true then
+   cd = math.max(1, math.floor(cd * 0.80 + 0.5))
+  end
+  parent.BreedingCooldownRemaining=cd
   parent.LastBirthTimestamp=os.time()
  end
  -- [CoopBooth 2026-12-15] นับการผสมในฟาร์มตัวเองที่สำเร็จ (คลอดแล้ว) ใช้ปลดล็อกซุ้มยืมพ่อแม่พันธุ์ (5 ครั้ง)
  Breeding.AddHomeBreed(player)
  return true
+end
+
+-- [PlayerBirth 2026-12-19] ผู้เล่นกดคลอดเอง: ครรภ์ครบเวลา (Remaining==0) จะค้างสถานะ "Pregnant" ไว้จนกว่าจะเรียก Breeding.Deliver
+function Breeding.ReadyRow(player,data)
+ local pregnancies=Store.Pregnancies(player)
+ local row=pregnancies and data and data.PregnancyId and pregnancies[data.PregnancyId]
+ if row and row.Status=="Pregnant" and row.MotherId==data.Id and (row.Remaining or 0)<=0 then return row end
+ return nil
+end
+
+function Breeding.IsReady(player,data)
+ return Breeding.ReadyRow(player,data)~=nil
+end
+
+function Breeding.Deliver(player,motherId)
+ if type(motherId)~="string" then return false,"Invalid" end
+ local records=Store.List(player)
+ local data=records and records[motherId]
+ if not data or data.OwnerUserId~=player.UserId then return false,"BreedOwner" end
+ if data.InStorage then return false,"BreedStorage" end
+ local row=Breeding.ReadyRow(player,data)
+ if not row then return false,"BirthNotReady" end
+ -- ช่องของลูกถูกจองไว้ตั้งแต่ตอนผสม (Reserved) แต่ถ้าความจุฟาร์มลดลง/มีหมูเกิน ให้รอก่อน (ครรภ์ไม่หาย)
+ local cap=player:GetAttribute("FarmCapacity") or Market.FarmCapacity
+ local activeCount=0
+ for _,record in records do
+  if not record.InStorage then activeCount+=1 end
+ end
+ if activeCount+#row.Children>cap then return false,"FarmFull" end
+ if not grant(player,row,records) then return false,"Unavailable" end
+ return true,row.Id
 end
 
 function Breeding.AddHomeBreed(player)
@@ -367,7 +409,7 @@ function Breeding.Step(player,elapsed,spawnChild,notify)
     continue
    end
    row.Remaining=math.max(0,row.Remaining-elapsed)
-   if row.Remaining==0 then grant(player,row,records) end
+   -- [PlayerBirth 2026-12-19] ไม่คลอดอัตโนมัติแล้ว: Remaining==0 = พร้อมคลอด รอผู้เล่นกดที่แม่หมู (Breeding.Deliver)
   end
   if row.Status=="PendingSpawn" and (not row.RetryAt or row.RetryAt<=os.clock()) then
    local done=true

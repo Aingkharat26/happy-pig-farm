@@ -50,7 +50,9 @@ local function show(summary: {[string]: any})
         else ("ระหว่างที่คุณไม่อยู่ (%s)"):format(duration(seconds, en))
     local parts = {}
     if grown > 0 then table.insert(parts, if en then ("%d pig(s) grew up"):format(grown) else ("หมูโตขึ้น %d ตัว"):format(grown)) end
-    if piglets > 0 then table.insert(parts, if en then ("%d piglet(s) born"):format(piglets) else ("คลอดลูก %d ตัว"):format(piglets)) end
+    -- [PlayerBirth 2026-12-19] ครรภ์ที่ครบตอนออฟไลน์ไม่คลอดเองแล้ว: แจ้งให้ผู้เล่นไปกดที่แม่หมู
+    local births = tonumber(summary.Births) or 0
+    if piglets > 0 then table.insert(parts, if en then ("%d mother pig(s) ready to give birth - tap her!"):format(math.max(1, births)) else ("แม่หมู %d ตัวพร้อมคลอด กดที่หมูเพื่อคลอด"):format(math.max(1, births))) end
     if #parts == 0 then table.insert(parts, if en then "Your pigs kept growing!" else "หมูเติบโตต่อระหว่างที่คุณไม่อยู่") end
     if summary.Capped then table.insert(parts, if en then "(max 48h counted)" else "(นับสูงสุด 48 ชม.)") end
 

@@ -2,6 +2,17 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: ผู้เล่นกดคลอดลูกหมูเอง (Studio TeamCreate v877, ยังไม่ publish) `[PlayerBirth 2026-12-19]`
+
+รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PLAYER_BIRTH_2026-12-19.md`
+- **สิ่งที่เปลี่ยน:** ครรภ์ครบเวลาไม่คลอดอัตโนมัติแล้ว (ออนไลน์/ออฟไลน์/น้ำยาเร่งคลอด) → แม่หมูได้ `ReadyToBirth=true` → ผู้เล่น **แตะที่แม่หมู** / กด Prompt "คลอดลูกหมู" / กดปุ่ม "คลอดลูกหมู" ในหน้าข้อมูลหมู → server `Breeding.Deliver` → spawn ลูก + `Remotes.PigBirth` เหมือนเดิม (การ์ด reveal ขึ้นตามปกติ); ฟาร์มเต็ม = ไม่คลอด ครรภ์ยังอยู่ + toast
+- **ตำแหน่งในเกม:** `Pigs.PigBreedingService` (ReadyRow/IsReady/Deliver, Step ไม่ grant), `Services.PigService` (คำสั่ง `"Deliver"` ใน `Remotes.PigInspect`), ใหม่ `StarterPlayerScripts.Controllers.PlayerBirthClient`, `PigInspectController`, `PigCareHUD`, `GameHUD`, `OfflineProgressToast`, `Localization`, `PigInformationText`, `GameIcons`, `TutorialConfig`
+- **Asset ID (รูปเจนใหม่):** BirthReady `rbxassetid://116680517503987`, BirthBundle `rbxassetid://115501651761580` (`tools/gen_player_birth_icons.py` → `assets/ui/player_birth/`)
+- **สิ่งที่สำรองไว้:** `ServerStorage.Backups.PlayerBirth_2026-12-19` (11 สคริปต์)
+- **สิ่งที่ทดสอบแล้ว:** ไม่คลอดเองเมื่อครบเวลา, Prompt/คลิกที่ตัวหมู/ปุ่มหน้าข้อมูล คลอดได้และ PigBirth ยิงครั้งเดียว, ฟาร์มเต็ม, rejoin ยังพร้อมคลอด, Console ไม่มี error; ภาพ `docs/screenshots/player_birth_2026-12-19/`
+- **สิ่งที่ยังค้าง:** ยังไม่ทดสอบบนมือถือจริง; พบว่า raycast แตะหมูทั่วไปยิงไม่โดน (collision group FarmPig) — ของเดิม ไม่ได้แก้; ยังไม่ publish
+- **วิธีทำต่อ:** ดูหัวข้อ "วิธีทำต่อ" ใน doc ด้านบน
+
 ## 2026-12-19: การ์ดเปิดตัวลูกหมูเกิดใหม่ตามความหายาก (Studio TeamCreate v873, ยังไม่ publish) `[BirthReveal 2026-12-19]`
 
 รายละเอียดเต็ม: `docs/HANDOFF_BIRTH_REVEAL_2026-12-19.md`

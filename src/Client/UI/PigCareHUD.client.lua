@@ -1506,7 +1506,11 @@ task.spawn(function()
                     local ps = math.floor(pregRem % 60)
                     local pTxt = pregCard:FindFirstChild("PregText") :: TextLabel?
                     if pTxt then
-                        pTxt.Text = L(("ตั้งท้อง • %02d:%02d"):format(pm, ps), ("Pregnant • %02d:%02d"):format(pm, ps))
+                        if pregRem <= 0 then -- [PlayerBirth 2026-12-19]
+                            pTxt.Text = L("พร้อมคลอด! กดที่หมู", "Ready! Tap the pig")
+                        else
+                            pTxt.Text = L(("ตั้งท้อง • %02d:%02d"):format(pm, ps), ("Pregnant • %02d:%02d"):format(pm, ps))
+                        end
                     end
                 end
             end

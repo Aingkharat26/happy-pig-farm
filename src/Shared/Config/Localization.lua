@@ -70,7 +70,12 @@ Localization.Strings = {
     GrowthPotionUsed = { th = "ใช้โพชันเร่งโตสำเร็จ! หมูโตไวขึ้นมาก!", en = "Growth Potion used! Pig grew rapidly!" },
     GrowthPotionInstantUsed = { th = "ใช้โพชั่นเร่งโต ระดับ 4 สำเร็จ! น้องหมูโตเต็มวัย (Adult) ทันที!", en = "Growth Potion Lv.4 used! Pig instantly reached Adult!" },
     LaborPotionUsed = { th = "ใช้น้ำยาเร่งคลอดสำเร็จ! เวลาตั้งท้องลดลงแล้ว!", en = "Labor Potion used! Pregnancy time reduced!" },
-    LaborPotionBirthUsed = { th = "ใช้น้ำยาเร่งคลอดสำเร็จ! น้องหมูคลอดลูกแล้ว!", en = "Labor Potion used! Baby piggy has been born!" },
+    LaborPotionBirthUsed = { th = "ใช้น้ำยาเร่งคลอดสำเร็จ! แม่หมูพร้อมคลอดแล้ว กดที่หมูเพื่อคลอด!", en = "Labor Potion used! She's ready to give birth - tap the pig!" }, -- [PlayerBirth 2026-12-19]
+    -- [PlayerBirth 2026-12-19] ผู้เล่นกดคลอดเอง
+    BirthAction = { th = "คลอดลูกหมู", en = "Give Birth" },
+    BirthReadyHint = { th = "พร้อมคลอด! กดที่หมู", en = "Ready to give birth! Tap the pig" },
+    BirthNotReady = { th = "แม่หมูยังไม่ครบกำหนดคลอด", en = "She isn't ready to give birth yet." },
+    BirthFarmFull = { th = "ฟาร์มเต็ม! ย้ายหมูเข้าโกดังก่อน แล้วกดคลอดอีกครั้ง", en = "Farm is full! Move a pig to storage, then try again." },
     NotPregnant = { th = "หมูตัวนี้ไม่ได้กำลังตั้งท้อง (ใช้กับแม่หมูที่ตั้งท้องเท่านั้น)", en = "This pig is not currently pregnant." },
     RecoveryPotionUsed = { th = "ใช้น้ำยาบำรุงสำเร็จ! เวลาพักฟื้นหลังผสมลดลงแล้ว!", en = "Recovery Potion used! Breeding cooldown reduced!" },
     RecoveryInstantUsed = { th = "ใช้น้ำยาบำรุง Lv.4 สำเร็จ! พร้อมผสมพันธุ์ใหม่ทันที!", en = "Recovery Potion Lv.4 used! Ready to breed immediately!" },

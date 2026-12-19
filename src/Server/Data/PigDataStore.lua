@@ -70,7 +70,7 @@ local RunService=game:GetService("RunService")
 local studio=RunService:IsStudio()
 local activeStoreName = if LaunchResetConfig.ResetEnabled then LaunchResetConfig.LaunchStoreName else LaunchResetConfig.LegacyStoreName
 local liveStore = game:GetService("DataStoreService"):GetDataStore(activeStoreName)
-local legacyStore: DataStore? = if (not studio and LaunchResetConfig.ResetEnabled) then game:GetService("DataStoreService"):GetDataStore(LaunchResetConfig.LegacyStoreName) else nil
+local legacyStore: DataStore? = if LaunchResetConfig.ResetEnabled then game:GetService("DataStoreService"):GetDataStore(LaunchResetConfig.LegacyStoreName) else nil
 local backend: DataStore? = if studio then nil else liveStore
 local memory={}
 local sessions={}
@@ -243,7 +243,7 @@ end
 
 -- [OfflineProgress 2026-12-15] ใส่เวลาที่ผู้เล่นออฟไลน์ให้หมู (ทำครั้งเดียวตอน Open ก่อน spawn หมู)
 -- - โต: EffectiveGrowthSeconds += offline * Rate (อัตราเดียวกับออนไลน์ คิดจากค่าอิ่ม/น้ำ/สะอาด/ความสุขที่เซฟไว้) เปลี่ยนร่าง Baby->Juvenile->Adult ให้เองตอน spawn (Growth.RequestAutomatic)
--- - ตั้งท้อง: Remaining -= offline; ถ้าครบ 0 รอบ breeding tick แรกหลังฟาร์มโหลดจะคลอด + spawn ลูกหมู (Breeding.Step)
+-- - ตั้งท้อง: Remaining -= offline; ถ้าครบ 0 = พร้อมคลอด (ไม่คลอดอัตโนมัติ) ผู้เล่นต้องกดที่แม่หมูเอง [PlayerBirth 2026-12-19] (Breeding.Deliver)
 -- - คูลดาวน์ผสมพันธุ์: ลดตามเวลาออฟไลน์
 -- - หมูในโกดัง (InStorage) / ออกสำรวจ ไม่นับ เหมือนตอนออนไลน์
 -- - ไม่ลดค่าหิว/กระหาย/ความสะอาด/สุขภาพตอนออฟไลน์ (หมูไม่ตาย/ไม่ป่วยเพราะผู้เล่นไม่อยู่)
@@ -794,11 +794,20 @@ function Store.ConsumeLegacyCompensation(player: Player)
     if not session then
         return nil
     end
-    if type(session.Economy.History) ~= "table" then
-        session.Economy.History = {}
-    end
-    if session.Economy.History[LaunchResetConfig.ClaimFlag] == true then
+    if session.Economy[LaunchResetConfig.ClaimFlag] == true then
         return nil
+    end
+    if type(session.Economy.History) == "table" and session.Economy.History[LaunchResetConfig.ClaimFlag] == true then
+        session.Economy[LaunchResetConfig.ClaimFlag] = true
+        return nil
+    end
+    if type(session.Economy.Mailbox) == "table" then
+        for _, m in ipairs(session.Economy.Mailbox) do
+            if type(m) == "table" and (m.TitleEN == "Official Launch Gift (Beta Thank You!)" or m.TitleEN == "Restored Robux Items from Beta") then
+                session.Economy[LaunchResetConfig.ClaimFlag] = true
+                return nil
+            end
+        end
     end
 
     local old: any = nil
@@ -813,7 +822,7 @@ function Store.ConsumeLegacyCompensation(player: Player)
         old = res
     end
 
-    session.Economy.History[LaunchResetConfig.ClaimFlag] = true
+    session.Economy[LaunchResetConfig.ClaimFlag] = true
     if type(old) ~= "table" then
         return { HadLegacy = false, GiftedPasses = {}, LimitedPigs = {}, RobuxItems = {} }
     end
