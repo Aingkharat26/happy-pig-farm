@@ -1,0 +1,139 @@
+{
+  "seam_max": 0.0,
+  "source": {
+    "bounds": [
+      3.5329859256744385,
+      4.731856346130371,
+      3.9600000381469727
+    ],
+    "objects": 28,
+    "materials": 14,
+    "scene_objects": 154,
+    "rig_bones": 11,
+    "cameras": 7,
+    "sockets": {
+      "FX_Front.L_Att": [
+        0.753,
+        -0.865,
+        0.015
+      ],
+      "FX_Rear.L_Att": [
+        0.753,
+        0.865,
+        0.015
+      ],
+      "FX_Front.R_Att": [
+        -0.753,
+        -0.865,
+        0.015
+      ],
+      "FX_Rear.R_Att": [
+        -0.753,
+        0.865,
+        0.015
+      ],
+      "FX_Back_Att": [
+        0.0,
+        0.25,
+        3.014
+      ]
+    }
+  },
+  "idle_contact": 0.0,
+  "Idle": {
+    "range": [
+      1,
+      73
+    ],
+    "actions": 1,
+    "keys": 73,
+    "rig_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bones": 11,
+    "bounds": [
+      3.5329859256744385,
+      4.731856346130371,
+      3.9600002765655518
+    ],
+    "tris": {
+      "Nimbus_Voltage": 1152,
+      "Nimbus_Cloud": 11900,
+      "Nimbus_Details": 17688
+    },
+    "uv_sets": [
+      1,
+      1,
+      1
+    ],
+    "materials": [
+      "Nimbus_Atlas"
+    ],
+    "images": [
+      [
+        "Nimbus \u2022 Palette and blush",
+        [
+          1024,
+          1024
+        ],
+        true
+      ]
+    ],
+    "matrix_max_error": 7.872004061937332e-07,
+    "qa_errors": [],
+    "qa_warnings": [
+      "Nimbus_Voltage: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "Nimbus_Details: ~99.76% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+    ]
+  },
+  "Rainbow_Hop": {
+    "range": [
+      1,
+      49
+    ],
+    "actions": 1,
+    "keys": 49,
+    "rig_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bones": 11,
+    "bounds": [
+      3.5329859256744385,
+      4.731856346130371,
+      3.9600002765655518
+    ],
+    "tris": {
+      "Nimbus_Voltage": 1152,
+      "Nimbus_Details": 17688,
+      "Nimbus_Cloud": 11900
+    },
+    "uv_sets": [
+      1,
+      1,
+      1
+    ],
+    "materials": [
+      "Nimbus_Atlas"
+    ],
+    "images": [
+      [
+        "Nimbus \u2022 Palette and blush",
+        [
+          1024,
+          1024
+        ],
+        true
+      ]
+    ],
+    "matrix_max_error": 6.854534149169922e-07,
+    "qa_errors": [],
+    "qa_warnings": [
+      "Nimbus_Voltage: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "Nimbus_Details: ~99.76% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+    ]
+  }
+}

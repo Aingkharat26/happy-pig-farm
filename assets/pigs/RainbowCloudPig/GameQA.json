@@ -1,0 +1,150 @@
+{
+  "geometry": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "Nimbus_Details: ~99.76% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "Nimbus_Voltage: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "Nimbus_Cloud": {
+        "verts": 5952,
+        "faces": 11900,
+        "tris": 11900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 1.07,
+        "uv_coverage_pct": 10.2
+      },
+      "Nimbus_Details": {
+        "verts": 8886,
+        "faces": 10980,
+        "tris": 17688,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 21,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 99.76,
+        "uv_coverage_pct": 10.1
+      },
+      "Nimbus_Voltage": {
+        "verts": 588,
+        "faces": 1152,
+        "tris": 1152,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 6,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 0.0
+      }
+    }
+  },
+  "rig": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "bones": 11,
+    "deform_bones": 11,
+    "profile": {},
+    "skin": {
+      "Nimbus_Cloud": {
+        "verts": 5952,
+        "unweighted": 0,
+        "over_4": 0,
+        "not_normalized": 0,
+        "weights_on_root": 0,
+        "weights_on_nondeform": 0,
+        "groups_without_bone": [],
+        "asymmetric_verts_sampled": 0,
+        "deform_bones_without_group": 10
+      },
+      "Nimbus_Details": {
+        "verts": 8886,
+        "unweighted": 0,
+        "over_4": 0,
+        "not_normalized": 0,
+        "weights_on_root": 0,
+        "weights_on_nondeform": 0,
+        "groups_without_bone": [],
+        "asymmetric_verts_sampled": 0,
+        "deform_bones_without_group": 1
+      },
+      "Nimbus_Voltage": {
+        "verts": 588,
+        "unweighted": 0,
+        "over_4": 0,
+        "not_normalized": 0,
+        "weights_on_root": 0,
+        "weights_on_nondeform": 0,
+        "groups_without_bone": [],
+        "asymmetric_verts_sampled": 0,
+        "deform_bones_without_group": 7
+      }
+    },
+    "fixed": false
+  }
+}
