@@ -1,7 +1,17 @@
 # HANDOFF — แมพหาของป่าที่ 1 "ทุ่งหญ้าชนบท" (ForageMap_1_Meadow) — 2026-12-19 `[ForageMap 2026-12-19]`
 
-> **v2 (ล่าสุด, Studio TeamCreate v908):** owner สั่ง "รี Map ใหม่หมด อ้างอิง World ใน Roblox Studio ห้ามปั้นจาก Roblox ให้ปั้นโมเดลจากข้างนอกเท่านั้น" → แมพทั้งหมดถูกปั้นใหม่ใน Blender. เนื้อหาเวอร์ชัน Part (v1) ด้านล่างเก็บไว้เป็นประวัติ — แมพ v1 อยู่ที่ `ServerStorage.Backups.ForageMap_PartBuilt_2026-12-19`
+> **v2.1 (ล่าสุด 2026-12-20, Studio v913):** ต้นสน/พุ่มเบอร์รี่ใหม่ — ดูส่วน v2.1. **v2 (Studio TeamCreate v908):** owner สั่ง "รี Map ใหม่หมด อ้างอิง World ใน Roblox Studio ห้ามปั้นจาก Roblox ให้ปั้นโมเดลจากข้างนอกเท่านั้น" → แมพทั้งหมดถูกปั้นใหม่ใน Blender. เนื้อหาเวอร์ชัน Part (v1) ด้านล่างเก็บไว้เป็นประวัติ — แมพ v1 อยู่ที่ `ServerStorage.Backups.ForageMap_PartBuilt_2026-12-19`
 
+## v2.1 (2026-12-20) — ต้นสน + พุ่มเบอร์รี่ใหม่ (Studio v913)
+
+| ส่วน | รายละเอียด |
+|---|---|
+| ต้นสน | `pine()` + `skirt()` ใน `meadow_props.py`: ชั้นกระโปรงบานซ้อนกัน (ช่วงทับ 2.1×step), ขอบหยัก 6-9 ลอน (`lobes`, `amp`), ยอดคือชั้นบนสุดที่บีบเป็นจุดเดียว, ลำต้น cyl 0.075h×0.30h, สองโทนจาก palette `PineTier`/`PineDark` (ramp ตามความสูงในแต่ละชั้น) |
+| พุ่มเบอร์รี่ | `_bush_body()`: 7 ก้อนใบหลัก + 34 ปุ่มฝังครึ่ง + 70 ใบไม้แบน (เอียง ≤0.12 rad), กิ่ง 5 ท่อน, ช่อผล 8-10 ช่อ ช่อละ 3-5 ลูก (r 0.21) พร้อมขั้วและกลีบเลี้ยง |
+| พุ่มทอง | ใบ palette `GoldLeaf` (156,214,84)/(62,134,56); ผลทองแยกเป็น proto `Node_GoldenBerries` → ใน builder clone เป็น `GoldenBerries` (Neon, GOLD, TextureID ว่าง) วางที่ `baseCF` เดียวกับพุ่ม; PointLight Range 10 / Brightness 0.8; ParticleEmitter `GoldSparkle` Texture `rbxassetid://114723886601966` |
+| รูปประกาย | `scripts/make_sparkle.py` (numpy+bpy) → `textures/T_GoldSparkle.png` 256px โปร่งใส ดาว 4 แฉก |
+| rng | prop ใหม่ใช้ `random.Random` เฉพาะที่ + เรียก `rr()` หลอกให้เท่าของเดิม (pine: 1 ครั้ง/ชั้น; berry_bush: 42 + 60 ถ้าทอง) เพื่อไม่ให้ layout เลื่อน |
+| Asset | Kit 72956276095246, Scenery 77437407470493, Terrain 76735139398566, Detail 91550526506480 |
 ## v2 — แมพจากโมเดล Blender
 
 ### Pipeline

@@ -27,6 +27,7 @@ local CREAM = Color3.fromRGB(250, 243, 228)
 local WOOD = Color3.fromRGB(150, 98, 56)
 local LAMP = Color3.fromRGB(255, 214, 140)
 local GOLD = Color3.fromRGB(255, 200, 48)
+local SPARKLE = "rbxassetid://114723886601966" -- T_GoldSparkle (generated, assets/forage_maps/meadow/scripts/make_sparkle.py)
 
 local function v3(t: { number }): Vector3
 	return Vector3.new(t[1], t[2], t[3])
@@ -240,7 +241,8 @@ function M.Build()
 		local s = if type(sc) == "table" then v3(sc) else Vector3.one * sc
 		local mp = src:Clone()
 		mp.Size = v3(proto.s) * s
-		mp.CFrame = CFrame.new(O + Vector3.new(row[3], row[4], row[5])) * CFrame.Angles(0, row[6], 0) * CFrame.new(v3(proto.c) * s)
+		local baseCF = CFrame.new(O + Vector3.new(row[3], row[4], row[5])) * CFrame.Angles(0, row[6], 0)
+		mp.CFrame = baseCF * CFrame.new(v3(proto.c) * s)
 		prep(mp, proto.col, proto.fid)
 		if proto.light then
 			local a = Instance.new("Attachment")
@@ -269,21 +271,38 @@ function M.Build()
 			m:SetAttribute("NodeId", ("Meadow_%s_%02d"):format(nt, nodeCount[nt]))
 			if nt == "GoldenBerryBush" then m:SetAttribute("Secret", true) end
 			if r.p == "Node_GoldenBerryBush" then
+				-- glowing gold berries = separate Neon MeshPart sharing the bush base point
+				local gbP, gsrc = Data.Protos.Node_GoldenBerries, idx.Node_GoldenBerries
+				if gbP and gsrc then
+					local b = gsrc:Clone()
+					b.Name = "GoldenBerries"
+					b.Size = v3(gbP.s) * s
+					b.CFrame = baseCF * CFrame.new(v3(gbP.c) * s)
+					prep(b, false, nil)
+					b.Material = Enum.Material.Neon
+					b.Color = GOLD
+					b.TextureID = ""
+					b.CastShadow = false
+					b.Parent = m
+				end
 				local light = Instance.new("PointLight")
 				light.Color = GOLD
-				light.Range = 12
-				light.Brightness = 1.2
+				light.Range = 10
+				light.Brightness = 0.8
 				light.Shadows = false
 				light.Parent = mp
 				local pe = Instance.new("ParticleEmitter")
-				pe.Name = "GoldGlitter"
-				pe.Color = ColorSequence.new(Color3.fromRGB(255, 226, 120))
+				pe.Name = "GoldSparkle"
+				pe.Texture = SPARKLE
+				pe.Color = ColorSequence.new(Color3.fromRGB(255, 236, 160))
 				pe.LightEmission = 1
-				pe.Rate = 5
-				pe.Lifetime = NumberRange.new(1, 1.6)
-				pe.Speed = NumberRange.new(0.6, 1.4)
+				pe.Rate = 3
+				pe.Lifetime = NumberRange.new(1.2, 2)
+				pe.Speed = NumberRange.new(0.3, 0.8)
 				pe.SpreadAngle = Vector2.new(180, 180)
-				pe.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
+				pe.Rotation = NumberRange.new(0, 45)
+				pe.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 0.7), NumberSequenceKeypoint.new(1, 0) })
+				pe.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
 				pe.Parent = mp
 			end
 			m.Parent = parent

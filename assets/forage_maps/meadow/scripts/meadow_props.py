@@ -3,7 +3,9 @@ import math
 
 from mathutils import Vector
 
-from meadow_common import (Geo, I4, RX, RY, RZ, SC, TR, add_r, box, cyl, ico, lathe, lookat_y, rng, rr, sphere)
+import random
+
+from meadow_common import (CONV, PAL_IDX, Geo, I4, RX, RY, RZ, SC, TR, add_r, box, cyl, ico, lathe, lookat_y, rng, rr, sphere)
 
 PI = math.pi
 OCT = -PI / 8  # rotate octagons so a flat face looks at +Z
@@ -26,22 +28,77 @@ def plank(g, a, b, w, t, col, up=(0, 1, 0), bevel=0.06):
 
 
 # ------------------------------------------------------------------ vegetation
-def pine(h=28.0, tiers=4, width=0.62, lod=0, dark=False):
-    g = Geo()
-    segs = 16 if lod == 0 else 8
-    rings = 6 if lod == 0 else 4
-    cyl(g, h * 0.05, h * 0.035, h * 0.34, TR(0, -0.3, 0), "Bark", segs=7 if lod == 0 else 5, cap=(lod == 0))
-    step = h * 0.66 / tiers
-    col = "PineDark" if dark else "PineTier"
-    for i in range(tiers):
-        D = h * (width - i * (width * 0.62 / tiers))
-        y = h * 0.2 + i * step
-        sphere(g, D / 2, h * 0.115, D / 2, TR(0, y, 0) @ RY(rr(0, PI)), col, segs=segs, rings=rings,
-               local_t=True, lobes=(7 if lod == 0 else 0), lobe_amt=0.07, flat_bottom=0.55)
-    ty = h * 0.2 + tiers * step
-    sphere(g, h * 0.085, h * 0.12, h * 0.085, TR(0, ty - h * 0.02, 0), col, segs=max(6, segs - 4), rings=rings, local_t=True, flat_bottom=0.6)
-    return g
+def _add_rt(g, verts_r, faces, cols, vts, M, smooth=True):
+    """Raw R-space polygons with an explicit palette ramp value t per vertex."""
+    Mb = CONV @ M
+    g.add_raw_b([Mb @ Vector(v) for v in verts_r], faces, [PAL_IDX[c] for c in cols], smooth, vts=list(vts))
 
+
+# (radius fraction, height fraction, palette t) from the underside centre, round the rim, up to the tip
+_SKIRT0 = [(0.0, 0.20, 0.02), (0.45, 0.10, 0.04), (0.82, 0.02, 0.10), (0.97, 0.03, 0.18), (1.04, 0.11, 0.30),
+           (1.0, 0.20, 0.46), (0.84, 0.30, 0.60), (0.58, 0.50, 0.76), (0.30, 0.74, 0.90), (0.0, 1.0, 1.0)]
+_SKIRT1 = [(0.0, 0.20, 0.02), (0.88, 0.02, 0.12), (1.02, 0.14, 0.36), (0.55, 0.52, 0.78), (0.0, 1.0, 1.0)]
+
+
+def skirt(g, R, H, M, col, segs=24, lobes=9, amp=0.10, phase=0.0, prof=None):
+    """Flared pine tier: wide thin scalloped rim, rounded lip, cone top (like the World pines).
+    Base of the rim at y=0, tip at y=H. Two-tone: dark teal underside/rim, light top."""
+    prof = prof or _SKIRT0
+    verts, vts, faces, cols = [], [], [], []
+    rings = []
+    for (rf, yf, t) in prof:
+        if rf == 0.0:
+            rings.append([len(verts)])
+            verts.append((0.0, yf * H, 0.0))
+            vts.append(t)
+            continue
+        ring = []
+        for j in range(segs):
+            a = 2 * PI * j / segs
+            w = 0.5 + 0.5 * math.cos(lobes * a + phase)
+            k = 1 + amp * (w - 0.5) * 2 * rf ** 2
+            droop = -0.05 * H * w * rf ** 3
+            ring.append(len(verts))
+            verts.append((R * rf * k * math.cos(a), yf * H + droop, -R * rf * k * math.sin(a)))
+            vts.append(t)
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        A, B = rings[i], rings[i + 1]
+        if len(A) == 1:
+            for j in range(segs):
+                faces.append((A[0], B[(j + 1) % segs], B[j]))
+                cols.append(col)
+        elif len(B) == 1:
+            for j in range(segs):
+                faces.append((A[j], A[(j + 1) % segs], B[0]))
+                cols.append(col)
+        else:
+            for j in range(segs):
+                faces.append((A[j], A[(j + 1) % segs], B[(j + 1) % segs], B[j]))
+                cols.append(col)
+    _add_rt(g, verts, faces, cols, vts, M)
+
+
+def pine(h=28.0, tiers=4, width=0.62, lod=0, dark=False):
+    """Stacked scalloped skirts that nest into each other, pointed top, chunky trunk (World pine style)."""
+    g = Geo()
+    lr = random.Random(int(h * 100) + tiers * 7 + lod * 3 + (11 if dark else 0))
+    segs = 24 if lod == 0 else 10
+    prof = _SKIRT0 if lod == 0 else _SKIRT1
+    cyl(g, h * 0.075, h * 0.055, h * 0.30, TR(0, -0.4, 0), "Bark", segs=10 if lod == 0 else 6, cap=(lod == 0), local_t=True)
+    col = "PineDark" if dark else "PineTier"
+    base = h * 0.17
+    canopy = h - base
+    step = canopy * 0.74 / tiers
+    for i in range(tiers):
+        _ = rr(0, PI)  # keep the shared random stream identical to the first build (layout stays the same)
+        f = i / max(1, tiers - 1)
+        R = h * width / 2 * (1.0 - 0.58 * f)
+        y0 = base + i * step
+        H = (h - y0) if i == tiers - 1 else step * 2.1
+        skirt(g, R, H, TR(0, y0, 0), col, segs=segs, lobes=(9 - min(i, 3)) if lod == 0 else 5,
+              amp=0.10 if lod == 0 else 0.07, phase=lr.uniform(0, 2 * PI), prof=prof)
+    return g
 
 def round_tree(h=20.0):
     g = Geo()
@@ -84,25 +141,118 @@ def flower(g, M, col):
 
 
 # ------------------------------------------------------------------ forage nodes
+def _leaf(g, p, n, L, W, col, lr, segs=6):
+    """Stylised leaf card: a thin pointed ellipsoid lying almost flat on the surface at p (face along normal n)."""
+    n = Vector(n).normalized()
+    M = lookat_y(p, p + n) @ RY(lr.uniform(0, 2 * PI)) @ RX(lr.uniform(-0.12, 0.05))
+    sphere(g, W, 0.07, L, M @ TR(0, 0.0, L * 0.35), col, segs=segs, rings=3, lobes=2, lobe_amt=-0.22)
+
+
+def _surface_pts(lr, clumps, n, ymin=-0.3):
+    out = []
+    for _ in range(n):
+        x, y, z, r = clumps[lr.randrange(len(clumps))]
+        while True:
+            d = Vector((lr.uniform(-1, 1), lr.uniform(ymin, 1), lr.uniform(-1, 1)))
+            if 0.2 < d.length <= 1.0:
+                break
+        d.normalize()
+        out.append((Vector((x + d.x * r * 0.96, y + d.y * r * 0.8, z + d.z * r * 0.96)), d))
+    return out
+
+
+def _bush_body(g, lr, leaf, n_leaves, clumps, accent=None):
+    """Rounded bush = overlapping clumps + small half-sunk puffs (scalloped silhouette) + flat leaf cards.
+    Colour ramp follows the bush height: dark base, light top."""
+    for (x, y, z, r) in clumps:
+        sphere(g, r, r * 0.82, r, TR(x, y, z) @ RY(lr.uniform(0, PI)), leaf, segs=14, rings=8,
+               lobes=7, lobe_amt=0.07, flat_bottom=0.75)
+    for (p, d) in _surface_pts(lr, clumps, 34, ymin=-0.1):
+        pr = lr.uniform(0.5, 0.75)
+        c = p - d * pr * 0.45
+        sphere(g, pr, pr * 0.85, pr, TR(c.x, c.y, c.z), leaf, segs=9, rings=5)
+    cards = _surface_pts(lr, clumps, n_leaves)
+    for i, (p, d) in enumerate(cards):
+        col = accent if (accent and i % 9 == 0) else leaf
+        _leaf(g, p + d * 0.05, d, lr.uniform(0.45, 0.62), lr.uniform(0.3, 0.4), col, lr)
+    return cards
+
 def berry_bush(golden=False):
+    """Forage node: leafy two-tone bush on short woody stems with small tucked-in berry clusters."""
     g = Geo()
+    for _ in range(42 + (60 if golden else 0)):
+        rr(0, 1)  # keep the shared random stream identical to the first build (layout stays the same)
+    lr = random.Random(9001 if golden else 9000)
     leaf = "GoldLeaf" if golden else "Bush"
-    sphere(g, 2.2, 1.75, 2.2, TR(0, 1.75, 0), leaf, segs=14, rings=8, local_t=True, lobes=6, lobe_amt=0.06, flat_bottom=0.85)
-    for (x, y, z, r) in [(1.7, 1.3, 0.7, 1.4), (-1.6, 1.4, 0.9, 1.35), (0.3, 1.2, -1.8, 1.35), (-0.5, 2.7, -0.3, 1.2), (1.0, 2.5, 1.1, 1.05)]:
-        sphere(g, r, r * 0.85, r, TR(x, y, z), leaf, segs=10, rings=6, local_t=True)
-    n = 14
-    for i in range(n):
-        a = i * 2 * PI / n + rr(-0.2, 0.2)
-        hh = rr(1.0, 3.4)
-        r = 2.55 + rr(0, 0.35) - max(0, hh - 2.8) * 0.9
-        rb = 0.5 if golden else 0.42
-        sphere(g, rb, rb, rb, TR(math.cos(a) * r, hh, -math.sin(a) * r), "Gold" if golden else "Berry", segs=8, rings=5)
-    if golden:
-        for i in range(5):
-            a = i * 2 * PI / 5 + 0.3
-            ico(g, 0.28, TR(math.cos(a) * 2.9, 4.0 + 0.4 * (i % 2), -math.sin(a) * 2.9), "LampGlow", subdiv=0, jit=0.0, local_t=False)
+    for k in range(5):
+        a = k * 2 * PI / 5 + 0.4
+        rod(g, (0, -0.2, 0), (math.cos(a) * 1.1, 1.2, -math.sin(a) * 1.1), 0.16, "Bark")
+    clumps = [(0, 1.85, 0, 2.05), (1.45, 1.45, 0.75, 1.45), (-1.4, 1.5, 0.85, 1.45), (0.25, 1.4, -1.55, 1.45),
+              (-0.5, 2.75, -0.25, 1.25), (0.85, 2.6, 0.95, 1.15), (-1.0, 1.3, -0.9, 1.2)]
+    cards = _bush_body(g, lr, leaf, 70, clumps, accent=None)
+    # berry clusters (3-5 small berries, partly sunk into the foliage, with a calyx and a stem)
+    berry = "Gold" if golden else "Berry"
+    rb = 0.24 if golden else 0.21
+    spots = [c for c in cards if c[1].y > -0.1]
+    lr.shuffle(spots)
+    used, nclus = [], 0
+    for (p, d) in spots:
+        if nclus >= (8 if golden else 10):
+            break
+        if any((p - q).length < 1.2 for q in used):
+            continue
+        used.append(p)
+        nclus += 1
+        cnt = lr.randint(3, 5)
+        tside = d.cross(Vector((0, 1, 0)))
+        if tside.length < 1e-3:
+            tside = Vector((1, 0, 0))
+        tside.normalize()
+        tup = tside.cross(d).normalized()
+        for b in range(cnt):
+            a = b * 2 * PI / cnt + lr.uniform(-0.3, 0.3)
+            q = p + d * (rb * 0.35) + (tside * math.cos(a) + tup * math.sin(a)) * rb * 1.25
+            if not golden:  # golden berries are a separate Neon part (golden_berries)
+                sphere(g, rb, rb * 0.95, rb, TR(q.x, q.y, q.z), berry, segs=8, rings=5)
+            cap = q + Vector((0, rb * 0.85, 0))
+            for k in range(3):
+                ca = k * 2 * PI / 3 + a
+                sphere(g, rb * 0.55, 0.035, rb * 0.22, TR(cap.x, cap.y, cap.z) @ RY(ca) @ TR(rb * 0.3, 0, 0), "Leaf", segs=5, rings=2)
+        top = p + d * 0.1
+        rod(g, top, p + d * (rb * 0.35) + Vector((0, rb * 1.1, 0)), 0.035, "WoodDark", segs=4)
     return g
 
+
+def golden_berries():
+    """Same berry layout as berry_bush(golden=True), berries only (placed as a separate glowing Neon part)."""
+    full = Geo()
+    lr = random.Random(9001)
+    tmp = Geo()
+    clumps = [(0, 1.85, 0, 2.05), (1.45, 1.45, 0.75, 1.45), (-1.4, 1.5, 0.85, 1.45), (0.25, 1.4, -1.55, 1.45),
+              (-0.5, 2.75, -0.25, 1.25), (0.85, 2.6, 0.95, 1.15), (-1.0, 1.3, -0.9, 1.2)]
+    cards = _bush_body(tmp, lr, "GoldLeaf", 70, clumps, accent=None)
+    rb = 0.24
+    spots = [c for c in cards if c[1].y > -0.1]
+    lr.shuffle(spots)
+    used, nclus = [], 0
+    for (p, d) in spots:
+        if nclus >= 8:
+            break
+        if any((p - q).length < 1.2 for q in used):
+            continue
+        used.append(p)
+        nclus += 1
+        cnt = lr.randint(3, 5)
+        tside = d.cross(Vector((0, 1, 0)))
+        if tside.length < 1e-3:
+            tside = Vector((1, 0, 0))
+        tside.normalize()
+        tup = tside.cross(d).normalized()
+        for b in range(cnt):
+            a = b * 2 * PI / cnt + lr.uniform(-0.3, 0.3)
+            q = p + d * (rb * 0.35) + (tside * math.cos(a) + tup * math.sin(a)) * rb * 1.25
+            sphere(full, rb, rb * 0.95, rb, TR(q.x, q.y, q.z), "Gold", segs=8, rings=5)
+    return full
 
 def carrot_patch():
     g = Geo()
@@ -782,6 +932,7 @@ def build_all():
     P["SignBoard"] = (sign_board(), {"collide": True, "fid": "Default"})
     P["Node_BerryBush"] = (berry_bush(False), {"collide": False})
     P["Node_GoldenBerryBush"] = (berry_bush(True), {"collide": False})
+    P["Node_GoldenBerries"] = (golden_berries(), {"collide": False})
     P["Node_CarrotPatch"] = (carrot_patch(), {"collide": False})
     P["Node_HoneyHive"] = (honey_hive(), {"collide": False})
     return P

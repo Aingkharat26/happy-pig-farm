@@ -63,6 +63,37 @@ if "all" in views or "world" in views:
     shot("06_pond_bridge", (90, 22, 40), (160, 0, -20), 30)
     shot("07_farm", (-130, 30, 50), (-190, 0, 0), 30)
     shot("08_east_edge", (200, 12, 0), (400, 60, 0), 28)
+if "trees" in views:
+    show("Kit", True)
+    for c in ("Terrain", "Scenery", "Detail", "Instances"):
+        show(c, False)
+    for o in bpy.data.collections["Kit"].objects:
+        o.location = R(10000, 0, 0)
+    row = [("PineTall", 0, 1.0), ("PineRound", 22, 1.0), ("Node_BerryBush", 40, 1.0), ("Node_GoldenBerryBush", 52, 1.0),
+           ("Node_GoldenBerries", 52, 1.0)]
+    for name, x, _ in row:
+        o = bpy.data.objects[name]
+        o.location = R(x, o.dimensions.z / 2, 0)
+    gb = bpy.data.objects["Node_GoldenBerries"]
+    bb = bpy.data.objects["Node_GoldenBerryBush"]
+    # berries share the bush's base point: offset by the stored centre difference
+    import json
+    man = json.load(open(os.path.join(ROOT, "export", "meadow_manifest.json"), encoding="utf-8"))
+    cb, cg = man["protos"]["Node_GoldenBerryBush"]["center"], man["protos"]["Node_GoldenBerries"]["center"]
+    bb.location = R(52 + cb[0], cb[1], cb[2])
+    gb.location = R(52 + cg[0], cg[1], cg[2])
+    pb = bpy.data.objects["Node_BerryBush"]
+    cpb = man["protos"]["Node_BerryBush"]["center"]
+    pb.location = R(40 + cpb[0], cpb[1], cpb[2])
+    shot("20_trees_front", (26, 16, 52), (26, 12, 0), 32)
+    shot("21_trees_high", (26, 40, 40), (26, 8, 0), 32)
+    shot("22_berry_close", (40, 5.5, 10), (40, 2, 0), 40)
+    shot("23_golden_close", (52, 5.5, 10), (52, 2, 0), 40)
+    shot("23b_bushes_back", (46, 6, -13), (46, 2, 0), 34)
+    shot("24_pine_under", (6, 3, 14), (0, 14, 0), 24)
+    sc.display.shading.light = "FLAT"
+    shot("25_trees_albedo", (26, 16, 52), (26, 12, 0), 32)
+    sc.display.shading.light = "STUDIO"
 if "all" in views or "kit" in views:
     show("Kit", True)
     for c in ("Terrain", "Scenery", "Detail", "Instances"):
