@@ -1,7 +1,7 @@
 {
-  "I033": { "name": "Vitality Tonic", "file": "icon512/I033_ExpeditionVitalityTonic.png", "asset_id": 94066843367228, "old_asset_id": 83551706237368 },
-  "I034": { "name": "Focus Re-stat Potion", "file": "icon512/I034_FocusRestatPotion.png", "asset_id": 132348263293924, "old_asset_id": 91449892328731 },
-  "I035": { "name": "Prime Re-stat Potion", "file": "icon512/I035_PrimeRestatPotion.png", "asset_id": 72001605761764, "old_asset_id": 137627860759500 },
-  "I036": { "name": "Cap Reroll Potion", "file": "icon512/I036_CapRerollPotion.png", "asset_id": 116082529772334, "old_asset_id": 89672479865110 },
-  "I037": { "name": "Airship Speed-up Ticket", "file": "icon512/I037_AirshipSpeedupTicket.png", "asset_id": 82182622858037, "old_asset_id": 129838287847698 }
+  "I033": { "name": "Vitality Tonic", "file": "icon512/I033_ExpeditionVitalityTonic.png", "asset_id": 103697344423296, "old_asset_id": 83551706237368 },
+  "I034": { "name": "Focus Re-stat Potion", "file": "icon512/I034_FocusRestatPotion.png", "asset_id": 130791846464270, "old_asset_id": 91449892328731 },
+  "I035": { "name": "Prime Re-stat Potion", "file": "icon512/I035_PrimeRestatPotion.png", "asset_id": 134667737155877, "old_asset_id": 137627860759500 },
+  "I036": { "name": "Cap Reroll Potion", "file": "icon512/I036_CapRerollPotion.png", "asset_id": 132694025455246, "old_asset_id": 89672479865110 },
+  "I037": { "name": "Airship Speed-up Ticket", "file": "icon512/I037_AirshipSpeedupTicket.png", "asset_id": 93595528335976, "old_asset_id": 129838287847698 }
 }

@@ -23,17 +23,17 @@ local rGift = Remotes:WaitForChild("GiftRequest", 30) :: RemoteFunction?
 local rGiftNotify = Remotes:WaitForChild("GiftNotify", 30) :: RemoteEvent?
 
 local ASSETS = {
-	Bg = "rbxassetid://97821083359670", -- 1024x669 (aspect 1.530643)
-	Robux = "rbxassetid://132301715525457",
-	SearchingPiggy = "rbxassetid://137713074249049",
-	UserPlaceholder = "rbxassetid://110530300305388",
+	Bg = "rbxassetid://130919613496888", -- 1024x669 (aspect 1.530643)
+	Robux = "rbxassetid://117616814512959",
+	SearchingPiggy = "rbxassetid://96660254309242",
+	UserPlaceholder = "rbxassetid://97814761599869",
 }
 
 local GIFT_ICONS: { [string]: string } = {
-	VIPPass = "rbxassetid://75558664476012",
-	PotionLv4 = "rbxassetid://136646937437578",
-	Potion3Pack = "rbxassetid://115933964472598",
-	Potion5Pack = "rbxassetid://124973266195733",
+	VIPPass = "rbxassetid://128112201723906",
+	PotionLv4 = "rbxassetid://82161298213346",
+	Potion3Pack = "rbxassetid://104844256143407",
+	Potion5Pack = "rbxassetid://105410682020574",
 }
 
 local PANEL_W = 860

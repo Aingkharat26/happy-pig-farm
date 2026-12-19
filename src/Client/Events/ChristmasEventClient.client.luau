@@ -65,8 +65,8 @@ local function playSound(name: string, volume: number?)
 end
 
 -- ================================================================== UI
-local BANNER_IMAGE = "rbxassetid://70854152402978"
-local SANTA_ICON_IMAGE = "rbxassetid://77446970502865"
+local BANNER_IMAGE = "rbxassetid://132659231632749"
+local SANTA_ICON_IMAGE = "rbxassetid://104403477386319"
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "ChristmasEventUI"

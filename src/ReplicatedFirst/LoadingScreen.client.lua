@@ -17,8 +17,8 @@ local RunService = game:GetService("RunService")
 ReplicatedFirst:RemoveDefaultLoadingScreen()
 
 local HERO_ART_ID = "rbxassetid://121079830963804"
-local LOGO_ART_ID = "rbxassetid://130620569684857"
-local SPARKLE_ICON_ID = "rbxassetid://123271059426343"
+local LOGO_ART_ID = "rbxassetid://97223163119243"
+local SPARKLE_ICON_ID = "rbxassetid://74391558980625"
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -161,8 +161,8 @@ local function makeLangBtn(name: string, label: string, xOffset: number, flagId:
     return btn
 end
 
-local btnTH = makeLangBtn("BtnTH", "ไทย", 0, "rbxassetid://84371641229656", 24)
-local btnEN = makeLangBtn("BtnEN", "EN", 132, "rbxassetid://115450673412178", 19)
+local btnTH = makeLangBtn("BtnTH", "ไทย", 0, "rbxassetid://112645896623234", 24)
+local btnEN = makeLangBtn("BtnEN", "EN", 132, "rbxassetid://136078587607150", 19)
 
 -- Top-Center Lively Illustrated "Happy Pig Farm" Barn Logo (with halo, sparkles, and animations!)
 local titlePlaque = Instance.new("Frame")

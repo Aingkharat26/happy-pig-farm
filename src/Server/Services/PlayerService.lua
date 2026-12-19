@@ -175,7 +175,7 @@ local function updateVipOverheadTag(player: Player, character: Model?)
     badge.Position = UDim2.fromScale(0.5, 0.5)
     badge.Size = UDim2.fromScale(1, 1)
     badge.BackgroundTransparency = 1
-    badge.Image = "rbxassetid://118836294020809"
+    badge.Image = "rbxassetid://109246061886455"
     badge.ScaleType = Enum.ScaleType.Fit
     badge.ZIndex = 2
     badge.Parent = bb

@@ -2,6 +2,17 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: แก้ขอบดำจางๆ รอบ UI ทุกอัน (alpha bleed + ขอบ default) (Studio TeamCreate v879, ยังไม่ publish) `[UIAlphaBleed 2026-12-19]`
+
+รายละเอียดเต็ม: `docs/HANDOFF_UI_ALPHA_BLEED_2026-12-19.md` ; ตาราง id: `docs/UI_ALPHA_BLEED_ID_MAP_2026-12-19.json`
+- **สิ่งที่เปลี่ยน:** รูป UI ที่ใช้ในเกม 367 รูป มีสีดำซ่อนใต้ส่วนโปร่งใส (Roblox ย่อรูปแล้วสีดำซึมเป็นขอบ) -> เติมสีขอบ (pixelfix) แล้วอัปโหลดใหม่ **330 รูป** (37 รูปไม่ต้องแก้) และเปลี่ยน id ใหม่ทุกที่; ลบขอบ default 1px สีเข้มของ GuiObject ที่สร้างด้วยสคริปต์ (พบ 63 จุด) ด้วย LocalScript ใหม่ `UIBorderGuard`
+- **ตำแหน่งในเกม:** 32 สคริปต์ (Shared.Config 14 ตัว, ItemEffectInfo, PigBirthRevealUI, PigBreedingAnimationUI, LoadingScreen, PlayerService, GameHUD, PigCareHUD, PigMarketUI, AdminConsoleUI ฯลฯ) + ใหม่ `StarterPlayer.StarterPlayerScripts.UIBorderGuard`
+- **Asset ID:** old -> new 330 คู่ใน `docs/UI_ALPHA_BLEED_ID_MAP_2026-12-19.json` (asset_ids.json ใน `assets/ui/**` อัปเดตแล้ว)
+- **สิ่งที่สำรองไว้:** `ServerStorage.Backups.UIAlphaBleed_2026-12-19` (32 สคริปต์); id เก่ายังใช้ได้บน Roblox
+- **สิ่งที่ทดสอบแล้ว:** Play Mode desktop + iPhone 14, รูปโหลดครบ (PlayerGui 85/85, Config 224/225 — ตัวที่ fail เป็น id เสียง), ขอบ default เหลือ 0, Console ไม่มี error; ภาพ `docs/screenshots/ui_alpha_bleed_2026-12-19/`
+- **สิ่งที่ยังค้าง:** ยังไม่ publish; ยังไม่ได้ screenshot ทุกหน้าทีละหน้า (shop/bag/pig info/birth reveal/admin)
+- **วิธีทำต่อ:** รูปใหม่ทุกรูปให้รัน `python tools/pixelfix_alpha_bleed.py` ก่อนอัปโหลด; รูปที่อยู่บน Roblox แล้วใช้ `tools/pixelfix_studio.luau`
+
 ## 2026-12-19: ผู้เล่นกดคลอดลูกหมูเอง (Studio TeamCreate v877, ยังไม่ publish) `[PlayerBirth 2026-12-19]`
 
 รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PLAYER_BIRTH_2026-12-19.md`

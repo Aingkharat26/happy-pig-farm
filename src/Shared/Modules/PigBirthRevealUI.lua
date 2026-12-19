@@ -33,16 +33,16 @@ local C = Color3.fromRGB
 local PigBirthRevealUI = {}
 
 local FRAMES = {
-	Common = "rbxassetid://128970485774537",
-	Uncommon = "rbxassetid://92560734677375",
-	Rare = "rbxassetid://94883645469439",
-	Epic = "rbxassetid://118055231017478",
-	Legend = "rbxassetid://85378770919643",
-	Spacial = "rbxassetid://82295784558006",
-	Secret = "rbxassetid://116579831741049",
+	Common = "rbxassetid://77832927607367",
+	Uncommon = "rbxassetid://82636331479250",
+	Rare = "rbxassetid://79052553680007",
+	Epic = "rbxassetid://138935059990113",
+	Legend = "rbxassetid://81771623653923",
+	Spacial = "rbxassetid://75731877684001",
+	Secret = "rbxassetid://77887815007468",
 }
 local FX = {
-	Sparkle = "rbxassetid://107963303382546", -- breed popup generated sparkle
+	Sparkle = "rbxassetid://90055074444252", -- breed popup generated sparkle
 	SoftGlow = "rbxassetid://116370561677268",
 	LightRays = "rbxassetid://82607100245665",
 }

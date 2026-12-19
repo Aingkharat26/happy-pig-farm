@@ -21,7 +21,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local PigPortrait3D = require(Shared.Modules.PigPortrait3D)
 
-local BG_ASSET = "rbxassetid://89469549139499"
+local BG_ASSET = "rbxassetid://133842668917679"
 local ARCH_ICON_ASSET = "rbxassetid://117667353433160"
 local PIG_P025_ICON_ASSET = "rbxassetid://140497757083588"
 

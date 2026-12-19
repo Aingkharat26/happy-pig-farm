@@ -24,14 +24,14 @@ local PigBreedingAnimationUI = {}
 
 -- [BreedPopup 2026-12-15] owner-designed popup art (assets/ui/breed_popup/asset_ids.json)
 local ASSETS = {
-	Panel = "rbxassetid://72467141871832",
-	Heart = "rbxassetid://101227641579970",
-	Female = "rbxassetid://139966747322153",
-	Male = "rbxassetid://96810055684399",
-	Sparkle = "rbxassetid://107963303382546",
-	HeartCluster = "rbxassetid://130298962248416",
-	StarBadge = "rbxassetid://109818106248579",
-	WingedHeart = "rbxassetid://104024230095138",
+	Panel = "rbxassetid://90952970489813",
+	Heart = "rbxassetid://128405606568966",
+	Female = "rbxassetid://120702545269122",
+	Male = "rbxassetid://128883115181953",
+	Sparkle = "rbxassetid://90055074444252",
+	HeartCluster = "rbxassetid://131852892549321",
+	StarBadge = "rbxassetid://103535608282295",
+	WingedHeart = "rbxassetid://106744225222627",
 }
 -- {posX, posY, sizeX, sizeY} as scale of the panel (assets/ui/breed_popup/layout.json)
 local LAYOUT = {

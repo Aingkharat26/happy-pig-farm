@@ -39,21 +39,21 @@ local GENDER_ICONS = {
 
 local rMarket = Remotes:WaitForChild("PigMarket", 30) :: RemoteFunction?
 
-local BREED_DIAGRAM_ICON = "rbxassetid://103736501608348"
+local BREED_DIAGRAM_ICON = "rbxassetid://120593285281297"
 local SUPPLY_FOOD_IDS = { "I016", "I017", "I018", "I019", "I020", "I021", "I022", "I023", "I024", "I025" }
 local SUPPLY_POTION_IDS = { "I002", "I004", "I007", "I008", "I010", "I011", "I012" }
 
 -- Custom-illustrated 2D game-art Pig Rarity Badges (Roblox Cloud assets)
 local RARITY_BADGE_IMAGES: { [string]: string } = {
-	Common    = "rbxassetid://103888024511281",
-	Uncommon  = "rbxassetid://73611875261556",
-	Rare      = "rbxassetid://129198051865868",
-	Epic      = "rbxassetid://139922164057130",
-	Legendary = "rbxassetid://78703723400675",
-	Legend    = "rbxassetid://78703723400675",
-	Special   = "rbxassetid://85181414077741",
-	Secret    = "rbxassetid://113855136748411",
-	Limited   = "rbxassetid://125740558931352",
+	Common    = "rbxassetid://74561068872275",
+	Uncommon  = "rbxassetid://79876709889996",
+	Rare      = "rbxassetid://84392440628882",
+	Epic      = "rbxassetid://139918742761431",
+	Legendary = "rbxassetid://99667951305145",
+	Legend    = "rbxassetid://99667951305145",
+	Special   = "rbxassetid://111032905339188",
+	Secret    = "rbxassetid://117624718991562",
+	Limited   = "rbxassetid://137242864517651",
 }
 
 local RARITY_PILL_KEYS: { string } = { "Uncommon", "Rare", "Epic", "Legendary", "Special", "Secret" }

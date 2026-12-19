@@ -833,7 +833,7 @@ if statPillRow and statPillRow:IsA("Frame") then statPillRow.LayoutOrder = 3 end
 local candyValueLbl = makeResourcePill(
     rightStack,
     "CandyCanesPill",
-    "rbxassetid://75388063341095",
+    "rbxassetid://88554641552680",
     Color3.fromRGB(255, 92, 104),
     Color3.fromRGB(178, 28, 44),
     Color3.fromRGB(255, 236, 238),
@@ -6549,17 +6549,17 @@ end
 local openRobuxShop: () -> ()
 do
 local ROBUX_SHOP_ICONS = {
-    VIPPass = "rbxassetid://119966086694245",
-    Potion1x = "rbxassetid://85051331527795",
-    Potion3x = "rbxassetid://81351868588986",
-    Potion5x = "rbxassetid://132935852543104",
+    VIPPass = "rbxassetid://122827243175357",
+    Potion1x = "rbxassetid://130147743497257",
+    Potion3x = "rbxassetid://70607747247542",
+    Potion5x = "rbxassetid://73732373516182",
 }
 
-local ROBUX_BTN_GREEN = "rbxassetid://95634047578990"
+local ROBUX_BTN_GREEN = "rbxassetid://97911977949297"
 local ROBUX_FRAME_IMAGES = {
-    Passes = "rbxassetid://124554311960186",
-    Potions = "rbxassetid://72038428171062",
-    Coins = "rbxassetid://95401526924241",
+    Passes = "rbxassetid://95602951640149",
+    Potions = "rbxassetid://110742375045530",
+    Coins = "rbxassetid://134537444576305",
 }
 
 local function makeGlossyBtn(parent: Instance, name: string, pos: UDim2, size: UDim2, text: string, textSize: number, z: number): ImageButton

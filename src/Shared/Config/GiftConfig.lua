@@ -26,31 +26,31 @@ GiftConfig.Gifts = {
 	VIPPass = {
 		Key = "VIPPass", Kind = "Pass", ProductId = 3745028340, Price = 299,
 		NameTH = "VIP Pass (หมูโตไว 1.5 เท่า)", NameEN = "VIP Pass (1.5x pig growth)",
-		Icon = "rbxassetid://119966086694245",
+		Icon = "rbxassetid://122827243175357",
 		PassKey = "VIPFarmPass", GamePassId = 2110463343, Order = 1,
 	},
 	PotionLv4 = {
 		Key = "PotionLv4", Kind = "Item", ProductId = 3745028476, Price = 99,
 		NameTH = "โพชั่นเร่งโต Lv.4 ×1", NameEN = "Growth Potion Lv.4 ×1",
-		Icon = "rbxassetid://85051331527795",
+		Icon = "rbxassetid://130147743497257",
 		ItemId = "I009", Quantity = 1, SourceItemId = "I009", Order = 2,
 	},
 	Potion3Pack = {
 		Key = "Potion3Pack", Kind = "Item", ProductId = 3745028484, Price = 179, -- [2026-12-14] matches shop label
 		NameTH = "โพชั่นเร่งโต Lv.4 (แพ็ค 3 ขวด)", NameEN = "Growth Potion Lv.4 (3-Pack)",
-		Icon = "rbxassetid://81351868588986",
+		Icon = "rbxassetid://70607747247542",
 		ItemId = "I009", Quantity = 3, SourceItemId = "I014", Order = 3,
 	},
 	Potion5Pack = {
 		Key = "Potion5Pack", Kind = "Item", ProductId = 3745028490, Price = 285, -- [2026-12-14] matches shop label
 		NameTH = "โพชั่นเร่งโต Lv.4 (แพ็ค 5 ขวด)", NameEN = "Growth Potion Lv.4 (5-Pack)",
-		Icon = "rbxassetid://132935852543104",
+		Icon = "rbxassetid://73732373516182",
 		ItemId = "I009", Quantity = 5, SourceItemId = "I015", Order = 4,
 	},
 	PrankPoison = {
 		Key = "PrankPoison", Kind = "Item", ProductId = 3745028496, Price = 5,
 		NameTH = "ยาพิษแกล้งเพื่อน ×1", NameEN = "Prank Poison Vial ×1",
-		Icon = "rbxassetid://89742654331211",
+		Icon = "rbxassetid://71154472151490",
 		ItemId = "I003", Quantity = 1, SourceItemId = "I003", Order = 5,
 	},
 } :: { [string]: GiftSpec }

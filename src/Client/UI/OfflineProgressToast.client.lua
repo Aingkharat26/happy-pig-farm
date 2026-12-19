@@ -6,7 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
-local PIG_ICON = "rbxassetid://124662608575886" -- generated Pig icon (assets/ui/coop_booth)
+local PIG_ICON = "rbxassetid://106271003565094" -- generated Pig icon (assets/ui/coop_booth)
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Shared = ReplicatedStorage:WaitForChild("Shared")

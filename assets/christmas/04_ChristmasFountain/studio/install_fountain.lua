@@ -35,7 +35,7 @@ local CONFIG = {
 
 	-- Verified project water textures (HANDOFF_CARE_AND_SHOWER_ANIMATIONS_2026-12-07.md)
 	TEX_WATER_STREAM_BEAM = "rbxassetid://81358746261101", -- T_WaterStream_Beam
-	TEX_WATER_BUBBLE_SOFT = "rbxassetid://91162228217476", -- T_WaterBubble_Soft
+	TEX_WATER_BUBBLE_SOFT = "rbxassetid://104774186898746", -- T_WaterBubble_Soft
 
 	-- Water surface colors (Christmas default; SeasonSwitcher toggles Default <-> Christmas)
 	WATER_COLOR_CHRISTMAS = Color3.fromRGB(76, 226, 245),  -- #4CE2F5 icy turquoise

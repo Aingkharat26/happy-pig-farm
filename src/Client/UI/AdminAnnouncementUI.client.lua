@@ -21,8 +21,8 @@ local Workspace = game:GetService("Workspace")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
-local ICON_BROADCAST = "rbxassetid://136701058836668"
-local ICON_REBOOT = "rbxassetid://70861554032354"
+local ICON_BROADCAST = "rbxassetid://83145135248547"
+local ICON_REBOOT = "rbxassetid://111720672650871"
 
 local function rgb(r: number, g: number, b: number): Color3
 	return Color3.fromRGB(r, g, b)

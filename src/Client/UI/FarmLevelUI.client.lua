@@ -22,7 +22,7 @@ local okItems, ItemRegistry = pcall(require, ConfigFolder:WaitForChild("ItemRegi
 local okL10n, L10n = pcall(require, ConfigFolder:WaitForChild("Localization"))
 
 local ICON = Cfg.Icons
-local COIN_ICON = "rbxassetid://104597690185667"
+local COIN_ICON = "rbxassetid://81893699488002"
 local CREAM_T = Color3.fromRGB(255, 248, 230)
 local CREAM_B = Color3.fromRGB(246, 230, 198)
 local WOOD = Color3.fromRGB(132, 74, 34)

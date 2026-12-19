@@ -21,7 +21,7 @@ end
 local disk=part("SP003_Seal",Vector3.new(5.7,.024,5.7),CFrame.new(0,.042,0))
 motor(disk,"SP003_Spin")
 local decal=Instance.new("Decal")
-decal.Name="SP003_Runes" decal.Face=Enum.NormalId.Top decal.Texture="rbxassetid://74087076044119" decal.Transparency=.12 decal.Parent=disk
+decal.Name="SP003_Runes" decal.Face=Enum.NormalId.Top decal.Texture="rbxassetid://118877001391581" decal.Transparency=.12 decal.Parent=disk
 local light=Instance.new("PointLight")
 light.Name="SP003_Aurora" light.Color=Color3.fromRGB(100,199,255) light.Range=5.3 light.Brightness=.78 light.Shadows=false light.Parent=disk
 local function emit(name,at,texture,rate,life,sz)

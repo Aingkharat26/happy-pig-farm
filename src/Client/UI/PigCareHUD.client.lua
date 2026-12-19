@@ -108,7 +108,7 @@ end
 local RunService = game:GetService("RunService")
 local fxFolder = Replicated:WaitForChild("PigShowerFX", 10)
 local WATER_BEAM_TEX = "rbxassetid://81358746261101"
-local BUBBLE_TEX = "rbxassetid://91162228217476"
+local BUBBLE_TEX = "rbxassetid://104774186898746"
 local S_PROP = 1 / 0.28
 
 local function getCareAnim()
@@ -1160,7 +1160,7 @@ local STAGE_STYLES = {
     },
 }
 
-local PREGNANT_PIG_ICON = "rbxassetid://99411558621363"
+local PREGNANT_PIG_ICON = "rbxassetid://102991825323949"
 
 local function badge(model: Model): BillboardGui
     local bill = Instance.new("BillboardGui")
@@ -1308,7 +1308,7 @@ local function sickBadge(model: Model): BillboardGui
     ico.Position = UDim2.fromScale(0.5, 0.5)
     ico.Size = UDim2.fromScale(0.84, 0.84)
     ico.BackgroundTransparency = 1
-    ico.Image = "rbxassetid://112961623402283"
+    ico.Image = "rbxassetid://93129572611146"
     ico.ScaleType = Enum.ScaleType.Fit
     ico.Parent = inner
 
