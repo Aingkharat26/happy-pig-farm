@@ -1,0 +1,420 @@
+{
+  "Normal_Pig": {
+    "animations": {
+      "Normal_Pig_Idle.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          49
+        ],
+        "triangles": [
+          11078,
+          19174
+        ],
+        "maxTransformError": 7.674098014831543e-07,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Normal_Pig_Walk.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          25
+        ],
+        "triangles": [
+          11078,
+          19174
+        ],
+        "maxTransformError": 7.897615432739258e-07,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_01_Normal.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          11078,
+          19174
+        ],
+        "maxTransformError": 1.0132789611816406e-06,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_02_Normal.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          11078,
+          19174
+        ],
+        "maxTransformError": 1.0132789611816406e-06,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_03_Normal.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          11078,
+          19174
+        ],
+        "maxTransformError": 1.0132789611816406e-06,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      }
+    },
+    "skinned": 55,
+    "bones": 10,
+    "materials": 12,
+    "cameras": 7
+  },
+  "Phoenix_01": {
+    "animations": {
+      "Phoenix_01_Idle.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          49
+        ],
+        "triangles": [
+          8758,
+          19078
+        ],
+        "maxTransformError": 7.674098014831543e-07,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Phoenix_01_Walk.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          25
+        ],
+        "triangles": [
+          8758,
+          19078
+        ],
+        "maxTransformError": 7.897615432739258e-07,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_01.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          8758,
+          19078
+        ],
+        "maxTransformError": 1.0132789611816406e-06,
+        "sizeDelta": 4.216834099679545e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      }
+    },
+    "skinned": 70,
+    "bones": 10,
+    "materials": 15,
+    "cameras": 7,
+    "join": {
+      "pose": 0.0,
+      "lastStep": 0.0
+    },
+    "swapCounts": [
+      55,
+      70,
+      70,
+      70
+    ],
+    "inside": 0.9416195750236511
+  },
+  "Phoenix_02": {
+    "animations": {
+      "Phoenix_02_Idle.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          49
+        ],
+        "triangles": [
+          16832,
+          19076,
+          19088
+        ],
+        "maxTransformError": 1.996755599975586e-06,
+        "sizeDelta": 4.76837158203125e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Phoenix_02_Walk.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          25
+        ],
+        "triangles": [
+          16832,
+          19076,
+          19088
+        ],
+        "maxTransformError": 1.469627022743225e-06,
+        "sizeDelta": 4.76837158203125e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Phoenix_02_Walk_Flap.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          25
+        ],
+        "triangles": [
+          16832,
+          19076,
+          19088
+        ],
+        "maxTransformError": 1.6093254089355469e-06,
+        "sizeDelta": 4.76837158203125e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_02.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          16832,
+          19076,
+          19088
+        ],
+        "maxTransformError": 1.6689300537109375e-06,
+        "sizeDelta": 4.76837158203125e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      }
+    },
+    "skinned": 210,
+    "bones": 18,
+    "materials": 19,
+    "cameras": 7,
+    "join": {
+      "pose": 0.0,
+      "lastStep": 0.0
+    },
+    "swapCounts": [
+      55,
+      210,
+      210,
+      210
+    ],
+    "inside": 0.9416195750236511
+  },
+  "Phoenix_03": {
+    "animations": {
+      "Phoenix_03_Fly.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          25
+        ],
+        "triangles": [
+          12768,
+          19088,
+          19128,
+          19152,
+          19152,
+          19168,
+          19184,
+          19184
+        ],
+        "maxTransformError": 1.9073486328125e-06,
+        "sizeDelta": 7.152557373046875e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Phoenix_03_Hover.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          49
+        ],
+        "triangles": [
+          12768,
+          19088,
+          19128,
+          19152,
+          19152,
+          19168,
+          19184,
+          19184
+        ],
+        "maxTransformError": 2.1457672119140625e-06,
+        "sizeDelta": 7.152557373046875e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      },
+      "Transform_To_03.fbx": {
+        "passed": true,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": [
+          1,
+          72
+        ],
+        "triangles": [
+          12768,
+          19088,
+          19128,
+          19152,
+          19152,
+          19168,
+          19184,
+          19184
+        ],
+        "maxTransformError": 1.7881393432617188e-06,
+        "sizeDelta": 7.152557373046875e-07,
+        "images": [
+          "Phoenix_Atlas",
+          "Phoenix_Normal"
+        ]
+      }
+    },
+    "skinned": 819,
+    "bones": 18,
+    "materials": 21,
+    "cameras": 11,
+    "join": {
+      "pose": 0.0,
+      "lastStep": 0.0
+    },
+    "originalBoneDeviation": 0.0,
+    "swapCounts": [
+      55,
+      819,
+      819,
+      819
+    ],
+    "inside": 0.9416196346282959
+  }
+}
