@@ -67,6 +67,16 @@ Config.LootTables = {
 		{ Id = "ING_WILD_CARROT", Weight = 15, Min = 1, Max = 1 },
 		{ Id = "ING_GOLDEN_BERRY", Weight = 5, Min = 1, Max = 1 },
 	},
+	-- [ForageMap 2026-12-19] แมพ ForageMap_1_Meadow: ตอไม้รวงผึ้งป่า (เหมือน FallenHive) + พุ่มเบอร์รีประกายทอง (จุดลับ)
+	HoneyHive = {
+		{ Id = "ING_HONEY", Weight = 80, Min = 1, Max = 2 },
+		{ Id = "ING_WILD_CARROT", Weight = 15, Min = 1, Max = 1 },
+		{ Id = "ING_GOLDEN_BERRY", Weight = 5, Min = 1, Max = 1 },
+	},
+	GoldenBerryBush = {
+		{ Id = "ING_GOLDEN_BERRY", Weight = 60, Min = 1, Max = 1 },
+		{ Id = "ING_WILD_BERRY", Weight = 40, Min = 2, Max = 3 },
+	},
 	-- โซน 2
 	MushroomLog = {
 		{ Id = "ING_WHITE_MUSHROOM", Weight = 70, Min = 1, Max = 2 },
@@ -107,6 +117,8 @@ Config.NodeNames = {
 	BerryBush = { TH = "พุ่มเบอร์รี", EN = "Berry Bush" },
 	CarrotPatch = { TH = "กอแครอทป่า", EN = "Wild Carrot Patch" },
 	FallenHive = { TH = "รวงผึ้งตก", EN = "Fallen Beehive" },
+	HoneyHive = { TH = "ตอไม้รวงผึ้งป่า", EN = "Wild Honey Hive" },
+	GoldenBerryBush = { TH = "พุ่มเบอร์รีประกายทอง", EN = "Golden Berry Bush" },
 	MushroomLog = { TH = "ขอนไม้ผุ", EN = "Mossy Log" },
 	TreeRoot = { TH = "โคนต้นไม้ใหญ่", EN = "Giant Tree Root" },
 	WaterPlant = { TH = "กอพืชริมน้ำ", EN = "Waterside Plants" },
@@ -123,7 +135,10 @@ Config.Zones = {
 		Id = "Meadow", Order = 1, Cooldown = 60, UnlockFarmLevel = 1,
 		NameTH = "ทุ่งหญ้ารอบฟาร์ม", NameEN = "Farm Meadow",
 		Nodes = { BerryBush = 4, CarrotPatch = 4, FallenHive = 2 },
-		Center = Vector3.new(-1400, 420, -1400),
+		-- [ForageMap 2026-12-19] แมพเต็ม 550x550 แทนเกาะลอยฟ้า: workspace.ForageMap_1_Meadow (BuildForageMap_Meadow)
+		-- วาร์ปลงที่ MapName.AirshipDock.TeleportTarget, ออกนอกโซนเมื่อห่างศูนย์กลางเกิน LeaveRadius
+		MapName = "ForageMap_1_Meadow", LeaveRadius = 420,
+		Center = Vector3.new(8000, 0, 0),
 		Palette = { Ground = Color3.fromRGB(122, 196, 88), Cliff = Color3.fromRGB(150, 112, 74), Sky = Color3.fromRGB(150, 214, 255) },
 	},
 	{

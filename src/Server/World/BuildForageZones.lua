@@ -365,7 +365,13 @@ function Builder.All()
 		root.Parent = world
 	end
 	for _, zone in ipairs(Config.Zones) do
-		Builder.Zone(root, zone)
+		-- [ForageMap 2026-12-19] โซนที่มีแมพเต็มของตัวเอง (MapName) ไม่สร้างเกาะ placeholder
+		if zone.MapName then
+			local oldIsland = root:FindFirstChild(zone.Id)
+			if oldIsland then oldIsland:Destroy() end
+		else
+			Builder.Zone(root, zone)
+		end
 	end
 	Builder.Hub(root)
 	print("[BuildForageZones] built", #Config.Zones, "zones + hub in", root:GetFullName())

@@ -2,6 +2,14 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19 — แมพหาของป่าที่ 1 "ทุ่งหญ้าชนบท" ForageMap_1_Meadow (Studio TeamCreate v904, ยังไม่ publish) `[ForageMap 2026-12-19]`
+- **สิ่งที่เปลี่ยน**: แทนเกาะลอยฟ้าของโซน Meadow ด้วยแมพเต็ม 550x550 ที่ (8000,0,0) ล้อมภูเขาเขียว 2 ชั้น + ป่าสน 360° + InvisibleWall 4 ด้าน; กังหันลมไม้ (ใบพัดหมุน, ระเบียง), แปลงเกษตรร้าง, กองฟาง, รั้ว, บึง+ลำธาร+สะพาน, ทางเดินหินขอบครีม, AirshipDock (TeleportTarget, ป้าย "กลับฟาร์ม", ซุ้มรับซื้อ, เรือบินจอด); ForageNodes 35 จุด (Wild Berry Bush / Wild Carrot Patch / Wild Honey Hive อย่างละ 11, Golden Berry Bush 2 จุดลับหลังกังหัน + ยอด SecretHill); สไตล์ต้นสน/ทางเดิน/กังหันตามภาพแมพหลักของ owner; ForageConfig (MapName/LeaveRadius/Center + loot HoneyHive/GoldenBerryBush), ForagingService วาร์ปลง TeleportTarget, BuildForageZones ข้ามโซนที่มีแมพ
+- **ตำแหน่งในเกม**: `workspace.ForageMap_1_Meadow`, `ServerScriptService.World.BuildForageMap_Meadow` (สร้างใหม่ด้วย `.Build()` / ตรวจ `.Validate()`), `ReplicatedStorage.Shared.Config.ForageConfig`, `ServerScriptService.Services.ForagingService`, `ServerScriptService.World.BuildForageZones`
+- **Asset ID**: ไม่มี (Part ล้วน ป้ายเป็นข้อความ ไม่มี emoji)
+- **สิ่งที่สำรองไว้**: `ServerStorage.Backups.ForageMap_2026-12-19` (3 สคริปต์ + เกาะ placeholder เดิม ถอด tag ไว้ใน Attribute `BackupTag`)
+- **สิ่งที่ทดสอบแล้ว**: Build 10,334 parts / 35 nodes / Validate 0 issues; ตรวจภาพ 11 มุม แก้ 5 จุด (เสาป้ายบังตัวหนังสือ, Fabric ออกเทา→SmoothPlastic, ครีบเรือบิน, แกนใบพัด, พุ่มไม้ทะลุรั้ว); Play คอม: วาร์ปลง TeleportTarget, ใบพัดหมุน, เก็บได้ครบ 4 แบบ+คูลดาวน์, กำแพงขอบกันได้, ซุ้มขายเปิดร้าน, ป้ายกลับฟาร์มวาร์ปกลับ; มือถือ iPhone 14 sim ร้านพอดีจอ; Console ไม่มี error จากงานนี้
+- **สิ่งที่ยังค้าง**: ยังไม่วัด FPS มือถือจริง (10k parts), แมพ 2–4 รอ owner สั่ง, owner publish
+- **วิธีทำต่อ / รายละเอียด**: `docs/HANDOFF_FORAGE_MAP_MEADOW_2026-12-19.md` (ภาพ `docs/screenshots/forage_map_meadow_2026-12-19/`)
 ## 2026-12-19 — ระบบหาของป่า + วาร์ปโซน (คัตซีนบิน) + ร้านรับซื้อของป่า / Hot Item (ก้อนที่ 1) `[Forage 2026-12-19]`
 - **สิ่งที่เปลี่ยน**: 4 โซนหาของป่าเป็นเกาะลอยฟ้าในแมพเดิม (ทุ่งหญ้า/ป่าสน/ลำธารคริสตัล/เนินเพลิง) วาร์ปผ่านป้ายที่ลานหรือปุ่ม HUD พร้อมคัตซีนบิน (ภาพชั่วคราว รอรูป owner), จุดเก็บคูลดาวน์แยกผู้เล่น 60–180 วิ, หมูติดตาม +1 ชิ้น 20%, จุดวิบวับ x3, ปุ่มกลับฟาร์ม, ร้านรับซื้อ + Hot Item รายชั่วโมง x1.5–2.0, วัตถุดิบ ING_* 16 ชนิดเข้ากระเป๋าแท็บวัตถุดิบเดิม, EXP ฟาร์ม source `Forage`
 - **ตำแหน่งในเกม**: `ReplicatedStorage.Shared.Config.ForageConfig`, `ServerScriptService.Services.ForagingService` (Start ใน Main), `ServerScriptService.World.BuildForageZones`, `StarterPlayerScripts.UI.ForageUI`, `workspace.World.ForageZones` (Hub ข้าง CommunityPlaza offset 52,0,-40), `Remotes.ForageAction/ForageEvent`; แก้ MaterialRegistry, FarmLevelConfig, GameHUD, Main, HudLayoutGuard

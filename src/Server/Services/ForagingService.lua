@@ -115,6 +115,13 @@ local function addExp(player: Player, amount: number)
 end
 
 local function zoneSpawnCFrame(zoneId: string): CFrame?
+	-- [ForageMap 2026-12-19] โซนที่มีแมพเต็ม (MapName) วาร์ปลง AirshipDock.TeleportTarget
+	local mapZone = Config.ZonesById[zoneId]
+	if mapZone and mapZone.MapName then
+		local map = Workspace:FindFirstChild(mapZone.MapName)
+		local target = map and map:FindFirstChild("TeleportTarget", true)
+		if target and target:IsA("BasePart") then return target.CFrame end
+	end
 	local world = Workspace:FindFirstChild("World")
 	local folder = world and world:FindFirstChild(Config.WorldFolderName)
 	local zoneModel = folder and folder:FindFirstChild(zoneId)
@@ -574,7 +581,8 @@ function Service.Start()
 				local zid = p:GetAttribute("ForageZone")
 				local zone = type(zid) == "string" and Config.ZonesById[zid]
 				local root = rootOf(p)
-				if zone and root and (root.Position - zone.Center).Magnitude > Config.IslandRadius * 2.2 then
+				local leave = zone and (zone.LeaveRadius or Config.IslandRadius * 2.2)
+				if zone and root and (root.Position - zone.Center).Magnitude > leave then
 					p:SetAttribute("ForageZone", nil)
 					clearCompanion(p)
 				end
