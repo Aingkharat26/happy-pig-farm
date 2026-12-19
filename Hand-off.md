@@ -2,6 +2,13 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: หน้าโหลดรอรูปภาพ/UI ให้ครบก่อนเข้าเกม (Studio TeamCreate v868, ยังไม่ publish) `[LoadingPreloadUI 2026-12-19]`
+
+รายละเอียดเต็ม: `docs/HANDOFF_LOADING_PRELOAD_UI_2026-12-19.md`
+- ใหม่ `ReplicatedStorage.Shared.Modules.UIAssetPreloader` (`src/Shared/Modules/UIAssetPreloader.lua`): รอ game load + HUD นิ่ง, เก็บ id รูปจาก PlayerGui + Shared.Config ทั้งหมด, PreloadAsync ทีละ 30 (ห่อด้วย ImageLabel เพราะ string id ได้ Failure), timeout 25 วิแล้วปล่อยเข้าเกม
+- แก้ `ReplicatedFirst.LoadingScreen` (export เป็น `src/ReplicatedFirst/LoadingScreen.client.lua`): แถบ + "กำลังโหลดรูปภาพและ UI... x/y" (TH/EN), ปุ่มเข้าเกมโผล่หลังโหลดเสร็จ/timeout
+- ทดสอบ: 263 รูป failed 0 ~6.3 วิ; timeout บังคับยังเข้าเกมได้; Console ไม่มี error; ไม่มี asset ใหม่
+
 ## 2026-12-19: ปุ่ม < / > หน้าข้อมูลหมู เปลี่ยนเป็นรูปที่เจนใหม่ (Studio TeamCreate v864, ยังไม่ publish) `[PigInfoNavArrows 2026-12-19]`
 
 รายละเอียดเต็ม + patch replay: `docs/HANDOFF_PIGINFO_NAV_ARROWS_2026-12-19.md`
