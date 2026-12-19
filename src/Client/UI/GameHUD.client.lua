@@ -5368,6 +5368,12 @@ local function openInventory()
         if okForage and ForageCfg then
             for _, ingId in ipairs(ForageCfg.IngredientOrder) do table.insert(matOrder, ingId) end
         end
+        -- [Cooking 2026-12-19] อาหารทำเอง F001-F030 + อาหารเสีย FAILED_DISH_T1..T4
+        local okRecipe, RecipeCfg = pcall(require, Shared.Config.RecipeConfig)
+        if okRecipe and RecipeCfg then
+            for _, dishId in ipairs(RecipeCfg.Order) do table.insert(matOrder, dishId) end
+            for _, dishId in ipairs(RecipeCfg.FailedOrder) do table.insert(matOrder, dishId) end
+        end
         local shownMats = 0
         for _, matId in ipairs(matOrder) do
             local spec = MaterialRegistry[matId]
@@ -5379,7 +5385,15 @@ local function openInventory()
             mRow.LayoutOrder = 2 + shownMats
             stroke(mRow, spec.Accent, 2)
 
-            makeIcon(mRow, if type(spec.Icon) == "string" and spec.Icon ~= "" then spec.Icon else ICONS.HerbLeaf, 40, UDim2.new(0, 14, 0.5, 0))
+            if spec.FailedDish and (type(spec.Icon) ~= "string" or spec.Icon == "") then
+                -- [Cooking 2026-12-19] อาหารเสียยังไม่มีรูป (owner จะส่งมา) -> แสดงตัวหนังสือแทนไอคอน
+                local ph = makeLbl(mRow, "FailedIconText", UDim2.new(0, 8, 0.5, -26), UDim2.fromOffset(60, 52), 13, true, C.WoodLight)
+                ph.Text = if isEn then "FAILED" else "อาหารเสีย"
+                ph.TextXAlignment = Enum.TextXAlignment.Center
+                ph.TextWrapped = true
+            else
+                makeIcon(mRow, if type(spec.Icon) == "string" and spec.Icon ~= "" then spec.Icon else ICONS.HerbLeaf, 40, UDim2.new(0, 14, 0.5, 0))
+            end
 
             local mName = makeLbl(mRow, "MN", UDim2.fromOffset(66, 8), UDim2.new(1, -176, 0, 26), 17, true, C.Wood)
             mName.Text = ("%s  •  [%s]"):format(if isEn then spec.Name else spec.TH, spec.Rarity)

@@ -141,6 +141,7 @@ local PANELS: { { string } } = {
 	{ "ExpeditionUI", "RewardPopup" }, -- [Expeditions 2026-12-17] chest rewards
 	{ "ForageUI", "ZoneModal" }, -- [Forage 2026-12-19] zone picker
 	{ "ForageUI", "ShopModal" }, -- [Forage 2026-12-19] forage buyer
+	{ "KitchenUI", "Window" }, -- [Cooking 2026-12-19] farm kitchen + minigame
 }
 local PANEL_GUIS = { "PigInformation", "GiftShopUI", "CandyCaneExchangeShopGui", "AdminConsoleUI", "VillageDialogue", "CoopBoothUI" } -- [CoopBooth 2026-12-15] +CoopBoothUI
 local CHROME: { { string } } = {

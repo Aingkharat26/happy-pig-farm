@@ -41,5 +41,6 @@ require(script.Parent.Services.CoopBossService).Start()
 require(script.Parent.Services.CoopBoothService).Start() -- [CoopBooth 2026-12-15] Co-op Breeding Booth
 require(script.Parent.Services.FarmLevelService).Start() -- [FarmLevel 2026-12-15] Farm Level / EXP
 require(script.Parent.Services.ForagingService).Start() -- [Forage 2026-12-19] หาของป่า + วาร์ปโซน + ร้านรับซื้อ
+require(script.Parent.Services.CookingService).Start() -- [Cooking 2026-12-19] ครัวในสวน + มินิเกมทำอาหาร + ป้อนอาหารหมู (Bond)
 
 PlayerService.Start()

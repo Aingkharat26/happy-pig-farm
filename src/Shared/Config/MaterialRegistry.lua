@@ -273,4 +273,34 @@ local Materials: {[string]: MaterialSpec} = {
     }),
 }
 
+-- [Cooking 2026-12-19] อาหารที่ทำจากครัว F001-F030 (Cooked) + อาหารเสีย FAILED_DISH_T1..T4 (FailedDish, ขายทิ้งได้อย่างเดียว)
+-- เก็บใน Economy.Materials เหมือนวัตถุดิบ => โผล่ในกระเป๋าแท็บ "วัตถุดิบ" และถูกบันทึกผ่าน PigDataStore อัตโนมัติ
+do
+    local okRecipe, RecipeConfig = pcall(require, script.Parent:WaitForChild("RecipeConfig"))
+    if okRecipe and type(RecipeConfig) == "table" then
+        local any = Materials :: any
+        for _, id in ipairs(RecipeConfig.Order) do
+            local r = RecipeConfig.Recipes[id]
+            local tier = RecipeConfig.TierInfo[r.Tier]
+            any[id] = table.freeze({
+                Id = id, Name = r.Name, TH = r.TH, Rarity = tier.Rarity,
+                Emoji = "", Icon = r.Icon, Accent = tier.Accent, Cooked = true, Tier = r.Tier,
+                Desc = ("Home-cooked dish (%s). Feed it to your pigs."):format(tier.EN),
+                DescTH = ("อาหารทำเองจากครัวในฟาร์ม (ระดับ%s) ใช้ป้อนหมู"):format(tier.TH),
+                MaxStack = 9999,
+            })
+        end
+        for _, id in ipairs(RecipeConfig.FailedOrder) do
+            local f = RecipeConfig.FailedDishes[id]
+            any[id] = table.freeze({
+                Id = id, Name = f.Name, TH = f.TH, Rarity = "Failed",
+                Emoji = "", Icon = f.Icon, Accent = Color3.fromRGB(120, 96, 84), FailedDish = true, Tier = f.Tier,
+                Desc = ("A failed dish. Can only be sold at your kitchen (%d coins)."):format(f.SellPrice),
+                DescTH = ("อาหารที่ทำพลาด ขายทิ้งได้อย่างเดียวที่ครัว (%d เหรียญ)"):format(f.SellPrice),
+                MaxStack = 9999,
+            })
+        end
+    end
+end
+
 return table.freeze(Materials)
