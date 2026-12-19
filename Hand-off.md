@@ -8,6 +8,7 @@
 - ใหม่ `ReplicatedStorage.Shared.Modules.UIAssetPreloader` (`src/Shared/Modules/UIAssetPreloader.lua`): รอ game load + HUD นิ่ง, เก็บ id รูปจาก PlayerGui + Shared.Config ทั้งหมด, PreloadAsync ทีละ 30 (ห่อด้วย ImageLabel เพราะ string id ได้ Failure), timeout 25 วิแล้วปล่อยเข้าเกม
 - แก้ `ReplicatedFirst.LoadingScreen` (export เป็น `src/ReplicatedFirst/LoadingScreen.client.lua`): แถบ + "กำลังโหลดรูปภาพและ UI... x/y" (TH/EN), ปุ่มเข้าเกมโผล่หลังโหลดเสร็จ/timeout
 - ทดสอบ: 263 รูป failed 0 ~6.3 วิ; timeout บังคับยังเข้าเกมได้; Console ไม่มี error; ไม่มี asset ใหม่
+- รอบ 2 (v871): ช่วงแรกของหลอดวัดการโหลดเกมจริง (`ContentProvider.RequestQueueSize` + `game.Loaded`) แสดง "กำลังโหลดเกม... x/y" (หลอด 5-50%) ต่อด้วยรูป UI (52-98%) ไม่มีขั้นหลอกแล้ว
 
 ## 2026-12-19: ปุ่ม < / > หน้าข้อมูลหมู เปลี่ยนเป็นรูปที่เจนใหม่ (Studio TeamCreate v864, ยังไม่ publish) `[PigInfoNavArrows 2026-12-19]`
 

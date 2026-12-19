@@ -36,6 +36,12 @@ Studio TeamCreate **v868** (ยังไม่ publish) · place 117448148254928
 ## Hook ทดสอบ (Studio เท่านั้น)
 ตั้ง attribute `PreloadTimeoutOverride` (วินาที) บน `ReplicatedStorage.Shared.Modules.UIAssetPreloader` ใน Edit ก่อนกด Play (หรือบน LocalPlayer) เพื่อจำลอง timeout; ในเซิร์ฟเวอร์จริงไม่สนใจ
 
+## รอบ 2 (owner: "หลอดโหลดให้เป็นหลอดโหลด access เกมจริง") — Studio v871
+- ช่วงแรกของหลอดไม่ใช่ค่าปลอมแล้ว: `UIAssetPreloader` เฟส "game" วัดคิวดาวน์โหลดของเกมจริง (`ContentProvider.RequestQueueSize` = mesh/texture/sound ของแมพ) รอจน `game:IsLoaded()` และคิวเป็น 0 (สูงสุด 20 วิ) แล้วรายงาน (โหลดเสร็จ / จำนวนสูงสุดที่เคยเข้าคิว)
+- LoadingScreen: ข้อความ TH `กำลังโหลดเกม... x/y` / EN `Loading game... x/y`; หลอด 5-50% = โหลดเกมจริง, 52% = รอ HUD, 52-98% = รูป UI จริง, 100% = พร้อม (ไม่มีขั้นที่ใช้ task.wait หลอกแล้ว ยกเว้นทางสำรองตอนหาโมดูลไม่เจอ)
+- attribute ดีบักเพิ่ม: `UIPreloadGameAssets`, `UIPreloadGameSeconds`
+- ทดสอบ: Studio วัดได้ 124 asset ของเกมใน 1.3 วิ แล้วรูป UI 265 รูป (failed 0) แถบวิ่งต่อเนื่องจนปุ่มขึ้น รวม ~7.4 วิ; Console ไม่มี error (ในเครื่องจริง/มือถือเฟสเกมจะนานกว่าใน Studio)
+
 ## ค้าง / ทำต่อ
 - Publish place เมื่อพร้อม
 - ถ้าเพิ่มโมดูล config ที่มีรูปไว้นอก `Shared.Config` ให้เพิ่มชื่อใน `EXTRA_MODULES` ของ UIAssetPreloader

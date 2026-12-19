@@ -43,6 +43,7 @@ local TEXT = {
         },
         Enter = "เข้าสู่ฟาร์มเลย!",
         Assets = "กำลังโหลดรูปภาพและ UI... %d/%d",
+        GameLoad = "กำลังโหลดเกม... %d/%d",
     },
     en = {
         Steps = {
@@ -59,6 +60,7 @@ local TEXT = {
         },
         Enter = "Enter Farm!",
         Assets = "Loading images & UI... %d/%d",
+        GameLoad = "Loading game... %d/%d",
     },
 }
 
@@ -383,12 +385,17 @@ local anyInputConn: RBXScriptConnection? = nil
 -- UIAssetPreloader progress (step 3 shows "loaded/total")
 local assetLoaded = 0
 local assetTotal = 0
+-- real game download progress (ContentProvider queue), shown on step 1
+local gameDone = 0
+local gameTotal = 0
 
 local function applyLanguage(lang: string)
     player:SetAttribute("PigUILanguage", lang)
     local isEN = (lang == "en")
     local dict = TEXT[lang] or TEXT.th
-    if currentStep == 3 and assetTotal > 0 then
+    if currentStep == 1 and gameTotal > 0 then
+        statusLbl.Text = string.format(dict.GameLoad, math.min(gameDone, gameTotal), gameTotal)
+    elseif currentStep == 3 and assetTotal > 0 then
         statusLbl.Text = string.format(dict.Assets, math.min(assetLoaded, assetTotal), assetTotal)
     else
         statusLbl.Text = dict.Steps[currentStep] or dict.Steps[1]
@@ -674,10 +681,8 @@ end
 -- Wait until the images & UI assets the player will see are downloaded
 -- (UIAssetPreloader has its own hard timeout, so entry is never blocked forever).
 local function preloadAssets(): boolean
-    if not game:IsLoaded() then
-        game.Loaded:Wait()
-    end
-    local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared", 10)
+    -- (no game.Loaded wait here: the preloader itself tracks the real game download)
+    local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared", 30)
     local modules = shared and shared:WaitForChild("Modules", 10)
     local mod = modules and modules:WaitForChild("UIAssetPreloader", 10)
     if not (mod and mod:IsA("ModuleScript")) then
@@ -695,16 +700,17 @@ local function preloadAssets(): boolean
     task.spawn(function()
         local lastText = ""
         while running and not dismissed and screen.Parent do
-            local key = phase .. ":" .. assetLoaded .. "/" .. assetTotal
+            local key = phase .. ":" .. gameDone .. "/" .. gameTotal .. ":" .. assetLoaded .. "/" .. assetTotal
             if key ~= lastText then
                 lastText = key
                 if phase == "game" then
-                    setProgress(1, 0.18)
+                    local gf = if gameTotal > 0 then math.clamp(gameDone / gameTotal, 0, 1) else 0
+                    setProgress(1, 0.05 + 0.45 * gf)
                 elseif phase == "ui" then
-                    setProgress(2, 0.3)
+                    setProgress(2, 0.52)
                 else
                     local frac = if assetTotal > 0 then math.clamp(assetLoaded / assetTotal, 0, 1) else 1
-                    setProgress(3, 0.3 + 0.68 * frac)
+                    setProgress(3, 0.52 + 0.46 * frac)
                 end
             end
             task.wait(0.15)
@@ -714,8 +720,13 @@ local function preloadAssets(): boolean
     local okRun, result = pcall(Preloader.run, {
         excludeGui = screen.Name,
         onProgress = function(loaded: number, total: number, ph: string)
-            assetLoaded = loaded
-            assetTotal = total
+            if ph == "game" then
+                gameDone = loaded
+                gameTotal = total
+            else
+                assetLoaded = loaded
+                assetTotal = total
+            end
             if ph == "game" or ph == "ui" or ph == "assets" then
                 phase = ph
             end
@@ -735,7 +746,7 @@ local function preloadAssets(): boolean
 end
 
 task.spawn(function()
-    setProgress(1, 0.12)
+    setProgress(1, 0.05)
     if not preloadAssets() then
         legacyProgress()
     end

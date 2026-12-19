@@ -6,7 +6,9 @@
     after the images / UI assets they will see have been downloaded.
 
     Flow (UIAssetPreloader.run(opts)):
-      1. wait for game:IsLoaded() (bounded by opts.gameLoadTimeout)
+      1. wait for game:IsLoaded() and ContentProvider.RequestQueueSize == 0
+         (the real map/asset download), bounded by opts.gameLoadTimeout;
+         progress reported as (finished, most-seen-queued, "game")
       2. wait for PlayerGui to stop receiving new ScreenGuis (runtime-built HUD
          such as GameHUD), bounded by opts.settleMax
       3. collect asset ids:
@@ -285,18 +287,33 @@ function UIAssetPreloader.run(opts: Options?): Result
 
     local tStart = os.clock()
 
-    -- 1) game load
-    report(0, 0, "game")
-    if not game:IsLoaded() then
-        local loaded = false
-        local c = game.Loaded:Connect(function()
-            loaded = true
-        end)
+    -- 1) real game load: wait for game.Loaded AND for the engine's asset download
+    --    queue (ContentProvider.RequestQueueSize: meshes, textures, sounds of the
+    --    map) to drain. Progress = assets finished / most assets seen queued.
+    do
         local t0 = os.clock()
-        while not loaded and not game:IsLoaded() and os.clock() - t0 < gameLoadTimeout do
+        local maxQueue = 0
+        local lastDone, lastTotal = -1, -1
+        while os.clock() - t0 < gameLoadTimeout do
+            local queue = ContentProvider.RequestQueueSize
+            if queue > maxQueue then
+                maxQueue = queue
+            end
+            local done = maxQueue - queue
+            if done ~= lastDone or maxQueue ~= lastTotal then
+                lastDone, lastTotal = done, maxQueue
+                report(done, maxQueue, "game")
+            end
+            if game:IsLoaded() and queue == 0 then
+                break
+            end
             task.wait(0.1)
         end
-        c:Disconnect()
+        report(maxQueue, maxQueue, "game")
+        if player then
+            player:SetAttribute("UIPreloadGameAssets", maxQueue)
+            player:SetAttribute("UIPreloadGameSeconds", math.floor((os.clock() - t0) * 10 + 0.5) / 10)
+        end
     end
 
     -- 2) PlayerGui settle (runtime-built HUD)
