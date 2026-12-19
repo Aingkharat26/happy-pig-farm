@@ -1,0 +1,33 @@
+{
+  "_note": "Per-rarity piglet birth reveal frames (owner art, 2026-12-19). Source 2336x1752 -> 1024x768 (tools/make_birth_reveal_1024.py), uploaded via Studio MCP upload_image from a local python http.server. Used in ReplicatedStorage.Shared.Modules.PigBirthRevealUI (FRAMES table).",
+  "Common": "rbxassetid://128970485774537",
+  "Uncommon": "rbxassetid://92560734677375",
+  "Rare": "rbxassetid://94883645469439",
+  "Epic": "rbxassetid://118055231017478",
+  "Legend": "rbxassetid://85378770919643",
+  "Spacial": "rbxassetid://82295784558006",
+  "Secret": "rbxassetid://116579831741049",
+  "_rarityMap": {
+    "Common": "Common",
+    "Uncommon": "Uncommon",
+    "Rare": "Rare",
+    "Epic": "Epic",
+    "Legendary": "Legend",
+    "Special": "Spacial",
+    "Secret": "Secret",
+    "Limited": "Secret",
+    "_fallback": "Common"
+  },
+  "_layout": {
+    "_note": "{posX,posY,sizeX,sizeY} as fraction of the full frame image; verified on all 7 frames",
+    "Banner": [0.283, 0.131, 0.428, 0.097],
+    "Stage": [0.24, 0.29, 0.52, 0.40],
+    "PedestalTopY": 0.64,
+    "NamePlate": [0.308, 0.731, 0.385, 0.068],
+    "Button": [0.377, 0.839, 0.252, 0.074],
+    "CardBounds": [0.10, 0.045, 0.80, 0.885]
+  },
+  "_reused": {
+    "Sparkle": "rbxassetid://107963303382546 (assets/ui/breed_popup)"
+  }
+}

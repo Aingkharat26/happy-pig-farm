@@ -228,6 +228,16 @@ Localization.Strings = {
     PigLockOn = { th = "ล็อกหมูแล้ว ขาย/แปรรูปไม่ได้จนกว่าจะปลดล็อก", en = "Pig locked. It can't be sold or processed until unlocked." },
     PigLockOff = { th = "ปลดล็อกหมูแล้ว", en = "Pig unlocked." },
 
+    -- === BIRTH REVEAL CARD [BirthReveal 2026-12-19] (banner = rarity name) ===
+    BirthRevealRarityCommon = { th = "ธรรมดา", en = "COMMON" },
+    BirthRevealRarityUncommon = { th = "ไม่ธรรมดา", en = "UNCOMMON" },
+    BirthRevealRarityRare = { th = "หายาก", en = "RARE" },
+    BirthRevealRarityEpic = { th = "เอปิก", en = "EPIC" },
+    BirthRevealRarityLegendary = { th = "ตำนาน", en = "LEGENDARY" },
+    BirthRevealRaritySpecial = { th = "พิเศษ", en = "SPECIAL" },
+    BirthRevealRaritySecret = { th = "ลับสุดยอด", en = "SECRET" },
+    BirthRevealOk = { th = "รับ", en = "OK" },
+
     -- === SECRET ASTRAL THUNDER PIG PASSIVE [SC001 2026-12-16] ===
     GoldenStruckToast = { th = "⚡ สายฟ้าทองผ่าลงบน %s! มูลค่าเพิ่มขึ้น +55%%", en = "⚡ Golden lightning struck %s! Sale value +55%%!" },
     GoldenStruckBadge = { th = "⚡ ต้องอัสนีทอง (+55%)", en = "⚡ Golden-Struck (+55%)" },

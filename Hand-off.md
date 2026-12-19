@@ -2,6 +2,16 @@
 
 > **กฎโปรเจกต์ (owner สั่ง 2026-12-15):** ทุกครั้งที่ทำงาน ไอคอนในเกมต้อง **เจนรูปใหม่ทั้งหมด** (อัปโหลดเป็น ImageLabel asset) — **ห้ามใช้ emoji** ใน UI/ข้อความของเกม
 
+## 2026-12-19: การ์ดเปิดตัวลูกหมูเกิดใหม่ตามความหายาก (Studio TeamCreate v873, ยังไม่ publish) `[BirthReveal 2026-12-19]`
+
+รายละเอียดเต็ม: `docs/HANDOFF_BIRTH_REVEAL_2026-12-19.md`
+- ใหม่ `ReplicatedStorage.Shared.Modules.PigBirthRevealUI` (`src/Shared/Modules/PigBirthRevealUI.lua`): กรอบ 7 แบบของ owner (Common/Uncommon/Rare/Epic/Legend/Spacial/Secret) + หมู 3D หล่นลงแท่น เด้ง squash, ชื่อพิมพ์ทีละตัว, ปุ่ม "รับ"/"OK", คิวหลายตัว, ปิดเองใน 8 วิ
+- เรียกจาก `PigInspectController` handler ของ `Remotes.PigBirth` (ไม่แก้ชื่อ/payload remote) -> ครอบคลุมคลอดปกติ, Labor Potion/admin instant birth, Co-op Booth
+- **Limited ไม่มีการ์ด** (owner: "Limited ไม่เอา") — Limited/rarity ที่ไม่รู้จัก แสดงแค่ toast เดิม
+- Asset: `assets/ui/birth_reveal/asset_ids.json` (7 กรอบ + SoftGlow + LightRays ที่เจนใหม่) ; Localization keys `BirthRevealRarity*`, `BirthRevealOk`
+- Backup: `ServerStorage.Backups.BirthReveal_2026-12-19` (PigInspectController, Localization)
+- ทดสอบ Play Mode ครบ 7 ระดับ + Limited ถูกข้าม + คิว + ปุ่ม/คลิกนอกการ์ด/ปิดเอง + มือถือ iPhone 14 (90% ความสูง) ; Console Client/Server ไม่มี error
+
 ## 2026-12-19: หน้าโหลดรอรูปภาพ/UI ให้ครบก่อนเข้าเกม (Studio TeamCreate v868, ยังไม่ publish) `[LoadingPreloadUI 2026-12-19]`
 
 รายละเอียดเต็ม: `docs/HANDOFF_LOADING_PRELOAD_UI_2026-12-19.md`
