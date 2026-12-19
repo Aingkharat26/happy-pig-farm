@@ -5,7 +5,9 @@
   - workspace.World.ForageZones.<ZoneId> : เกาะลอยฟ้า 4 เกาะ (ตาม ForageConfig.Zones[i].Center)
       Ground / Cliff / กำแพงล่องหนกันตก / ของตกแต่งตามธีม / WarpArrival / ReturnPad (ProximityPrompt "ForageReturnPrompt")
       จุดเก็บ ForageNode (Model, tag "ForageNode", Attributes NodeType/Cooldown/NodeId/ZoneId)
-  - workspace.World.ForageZones.Hub : ป้ายวาร์ป (ProximityPrompt "ForageWarpPrompt") + ร้านรับซื้อ (ProximityPrompt "ForageShopPrompt")
+  - workspace.World.ForageZones.AirshipWarp : [2026-12-20] จุดวาร์ปหาของป่าอยู่ที่เรือเหาะ WarpAirship ใน World
+      (Part ล่องหน "ForageWarpAnchor" ตีนบันไดเรือ + ProximityPrompt "ForageWarpPrompt") — ป้ายวาร์ป Part เดิมเลิกใช้
+  - workspace.World.ForageZones.Hub : ร้านรับซื้อ (ProximityPrompt "ForageShopPrompt")
       วางข้าง CommunityPlaza (ปรับ HubOffset ได้)
   ทุกชิ้นเป็นงานบล็อก placeholder — owner จะส่งโมเดล/รูปจริงมาแทนทีหลัง (แทนที่ทั้ง Model ได้ ขอแค่คง tag + attributes)
   ห้าม emoji ในป้าย
@@ -339,7 +341,7 @@ function Builder.Hub(root: Instance): Model?
 	local hub = Instance.new("Model")
 	hub.Name = "Hub"
 	hub.Parent = root
-	sign(hub, "ForageWarpBoard", cf, "ออกหาของป่า", "เลือกโซน แล้วบินไปเลย", "ForageWarpPrompt", "เลือกโซนหาของป่า")
+	-- [2026-12-20] ป้ายวาร์ปย้ายไปที่เรือเหาะ (Builder.AirshipWarp) — ไม่สร้าง ForageWarpBoard แล้ว
 
 	-- ร้านรับซื้อของป่า (ซุ้มไม้ + ป้าย)
 	local stall = Instance.new("Model")
@@ -354,6 +356,46 @@ function Builder.Hub(root: Instance): Model?
 	local board = sign(stall, "ShopSign", scf * CFrame.new(0, 3.4, -0.2), "ร้านรับซื้อของป่า", "Hot Item เปลี่ยนทุกชั่วโมง", "ForageShopPrompt", "ขายของป่า")
 	local _ = board
 	return hub
+end
+
+-- [2026-12-20] จุดวาร์ปหาของป่าที่เรือเหาะใน World: Part ล่องหนที่ตีนบันไดเรือ + ProximityPrompt "ForageWarpPrompt"
+-- (ไม่ใส่ของเข้าไปในโมเดลเรือ เพราะเรือเป็น Package; ไม่มีชิ้นที่มองเห็น ตามกฎห้ามปั้นจาก Roblox)
+Builder.AirshipWarpOffset = 3.5 -- ระยะจากตีนบันไดออกไปบนลานหิน (studs)
+function Builder.AirshipWarp(root: Instance): Model?
+	local old = root:FindFirstChild("AirshipWarp")
+	if old then old:Destroy() end
+	local world = workspace:FindFirstChild("World")
+	local valley = world and world:FindFirstChild("FarmWorld") and world.FarmWorld:FindFirstChild("HappyPigValley")
+	local ship = valley and valley:FindFirstChild("WarpAirship")
+	if not (ship and ship:IsA("Model")) then
+		warn("[BuildForageZones] WarpAirship not found - forage warp prompt not placed")
+		return nil
+	end
+	local stairs = ship:FindFirstChild("Airship_HullStairs", true)
+	local look = if stairs and stairs:IsA("BasePart") then stairs.CFrame.LookVector else ship:GetPivot().LookVector
+	look = Vector3.new(look.X, 0, look.Z)
+	if look.Magnitude < 0.1 then look = Vector3.new(1, 0, 0) end
+	look = look.Unit
+	local foot = ship:GetPivot().Position + look * Builder.AirshipWarpOffset
+	local hit = workspace:Raycast(foot + Vector3.new(0, 8, 0), Vector3.new(0, -40, 0))
+	local y = if hit then hit.Position.Y else foot.Y
+	local m = Instance.new("Model")
+	m.Name = "AirshipWarp"
+	local anchor = part({ Name = "ForageWarpAnchor", Size = Vector3.new(4, 5, 4),
+		CFrame = CFrame.lookAt(Vector3.new(foot.X, y + 2.5, foot.Z), Vector3.new(foot.X, y + 2.5, foot.Z) - look),
+		Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }, m)
+	m.PrimaryPart = anchor
+	local pr = Instance.new("ProximityPrompt")
+	pr.Name = "ForageWarpPrompt"
+	pr.ActionText = "เลือกโซนหาของป่า"
+	pr.ObjectText = "ออกหาของป่า"
+	pr.HoldDuration = 0
+	pr.MaxActivationDistance = 12
+	pr.RequiresLineOfSight = false
+	pr.KeyboardKeyCode = Enum.KeyCode.E
+	pr.Parent = anchor
+	m.Parent = root
+	return m
 end
 
 function Builder.All()
@@ -374,6 +416,7 @@ function Builder.All()
 		end
 	end
 	Builder.Hub(root)
+	Builder.AirshipWarp(root)
 	print("[BuildForageZones] built", #Config.Zones, "zones + hub in", root:GetFullName())
 	return root
 end

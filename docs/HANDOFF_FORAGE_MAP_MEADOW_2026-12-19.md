@@ -2,6 +2,9 @@
 
 > **v2.1 (ล่าสุด 2026-12-20, Studio v913):** ต้นสน/พุ่มเบอร์รี่ใหม่ — ดูส่วน v2.1. **v2 (Studio TeamCreate v908):** owner สั่ง "รี Map ใหม่หมด อ้างอิง World ใน Roblox Studio ห้ามปั้นจาก Roblox ให้ปั้นโมเดลจากข้างนอกเท่านั้น" → แมพทั้งหมดถูกปั้นใหม่ใน Blender. เนื้อหาเวอร์ชัน Part (v1) ด้านล่างเก็บไว้เป็นประวัติ — แมพ v1 อยู่ที่ `ServerStorage.Backups.ForageMap_PartBuilt_2026-12-19`
 
+## จุดวาร์ปในฟาร์ม (2026-12-20)
+
+จุดวาร์ปไปหาของป่าอยู่ที่เรือเหาะ `workspace.World.FarmWorld.HappyPigValley.WarpAirship`: Part ล่องหน `workspace.World.ForageZones.AirshipWarp.ForageWarpAnchor` + ProximityPrompt `ForageWarpPrompt` (สร้างโดย `BuildForageZones.AirshipWarp`). ป้ายวาร์ป Part เดิม (`ForageWarpBoard`) เลิกใช้แล้ว.
 ## v2.1 (2026-12-20) — ต้นสน + พุ่มเบอร์รี่ใหม่ (Studio v913)
 
 | ส่วน | รายละเอียด |
